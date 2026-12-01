@@ -425,7 +425,7 @@ O estado do sistema fica num rodapé fino, sempre no mesmo lugar:
   (veja a [seção 16](#16-salvamento-backup-e-modos-de-armazenamento)). Se a gravação local
   falhar, aparece **✕ não salvo · baixar backup**, também clicável.
 - Em rascunho, o **% do armazenamento** usado (fica âmbar perto do limite).
-- Os botões **comandos** (a paleta do Ctrl+K) e **atalhos** (o mapa da tecla ?).
+- **comandos** (a paleta do Ctrl+K), **atalhos** (o mapa da tecla ?) e **manual** (abre este manual em outra aba).
 - No canto direito, a **versão** em uso (ex.: `v1.0.0`). **Cite esse número ao relatar um problema:** sem ele não há como saber qual versão o seu navegador carregou, já que o app se atualiza sozinho ao recarregar. O que mudou em cada versão está no [`CHANGELOG.md`](../CHANGELOG.md).
 - Quando uma **versão nova** do app já foi baixada, aparece aqui o aviso `nova versão
   disponível · recarregar` — um clique aplica.

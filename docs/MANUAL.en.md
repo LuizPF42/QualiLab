@@ -429,7 +429,7 @@ The system's state lives in a thin footer, always in the same place:
   (see [section 16](#16-saving-backup-and-storage-modes)). If local saving
   fails, **✕ not saved · download backup** ("✕ não salvo · baixar backup") appears, also clickable.
 - In draft mode, the **% of storage** used (turns amber near the limit).
-- The **commands** button (the Ctrl+K palette) and the **shortcuts** button (the ? key map).
+- The **commands** button (the Ctrl+K palette), the **shortcuts** button (the ? key map) and the **manual** link (opens this manual in another tab).
 - On the right corner, the **version** in use (e.g. `v1.0.0`). **Quote this number when reporting a problem:** without it there is no way to know which version your browser loaded, since the app updates itself on reload. What changed in each version is in the [`CHANGELOG.md`](../CHANGELOG.md) *(in Portuguese)*.
 - When a **new version** of the app has already been downloaded, the notice `nova versão
   disponível · recarregar` (new version available · reload) appears here — one click applies it.

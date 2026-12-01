@@ -667,8 +667,8 @@
   .statusbar{flex:none;display:flex;align-items:center;gap:12px;padding:3px 14px;background:var(--surface);
     border-top:1px solid var(--line);font-size:.6875rem;color:var(--ink-faint);min-height:24px;}
   .statusbar .sb-item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
-  .statusbar button.sb-item{border:none;background:transparent;color:inherit;font-size:inherit;padding:1px 6px;border-radius:6px;cursor:pointer;}
-  .statusbar button.sb-item:hover{background:var(--line-soft);color:var(--ink);}
+  .statusbar button.sb-item,.statusbar a.sb-item{text-decoration:none;border:none;background:transparent;color:inherit;font-size:inherit;padding:1px 6px;border-radius:6px;cursor:pointer;}
+  .statusbar button.sb-item:hover,.statusbar a.sb-item:hover{background:var(--line-soft);color:var(--ink);}
   .statusbar .sb-ok{color:var(--ok);}
   .statusbar .sb-warn{color:var(--amber);background:var(--amber-soft);border-radius:99px;padding:1px 8px;}
   .statusbar .sb-err{color:var(--danger);}
@@ -944,6 +944,7 @@ const ICONS = {
   install:()=>html`<path d="M12 3v11"/><path d="M8 11l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>`,
   command:()=>html`<path d="M9 9h6v6H9z"/><path d="M9 9H7a2 2 0 1 1 2-2v2zM15 9h2a2 2 0 1 0-2-2v2zM15 15h2a2 2 0 1 1-2 2v-2zM9 15H7a2 2 0 1 0 2 2v-2z"/>`,
   keyboard:()=>html`<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/>`,
+  book:   ()=>html`<path d="M12 6c-2-1.4-5-2-9-2v14c4 0 7 .6 9 2 2-1.4 5-2 9-2V4c-4 0-7 .6-9 2z"/><path d="M12 6v14"/>`,
   /* cloud, flask: the drawings the welcome screen always had inline (group cloud, draft) */
   cloud:  ()=>html`<path d="M6.5 19a4.5 4.5 0 0 1 0-9 5 5 0 0 1 9.6-1.3A3.5 3.5 0 0 1 18 19z"/>`,
   flask:  ()=>html`<path d="M9 3h6"/><path d="M14 3v5l4.8 9.6A1.5 1.5 0 0 1 17.5 20H6.5a1.5 1.5 0 0 1-1.3-2.4L10 8V3"/>`,
@@ -992,7 +993,7 @@ try {
 // motivo pratico: sem build nem cache-busting, o pesquisador que relata um problema nao tem
 // como dizer QUAL build ele esta usando (o navegador pode estar servindo uma copia antiga).
 // A cada release, suba isto E acrescente a entrada no CHANGELOG.md.
-const QUALILAB_VERSION = '1.4.92';
+const QUALILAB_VERSION = '1.4.93';
 // QUALILAB_SCHEMA_VERSION — a versao do BANCO que este app espera. Nao e a do app: muda so quando o
 // app passa a PRECISAR de algo novo no servidor (tabela, coluna, funcao que ele chama). O assistente
 // do servidor compara com o que a qualilab_server_check() do banco responde e, se o servidor estiver
@@ -2242,6 +2243,8 @@ const MSG_PT = {
   'model.fast': 'mais rápido e barato',
   'model.balanced': 'padrão, equilíbrio',
   'model.capable': 'mais capaz, mais lento e caro',
+  'wel.manual.q': 'Novo por aqui?',
+  'wel.manual.go': 'Leia o manual',
   'wel.tag': 'laboratório de pesquisa qualitativa',
   'wel.reopen': 'Reabrir {name}',
   'wel.reopen.hint': 'Arquivo neste computador. O navegador vai pedir permissão para abrir.',
@@ -3691,6 +3694,9 @@ const MSG_PT = {
   'sb.shortcuts': 'atalhos',
   'sb.shortcuts.aria': 'Ver os atalhos de teclado',
   'sb.shortcuts.tip': 'Atalhos de teclado (tecla ?)',
+  'sb.manual': 'manual',
+  'sb.manual.aria': 'Abrir o manual em outra aba',
+  'sb.manual.tip': 'Manual do QualiLab, em outra aba (precisa de internet)',
   'sb.version.tip': 'Versão do QualiLab em uso. Cite este número ao relatar um problema: sem ele não há como saber qual build o seu navegador carregou.',
   'toast.close': 'Fechar aviso',
   'palette.aria': 'Paleta de comandos',
@@ -4983,6 +4989,8 @@ const MSG_EN = {
   'model.fast': 'faster and cheaper',
   'model.balanced': 'default, balanced',
   'model.capable': 'more capable, slower and dearer',
+  'wel.manual.q': 'New here?',
+  'wel.manual.go': 'Read the manual',
   'wel.tag': 'a qualitative research lab',
   'wel.reopen': 'Reopen {name}',
   'wel.reopen.hint': 'A file on this computer. The browser will ask for permission to open it.',
@@ -6432,6 +6440,9 @@ const MSG_EN = {
   'sb.shortcuts': 'shortcuts',
   'sb.shortcuts.aria': 'See the keyboard shortcuts',
   'sb.shortcuts.tip': 'Keyboard shortcuts (? key)',
+  'sb.manual': 'manual',
+  'sb.manual.aria': 'Open the manual in another tab',
+  'sb.manual.tip': 'QualiLab manual, in another tab (needs internet)',
   'sb.version.tip': 'The QualiLab version in use. Quote this number when reporting a problem: without it there is no way to tell which build your browser loaded.',
   'toast.close': 'Close notice',
   'palette.aria': 'Command palette',
@@ -7691,6 +7702,8 @@ const MSG_ES = {
   'model.fast': 'más rápido y barato',
   'model.balanced': 'estándar, equilibrio',
   'model.capable': 'más capaz, más lento y caro',
+  'wel.manual.q': '¿Primera vez aquí?',
+  'wel.manual.go': 'Lea el manual',
   'wel.tag': 'laboratorio de investigación cualitativa',
   'wel.reopen': 'Reabrir {name}',
   'wel.reopen.hint': 'Archivo en esta computadora. El navegador va a pedir permiso para abrirlo.',
@@ -9140,6 +9153,9 @@ const MSG_ES = {
   'sb.shortcuts': 'atajos',
   'sb.shortcuts.aria': 'Ver los atajos de teclado',
   'sb.shortcuts.tip': 'Atajos de teclado (tecla ?)',
+  'sb.manual': 'manual',
+  'sb.manual.aria': 'Abrir el manual en otra pestaña',
+  'sb.manual.tip': 'Manual de QualiLab, en otra pestaña (necesita internet)',
   'sb.version.tip': 'Versión de QualiLab en uso. Cita este número al reportar un problema: sin él no hay forma de saber qué build cargó tu navegador.',
   'toast.close': 'Cerrar aviso',
   'palette.aria': 'Paleta de comandos',
@@ -23101,6 +23117,11 @@ function useNewFileTip(onNewFile){
 // how many clouds of this browser get a "continuar" row; the rest stay one click away, on the sign-in panel
 const WEL_CLOUD_ROWS = 3;
 
+// absolute on purpose: the manual sits in docs/ here and next to the app on the public site, so no
+// relative path serves both (and on file:// there may be no manual next to the app at all)
+const MANUAL_URL = 'https://luizpf42.github.io/QualiLab/manual.html';
+const manualUrl = ()=> MANUAL_URL + '?lang=' + QL_LANG;
+
 function Welcome({ onNewFile, onOpenFile, onCloud, onRascunho, onServer, onResetServer, err, pendingFile, onReopenFile }){
   /* the hook is called HERE rather than passed as a prop: App() does not need to know this
      exists (no new state there, and the check_structure ratchet does not move). */
@@ -23131,6 +23152,16 @@ function Welcome({ onNewFile, onOpenFile, onCloud, onRascunho, onServer, onReset
   // go straight to its sign-in dialog, which opens on the tab that errand asked for (authIntentTake)
   useEffect(()=>{ if(CUSTOM_SUPABASE && authIntentPeek()) onCloud(); }, []);
   const cloudLabel = c=> c.name || serverHostOf(c.url);
+  /* The manual link is the first focusable of the screen, and App() focuses the first one of every
+     dialog: without this, Enter would open the manual instead of the first action. A layout effect,
+     because App's observer runs before a plain effect does; it leaves focus alone once it is inside. */
+  const boxRef = useRef(null);
+  useLayoutEffect(()=>{
+    const boxes = document.querySelectorAll('.modal');
+    if(boxes[boxes.length-1] !== boxRef.current) return;
+    const first = boxRef.current.querySelector('button:not([disabled])');
+    if(first) first.focus();
+  }, []);
 
   const continuar = historico && html`<div class="wel-sec">${t('wel.cont')}</div>
     <div class="wel-cont-list">
@@ -23196,13 +23227,14 @@ function Welcome({ onNewFile, onOpenFile, onCloud, onRascunho, onServer, onReset
       <button class="btn sm ghost" onClick=${()=>abrirAssistente(0)}>${t('srv.createGroup')}</button></p>
   </div>`;
 
-  return html`<div class="modal-bg"><div class="modal welcome" style="max-width:560px">
+  return html`<div class="modal-bg"><div ref=${boxRef} class="modal welcome" style="max-width:560px">
     <div style="text-align:center;margin-bottom:6px">
       <h2 aria-label="QualiLab" style="display:inline-flex;align-items:center;gap:3px;margin:0">
         <svg width="58" height="58" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#00427A"/><text x="16.02" y="23.13" font-family="Georgia,serif" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">Q</text></svg>
         <span class="brand" style="font-size:44px;line-height:1;color:var(--teal)" aria-hidden="true">ualiLab</span>
       </h2>
       <p class="tag" style="margin:3px 0 0">${t('wel.tag')}</p>
+      <p class="meta wel-manual" style="margin:8px 0 0;font-size:.8125rem">${t('wel.manual.q')} <a href=${manualUrl()} target="_blank" rel="noopener" style="color:var(--teal);text-decoration:underline;text-underline-offset:2px">${t('wel.manual.go')}</a></p>
     </div>
     ${err && html`<div class="banner err" style="margin:10px 0 0">${humanizeError(err)||err}</div>`}
     ${jc && html`<div class="wel-jc" style="margin:12px 0 0;padding:14px;border:2px solid var(--teal);border-radius:var(--r-lg)">
@@ -25750,6 +25782,8 @@ function StatusBar({ storeMode, cloudMode, online, queue, localUsage, quotaChars
       title=${t('sb.commands.tip')}>${icon('command',12)} ${t('sb.commands')}</button>
     <button class="sb-item" onClick=${onShortcuts} data-tip="?" aria-label=${t('sb.shortcuts.aria')}
       title=${t('sb.shortcuts.tip')}>${icon('keyboard',13)} ${t('sb.shortcuts')}</button>
+    <a class="sb-item" href=${manualUrl()} target="_blank" rel="noopener" aria-label=${t('sb.manual.aria')}
+      title=${t('sb.manual.tip')}>${icon('book',13)} ${t('sb.manual')}</a>
     <span class="sb-item" title=${t('sb.version.tip')}>v${version}</span>
   </footer>`;
 }

@@ -14,6 +14,15 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.93 (01/12/2026)
+
+### O manual a um clique
+
+- **Tela de entrada**: "Novo por aqui? Leia o manual", logo abaixo da frase de abertura.
+- **Barra de status**: o link **manual**, ao lado de comandos e atalhos.
+
+Os dois abrem o manual publicado em outra aba, no idioma do app. Precisam de internet.
+
 ## 1.4.92 (24/11/2026)
 
 ### Excluir documento ou código voltou a funcionar em arquivo e no rascunho

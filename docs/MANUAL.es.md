@@ -423,7 +423,7 @@ Con un proyecto abierto, el **encabezado** tiene dos filas:
 El estado del sistema se muestra en una barra fina:
 - **✓ guardado HH:MM** (archivo/borrador), o estado de nube: `✓ nube al día`, `sin conexión` y **N cambios esperando envío**, pulsable para reintentar ([sección 16](#16-guardado-copias-de-seguridad-y-modos-de-almacenamiento)). Si falla el guardado local: **✕ sin guardar · descargar copia**, también pulsable.
 - En borrador, **porcentaje de almacenamiento** (ámbar cerca del límite).
-- **comandos** (Ctrl+K) y **atajos** (?).
+- **comandos** (Ctrl+K), **atajos** (?) y **manual** (abre este manual en otra pestaña).
 - A la derecha, la **versión** en uso (p. ej., `v1.0.0`). **Indica ese número al informar de un problema**: el app se actualiza al recargar y es necesario saber qué versión cargó tu navegador. Los cambios están en [`CHANGELOG.md`](../CHANGELOG.md).
 - Si ya se descargó una **versión nueva**, aparece `nueva versión disponible · recargar`; un clic la aplica.
 
