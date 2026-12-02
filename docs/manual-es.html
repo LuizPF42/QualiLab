@@ -61,6 +61,8 @@ body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);f
 .spacer{flex:1}
 .top-link{font-size:13px;color:var(--ink-soft);text-decoration:none;padding:6px 9px;border-radius:7px;display:inline-flex;align-items:center;gap:6px}
 .top-link:hover{background:var(--line-soft);color:var(--ink)}
+.top-link.cta{background:var(--teal);color:var(--surface);font-weight:600}
+.top-link.cta:hover{background:var(--teal-deep);color:var(--surface)}
 #manual-lang{background:var(--surface);border:1px solid var(--line);max-width:120px}
 .iconbtn{background:none;border:1px solid var(--line);color:var(--ink-soft);width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:15px;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .iconbtn:hover{background:var(--line-soft);color:var(--ink)}
@@ -171,6 +173,10 @@ blockquote.callout.tip{background:var(--ok-soft);border-left-color:var(--ok)}
   .scrim.show{opacity:1;pointer-events:auto}
 }
 
+/* a barra nao pode estourar: em tela estreita somem primeiro os links secundarios, depois o do app */
+@media(max-width:720px){.top-link.secondary{display:none}}
+@media(max-width:640px){.top-link.cta{display:none}}
+
 @media(max-width:480px){
   .topbar{gap:6px;padding:0 10px}
   .topbar>a.top-link{display:none}
@@ -191,10 +197,12 @@ blockquote.callout.tip{background:var(--ok-soft);border-left-color:var(--ok)}
     <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h14M3 10h14M3 14h14" stroke-linecap="round"/></svg>
   </button>
   <a class="logo" href="#top" aria-label="QualiLab"><b>Q</b>ualiLab</a>
-  <span class="tagword">Manual</span>
+  <span class="tagword" id="tagword">Manual</span>
   <span class="spacer"></span>
   <select id="manual-lang" class="top-link" aria-label="Idioma do manual"><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option></select>
-  <a class="top-link" href="https://github.com/LuizPF42/QualiLab" target="_blank" rel="noopener">GitHub</a>
+  <a class="top-link secondary" id="otherPage" href="acerca.html">Acerca de</a>
+  <a class="top-link cta" id="openApp" href="https://qualilab.app/?lang=es">Abrir QualiLab</a>
+  <a class="top-link secondary" href="https://github.com/LuizPF42/QualiLab" target="_blank" rel="noopener">GitHub</a>
   <button class="iconbtn" id="themeBtn" aria-label="Alternar tema claro/escuro">⏾</button>
 </header>
 
@@ -202,7 +210,7 @@ blockquote.callout.tip{background:var(--ok-soft);border-left-color:var(--ok)}
   <aside class="sidebar" id="sidebar">
     <div class="searchbox">
       <span class="ic"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M11 11l3.4 3.4" stroke-linecap="round"/></svg></span>
-      <input id="search" type="search" placeholder="Buscar no manual..." autocomplete="off" spellcheck="false">
+      <input id="search" type="search" placeholder="Buscar en el manual..." autocomplete="off" spellcheck="false">
     </div>
     <nav id="toc-nav" class="toc" aria-label="Índice del manual"><div class="toc-group" data-group="primeros-5-minutos"><div class="toc-grouphead"><span class="toc-caret empty"></span><a class="toc-link toc-l2" href="#primeros-5-minutos" data-id="primeros-5-minutos">Primeros 5 minutos</a></div></div><div class="toc-group" data-group="0-la-idea-de-qualilab"><div class="toc-grouphead"><button class="toc-caret" data-caret="0-la-idea-de-qualilab" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#0-la-idea-de-qualilab" data-id="0-la-idea-de-qualilab">0. La idea de QualiLab</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#en-una-frase" data-id="en-una-frase">En una frase</a><a class="toc-link toc-l3" href="#el-espíritu-un-laboratorio-no-un-archivo-muerto" data-id="el-espíritu-un-laboratorio-no-un-archivo-muerto">El espíritu: un laboratorio, no un archivo muerto</a><a class="toc-link toc-l3" href="#los-problemas-que-aborda" data-id="los-problemas-que-aborda">Los problemas que aborda</a><a class="toc-link toc-l3" href="#para-qué-sirve" data-id="para-qué-sirve">Para qué sirve</a><a class="toc-link toc-l3" href="#qué-busca-una-buena-investigación-con-qualilab" data-id="qué-busca-una-buena-investigación-con-qualilab">Qué busca una buena investigación con QualiLab</a><a class="toc-link toc-l3" href="#transparencia-al-servicio-de-tu-argumento" data-id="transparencia-al-servicio-de-tu-argumento">Transparencia al servicio de tu argumento</a><a class="toc-link toc-l3" href="#datos-sensibles-y-responsabilidad" data-id="datos-sensibles-y-responsabilidad">Datos sensibles y responsabilidad</a><a class="toc-link toc-l3" href="#cómo-planificar-el-uso-un-recorrido-mínimo" data-id="cómo-planificar-el-uso-un-recorrido-mínimo">Cómo planificar el uso (un recorrido mínimo)</a><a class="toc-link toc-l3" href="#cómo-se-hizo-qualilab-y-qué-esperar" data-id="cómo-se-hizo-qualilab-y-qué-esperar">Cómo se hizo QualiLab (y qué esperar)</a><a class="toc-link toc-l3" href="#la-ia-dentro-de-qualilab" data-id="la-ia-dentro-de-qualilab">La IA dentro de QualiLab</a></div></div><div class="toc-group" data-group="1-conceptos-fundamentales"><div class="toc-grouphead"><button class="toc-caret" data-caret="1-conceptos-fundamentales" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#1-conceptos-fundamentales" data-id="1-conceptos-fundamentales">1. Conceptos fundamentales</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#documento" data-id="documento">Documento</a><a class="toc-link toc-l3" href="#código" data-id="código">Código</a><a class="toc-link toc-l3" href="#código-y-familia-una-sola-regla" data-id="código-y-familia-una-sola-regla">Código y familia: una sola regla</a><a class="toc-link toc-l3" href="#categoría-atributo-del-documento" data-id="categoría-atributo-del-documento">Categoría (atributo del documento)</a><a class="toc-link toc-l3" href="#capas-y-autoría" data-id="capas-y-autoría">Capas y autoría</a><a class="toc-link toc-l3" href="#roles-proyecto-colectivo" data-id="roles-proyecto-colectivo">Roles (proyecto colectivo)</a></div></div><div class="toc-group" data-group="2-primeros-pasos"><div class="toc-grouphead"><button class="toc-caret" data-caret="2-primeros-pasos" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#2-primeros-pasos" data-id="2-primeros-pasos">2. Primeros pasos</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#21-cómo-acceder" data-id="21-cómo-acceder">2.1. Cómo acceder</a><a class="toc-link toc-l3" href="#22-la-pantalla-de-entrada" data-id="22-la-pantalla-de-entrada">2.2. La pantalla de entrada</a><a class="toc-link toc-l3" href="#23-elegir-o-crear-un-proyecto" data-id="23-elegir-o-crear-un-proyecto">2.3. Elegir o crear un proyecto</a><a class="toc-link toc-l3" href="#24-crear-la-nube-de-tu-grupo-supabase" data-id="24-crear-la-nube-de-tu-grupo-supabase">2.4. Crear la nube de tu grupo (Supabase)</a></div></div><div class="toc-group" data-group="3-la-interfaz"><div class="toc-grouphead"><button class="toc-caret" data-caret="3-la-interfaz" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#3-la-interfaz" data-id="3-la-interfaz">3. La interfaz</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#cambiar-el-tamaño-de-los-paneles" data-id="cambiar-el-tamaño-de-los-paneles">Cambiar el tamaño de los paneles</a><a class="toc-link toc-l3" href="#teclado-y-accesibilidad" data-id="teclado-y-accesibilidad">Teclado y accesibilidad</a></div></div><div class="toc-group" data-group="4-documentos"><div class="toc-grouphead"><button class="toc-caret" data-caret="4-documentos" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#4-documentos" data-id="4-documentos">4. Documentos</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#subir-archivos" data-id="subir-archivos">Subir archivos</a><a class="toc-link toc-l3" href="#pegar-texto" data-id="pegar-texto">Pegar texto</a><a class="toc-link toc-l3" href="#cambiar-de-documento-renombrar-y-editar-el-texto" data-id="cambiar-de-documento-renombrar-y-editar-el-texto">Cambiar de documento, renombrar y editar el texto</a><a class="toc-link toc-l3" href="#ver-el-pdf-original-y-ocr-documentos-escaneados" data-id="ver-el-pdf-original-y-ocr-documentos-escaneados">Ver el PDF original y OCR (documentos escaneados)</a><a class="toc-link toc-l3" href="#importar-muchos-documentos-a-la-vez" data-id="importar-muchos-documentos-a-la-vez">Importar muchos documentos a la vez</a></div></div><div class="toc-group" data-group="5-codificación-de-fragmentos"><div class="toc-grouphead"><button class="toc-caret" data-caret="5-codificación-de-fragmentos" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#5-codificación-de-fragmentos" data-id="5-codificación-de-fragmentos">5. Codificación de fragmentos</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#51-crear-códigos" data-id="51-crear-códigos">5.1. Crear códigos</a><a class="toc-link toc-l3" href="#52-aplicar-un-código-a-un-fragmento" data-id="52-aplicar-un-código-a-un-fragmento">5.2. Aplicar un código a un fragmento</a><a class="toc-link toc-l3" href="#53-quitar-un-código-de-un-fragmento" data-id="53-quitar-un-código-de-un-fragmento">5.3. Quitar un código de un fragmento</a><a class="toc-link toc-l3" href="#54-deshacer-ctrlz" data-id="54-deshacer-ctrlz">5.4. Deshacer (Ctrl+Z)</a><a class="toc-link toc-l3" href="#55-censura-enmascarar-fragmentos-sensibles" data-id="55-censura-enmascarar-fragmentos-sensibles">5.5. Censura (enmascarar fragmentos sensibles)</a><a class="toc-link toc-l3" href="#56-controles-de-lectura" data-id="56-controles-de-lectura">5.6. Controles de lectura</a><a class="toc-link toc-l3" href="#57-buscar-en-el-documento-y-en-todo-el-proyecto" data-id="57-buscar-en-el-documento-y-en-todo-el-proyecto">5.7. Buscar (en el documento y en todo el proyecto)</a><a class="toc-link toc-l3" href="#58-filtro-ver-de-quién-es-lo-que-aparece" data-id="58-filtro-ver-de-quién-es-lo-que-aparece">5.8. Filtro «Ver:» (de quién es lo que aparece)</a><a class="toc-link toc-l3" href="#59-filtro-de-código-solo-los-resaltados-de-un-código" data-id="59-filtro-de-código-solo-los-resaltados-de-un-código">5.9. Filtro de código (solo los resaltados de un código)</a></div></div><div class="toc-group" data-group="6-categorías-atributos-del-documento"><div class="toc-grouphead"><button class="toc-caret" data-caret="6-categorías-atributos-del-documento" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#6-categorías-atributos-del-documento" data-id="6-categorías-atributos-del-documento">6. Categorías (atributos del documento)</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#los-siete-tipos" data-id="los-siete-tipos">Los siete tipos</a><a class="toc-link toc-l3" href="#quién-define-y-quién-completa" data-id="quién-define-y-quién-completa">Quién define y quién completa</a></div></div><div class="toc-group" data-group="7-esquema"><div class="toc-grouphead"><button class="toc-caret" data-caret="7-esquema" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#7-esquema" data-id="7-esquema">7. Esquema</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#71-categorías" data-id="71-categorías">7.1. Categorías</a><a class="toc-link toc-l3" href="#72-códigos-reorganización-en-lote" data-id="72-códigos-reorganización-en-lote">7.2. Códigos (reorganización en lote)</a><a class="toc-link toc-l3" href="#73-ver-los-códigos-como-mapa-pizarra-espacial" data-id="73-ver-los-códigos-como-mapa-pizarra-espacial">7.3. Ver los códigos como Mapa (pizarra espacial)</a><a class="toc-link toc-l3" href="#74-colores-y-censura-admin" data-id="74-colores-y-censura-admin">7.4. Colores y censura (admin)</a><a class="toc-link toc-l3" href="#75-conexiones-relacionar-códigos-entre-sí" data-id="75-conexiones-relacionar-códigos-entre-sí">7.5. Conexiones: relacionar códigos entre sí</a></div></div><div class="toc-group" data-group="8-reconciliación"><div class="toc-grouphead"><span class="toc-caret empty"></span><a class="toc-link toc-l2" href="#8-reconciliación" data-id="8-reconciliación">8. Reconciliación</a></div></div><div class="toc-group" data-group="9-lectura"><div class="toc-grouphead"><button class="toc-caret" data-caret="9-lectura" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#9-lectura" data-id="9-lectura">9. Lectura</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#documentos-lectura-del-material" data-id="documentos-lectura-del-material">▤ Documentos — lectura del material</a><a class="toc-link toc-l3" href="#fragmentos-lectura-del-esquema" data-id="fragmentos-lectura-del-esquema">✎ Fragmentos — lectura del esquema</a></div></div><div class="toc-group" data-group="10-gráficos"><div class="toc-grouphead"><button class="toc-caret" data-caret="10-gráficos" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#10-gráficos" data-id="10-gráficos">10. Gráficos</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#pestañas-disponibles" data-id="pestañas-disponibles">Pestañas disponibles</a><a class="toc-link toc-l3" href="#filtros-columna-izquierda" data-id="filtros-columna-izquierda">Filtros (columna izquierda)</a><a class="toc-link toc-l3" href="#palabras-ignoradas-en-la-nube" data-id="palabras-ignoradas-en-la-nube">Palabras ignoradas en la nube</a></div></div><div class="toc-group" data-group="11-memos"><div class="toc-grouphead"><button class="toc-caret" data-caret="11-memos" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#11-memos" data-id="11-memos">11. Memos</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#111-historial-del-proyecto-registro-de-auditoría" data-id="111-historial-del-proyecto-registro-de-auditoría">11.1. Historial del proyecto (registro de auditoría)</a></div></div><div class="toc-group" data-group="12-informe"><div class="toc-grouphead"><button class="toc-caret" data-caret="12-informe" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#12-informe" data-id="12-informe">12. Informe</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#121-informe-interactivo-ati" data-id="121-informe-interactivo-ati">12.1. Informe Interactivo (ATI)</a><a class="toc-link toc-l3" href="#122-informe-estándar" data-id="122-informe-estándar">12.2. Informe Estándar</a><a class="toc-link toc-l3" href="#123-web-annotation-w3c" data-id="123-web-annotation-w3c">12.3. Web Annotation (W3C)</a><a class="toc-link toc-l3" href="#124-antes-de-publicar-trabaja-en-el-laboratorio-publica-desde-una-copia" data-id="124-antes-de-publicar-trabaja-en-el-laboratorio-publica-desde-una-copia">12.4. Antes de publicar: trabaja en el laboratorio, publica desde una copia</a><a class="toc-link toc-l3" href="#125-declaración-sobre-uso-de-ia" data-id="125-declaración-sobre-uso-de-ia">12.5. Declaración sobre uso de IA</a><a class="toc-link toc-l3" href="#126-historial-del-proceso" data-id="126-historial-del-proceso">12.6. Historial del proceso</a><a class="toc-link toc-l3" href="#127-diseño-del-estudio" data-id="127-diseño-del-estudio">12.7. Diseño del estudio</a></div></div><div class="toc-group" data-group="13-colaboración"><div class="toc-grouphead"><button class="toc-caret" data-caret="13-colaboración" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#13-colaboración" data-id="13-colaboración">13. Colaboración</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#invitar-personas" data-id="invitar-personas">Invitar personas</a><a class="toc-link toc-l3" href="#gestionar-miembros-y-proyecto" data-id="gestionar-miembros-y-proyecto">Gestionar miembros y proyecto</a><a class="toc-link toc-l3" href="#qué-puede-hacer-cada-rol-se-decide-al-crear" data-id="qué-puede-hacer-cada-rol-se-decide-al-crear">Qué puede hacer cada rol (se decide al crear)</a><a class="toc-link toc-l3" href="#distribuir-documentos-y-codificación-a-ciegas" data-id="distribuir-documentos-y-codificación-a-ciegas">Distribuir documentos y codificación a ciegas</a><a class="toc-link toc-l3" href="#enviar-a-la-nube" data-id="enviar-a-la-nube">Enviar a la nube</a><a class="toc-link toc-l3" href="#tiempo-real-y-sus-límites" data-id="tiempo-real-y-sus-límites">Tiempo real (y sus límites)</a></div></div><div class="toc-group" data-group="14-mi-cuenta"><div class="toc-grouphead"><button class="toc-caret" data-caret="14-mi-cuenta" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#14-mi-cuenta" data-id="14-mi-cuenta">14. Mi cuenta</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#idioma-de-la-interfaz" data-id="idioma-de-la-interfaz">Idioma de la interfaz</a></div></div><div class="toc-group" data-group="15-importar-y-exportar"><div class="toc-grouphead"><button class="toc-caret" data-caret="15-importar-y-exportar" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#15-importar-y-exportar" data-id="15-importar-y-exportar">15. Importar y exportar</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#exportar-menú-exportar" data-id="exportar-menú-exportar">Exportar (menú «exportar ▾»)</a><a class="toc-link toc-l3" href="#importar-menú-importar" data-id="importar-menú-importar">Importar (menú «importar ▾»)</a></div></div><div class="toc-group" data-group="16-guardado-copias-de-seguridad-y-modos-de-almacenamiento"><div class="toc-grouphead"><button class="toc-caret" data-caret="16-guardado-copias-de-seguridad-y-modos-de-almacenamiento" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#16-guardado-copias-de-seguridad-y-modos-de-almacenamiento" data-id="16-guardado-copias-de-seguridad-y-modos-de-almacenamiento">16. Guardado, copias de seguridad y modos de almacenamiento</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#instalar-como-aplicación-y-abrir-sin-internet" data-id="instalar-como-aplicación-y-abrir-sin-internet">Instalar como aplicación (y abrir sin internet)</a><a class="toc-link toc-l3" href="#sensibilidad-de-los-datos-qué-habilitar" data-id="sensibilidad-de-los-datos-qué-habilitar">Sensibilidad de los datos: qué habilitar</a><a class="toc-link toc-l3" href="#modo-archivo-chromeedge" data-id="modo-archivo-chromeedge">Modo archivo (Chrome/Edge)</a><a class="toc-link toc-l3" href="#modo-nube-supabase-qué-es-y-qué-protege" data-id="modo-nube-supabase-qué-es-y-qué-protege">Modo nube (Supabase): qué es y qué protege</a><a class="toc-link toc-l3" href="#instantáneas-del-proyecto-punto-de-restauración" data-id="instantáneas-del-proyecto-punto-de-restauración">Instantáneas del proyecto (punto de restauración)</a><a class="toc-link toc-l3" href="#copia-automática-en-carpeta-borrador-chromeedge" data-id="copia-automática-en-carpeta-borrador-chromeedge">Copia automática en carpeta (borrador, Chrome/Edge)</a><a class="toc-link toc-l3" href="#guardar-o-descargar-manualmente" data-id="guardar-o-descargar-manualmente">Guardar o descargar manualmente</a><a class="toc-link toc-l3" href="#cuando-falla-el-guardado" data-id="cuando-falla-el-guardado">Cuando falla el guardado</a><a class="toc-link toc-l3" href="#modo-nube-sin-conexión" data-id="modo-nube-sin-conexión">Modo nube sin conexión</a></div></div><div class="toc-group" data-group="17-codificar-y-analizar-con-ia"><div class="toc-grouphead"><button class="toc-caret" data-caret="17-codificar-y-analizar-con-ia" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#17-codificar-y-analizar-con-ia" data-id="17-codificar-y-analizar-con-ia">17. Codificar y Analizar con IA</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#171-cómo-funciona-la-ia-aquí" data-id="171-cómo-funciona-la-ia-aquí">17.1 Cómo funciona la IA aquí</a><a class="toc-link toc-l3" href="#172-autocodificación-cinco-asistentes-en-pestañas" data-id="172-autocodificación-cinco-asistentes-en-pestañas">17.2 Autocodificación: cinco asistentes en pestañas</a><a class="toc-link toc-l3" href="#173-analizar-con-ia-lectura-asistida-del-material" data-id="173-analizar-con-ia-lectura-asistida-del-material">17.3 Analizar con IA: lectura asistida del material</a><a class="toc-link toc-l3" href="#174-configurar-tu-clave-opcional" data-id="174-configurar-tu-clave-opcional">17.4 Configurar tu clave (opcional)</a><a class="toc-link toc-l3" href="#175-adónde-van-tus-datos-proveedores-y-configuración" data-id="175-adónde-van-tus-datos-proveedores-y-configuración">17.5 Adónde van tus datos: proveedores y configuración</a><a class="toc-link toc-l3" href="#176-explorar-con-ia-la-ia-solicita-el-material-en-vez-de-recibirlo" data-id="176-explorar-con-ia-la-ia-solicita-el-material-en-vez-de-recibirlo">17.6 Explorar con IA: la IA solicita el material en vez de recibirlo</a><a class="toc-link toc-l3" href="#177-desactivar-la-ia-en-este-proyecto" data-id="177-desactivar-la-ia-en-este-proyecto">17.7 Desactivar la IA en este proyecto</a></div></div><div class="toc-group" data-group="18-solución-de-problemas"><div class="toc-grouphead"><span class="toc-caret empty"></span><a class="toc-link toc-l2" href="#18-solución-de-problemas" data-id="18-solución-de-problemas">18. Solución de problemas</a></div></div><div class="toc-group" data-group="19-atajos-de-teclado"><div class="toc-grouphead"><span class="toc-caret empty"></span><a class="toc-link toc-l2" href="#19-atajos-de-teclado" data-id="19-atajos-de-teclado">19. Atajos de teclado</a></div></div><div class="toc-group" data-group="20-glosario"><div class="toc-grouphead"><span class="toc-caret empty"></span><a class="toc-link toc-l2" href="#20-glosario" data-id="20-glosario">20. Glosario</a></div></div></nav>
   </aside>
@@ -2015,6 +2023,13 @@ Los PDF visuales o escaneados pueden extraerse mal; las tablas no se reconstruye
 'use strict';
 const LANGS = ['pt', 'en', 'es'];
 const GITHUB_BLOB = 'https://github.com/LuizPF42/QualiLab/blob/main/';
+/* qual arquivo e qual pagina em cada idioma: fonte unica do seletor de idioma, do link cruzado
+   manual <-> Sobre e dos geradores (scripts/paginas-estaticas.mjs). O endereco oficial e o mesmo
+   nome sem ".html" (o Cloudflare responde x.html com 307 para /x). */
+const PAGES = {
+  manual: { pt: 'manual-pt.html', en: 'manual-en.html', es: 'manual-es.html' },
+  sobre:  { pt: 'sobre.html',     en: 'about.html',     es: 'acerca.html' },
+};
 const LABELS = {
   "pt": {
     "title": "Manual do QualiLab",
@@ -2035,7 +2050,15 @@ const LABELS = {
     "formatterHelp": "Recarregue a página. Se não resolver, o manual em texto está disponível no link abaixo.",
     "loadTitle": "Não consegui abrir o manual",
     "loadHelp": "Confirme que o arquivo está na mesma pasta desta página.",
-    "description": "Guia completo de uso do QualiLab, do primeiro acesso à publicação dos resultados."
+    "description": "Guia completo de uso do QualiLab, do primeiro acesso à publicação dos resultados.",
+    "openApp": "Abrir o QualiLab",
+    "aboutLink": "Sobre",
+    "manualLink": "Manual",
+    "aboutTag": "Sobre",
+    "aboutTitle": "Sobre o QualiLab, software livre de análise qualitativa (QDA)",
+    "aboutSearch": "Buscar nesta página...",
+    "aboutContents": "Índice da página",
+    "aboutDescription": "O que é o QualiLab, software livre e gratuito de análise qualitativa (QDA) que roda no navegador: recursos, onde ficam os dados, formatos e limites."
   },
   "en": {
     "title": "QualiLab Manual",
@@ -2056,7 +2079,15 @@ const LABELS = {
     "formatterHelp": "Reload the page. If that does not help, the text manual is available at the link below.",
     "loadTitle": "Could not open the manual",
     "loadHelp": "Check that the file is in the same folder as this page.",
-    "description": "Complete guide to QualiLab, from first access to publishing results."
+    "description": "Complete guide to QualiLab, from first access to publishing results.",
+    "openApp": "Open QualiLab",
+    "aboutLink": "About",
+    "manualLink": "Manual",
+    "aboutTag": "About",
+    "aboutTitle": "About QualiLab, free qualitative data analysis software (QDA)",
+    "aboutSearch": "Search this page...",
+    "aboutContents": "Page contents",
+    "aboutDescription": "What QualiLab is: free, open-source qualitative data analysis (QDA) software that runs in your browser. Features, where your data lives, formats and limits."
   },
   "es": {
     "title": "Manual de QualiLab",
@@ -2077,7 +2108,15 @@ const LABELS = {
     "formatterHelp": "Recarga la página. Si no se resuelve, el manual en texto está disponible en el enlace de abajo.",
     "loadTitle": "No se pudo abrir el manual",
     "loadHelp": "Comprueba que el archivo esté en la misma carpeta que esta página.",
-    "description": "Guía completa de QualiLab, desde el primer acceso hasta la publicación de resultados."
+    "description": "Guía completa de QualiLab, desde el primer acceso hasta la publicación de resultados.",
+    "openApp": "Abrir QualiLab",
+    "aboutLink": "Acerca de",
+    "manualLink": "Manual",
+    "aboutTag": "Acerca de",
+    "aboutTitle": "Acerca de QualiLab, software libre de análisis cualitativo (QDA)",
+    "aboutSearch": "Buscar en esta página...",
+    "aboutContents": "Índice de la página",
+    "aboutDescription": "Qué es QualiLab: software libre y gratuito de análisis cualitativo (QDA) que funciona en el navegador. Funciones, dónde quedan los datos, formatos y límites."
   }
 };
 
@@ -2141,8 +2180,9 @@ function buildToc(heads, ui){
 }
 
 /* markdown -> { html do conteudo, html do indice, titulo }. markedNs e o objeto do marked embutido
-   (window.marked no navegador; o mesmo bloco avaliado no node pelo gerador). */
-function render(md, lang, markedNs){
+   (window.marked no navegador; o mesmo bloco avaliado no node pelo gerador). opts.preprocess troca o
+   tratamento de links do manual pelo de outra pagina (o README, nas paginas Sobre). */
+function render(md, lang, markedNs, opts){
   const ui = LABELS[lang] || LABELS.en;
   // ancora identica a do GitHub: minusculas, sem pontuacao, espacos viram hifen, acentos ficam
   const seen = {};
@@ -2172,7 +2212,7 @@ function render(md, lang, markedNs){
       return '<blockquote class="callout' + cls + '">\n' + quote + '</blockquote>\n';
     },
   }});
-  let html = parser.parse(preprocess(md));
+  let html = parser.parse(((opts && opts.preprocess) || preprocess)(md));
   // tabelas com rolagem horizontal
   html = html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>');
   // imagem sozinha no paragrafo -> figura com legenda (o texto alternativo)
@@ -2186,7 +2226,7 @@ function render(md, lang, markedNs){
   return { html, toc: buildToc(heads, ui), title: h1 ? h1.title : ui.title };
 }
 
-root.qlManualRender = { LANGS, LABELS, GITHUB_BLOB, escapeHtml, render };
+root.qlManualRender = { LANGS, PAGES, LABELS, GITHUB_BLOB, escapeHtml, render };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <!-- MANUAL-RENDER:END -->
@@ -2200,6 +2240,9 @@ const R = window.qlManualRender;
 const MANUAL_LANGS = R.LANGS;
 const PRERENDERED = MANUAL_LANGS.includes(document.documentElement.dataset.manualLang)
   ? document.documentElement.dataset.manualLang : null;
+// the same template serves the About pages (sobre/about/acerca.html, from the READMEs)
+const PAGE = document.documentElement.dataset.page === 'sobre' ? 'sobre' : 'manual';
+const ABOUT = PAGE === 'sobre';
 // A shareable URL wins over the app preference, then the browser language.
 function manualLanguage(){
   if(PRERENDERED) return PRERENDERED;
@@ -2225,11 +2268,18 @@ if(!PRERENDERED){
   canonical.href = 'https://qualilab.app/manual-' + MANUAL_LANG;
   document.head.appendChild(canonical);
 }
-document.querySelector('meta[name="description"]').content = ui.description;
+document.querySelector('meta[name="description"]').content = ABOUT ? ui.aboutDescription : ui.description;
 document.getElementById('hamburger').setAttribute('aria-label', ui.menu);
 document.getElementById('themeBtn').setAttribute('aria-label', ui.theme);
-document.getElementById('search').placeholder = ui.search;
-document.getElementById('toc-nav').setAttribute('aria-label', ui.contents);
+document.getElementById('search').placeholder = ABOUT ? ui.aboutSearch : ui.search;
+document.getElementById('toc-nav').setAttribute('aria-label', ABOUT ? ui.aboutContents : ui.contents);
+document.getElementById('tagword').textContent = ABOUT ? ui.aboutTag : ui.manualLink;
+const otherPage = document.getElementById('otherPage');
+otherPage.href = R.PAGES[ABOUT ? 'manual' : 'sobre'][MANUAL_LANG];
+otherPage.textContent = ABOUT ? ui.manualLink : ui.aboutLink;
+const openApp = document.getElementById('openApp');
+openApp.href = 'https://qualilab.app/?lang=' + MANUAL_LANG;
+openApp.textContent = ui.openApp;
 const loadingEl = document.querySelector('.loading');
 if(loadingEl) loadingEl.textContent = ui.loading;
 for(const attr of ['title','aria-label']) document.getElementById('backtop').setAttribute(attr, ui.top);
@@ -2238,7 +2288,7 @@ languageSelect.value = MANUAL_LANG;
 languageSelect.setAttribute('aria-label', ui.language);
 languageSelect.addEventListener('change', ()=>{
   // The prerendered page of the chosen language, with no hash: translated headings have other anchors.
-  location.href = new URL('manual-' + languageSelect.value + '.html', location.href).href;
+  location.href = new URL(R.PAGES[PAGE][languageSelect.value], location.href).href;
 });
 const GITHUB_BLOB = R.GITHUB_BLOB;
 

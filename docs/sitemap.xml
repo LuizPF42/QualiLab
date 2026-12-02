@@ -11,6 +11,8 @@
   dois lugares. As do manual tambem estao no <head> de cada pagina pronta (manual-pt/en/es.html,
   scripts/gen-manual-static.mjs); aqui elas so ajudam o buscador a achar as tres juntas.
 
+  As paginas Sobre (/sobre, /about, /acerca) vem do README do repositorio publico
+  (scripts/gen-sobre.mjs, gerado na publicacao).
   O manual sao as paginas PRONTAS (/manual-pt, /manual-en, /manual-es), sem ".html": o Cloudflare
   responde manual-pt.html com 307 para /manual-pt, e URL que redireciona no sitemap vira aviso no
   Search Console. O manual.html que monta no navegador declara essas paginas como oficiais.
@@ -24,6 +26,24 @@
   <url><loc>https://qualilab.app/?lang=pt</loc></url>
   <url><loc>https://qualilab.app/?lang=en</loc></url>
   <url><loc>https://qualilab.app/?lang=es</loc></url>
+  <url>
+    <loc>https://qualilab.app/sobre</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qualilab.app/sobre"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qualilab.app/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qualilab.app/acerca"/>
+  </url>
+  <url>
+    <loc>https://qualilab.app/about</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qualilab.app/sobre"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qualilab.app/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qualilab.app/acerca"/>
+  </url>
+  <url>
+    <loc>https://qualilab.app/acerca</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qualilab.app/sobre"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qualilab.app/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qualilab.app/acerca"/>
+  </url>
   <url>
     <loc>https://qualilab.app/manual-pt</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qualilab.app/manual-pt"/>

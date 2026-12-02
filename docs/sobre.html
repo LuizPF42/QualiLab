@@ -1,0 +1,1416 @@
+<!doctype html>
+<!-- GERADO por scripts/gen-sobre.mjs a partir de docs/manual.html e README.md.
+     Nao edite: mude a fonte e rode  node scripts/gen-sobre.mjs -->
+<html lang="pt-BR" data-manual-lang="pt" data-page="sobre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Sobre o QualiLab, software livre de análise qualitativa (QDA)</title>
+<meta name="description" content="O que é o QualiLab, software livre e gratuito de análise qualitativa (QDA) que roda no navegador: recursos, onde ficam os dados, formatos e limites.">
+<link rel="canonical" href="https://qualilab.app/sobre">
+<link rel="alternate" hreflang="pt-BR" href="https://qualilab.app/sobre">
+<link rel="alternate" hreflang="en" href="https://qualilab.app/about">
+<link rel="alternate" hreflang="es" href="https://qualilab.app/acerca">
+<link rel="alternate" hreflang="x-default" href="https://qualilab.app/about">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="QualiLab">
+<meta property="og:title" content="Sobre o QualiLab, software livre de análise qualitativa (QDA)">
+<meta property="og:description" content="O que é o QualiLab, software livre e gratuito de análise qualitativa (QDA) que roda no navegador: recursos, onde ficam os dados, formatos e limites.">
+<meta property="og:url" content="https://qualilab.app/sobre">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://qualilab.app/pwa/og-image.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300427A'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='21' fill='white' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
+<script>
+/* tema aplicado antes da pintura pra evitar flash */
+(function(){try{var t=localStorage.getItem('qualilab-manual-theme');
+if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+/* ===== paleta e fontes: identicas ao app (index.html) ===== */
+:root{
+  --paper:#F4F3EF; --surface:#FFFFFF; --ink:#1A1B1E; --ink-soft:#5C5F66; --ink-faint:#6E7176;
+  --line:#E5E3DD; --line-soft:#EEECE6;
+  --teal:#00427A; --teal-deep:#002B5C; --teal-soft:#E2ECF5; --sky:#1B9DD9;
+  --amber:#8A6D1F; --amber-soft:#F3ECD9; --danger:#B23A3A;
+  --ok:#256B43; --ok-soft:#E4F2E9; --violet:#5B3C96; --violet-soft:#EEE9F8;
+  --serif:"Newsreader","Iowan Old Style",Palatino,Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,"Roboto Mono",Menlo,monospace;
+}
+[data-theme="dark"]{
+  --paper:#1C1C1E; --surface:#2C2C2E; --ink:#F0EFEB; --ink-soft:#A0A09A; --ink-faint:#98988F;
+  --line:#3A3A3C; --line-soft:#2E2E30;
+  --teal:#4A9EDB; --teal-deep:#76BBEC; --teal-soft:#1A2E3F; --sky:#5BB8F5;
+  --amber:#C8A84B; --amber-soft:#2E2510; --danger:#E06060;
+  --ok:#7CC79A; --ok-soft:#17281D; --violet:#B49DE0; --violet-soft:#251C38;
+}
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ===== barra superior ===== */
+.topbar{position:sticky;top:0;z-index:40;height:58px;display:flex;align-items:center;gap:12px;padding:0 18px;background:var(--surface);border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:1px;font-family:var(--serif);font-weight:600;font-size:20px;color:var(--teal-deep);text-decoration:none;letter-spacing:-.01em}
+.logo b{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:7px;background:#00427A;color:#fff;font-size:17px;margin-right:2px}
+.tagword{font-size:12px;color:var(--ink-faint);border-left:1px solid var(--line);padding-left:12px;letter-spacing:.03em;text-transform:uppercase}
+.spacer{flex:1}
+.top-link{font-size:13px;color:var(--ink-soft);text-decoration:none;padding:6px 9px;border-radius:7px;display:inline-flex;align-items:center;gap:6px}
+.top-link:hover{background:var(--line-soft);color:var(--ink)}
+.top-link.cta{background:var(--teal);color:var(--surface);font-weight:600}
+.top-link.cta:hover{background:var(--teal-deep);color:var(--surface)}
+#manual-lang{background:var(--surface);border:1px solid var(--line);max-width:120px}
+.iconbtn{background:none;border:1px solid var(--line);color:var(--ink-soft);width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:15px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.iconbtn:hover{background:var(--line-soft);color:var(--ink)}
+.hamburger{display:none}
+
+/* ===== layout ===== */
+.layout{display:flex;align-items:flex-start;max-width:1760px;margin:0 auto}
+.sidebar{position:sticky;top:58px;align-self:flex-start;width:308px;flex:none;height:calc(100vh - 58px);overflow-y:auto;border-right:1px solid var(--line);padding:16px 12px 48px;background:var(--surface)}
+.content{flex:1;min-width:0;padding:26px 52px 96px;max-width:1120px;margin:0 auto}
+
+/* ===== busca ===== */
+.searchbox{position:relative;margin-bottom:14px}
+.searchbox input{width:100%;padding:9px 10px 9px 32px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font-size:13px;font-family:var(--sans)}
+.searchbox input:focus{outline:2px solid var(--sky);outline-offset:1px;border-color:transparent}
+.searchbox .ic{position:absolute;left:10px;top:9px;color:var(--ink-faint);pointer-events:none;display:inline-flex}
+
+/* ===== indice (TOC) ===== */
+.toc{font-size:13px}
+.toc-group{margin:1px 0}
+.toc-grouphead{display:flex;align-items:flex-start;gap:1px}
+.toc-caret{flex:none;width:20px;height:26px;border:none;background:none;color:var(--ink-faint);font-size:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s;padding:0}
+.toc-caret.empty{cursor:default;visibility:hidden}
+.toc-group.open>.toc-grouphead>.toc-caret{transform:rotate(90deg)}
+.toc-link{display:block;flex:1;padding:5px 8px;border-radius:6px;color:var(--ink-soft);text-decoration:none;line-height:1.35}
+a.toc-link:hover{background:var(--line-soft);color:var(--ink)}
+.toc-l2{font-weight:600;color:var(--ink)}
+.toc-sub{display:none;margin:1px 0 5px 21px;border-left:1px solid var(--line);padding-left:4px}
+.toc-group.open>.toc-sub{display:block}
+.toc-l3{font-size:12.5px}
+a.toc-link.active{background:var(--teal-soft);color:var(--teal-deep);font-weight:600}
+.toc-group.open>.toc-grouphead>.toc-l2{color:var(--teal-deep)}
+.toc-empty{padding:8px;color:var(--ink-faint);font-size:12.5px}
+
+/* ===== conteudo (markdown) ===== */
+.md-content{color:var(--ink)}
+.md-content>*:first-child{margin-top:0}
+.md-content :is(h1,h2,h3,h4){position:relative;scroll-margin-top:80px}
+.md-content h1{font-family:var(--serif);font-size:35px;font-weight:600;letter-spacing:-.02em;line-height:1.14;margin:6px 0 6px;color:var(--teal-deep)}
+.md-content h2{font-family:var(--serif);font-size:26px;font-weight:600;margin:34px 0 12px;padding-top:14px;border-top:1px solid var(--line);letter-spacing:-.01em}
+.md-content hr + h2{border-top:none;padding-top:0;margin-top:8px}
+.md-content h3{font-size:19px;font-weight:600;margin:30px 0 8px}
+.md-content h4{font-size:15.5px;font-weight:700;margin:22px 0 6px;color:var(--ink-soft)}
+.md-content p{margin:0 0 14px}
+.md-content a{color:var(--teal);text-decoration:none;border-bottom:1px solid transparent}
+.md-content a:hover{border-bottom-color:currentColor}
+.md-content ul,.md-content ol{margin:0 0 14px;padding-left:24px}
+.md-content li{margin:5px 0}
+.md-content li>ul,.md-content li>ol{margin:5px 0}
+.md-content strong{font-weight:600;color:var(--ink)}
+.md-content em{font-style:italic}
+.md-content code{font-family:var(--mono);font-size:.85em;background:var(--line-soft);padding:2px 5px;border-radius:4px}
+.md-content pre{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:13px 15px;overflow-x:auto;margin:0 0 16px}
+.md-content pre code{background:none;padding:0;font-size:12.5px;color:var(--ink)}
+.md-content hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+.md-content sub{font-size:12px;color:var(--ink-faint)}
+.headerlink{position:absolute;left:-.86em;top:.06em;opacity:0;color:var(--teal);text-decoration:none;font-weight:400;font-size:.8em;padding-right:.2em}
+.md-content :is(h1,h2,h3,h4):hover .headerlink{opacity:.45}
+.headerlink:hover{opacity:1;border:none}
+
+/* tabelas */
+.table-wrap{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:9px}
+.md-content table{border-collapse:collapse;width:100%;font-size:13.5px}
+.md-content th,.md-content td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+.md-content thead th{background:var(--teal-soft);color:var(--teal-deep);font-weight:600}
+.md-content tbody tr:nth-child(even){background:var(--line-soft)}
+.table-wrap table th:first-child,.table-wrap table td:first-child{border-left:none}
+.table-wrap table th:last-child,.table-wrap table td:last-child{border-right:none}
+.table-wrap table tr:first-child th{border-top:none}
+
+/* callouts (blockquote) */
+.md-content blockquote{margin:0 0 16px}
+blockquote.callout{background:var(--teal-soft);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:9px;padding:12px 16px;color:var(--ink)}
+blockquote.callout>*{margin:0 0 8px}
+blockquote.callout>*:last-child{margin-bottom:0}
+blockquote.callout.warn{background:var(--amber-soft);border-left-color:var(--amber)}
+blockquote.callout.tip{background:var(--ok-soft);border-left-color:var(--ok)}
+
+/* figuras (capturas de tela) */
+.figure{margin:20px 0;text-align:center}
+.figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:9px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.figure figcaption{margin-top:9px;font-size:12.5px;color:var(--ink-faint);font-style:italic;max-width:640px;margin-left:auto;margin-right:auto}
+.md-content img{max-width:100%;height:auto}
+
+.loading{color:var(--ink-faint)}
+.load-error{max-width:620px;margin:56px auto;padding:26px 28px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink-soft);line-height:1.65}
+.load-error h2{font-family:var(--serif);color:var(--teal-deep);margin:0 0 12px;font-size:22px}
+.load-error code{font-family:var(--mono);background:var(--line-soft);padding:2px 6px;border-radius:5px;color:var(--ink);font-size:.9em}
+.load-error a{color:var(--teal)}
+
+/* scrim + voltar ao topo */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:50;opacity:0;pointer-events:none;transition:opacity .2s;display:none}
+.backtop{position:fixed;right:22px;bottom:22px;z-index:30;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--teal);font-size:19px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 2px 14px rgba(0,0,0,.14)}
+.backtop.show{opacity:1;pointer-events:auto}
+.backtop:hover{background:var(--teal-soft)}
+
+/* ===== responsivo ===== */
+@media(max-width:1080px){.content{padding:24px 30px 90px}}
+@media(max-width:860px){
+  .hamburger{display:inline-flex}
+  .tagword,.top-link.pdf{display:none}
+  .headerlink{display:none}
+  .sidebar{position:fixed;top:0;left:0;height:100vh;width:min(86vw,330px);z-index:60;transform:translateX(-100%);transition:transform .22s ease;box-shadow:0 0 40px rgba(0,0,0,.28);padding-top:18px}
+  .sidebar.open{transform:none}
+  .content{padding:18px 18px 72px;max-width:100%}
+  .md-content h1{font-size:29px}
+  .md-content h2{font-size:22px}
+  .scrim{display:block}
+  .scrim.show{opacity:1;pointer-events:auto}
+}
+
+/* a barra nao pode estourar: em tela estreita somem primeiro os links secundarios, depois o do app */
+@media(max-width:720px){.top-link.secondary{display:none}}
+@media(max-width:640px){.top-link.cta{display:none}}
+
+@media(max-width:480px){
+  .topbar{gap:6px;padding:0 10px}
+  .topbar>a.top-link{display:none}
+}
+
+@media print{
+  .topbar,.sidebar,.scrim,.backtop{display:none!important}
+  .layout{display:block}
+  .content{max-width:100%;padding:0}
+  .headerlink{display:none}
+  :root{--paper:#fff;--surface:#fff;--ink:#111;--line:#ccc}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="iconbtn hamburger" id="hamburger" aria-label="Abrir menu">
+    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h14M3 10h14M3 14h14" stroke-linecap="round"/></svg>
+  </button>
+  <a class="logo" href="#top" aria-label="QualiLab"><b>Q</b>ualiLab</a>
+  <span class="tagword" id="tagword">Sobre</span>
+  <span class="spacer"></span>
+  <select id="manual-lang" class="top-link" aria-label="Idioma do manual"><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option></select>
+  <a class="top-link secondary" id="otherPage" href="manual-pt.html">Manual</a>
+  <a class="top-link cta" id="openApp" href="https://qualilab.app/?lang=pt">Abrir o QualiLab</a>
+  <a class="top-link secondary" href="https://github.com/LuizPF42/QualiLab" target="_blank" rel="noopener">GitHub</a>
+  <button class="iconbtn" id="themeBtn" aria-label="Alternar tema claro/escuro">⏾</button>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="searchbox">
+      <span class="ic"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M11 11l3.4 3.4" stroke-linecap="round"/></svg></span>
+      <input id="search" type="search" placeholder="Buscar nesta página..." autocomplete="off" spellcheck="false">
+    </div>
+    <nav id="toc-nav" class="toc" aria-label="Índice da página"><div class="toc-group" data-group="por-que-existe"><div class="toc-grouphead"><button class="toc-caret" data-caret="por-que-existe" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#por-que-existe" data-id="por-que-existe">Por que existe</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#onde-o-qualilab-está-nessa-régua" data-id="onde-o-qualilab-está-nessa-régua">Onde o QualiLab está nessa régua</a></div></div><div class="toc-group" data-group="o-que-ele-faz"><div class="toc-grouphead"><button class="toc-caret" data-caret="o-que-ele-faz" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#o-que-ele-faz" data-id="o-que-ele-faz">O que ele faz</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#material" data-id="material">Material</a><a class="toc-link toc-l3" href="#codificação-e-esquema" data-id="codificação-e-esquema">Codificação e esquema</a><a class="toc-link toc-l3" href="#telas" data-id="telas">Telas</a><a class="toc-link toc-l3" href="#equipe-e-projeto" data-id="equipe-e-projeto">Equipe e projeto</a><a class="toc-link toc-l3" href="#ia-desligada-por-padrão-e-com-a-sua-chave" data-id="ia-desligada-por-padrão-e-com-a-sua-chave">IA: desligada por padrão, e com a sua chave</a><a class="toc-link toc-l3" href="#publicação-e-transparência" data-id="publicação-e-transparência">Publicação e transparência</a><a class="toc-link toc-l3" href="#trilha-de-auditoria-e-espelhos" data-id="trilha-de-auditoria-e-espelhos">Trilha de auditoria e espelhos</a><a class="toc-link toc-l3" href="#apontar-o-seu-assistente-para-o-corpus" data-id="apontar-o-seu-assistente-para-o-corpus">Apontar o seu assistente para o corpus</a></div></div><div class="toc-group" data-group="onde-os-seus-dados-ficam"><div class="toc-grouphead"><button class="toc-caret" data-caret="onde-os-seus-dados-ficam" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#onde-os-seus-dados-ficam" data-id="onde-os-seus-dados-ficam">Onde os seus dados ficam</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#modo-rascunho-backup-automático-em-pasta" data-id="modo-rascunho-backup-automático-em-pasta">Modo rascunho: backup automático em pasta</a><a class="toc-link toc-l3" href="#modo-arquivo-para-dados-sensíveis" data-id="modo-arquivo-para-dados-sensíveis">Modo arquivo: para dados sensíveis</a><a class="toc-link toc-l3" href="#modo-nuvem-a-nuvem-é-do-seu-grupo" data-id="modo-nuvem-a-nuvem-é-do-seu-grupo">Modo nuvem: a nuvem é do seu grupo</a><a class="toc-link toc-l3" href="#modo-nuvem-status-de-conexão" data-id="modo-nuvem-status-de-conexão">Modo nuvem: status de conexão</a></div></div><div class="toc-group" data-group="executando-localmente"><div class="toc-grouphead"><span class="toc-caret empty"></span><a class="toc-link toc-l2" href="#executando-localmente" data-id="executando-localmente">Executando localmente</a></div></div><div class="toc-group" data-group="configuração-da-nuvem-supabase"><div class="toc-grouphead"><button class="toc-caret" data-caret="configuração-da-nuvem-supabase" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#configuração-da-nuvem-supabase" data-id="configuração-da-nuvem-supabase">Configuração da nuvem (Supabase)</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#1-credenciais" data-id="1-credenciais">1. Credenciais</a><a class="toc-link toc-l3" href="#2-banco-de-dados" data-id="2-banco-de-dados">2. Banco de dados</a><a class="toc-link toc-l3" href="#3-autenticação" data-id="3-autenticação">3. Autenticação</a><a class="toc-link toc-l3" href="#4-ia-edge-function-ai-ask-opcional-só-para-chave-de-servidor-e-fallback-de-cors" data-id="4-ia-edge-function-ai-ask-opcional-só-para-chave-de-servidor-e-fallback-de-cors">4. IA (Edge Function ai-ask: opcional, só para chave de servidor e fallback de CORS)</a></div></div><div class="toc-group" data-group="formatos-e-interoperabilidade"><div class="toc-grouphead"><button class="toc-caret" data-caret="formatos-e-interoperabilidade" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#formatos-e-interoperabilidade" data-id="formatos-e-interoperabilidade">Formatos e interoperabilidade</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#importação-e-exportação" data-id="importação-e-exportação">Importação e exportação</a><a class="toc-link toc-l3" href="#o-qualilab-não-é-um-formato-mágico" data-id="o-qualilab-não-é-um-formato-mágico">O .qualilab não é um formato mágico</a><a class="toc-link toc-l3" href="#formato-de-intercâmbio" data-id="formato-de-intercâmbio">Formato de intercâmbio</a><a class="toc-link toc-l3" href="#transparência-ativa-da-rt-qdr-ati" data-id="transparência-ativa-da-rt-qdr-ati">Transparência ativa (DA-RT / QDR / ATI)</a></div></div><div class="toc-group" data-group="como-é-feito-e-como-se-verifica"><div class="toc-grouphead"><span class="toc-caret empty"></span><a class="toc-link toc-l2" href="#como-é-feito-e-como-se-verifica" data-id="como-é-feito-e-como-se-verifica">Como é feito, e como se verifica</a></div></div><div class="toc-group" data-group="limites-e-responsabilidade"><div class="toc-grouphead"><span class="toc-caret empty"></span><a class="toc-link toc-l2" href="#limites-e-responsabilidade" data-id="limites-e-responsabilidade">Limites e responsabilidade</a></div></div><div class="toc-group" data-group="backlog"><div class="toc-grouphead"><span class="toc-caret empty"></span><a class="toc-link toc-l2" href="#backlog" data-id="backlog">Backlog</a></div></div><div class="toc-group" data-group="créditos-referência-e-licença"><div class="toc-grouphead"><button class="toc-caret" data-caret="créditos-referência-e-licença" aria-label="Expandir">&#9656;</button><a class="toc-link toc-l2" href="#créditos-referência-e-licença" data-id="créditos-referência-e-licença">Créditos, referência e licença</a></div><div class="toc-sub"><a class="toc-link toc-l3" href="#referência" data-id="referência">Referência</a><a class="toc-link toc-l3" href="#licença" data-id="licença">Licença</a><a class="toc-link toc-l3" href="#licenças-de-terceiros" data-id="licenças-de-terceiros">Licenças de terceiros</a></div></div></nav>
+  </aside>
+
+  <main class="content" id="top">
+    <div class="md-content" id="content"><p align="center"><b>Português</b> · <a href="about.html">English</a> · <a href="acerca.html">Español</a></p>
+
+<h1 align="center">QualiLab</h1>
+
+<p align="center">
+  <b>o seu laboratório de pesquisa qualitativa</b><br>
+  <sub>your own lab for qualitative research</sub>
+</p>
+
+<p align="center">
+  <a href="https://doi.org/10.5281/zenodo.21935682">
+    DOI: 10.5281/zenodo.21935682
+  </a>
+</p>
+
+<p>QualiLab é uma ferramenta <strong>gratuita e de código aberto</strong> para análise qualitativa de dados. Roda inteira em um único arquivo <code>index.html</code>: sem instalação, sem servidor próprio, sem assinatura.</p>
+<p><strong>▶ <a href="https://qualilab.app">Abrir o QualiLab no navegador</a></strong> — é uma URL, não há nada para instalar.</p>
+<p><strong>⬇ <a href="manual-pt.html#instalar-como-aplicativo-e-abrir-sem-internet">Instalar como aplicativo</a></strong> — abre sem internet, ganha janela e ícone próprios, e o duplo clique num <code>.qualilab</code> passa a abrir no QualiLab. <strong>No Windows, instale pelo Edge.</strong></p>
+<p><strong>📖 <a href="https://qualilab.app/manual-pt">Manual de uso</a></strong> — guia completo, passo a passo, de todas as telas. O que mudou em cada versão está no <a href="https://github.com/LuizPF42/QualiLab/blob/main/CHANGELOG.md"><code>CHANGELOG.md</code></a>. A interface e o manual também existem em <strong>inglês e espanhol</strong>: a interface segue o idioma do navegador, e <strong>Minha conta → Idioma</strong> troca.</p>
+<blockquote class="callout">
+<p>Inspirado por <strong><a href="https://www.taguette.org/about.html">Taguette</a></strong>, <strong><a href="https://www.caledavis.eu/magnolia.html">Magnolia</a></strong>, <strong><a href="https://github.com/ccbogel/qualcoder">QualCoder</a></strong> e <strong><a href="https://openqda.org/">OpenQDA</a></strong> — projetos que merecem o seu apoio; os créditos estão <a href="#cr%C3%A9ditos-refer%C3%AAncia-e-licen%C3%A7a">no fim</a>.</p>
+</blockquote>
+<blockquote class="callout">
+<p><strong>A nuvem pública será desativada em 31/12/2026.</strong> O modo nuvem agora funciona com a <strong>nuvem do seu grupo</strong>: um servidor só de vocês, numa conta Supabase de vocês. Esse novo formato prioriza a <strong>privacidade e a propriedade dos dados de pesquisa</strong> de cada usuário. Quem tem projeto na nuvem pública precisa levá-lo antes dessa data; o caminho está em <a href="#modo-nuvem-a-nuvem-%C3%A9-do-seu-grupo">Modo nuvem: a nuvem é do seu grupo</a>.</p>
+</blockquote>
+<blockquote class="callout">
+<p><strong>Antes de usar com dados reais.</strong> O QualiLab é um projeto pessoal, em desenvolvimento ativo, distribuído sob licença MIT, sem garantia de qualquer tipo, e ainda não passou por auditoria de segurança independente. Ele também <strong>não anonimiza</strong> o seu material: a censura mascara só o que você marcou à mão, e só em algumas saídas. Para onde cada modo de uso leva os seus dados, veja <a href="#onde-os-seus-dados-ficam">Onde os seus dados ficam</a>; o que a ferramenta não faz por você está em <a href="#limites-e-responsabilidade">Limites e responsabilidade</a>.</p>
+<p><strong>Isenção.</strong> O QualiLab é um projeto de <a href="https://orcid.org/0000-0002-5165-6232">Luiz Pimenta Filho</a>, no âmbito do <a href="https://direitosp.fgv.br/nucleos-de-pesquisa/laboratorio-dados-pesquisa-empirica-direito-labdados">LabDados / FGV Direito SP</a>. Não representa posição nem implica responsabilidade de qualquer instituição (incluindo a FGV). O autor não se responsabiliza por perda de dados, vazamento, uso indevido ou outras consequências do uso do software; cabe a quem usa adotar as cautelas éticas e legais que a sua pesquisa exige.</p>
+</blockquote>
+<p><sub>A <strong>versão em uso</strong> aparece na barra de status, no rodapé do próprio app, e na tela de entrada. Cite esse número ao relatar um problema: sem ele não há como saber qual build o seu navegador carregou.</sub></p>
+<hr>
+<h2 id="por-que-existe" data-title="Por que existe">Por que existe<a class="headerlink" href="#por-que-existe" aria-hidden="true" title="Link para esta seção">#</a></h2>
+<p>Um levantamento sistemático de 28 ferramentas de análise qualitativa, publicado em 2025 por Jan Küster e Karsten D. Wolf (Universidade de Bremen), conclui que <strong>&quot;o estado atual do CAQDAS é inadequado para sustentar plenamente práticas de pesquisa qualitativa de ciência aberta&quot;</strong>. Entre os achados: o campo é dominado por software proprietário (13 das 28 ferramentas examinadas), com licenças de <strong>€95 a €430 por usuário/ano</strong>; colaboração em tempo real existe em <strong>5</strong> das 28; trilha de auditoria do processo de análise, em <strong>7</strong>; política de segurança pública, em <strong>2</strong>; e, das 9 ferramentas com IA integrada, <strong>nenhuma revela ao usuário o <em>system prompt</em></strong> que antecede as chamadas, enquanto apenas <strong>2</strong> permitem usar um modelo local ou próprio. Os autores registram ainda que as ferramentas veteranas &quot;evoluíram para aplicações grandes, complexas e pesadas, com interfaces por vezes confusas&quot;.</p>
+<p>A esses achados o QualiLab acrescenta uma queixa de prática que o levantamento não mede: o suporte a <strong>categorias fechadas</strong> (atributos estruturados por documento) é pobre nas ferramentas grandes, o que obriga o pesquisador a manter planilhas paralelas para o que deveria estar integrado à análise.</p>
+<p>O QualiLab busca ser o mais intuitivo possível: você carrega um documento, seleciona um trecho e já codifica, sem configuração prévia. Ao mesmo tempo, oferece um esquema de categorias nativo (texto fechado, texto aberto, número, data, sim/não, múltipla escolha, caixa de seleção) que convive com a codificação de trechos de forma integrada, no mesmo ambiente. Quem precisa conciliar análise temática com coleta estruturada de atributos não precisa mais alternar entre ferramentas.</p>
+<p>As ferramentas disponíveis, pagas ou gratuitas, também não têm colaboração e pesquisa coletiva como seus objetivos primários. O QualiLab busca encontrar um bom meio termo, sendo desenvolvido para necessidades individuais e coletivas: camadas de codificação por pesquisador, reconciliação, papéis de administrador, membro e somente-leitura, tudo nativo, sem precisar de planilha paralela ou ferramenta de terceiros para coordenar a equipe.</p>
+<blockquote class="callout">
+<p>Küster, J.; Wolf, K. D. <strong>The Current State of CAQDAS is Insufficient for Open Science Qualitative Research.</strong> <em>Electronic Communications of the EASST</em>, v. 85 (deRSE25), 2025. DOI <a href="https://doi.org/10.14279/eceasst.v85.2709">10.14279/eceasst.v85.2709</a>, licença CC-BY 4.0. Os autores desenvolvem o <a href="https://openqda.org/">OpenQDA</a>, que integra a amostra examinada. Os números acima descrevem as 28 ferramentas que <strong>eles</strong> examinaram (o QualiLab não estava entre elas) e valem para o levantamento de 2025.</p>
+</blockquote>
+<h3 id="onde-o-qualilab-está-nessa-régua" data-title="Onde o QualiLab está nessa régua">Onde o QualiLab está nessa régua<a class="headerlink" href="#onde-o-qualilab-está-nessa-régua" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<p>Comparação direta com os achados de Küster &amp; Wolf (2025) sobre 28 ferramentas de análise qualitativa. O número do meio é quantas das 28 atendem ao critério, segundo o levantamento deles.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>Levantamento (n=28)</th>
+<th>QualiLab</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Licença livre</td>
+<td>12 livres, 13 proprietárias, 3 sem licença</td>
+<td>✅ MIT</td>
+</tr>
+<tr>
+<td>Custo por usuário/ano</td>
+<td>€95 a €430 nas proprietárias</td>
+<td>✅ €0</td>
+</tr>
+<tr>
+<td>Roda sem competência técnica para instalar</td>
+<td>apontado como <strong>o</strong> gargalo do software aberto do campo</td>
+<td>✅ é uma URL, sem instalação e sem build</td>
+</tr>
+<tr>
+<td>Windows · macOS · Linux · Web</td>
+<td>13 · 12 · 7 · 18</td>
+<td>✅ os quatro</td>
+</tr>
+<tr>
+<td>Interoperabilidade REFI-QDA completa</td>
+<td>9 (sendo 7 proprietárias)</td>
+<td>✅ QDPX + QDC, validados contra o <code>Project.xsd</code> oficial</td>
+</tr>
+<tr>
+<td>Colaboração em tempo real</td>
+<td>5</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Sem servidor obrigatório</td>
+<td>20 oferecem alguma forma de <em>on-premise</em></td>
+<td>✅ o modo Arquivo não tem servidor nenhum; a nuvem é a do seu grupo, numa conta de vocês</td>
+</tr>
+<tr>
+<td>Exportação sem perda para revisão</td>
+<td>&quot;a perda de dados na exportação impossibilita a reprodução&quot;</td>
+<td>✅ o <code>.qualilab</code> é <em>round-trip</em> completo</td>
+</tr>
+<tr>
+<td><strong><code>system prompt</code> da IA visível ao usuário</strong></td>
+<td><strong>0</strong></td>
+<td>✅ o prompt inteiro é exibido antes de enviar</td>
+</tr>
+<tr>
+<td><strong><code>system prompt</code> editável</strong></td>
+<td>0</td>
+<td>✅ postura, instruções e memos injetados</td>
+</tr>
+<tr>
+<td>Modelo de IA local ou próprio</td>
+<td>2</td>
+<td>✅ Ollama local, endpoint próprio, Azure</td>
+</tr>
+<tr>
+<td>Análise de IA sem passar por servidor do fornecedor</td>
+<td>0 entre as proprietárias</td>
+<td>✅ BYOK, o navegador chama o provedor direto</td>
+</tr>
+<tr>
+<td>Codificar texto · PDF</td>
+<td>26 · 6</td>
+<td>✅ os dois (no PDF, texto <strong>e</strong> região)</td>
+</tr>
+<tr>
+<td>Codificar áudio · vídeo · imagem · planilha</td>
+<td>11 · 12 · 11 · 2</td>
+<td>❌ fora de escopo (abaixo)</td>
+</tr>
+<tr>
+<td><strong>Trilha de auditoria do processo</strong></td>
+<td>7</td>
+<td>✅ desde a 1.4.51: o histórico de operações do projeto (Memos ▸ Histórico), só-acréscimo na nuvem, exportável em CSV, com resumo no Relatório</td>
+</tr>
+<tr>
+<td>Metadado de citação (<code>CITATION.cff</code>)</td>
+<td>3</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Política de segurança pública</td>
+<td>2</td>
+<td>✅ <a href="https://github.com/LuizPF42/QualiLab/blob/main/SECURITY.md"><code>SECURITY.md</code></a></td>
+</tr>
+<tr>
+<td>Arquivado com DOI (Zenodo)</td>
+<td>4</td>
+<td>✅ <a href="https://doi.org/10.5281/zenodo.21935682"><code>10.5281/zenodo.21935682</code></a></td>
+</tr>
+<tr>
+<td>Arquitetura de plugins · scripts</td>
+<td>1 · 3</td>
+<td>❌ por decisão (abaixo)</td>
+</tr>
+</tbody></table></div>
+<p><strong>O que fica de fora por escopo, e não por acaso.</strong> O QualiLab é uma ferramenta de <strong>texto e PDF</strong>. Áudio, vídeo e imagem exigem anotação sobre linha do tempo ou sobre pixels, que é outro produto e não uma funcionalidade a mais. Para isso, veja o <a href="https://archive.mpi.nl/tla/elan/">ELAN</a>, o <a href="https://www.transana.com/">Transana</a>, o <a href="https://dictoapp.github.io/dicto/">dicto</a> ou o <a href="https://github.com/ccbogel/qualcoder">QualCoder</a>.</p>
+<p><strong>Extensibilidade por dados, não por plugins.</strong> O QualiLab não tem arquitetura de plugins, e não pretende ter: ela briga de frente com o desenho de arquivo único que faz o app rodar sem instalação e sem build. O que ele oferece no lugar são três superfícies abertas: o formato <strong><code>.qualilab</code></strong> (sem perda, documentado), a exportação em <strong>REFI-QDA</strong> e <strong>W3C Web Annotation</strong>, e um <strong>servidor MCP de leitura</strong> que deixa qualquer assistente ler o corpus com a censura já aplicada.</p>
+<hr>
+<h2 id="o-que-ele-faz" data-title="O que ele faz">O que ele faz<a class="headerlink" href="#o-que-ele-faz" aria-hidden="true" title="Link para esta seção">#</a></h2>
+<p>Uma linha por recurso: aqui é o inventário. O <strong>passo a passo</strong> de cada um está no <a href="manual-pt.html">manual do usuário</a>.</p>
+<h3 id="material" data-title="Material">Material<a class="headerlink" href="#material" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Formatos de entrada</strong></td>
+<td><code>.txt</code>, <code>.md</code>, <code>.docx</code>, <code>.pdf</code> e colar texto. Planilha (<code>.csv</code>/<code>.xlsx</code>): cada linha vira um documento. Pasta do <strong>Zotero</strong> (RDF): cada referência com PDF vira um documento, os metadados viram categorias e a referência vira memo</td>
+</tr>
+<tr>
+<td><strong>Reflow de PDF</strong></td>
+<td>detecta <strong>colunas</strong> (artigo em duas colunas deixa de sair embaralhado), remove cabeçalho, rodapé e número de página repetidos, remonta parágrafos independentemente da entrelinha, corrige hifenização de fim de linha e de-duplica sobre-impressão</td>
+</tr>
+<tr>
+<td><strong><code>.docx</code> sem sujeira</strong></td>
+<td>títulos, listas e tabelas viram texto limpo por quebra de linha e indentação, <strong>sem marcadores injetados</strong> (que virariam conteúdo codificável)</td>
+</tr>
+<tr>
+<td><strong>PDF original</strong></td>
+<td>a página de verdade, com os seus grifos desenhados sobre ela; dá para selecionar e codificar ali</td>
+</tr>
+<tr>
+<td><strong>OCR no navegador</strong></td>
+<td>a página inteira ou <strong>por área</strong> (arraste um retângulo, revise o texto lido, codifique). Offline, sem servidor</td>
+</tr>
+<tr>
+<td><strong>Página do trecho</strong></td>
+<td>a correspondência trecho ↔ página sobrevive à ida e volta e aparece na Leitura, no Relatório e nos exports (CSV/JSON/W3C)</td>
+</tr>
+<tr>
+<td><strong>Editar o texto extraído</strong></td>
+<td>corrige a extração e <strong>reancora automaticamente os grifos</strong> já feitos</td>
+</tr>
+<tr>
+<td><strong>Sinal de qualidade</strong></td>
+<td>avisa quando um documento provavelmente saiu mal extraído (vazio, sem espaços entre palavras, glifos quebrados, OCR de baixa confiança)</td>
+</tr>
+</tbody></table></div>
+<h3 id="codificação-e-esquema" data-title="Codificação e esquema">Codificação e esquema<a class="headerlink" href="#codificação-e-esquema" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Codificar trechos</strong></td>
+<td>selecione e aplique pelo botão direito; <strong>Ctrl+Z</strong> desfaz a última</td>
+</tr>
+<tr>
+<td><strong>Códigos hierárquicos</strong></td>
+<td>cor por família e tonalidade por profundidade; matiz e saturação personalizáveis, propagados à subárvore</td>
+</tr>
+<tr>
+<td><strong>Família × código</strong></td>
+<td>uma regra só: quem tem subcódigos <strong>agrupa</strong> e não recebe trechos; a contagem da família soma os filhos</td>
+</tr>
+<tr>
+<td><strong>Categorias do documento</strong></td>
+<td>sete tipos (texto fechado, texto aberto, número, data, sim/não, múltipla escolha, caixa de seleção). A descrição de cada uma é a <strong>instrução de codificação</strong> — o mesmo texto que a pessoa lê e que entra no prompt da IA</td>
+</tr>
+<tr>
+<td><strong>Esquema em lote</strong></td>
+<td>agrupar, mesclar, promover a Hierarquia 0, <strong>dividir</strong> um código em subcódigos, e um <strong>mapa espacial</strong> dos códigos</td>
+</tr>
+<tr>
+<td><strong>Conexões</strong></td>
+<td>relação nomeada entre dois códigos, duas categorias ou um de cada (<em>contradiz</em>, <em>é parte de</em>, <em>é causa de</em>), com direção, comentário e, opcionalmente, um trecho como evidência</td>
+</tr>
+<tr>
+<td><strong>Busca</strong></td>
+<td>literal (expressão regular, maiúsculas, palavra inteira) e global em todo o corpus</td>
+</tr>
+<tr>
+<td><strong>Censura</strong></td>
+<td>um código marcado ⦸ mascara os trechos dele nas saídas do Relatório e no que vai para a IA; a sua tela e os arquivos de trabalho seguem com o texto inteiro</td>
+</tr>
+</tbody></table></div>
+<p><strong>Conexões: o que um código tem a ver com outro, e por que isso não é uma medida.</strong> Codificar cria conjuntos (&quot;estes trechos falam de X&quot;); a conexão registra a estrutura <strong>entre</strong> eles: <em>Ativismo judicial</em> <strong>contradiz</strong> <em>Deferência ao legislador</em>. São duas peças, de propósito — a <strong>relação</strong> é o vocabulário do estudo (o tipo da seta, com direção) e a conexão é a instância, e é por isso que renomear uma relação vale para todas as ligações que a usam. Seis vêm prontas, as mesmas de outras ferramentas do campo, e você cria as suas. <strong>Ela é uma anotação, não uma métrica</strong>: quem mede associação nos seus dados continua sendo a Co-ocorrência e o Código × Categoria, nos Gráficos — a conexão diz o que você sustenta, o gráfico diz o que o corpus mostra, e a divergência entre os dois costuma ser o achado. O app impõe três invariantes: um código não se conecta a si mesmo, a mesma conexão não entra duas vezes (numa relação sem sentido, A→B e B→A são a mesma afirmação) e <strong>código de censura fica fora</strong>, porque marca o que é ocultado e não é categoria de análise. No <code>.qualilab</code> as conexões vão e voltam inteiras; no <code>.qdpx</code> saem como <code>&lt;Link&gt;</code>, a forma normativa do REFI-QDA, e o QualiLab também <strong>lê</strong> os <code>&lt;Link&gt;</code> de projetos de outras ferramentas, dizendo no resumo da importação o que descartou e por quê. O que não cabe no padrão é o trecho marcado como evidência, e a exportação <strong>avisa</strong> isso em vez de inventar uma convenção própria. Passo a passo em <a href="manual-pt.html#7-esquema">Esquema</a>, no manual.</p>
+<p><strong>Busca semântica (<code>≈ termos</code>), sem chave e sem servidor.</strong> Você descreve o <em>sentido</em> que procura e o app sugere <strong>palavras e expressões do seu próprio corpus</strong> próximas dele; clicar dispara a busca <strong>literal</strong> por elas. Roda com <a href="https://github.com/huggingface/transformers.js">transformers.js</a> e o modelo <a href="https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2"><code>paraphrase-multilingual-MiniLM-L12-v2</code></a> <strong>dentro do navegador</strong>: o modelo vem até os dados, não o contrário — por isso vale nos modos arquivo e rascunho sem quebrar a promessa de privacidade deles. Custo: um download único (~113 MB no caminho WASM, ~224 MB no WebGPU) e ~10 s na primeira consulta da sessão. O índice é cache local, refeito quando o corpus muda, e <strong>não viaja</strong> no <code>.qualilab</code>.</p>
+<h3 id="telas" data-title="Telas">Telas<a class="headerlink" href="#telas" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tela</th>
+<th>Para quê</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Codificação</strong></td>
+<td>o leitor com os grifos, mais os painéis de categorias e de códigos</td>
+</tr>
+<tr>
+<td><strong>Reconciliação</strong></td>
+<td><em>(coletivo)</em> agrupa as codificações sobrepostas, mostra quem concorda e consolida o gabarito</td>
+</tr>
+<tr>
+<td><strong>Leitura</strong></td>
+<td>reler o resultado: o documento inteiro com os grifos no contexto, ou todos os trechos de um código</td>
+</tr>
+<tr>
+<td><strong>Gráficos</strong></td>
+<td>frequência, nuvem de palavras, co-ocorrência, código × categoria, cobertura, tempo e concordância entre codificadores. Clicar numa barra abre a Leitura naquele código. Opção de <strong>texturas nas barras</strong> (hachuras) para distinguir cores parecidas — útil para daltonismo, e sai junto no SVG/PNG exportado</td>
+</tr>
+<tr>
+<td><strong>Memos</strong></td>
+<td>nota analítica por projeto, documento, código <strong>ou trecho</strong>, compartilhada e co-editável</td>
+</tr>
+<tr>
+<td><strong>Esquema</strong></td>
+<td>organizar códigos e categorias em lote</td>
+</tr>
+<tr>
+<td><strong>Relatório</strong></td>
+<td>o hub de publicação (abaixo)</td>
+</tr>
+</tbody></table></div>
+<h3 id="equipe-e-projeto" data-title="Equipe e projeto">Equipe e projeto<a class="headerlink" href="#equipe-e-projeto" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Camadas</strong></td>
+<td>cada pesquisador codifica na sua (<code>individual</code>); a equipe consolida um gabarito (<code>final</code>) na Reconciliação. Vale também para as respostas de categoria</td>
+</tr>
+<tr>
+<td><strong>Papéis</strong></td>
+<td>admin, membro e somente-leitura, <strong>impostos pelo servidor</strong> (RLS), não escondidos na interface: excluir documento ou código, editar texto compartilhado, mesclar códigos e importar exigem admin. O que membro e somente-leitura podem fazer (comentar, codificar, adicionar documentos, criar códigos, editar o verbete, usar IA) é decidido <strong>item a item, na criação do projeto</strong>, numa matriz que o servidor aplica; sem mexer, membro faz tudo e somente-leitura lê e <strong>comenta</strong></td>
+</tr>
+<tr>
+<td><strong>Distribuição de documentos</strong></td>
+<td>matriz documentos × pesquisadores, com rodízio: cada um só <strong>enxerga</strong> o que lhe foi atribuído</td>
+</tr>
+<tr>
+<td><strong>Codificação cega</strong></td>
+<td>cada um só enxerga o <strong>próprio</strong> trabalho (o gabarito também some), inclusive as conversas e memórias de IA, até o administrador consolidá-las no gabarito. Com o mesmo documento para duas pessoas, o estudo fica duplo-cego. Se as categorias são metadado do desenho (plataforma, perfil sorteado), o projeto pode declará-lo e o gabarito <strong>delas</strong> fica visível; o das codificações, nunca</td>
+</tr>
+<tr>
+<td><strong>Verbete travado</strong></td>
+<td>opcional: ligado, só a administração edita a definição dos códigos, para o instrumento não mudar no meio de uma rodada de calibração. Ler continua livre</td>
+</tr>
+<tr>
+<td><strong>Tipos de projeto</strong></td>
+<td>individual (tudo vai direto ao gabarito) ou coletivo</td>
+</tr>
+<tr>
+<td><strong>Tempo real</strong></td>
+<td>codificações e respostas de categoria sincronizam ao vivo; esquema de códigos e categorias exigem recarregar</td>
+</tr>
+<tr>
+<td><strong>Onde os dados ficam</strong></td>
+<td>arquivo no disco, rascunho no navegador ou nuvem do grupo — trocar entre eles é um clique no hub do projeto, sem exportar e importar à mão</td>
+</tr>
+<tr>
+<td><strong>Nuvem do grupo</strong></td>
+<td>um servidor só de vocês, num projeto <strong>Supabase de vocês</strong>: <strong>Criar minha nuvem</strong>, na tela de entrada, cria o servidor depois que você autoriza no supabase.com e dá o link para a equipe</td>
+</tr>
+</tbody></table></div>
+<h3 id="ia-desligada-por-padrão-e-com-a-sua-chave" data-title="IA: desligada por padrão, e com a sua chave">IA: desligada por padrão, e com a sua chave<a class="headerlink" href="#ia-desligada-por-padrão-e-com-a-sua-chave" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<p><strong>Ela vem desligada, e ligar é um ato.</strong> Todo projeto novo — na nuvem, em arquivo ou no rascunho — pergunta se os recursos de IA ficam disponíveis, e a opção que <strong>já vem marcada é &quot;Sem IA&quot;</strong>: ativar exige trocar a escolha, e fechar sem responder mantém desligado. A escolha tem três alcances (<strong>ninguém</strong> · <strong>só administradores</strong> · <strong>todos</strong>), é <strong>imposta no banco</strong> e não só escondida na interface, e <strong>viaja dentro do <code>.qualilab</code></strong>.</p>
+<p>Um selo <strong>IA</strong> no cabeçalho mostra o estado o tempo todo — anel <strong>verde</strong> quando ativada, <strong>barrado em vermelho</strong> quando desligada ou restrita aos administradores — e é por ele que se troca. Com a IA desligada as telas de IA somem (a Auto-codificação fica, só com a Repetir Codificação, que não usa IA); com ela ligada, <strong>nada é enviado a modelo nenhum sem você pedir</strong>: toda chamada é um clique seu.</p>
+<p><strong>O padrão é o navegador chamar o provedor direto</strong>: com a sua chave (guardada só no navegador), <strong>nenhum servidor do QualiLab vê o material</strong> da análise. A Edge Function <code>ai-ask</code> cobre só dois casos: um endpoint <em>Personalizado</em>/<em>Azure</em> que não libere chamadas de navegador (CORS) e uma eventual chave de servidor, que só existe se quem administra a nuvem do grupo a configurar.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Auto-codificação</strong></td>
+<td>cinco assistentes: <strong>Repetir Codificação</strong> (esta <strong>sem IA</strong>: acha ocorrências exatas; é nela que a tela abre) · <strong>Sugerir Codificação</strong> (segunda codificadora, recall) · <strong>Sugerir Categorização</strong> (preenche categorias existentes) · <strong>Definir Categoria</strong> (escreve a instrução a partir do gabarito que você já deu) · <strong>Organizar Códigos</strong>. Em todos, você aprova ou recusa <strong>item a item</strong> e nada é gravado sem confirmação; nos quatro de IA, quem <strong>propõe</strong> é o modelo. Com a IA desligada, a tela fica só com a Repetir Codificação</td>
+</tr>
+<tr>
+<td><strong>Analisar com IA</strong></td>
+<td>conversa sobre o material que você recorta (documentos, trechos por código, ou os dois), citando as fontes, com postura metodológica escolhível e prompts salvos</td>
+</tr>
+<tr>
+<td><strong>Explorar com IA</strong> <em>(experimental)</em></td>
+<td>a IA <strong>pede</strong> o material em vez de receber um recorte pronto, por ferramentas de só-leitura; <strong>cada chamada aparece na tela</strong>, lida do dado e não da narração do modelo</td>
+</tr>
+<tr>
+<td><strong>Prompt visível e editável</strong></td>
+<td>o <strong>⚙ Configurar Prompt</strong> mostra o que será enviado, seção por seção, com o modelo ativo, a estimativa de tokens e o <strong>custo em R$</strong> — antes de enviar</td>
+</tr>
+<tr>
+<td><strong>Modo cego</strong></td>
+<td>a IA responde <strong>sem ver</strong> o seu gabarito e o painel devolve um placar de concordância: deixa de ser conferente e vira régua</td>
+</tr>
+<tr>
+<td><strong>Memória do projeto</strong></td>
+<td>diário de insights entre sessões; a IA propõe, você aprova, e cada entrada tem interruptor de uso</td>
+</tr>
+<tr>
+<td><strong>Provedores</strong></td>
+<td>Gemini, OpenAI, Anthropic, Azure OpenAI, qualquer API no formato clássico da OpenAI (DeepSeek, Mistral, Qwen, vLLM), <strong>OpenRouter</strong> (uma chave para centenas de modelos; é um intermediário, e o material passa pelo servidor dele) e <strong>Ollama local</strong> — o único em que nada sai da sua máquina</td>
+</tr>
+<tr>
+<td><strong>Corte de material avisado</strong></td>
+<td>há teto por documento e por envio; sempre que algo é cortado, uma faixa diz <strong>quantos documentos ficaram de fora</strong> e quantos entraram só pelo começo</td>
+</tr>
+</tbody></table></div>
+<blockquote class="callout">
+<p><strong>Ressalva honesta:</strong> desligar a IA <strong>não é bloqueio técnico</strong> — qualquer pessoa copia um trecho e cola noutra ferramenta. O que a chave tira do aplicativo é o trabalho <strong>em massa</strong>, que é o que de fato desloca uma análise. Por isso o Relatório <strong>relata</strong> o que passou pelo QualiLab, em vez de prometer que nada passou por fora.</p>
+</blockquote>
+<h3 id="publicação-e-transparência" data-title="Publicação e transparência">Publicação e transparência<a class="headerlink" href="#publicação-e-transparência" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Saída</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Relatório Interativo (ATI)</strong></td>
+<td>página HTML <strong>auto-contida</strong> (sem servidor) com os trechos grifados clicáveis; clicar abre a nota analítica num painel lateral. Equivale ao <em>overlay</em> da <strong>Annotation for Transparent Inquiry</strong> do QDR, hospedável por você</td>
+</tr>
+<tr>
+<td><strong>Relatório Padrão</strong></td>
+<td>montador por seções, com prévia ao vivo, <strong>copiar texto</strong> e <strong>imprimir / PDF</strong></td>
+</tr>
+<tr>
+<td><strong>Web Annotation (W3C)</strong></td>
+<td>as anotações no <a href="https://www.w3.org/TR/annotation-model/">padrão aberto do W3C</a> (JSON-LD), a mesma língua de dados sob o ATI, o <a href="https://web.hypothes.is/">hypothes.is</a>, o Anno-REP e o Dataverse</td>
+</tr>
+</tbody></table></div>
+<p>Em projeto coletivo as três respeitam a camada escolhida; em todas, os trechos de <strong>censura</strong> saem mascarados, e ATI e W3C ainda oferecem <strong>anonimizar a autoria</strong>.</p>
+<h3 id="trilha-de-auditoria-e-espelhos" data-title="Trilha de auditoria e espelhos">Trilha de auditoria e espelhos<a class="headerlink" href="#trilha-de-auditoria-e-espelhos" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<p>O QualiLab mantém um <strong>histórico do projeto</strong>: uma lista, em ordem de tempo, do que <strong>alterou</strong> o projeto, com data e autor. Funciona assim:</p>
+<ul>
+<li><strong>O que entra é operação, não cada clique.</strong> Importar um arquivo, mesclar ou dividir um código, excluir um documento, um código ou uma categoria, limpar o conteúdo, editar o texto de um documento, aplicar um lote (Repetir Codificação e as telas de IA), consolidar na Reconciliação, mudar o tipo ou a configuração do projeto, entrar e sair da equipe, exportar, espelhar e restaurar. Cada linha guarda <strong>nomes e contagens</strong> (&quot;Excluiu o documento X: 12 codificações apagadas junto&quot;), nunca o texto do corpus.</li>
+<li><strong>O que não entra, de propósito.</strong> Codificar um trecho de cada vez não vira linha: a própria codificação já guarda autor, data e origem (manual ou sugerida por IA). Ler, navegar e o tempo de tela também não: o histórico registra o que mudou o projeto, não o comportamento das pessoas.</li>
+<li><strong>Onde se lê.</strong> Em <strong>Memos ▸ Histórico do projeto</strong>, com filtro por tipo de operação e busca por texto (digite o nome de um código para ver o que já aconteceu com ele), e para exportar em CSV. No <strong>Relatório</strong>, uma caixa ligada por padrão acrescenta às três saídas um resumo do processo: quantas importações, mesclagens, exclusões, aplicações em lote, consolidações e exportações, desde quando.</li>
+<li><strong>Ele não desfaz nada.</strong> É registro, não máquina do tempo: diz <em>o que</em> aconteceu, não <em>como estava</em>. Quem devolve o estado é o <strong>espelho</strong> (abaixo).</li>
+<li><strong>Na nuvem é só-acréscimo</strong>: nem o administrador edita ou apaga uma linha pela interface do banco. Sob codificação cega, cada pessoa vê os próprios eventos e os de equipe; o administrador vê tudo. Entrar, sair e mudar de papel são gravados pelo próprio servidor, na mesma transação, então nem um cliente desatualizado pula o registro.</li>
+<li><strong>Ele viaja no <code>.qualilab</code></strong> e sobrevive ao &quot;Limpar conteúdo&quot;; reimportar o mesmo arquivo não o duplica. O QDPX não tem onde guardá-lo, e o menu de exportação avisa. Não é prova forense: quem opera o servidor, ou o dono do arquivo, sempre pode alterá-lo. O histórico começa na versão 1.4.51; o que veio antes não foi gravado, e a primeira linha diz isso.</li>
+</ul>
+<p>O <strong>espelho</strong> é a outra metade: um retrato do projeto inteiro (documentos, categorias, códigos, codificações, memos, conversas e memórias de IA) que se pode <strong>restaurar</strong>. Você cria um à mão, com rótulo, na pílula do projeto; e o QualiLab cria um sozinho <strong>antes</strong> de limpar, excluir, mesclar, dividir, editar texto e restaurar (no máximo um a cada 10 minutos; ficam os 5 automáticos mais recentes, e o automático tem interruptor, ligado por padrão, porque cada espelho é uma cópia do texto e da análise). Restaurar espelha o estado atual antes, devolve o projeto ao retrato e <strong>grava a restauração no histórico, que nunca é restaurado</strong>. O espelho não guarda os PDFs originais nem é backup externo: mora no mesmo lugar do projeto.</p>
+<h3 id="apontar-o-seu-assistente-para-o-corpus" data-title="Apontar o seu assistente para o corpus">Apontar o seu assistente para o corpus<a class="headerlink" href="#apontar-o-seu-assistente-para-o-corpus" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<p><em>Experimental, e não faz parte do app: vive num repositório próprio, de onde qualquer pessoa instala.</em></p>
+<p>Se você já paga uma assinatura de Claude ou de ChatGPT, dá para usá-la: em vez de o QualiLab falar com o modelo pela sua chave, <strong>o cliente que você já usa</strong> alcança o corpus. <a href="https://github.com/LuizPF42/QualiLab-plugin"><strong>LuizPF42/QualiLab-plugin</strong></a> empacota um servidor <strong>MCP de só-leitura</strong>. O assistente ganha as <strong>mesmas ferramentas</strong> da tela Explorar com IA (a MCP/RAG de até a v1.4.37) — literalmente o mesmo código, extraído do <code>index.html</code> —, com o mesmo vocabulário e as mesmas regras de conduta.</p>
+<p>Você aponta uma <strong>pasta</strong>, não um arquivo: o assistente lista os projetos que estão lá e abre o que você pedir. <strong>Nenhuma ferramenta escreve.</strong> A censura vale igual, com uma ressalva honesta: no chat do Claude a máscara é fronteira real, porque o servidor é o único caminho até o corpus; num cliente <strong>agêntico</strong> ele tem ferramentas de arquivo próprias e o <code>.qualilab</code> carrega o texto cru, então ali ela é convenção respeitada, não tranca.</p>
+<hr>
+<h2 id="onde-os-seus-dados-ficam" data-title="Onde os seus dados ficam">Onde os seus dados ficam<a class="headerlink" href="#onde-os-seus-dados-ficam" aria-hidden="true" title="Link para esta seção">#</a></h2>
+<p>É a pergunta que decide o quanto da ferramenta você pode usar, e a resposta depende do modo. A regra de ouro: <strong>o material só sai do seu dispositivo se você deixar.</strong></p>
+<ul>
+<li><strong>Arquivo / Rascunho</strong>: ficam <strong>no seu dispositivo</strong> e não saem dele.</li>
+<li><strong>Nuvem</strong>: ficam no <strong>servidor do seu grupo</strong>, num projeto Supabase de vocês. A empresa Supabase é um terceiro que hospeda esse banco, sob os termos dela, e quem administra o projeto consegue ler o conteúdo. O autor do QualiLab não tem acesso a ele. A exceção é a <strong>nuvem pública</strong>, que fica no Supabase do autor e será desativada em 31/12/2026.</li>
+<li><strong>IA</strong>: <strong>vem desligada</strong> — todo projeto nasce sem ela, e ativar é um ato (<a href="#ia-desligada-por-padr%C3%A3o-e-com-a-sua-chave">abaixo</a>). Depois de ativada, os trechos que você <strong>pedir</strong> para analisar são enviados ao <strong>provedor de IA</strong> que você usar (Gemini/OpenAI/Anthropic/Azure…), sob a política dele; o <strong>Ollama local</strong> é a exceção (roda na sua máquina, nada sai dela). A censura é mascarada antes do envio; só no Analisar com IA você pode incluir, código a código, um trecho censurado como contexto.</li>
+<li><strong>Publicação</strong> (Relatório Interativo / Web Annotation): o que você divulgar fica <strong>público</strong>.</li>
+</ul>
+<p>O QualiLab opera em três modos, escolhidos na <strong>tela de entrada</strong> (ou reabertos automaticamente):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Armazenamento</th>
+<th>Indicador</th>
+<th>Quando usar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Arquivo</strong></td>
+<td>Arquivo <code>.qualilab</code> no disco</td>
+<td><code>arquivo ·</code></td>
+<td>Trabalho solo sério, dados sensíveis, uso offline</td>
+</tr>
+<tr>
+<td><strong>Nuvem</strong></td>
+<td>O Supabase do seu grupo (Postgres + Auth)</td>
+<td><code>nuvem ·</code></td>
+<td>Equipes colaborativas, múltiplos dispositivos</td>
+</tr>
+<tr>
+<td><strong>Rascunho</strong></td>
+<td><code>localStorage</code> do navegador</td>
+<td><code>rascunho ·</code></td>
+<td>Só testar rápido, sem compromisso (efêmero)</td>
+</tr>
+</tbody></table></div>
+<p>Arquivo e nuvem são as opções de trabalho de verdade; o <strong>rascunho</strong> é a entrada sem fricção (um clique, zero configuração), mas <strong>efêmero</strong>: os dados ficam só naquele navegador e somem se você limpar os dados do site. Por isso um aviso discreto abaixo do cabeçalho sugere, a qualquer momento, <strong>salvar como arquivo</strong> ou <strong>conectar à nuvem</strong> (a migração é de um clique no hub do projeto, sem exportar/importar). Um arquivo já aberto <strong>reabre sozinho</strong> na próxima sessão (com a permissão do navegador); &quot;Sair deste arquivo&quot; no hub volta à tela de entrada.</p>
+<h3 id="modo-rascunho-backup-automático-em-pasta" data-title="Modo rascunho: backup automático em pasta">Modo rascunho: backup automático em pasta<a class="headerlink" href="#modo-rascunho-backup-automático-em-pasta" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<p>No modo rascunho (<code>localStorage</code>, limite de ~5 MB), você pode ativar um <strong>backup automático</strong>: o app passa a manter um arquivo <code>backup-automatico.qualilab</code> sempre atualizado numa pasta do seu computador, por exemplo a mesma pasta onde está o <code>index.html</code>. É um espelho redundante, <strong>não</strong> o mesmo que o modo arquivo (que grava direto no disco como armazenamento principal): continua salvando no navegador normalmente, e também escreve esse arquivo em segundo plano a cada mudança (com uma pequena pausa antes de gravar, maior em projetos grandes, pra não travar a aba). Para virar modo arquivo de verdade (pílula verde), use <strong>&quot;Salvar como arquivo&quot;</strong> no hub do projeto.</p>
+<ul>
+<li>Ative em <strong>pílula do projeto → Backup automático em pasta → Escolher pasta…</strong> (disponível em Chrome e Edge).</li>
+<li>Se o app não conseguir salvar de verdade (<code>localStorage</code> cheio, navegador sem suporte), um aviso vermelho aparece na tela com um atalho pra baixar o projeto na hora; isso não depende do backup automático estar ativado.</li>
+</ul>
+<h3 id="modo-arquivo-para-dados-sensíveis" data-title="Modo arquivo: para dados sensíveis">Modo arquivo: para dados sensíveis<a class="headerlink" href="#modo-arquivo-para-dados-sensíveis" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<p>No modo arquivo, o projeto é salvo como um arquivo <code>.qualilab</code> (JSON) <strong>visível no sistema de arquivos</strong>: em qualquer pasta, HD externo, volume criptografado ou servidor institucional. Nada do projeto sai pela rede (a não ser o que você mandar à IA, se ela estiver ativada), e nada fica no <code>localStorage</code>. Funciona offline; as bibliotecas de PDF, Word, OCR e planilha só precisam de rede no primeiro uso de cada uma, e no aplicativo instalado ficam guardadas depois.</p>
+<ul>
+<li>Disponível em <strong>Chrome e Edge</strong> (File System Access API). Firefox e Safari usam o rascunho.</li>
+<li>Na tela inicial, clique em <strong>&quot;Novo arquivo…&quot;</strong> ou <strong>&quot;Abrir arquivo…&quot;</strong> para começar.</li>
+<li>O app reabre automaticamente o último arquivo na próxima sessão (com permissão do navegador).</li>
+<li>Ideal para entrevistas clínicas, dados privados, pesquisas com aprovação de Conselho de Ética em Pesquisas com Seres Humanos que exijam ambiente air-gapped.</li>
+</ul>
+<h3 id="modo-nuvem-a-nuvem-é-do-seu-grupo" data-title="Modo nuvem: a nuvem é do seu grupo">Modo nuvem: a nuvem é do seu grupo<a class="headerlink" href="#modo-nuvem-a-nuvem-é-do-seu-grupo" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<p>A nuvem do QualiLab mudou de formato: em vez de um servidor único para todo mundo, <strong>cada grupo tem o seu</strong>, num projeto Supabase de uma conta de cada grupo. <strong>Esse formato prioriza a privacidade e a propriedade dos dados de pesquisa de cada usuário.</strong> O banco pertence a quem pesquisa, as chaves ficam com quem for autorizado, e o material não passa pelo autor do QualiLab nem fica com ele.</p>
+<ul>
+<li><strong>Criar.</strong> <strong>Criar minha nuvem</strong>, na tela de entrada, monta o servidor numa conta grátis do Supabase: você dá um nome curto, escolhe a região e autoriza no supabase.com, e o app devolve o <strong>link para a equipe</strong>. Quem nunca usou o Supabase recebe um guia, tela por tela. A autorização passa por uma função do QualiLab, que faz as chamadas ao Supabase em seu nome enquanto o servidor é criado e não guarda nada; os dados de pesquisa nunca passam por ela. Quem prefere montar à mão encontra esse caminho no próprio assistente, e os dois estão passo a passo, com capturas de tela, no <a href="manual-pt.html#24-criar-a-nuvem-do-seu-grupo-supabase">manual</a>.</li>
+<li><strong>Entrar.</strong> <strong>Entrar</strong> pede a nuvem, o e-mail e a senha numa tela só, e lembra as nuvens já usadas no navegador (só endereço e chave pública, nunca e-mail). Um novo pesquisador também acha a nuvem pelo <strong>nome curto</strong>, que fica num cadastro aberto, com o endereço e a chave pública: use o nome do grupo, não o de uma pessoa. A conta de cada pessoa mora no servidor do grupo.</li>
+<li><strong>Convidar.</strong> O link da equipe nunca troca de servidor sozinho: o app mostra para onde ele aponta, pede confirmação e recusa link que traga a chave secreta de um servidor. O link de convite de um projeto já leva o código.</li>
+<li><strong>Manter em dia.</strong> Ao entrar, o app confere a versão do banco, e a barra de status avisa se o servidor estiver atrás da versão mais atualizada do QualiLab, e oferece a atualização. Para atualizar manualmente, rode o <a href="https://github.com/LuizPF42/QualiLab/blob/main/supabase/schema.sql"><code>supabase/schema.sql</code></a> de novo no SQL Editor: ele não apaga projetos nem dados.</li>
+</ul>
+<p><strong>O que esse formato não muda.</strong> A empresa Supabase continua hospedando o banco, e <strong>não há criptografia ponta a ponta</strong>: quem administra o projeto consegue ler o conteúdo. A nuvem criada pelo assistente não confirma e-mail no cadastro: quem tem o endereço cria conta na hora, mas não vê projeto nenhum sem o código de convite. A manutenção também passa a ser do grupo, inclusive as cópias de segurança e os limites do plano (<a href="manual-pt.html#manuten%C3%A7%C3%A3o-e-limites-do-plano-gratuito">Manutenção e limites do plano gratuito</a>). Para material sensível, a recomendação segue sendo o modo Arquivo.</p>
+<p><strong>A nuvem pública será desativada em 31/12/2026.</strong> Até lá ela continua disponível, como <strong>Conectar à nuvem pública (deprecado)</strong>. Para levar um projeto dela para a nuvem do grupo:</p>
+<ol>
+<li>Na nuvem pública, baixe o projeto como <code>.qualilab</code>.</li>
+<li>Crie a nuvem do grupo, ou conecte-se a ela por <strong>Com meu grupo → Entrar → Conectar pelo endereço e chave</strong>.</li>
+<li>Abra o <code>.qualilab</code> e use <strong>Enviar para a nuvem</strong>, no hub do projeto: o projeto novo é criado na nuvem conectada.</li>
+<li>Peça a cada pessoa da equipe que crie uma conta na nova nuvem e entre pelo link de convite.</li>
+</ol>
+<p>A distribuição de documentos e a codificação cega não viajam no <code>.qualilab</code>: reconfigure as duas no projeto novo, antes de a equipe voltar a codificar.</p>
+<h3 id="modo-nuvem-status-de-conexão" data-title="Modo nuvem: status de conexão">Modo nuvem: status de conexão<a class="headerlink" href="#modo-nuvem-status-de-conexão" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<ul>
+<li>A barra de status, no rodapé, mostra um indicador <code>offline</code> em âmbar quando a conexão cai.</li>
+<li><strong>Escrita que falha por motivo passageiro entra numa fila e sobe sozinha</strong> (desde a v1.4.7). Vale para o trabalho do dia a dia: codificações, respostas de categoria, notas, conversas salvas da IA e memórias. A alteração continua aparecendo na tela enquanto espera, a barra de status mostra quantas estão pendentes (clique para tentar na hora) e <strong>fechar a aba não perde a fila</strong> — ela volta ao reabrir o projeto.</li>
+<li>Mudanças <strong>estruturais</strong> ficam de fora da fila de propósito e avisam na hora se falharem: criar/excluir documento, mexer no esquema de códigos, gestão do projeto e importações. Numa pesquisa coletiva, reaplicar esse tipo de mudança minutos depois produziria um estado que ninguém pediu.</li>
+<li>Se a nuvem <strong>recusar</strong> de vez uma alteração (seu papel no projeto mudou, ou outra pessoa excluiu o alvo), ela não some calada: aparece um aviso do que foi recusado, com atalho para baixar um <code>.qualilab</code> antes de refazer.</li>
+</ul>
+<p><strong>O QualiLab NÃO anonimiza nem identifica dados pessoais</strong> (nomes, CPF, dados de saúde) no conteúdo dos documentos. A <strong>censura</strong> mascara apenas os trechos que <strong>você</strong> marcou à mão, <strong>não</strong> detecta sozinha o que é sensível e <strong>não</strong> cobre as exportações de trabalho (<code>.qualilab</code>, QDPX, QDC, CSV e JSON saem com o texto cru). O que existe é uma ajuda para depois de marcar: a aba <strong>Repetir Codificação</strong> acha as outras ocorrências <strong>idênticas</strong> de um trecho já censurado e propõe o mesmo código, para você aprovar uma a uma. Variantes (&quot;a banca&quot; em vez de &quot;Banca Exemplo&quot;) ela não acha. Como não usa IA, ela continua disponível com a IA desligada. <strong>Não há rede de segurança automática.</strong></p>
+<hr>
+<h2 id="executando-localmente" data-title="Executando localmente">Executando localmente<a class="headerlink" href="#executando-localmente" aria-hidden="true" title="Link para esta seção">#</a></h2>
+<p>Não há etapa de build. Basta abrir o arquivo:</p>
+<p><strong>Opção mais simples:</strong> acesse diretamente em:</p>
+<pre><code>https://qualilab.app
+</code></pre>
+<p><strong>Instalável como aplicativo (PWA):</strong> &quot;Instalar QualiLab&quot; na barra de endereço dá janela própria e ícone no menu iniciar/dock. Instalado, o app <strong>abre sem internet desde a primeira visita</strong> (a cópia offline é guardada na instalação; com rede, vem sempre a versão mais nova, e a barra de status avisa quando há atualização) e o <strong>duplo clique num <code>.qualilab</code> abre no QualiLab</strong>, como um <code>.docx</code> abre no Word. <strong>No Windows, instale pelo Edge</strong>: é ele que registra o <code>.qualilab</code> no sistema com nome de tipo e ícone próprios — pelo Chrome a instalação funciona, mas os ícones dos <code>.qualilab</code> saem <strong>quebrados</strong> — a folha em branco genérica do Explorer (limitação do Chrome no Windows, não do QualiLab). O que é um PWA, por que instalar e o passo a passo estão no manual, em <strong><a href="manual-pt.html#instalar-como-aplicativo-e-abrir-sem-internet">Instalar como aplicativo</a></strong>.</p>
+<p><strong>Para usar offline:</strong> baixe o <code>index.html</code> e dê duplo clique pra abrir direto no navegador (<code>file://</code>), <strong>sem precisar de servidor</strong>: ele só importa bibliotecas externas via URL <code>https://</code> (nunca por caminho de arquivo local), então não bate no bloqueio clássico de módulo ES via <code>file://</code>. Em Chrome/Edge dá pra usar inclusive o modo <strong>Arquivo local</strong>, que salva o projeto como <code>.qualilab</code> visível no disco, ao lado do <code>index.html</code>.</p>
+<p><strong>Se ainda assim algo não carregar</strong> (extensão de segurança, política de navegador corporativo, ou outro navegador com bloqueio mais estrito de <code>file://</code>), sirva por um servidor local como alternativa:</p>
+<pre><code class="language-bash">python -m http.server 8000   # ou: npx serve .
+</code></pre>
+<p>O <strong>núcleo do front-end (Preact + htm) vem embutido</strong> no próprio <code>index.html</code>, então o app abre e chega à tela inicial <strong>mesmo sem rede</strong>. As demais bibliotecas (pdf.js, mammoth, JSZip, sql.js, XLSX, tesseract.js, transformers.js e o supabase-js) são carregadas <strong>por CDN e sob demanda</strong>: cada uma só é buscada quando você usa o recurso que depende dela, e a falta de rede derruba <strong>aquele recurso</strong>, com uma mensagem, em vez do app inteiro.</p>
+<hr>
+<h2 id="configuração-da-nuvem-supabase" data-title="Configuração da nuvem (Supabase)">Configuração da nuvem (Supabase)<a class="headerlink" href="#configuração-da-nuvem-supabase" aria-hidden="true" title="Link para esta seção">#</a></h2>
+<p>Para ativar o modo coletivo é necessário um projeto <strong>Supabase</strong> do seu grupo, que pode ser gratuito. O caminho normal é <strong>Criar minha nuvem</strong>, na tela de entrada: o app faz estes passos por você, sem editar arquivo nenhum. Há também um <a href="manual-pt.html#24-criar-a-nuvem-do-seu-grupo-supabase">passo a passo com capturas de tela</a>, no manual, da criação da conta até a conexão do app. Esta seção é a referência para quem prefere fazer à mão ou publica a própria cópia do QualiLab.</p>
+<h3 id="1-credenciais" data-title="1. Credenciais">1. Credenciais<a class="headerlink" href="#1-credenciais" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<p>Quem usa o app publicado não edita nada: basta informar o endereço e a chave em <strong>Com meu grupo → Entrar → Conectar pelo endereço e chave</strong>, ou abrir o link da equipe. Quem publica a própria cópia pode fixar as credenciais no topo do <code>index.html</code>:</p>
+<pre><code class="language-js">let SUPABASE_URL  = &quot;https://SEU-PROJETO.supabase.co&quot;;
+let SUPABASE_ANON_KEY = &quot;SUA_ANON_KEY&quot;;
+</code></pre>
+<p>A <code>anon key</code> é pública por design e fica protegida pelas políticas de RLS. Você também pode informá-la em tempo de execução pela pílula do projeto → Conexão.</p>
+<h3 id="2-banco-de-dados" data-title="2. Banco de dados">2. Banco de dados<a class="headerlink" href="#2-banco-de-dados" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<p>Abra o <strong>SQL Editor</strong> do Supabase, cole o conteúdo de <a href="https://github.com/LuizPF42/QualiLab/blob/main/supabase/schema.sql"><code>supabase/schema.sql</code></a> e clique em <strong>Run</strong>. O script é idempotente (pode rodar mais de uma vez) e cria todas as tabelas, funções (RPC), políticas de RLS e a configuração de realtime. <strong>Atualizando um projeto já existente?</strong> Basta rodar o <code>schema.sql</code> de novo. Por ser idempotente, ele adiciona o que faltar (ex.: a tabela <code>ia_memory</code> da memória de projeto da IA) sem mexer nos dados existentes.</p>
+<h3 id="3-autenticação" data-title="3. Autenticação">3. Autenticação<a class="headerlink" href="#3-autenticação" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<p>Em <strong>Authentication → Providers</strong>:</p>
+<ul>
+<li><p>Habilite <strong>Email</strong> para login por e-mail e senha. A <strong>recuperação de senha</strong> (&quot;Esqueci minha senha&quot;) já funciona com isso: o app manda o link de redefinição de volta para a própria URL do app, que precisa estar em <strong>Auth → URL Configuration → Redirect URLs</strong> (a mesma entrada <code>.../**</code> usada pelo login com Google já serve).</p>
+</li>
+<li><p>⚠️ <strong>Atenção ao SMTP embutido do Supabase: são ~2 e-mails por hora, e a cota é do projeto</strong> (medido em jul/2026), <strong>compartilhada entre a confirmação de cadastro e a recuperação de senha</strong>. Ou seja: duas pessoas usando na mesma hora e a terceira não recebe nada. Para uso real, <strong>configure um SMTP próprio</strong> em <code>Authentication &gt; Emails &gt; SMTP Settings</code>: aí o limite começa em 30/hora e fica ajustável em <code>Authentication &gt; Rate Limits</code>. Serve qualquer serviço com SMTP (Brevo, Resend, AWS SES, Postmark, SendGrid, ZeptoMail); o <strong>Brevo</strong> dispensa domínio próprio, pois verifica um remetente individual.</p>
+</li>
+<li><p><strong>Não</strong> habilite <em>Allow anonymous sign-ins</em>: o QualiLab não usa mais modo visitante. Os três fluxos são <strong>arquivo</strong> (no disco), <strong>nuvem</strong> (com login) e <strong>rascunho</strong> (local, temporário).</p>
+</li>
+<li><p><strong>A confirmação de cadastro é por CÓDIGO DIGITADO, não por link</strong> (v1.4.19). O app abre uma tela pedindo o número que chega por e-mail, então o template <strong>Authentication → Emails → Confirm signup</strong> precisa mandar <code>{{ .Token }}</code>, e <strong>não</strong> <code>{{ .ConfirmationURL }}</code>. Existe porque antivírus de link de caixa corporativa (Safe Links e afins) <strong>abre o link sozinho</strong> e o queima antes do clique da pessoa, o que dava &quot;link inválido ou expirado&quot; a quem nunca tinha clicado.</p>
+</li>
+<li><p>⚠️ <strong>O Supabase só libera a edição de templates com SMTP próprio configurado</strong>: sem ele vale o template padrão deles, que manda um link — ou seja, <strong>configure o SMTP antes do template</strong>, senão a tela do app pede um número que o e-mail não traz. O tamanho do código é do projeto (<strong>Authentication → Providers → Email</strong>, de 6 a 10 dígitos); o app aceita qualquer um deles e não promete quantidade.</p>
+</li>
+<li><p>Alternativa: desative <strong>Confirm email</strong> e o cadastro entra direto, sem código nenhum.</p>
+</li>
+</ul>
+<h3 id="4-ia-edge-function-ai-ask-opcional-só-para-chave-de-servidor-e-fallback-de-cors" data-title="4. IA (Edge Function ai-ask: opcional, só para chave de servidor e fallback de CORS)">4. IA (Edge Function <code>ai-ask</code>: opcional, só para chave de servidor e fallback de CORS)<a class="headerlink" href="#4-ia-edge-function-ai-ask-opcional-só-para-chave-de-servidor-e-fallback-de-cors" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<p>O <strong>padrão é BYOK</strong>: cada pesquisador traz a sua chave e o <strong>navegador chama o provedor direto</strong>, sem passar por servidor nenhum. Nesse caminho a função <strong>não é usada</strong>. Faça o deploy dela se você for (a) oferecer uma <strong>chave de servidor</strong> (mantida fora do HTML público), para dar acesso a multiplos pesquisadores uma mesma chave, ou (b) dar suporte a endpoints <em>Personalizado</em>/<em>Azure</em> que não liberem chamadas de navegador (CORS) — aí a função faz o proxy. O <strong>Ollama local</strong> nunca a usa (o servidor do Supabase não alcança o <code>localhost</code> do pesquisador).</p>
+<ol>
+<li><strong>(Opcional, só se for oferecer uma chave de servidor)</strong> Gere uma chave do provedor: <a href="https://aistudio.google.com/apikey">Gemini</a> (gratuito), <a href="https://platform.openai.com/api-keys">OpenAI</a> ou <a href="https://console.anthropic.com/settings/keys">Anthropic</a>. Pule este passo se cada pesquisador for usar a própria chave (BYOK).</li>
+<li><strong>Secrets</strong> → em <em>Edge Functions → Secrets</em>, adicione <code>GEMINI_API_KEY</code> e/ou <code>OPENAI_API_KEY</code> e/ou <code>ANTHROPIC_API_KEY</code> (configure só o(s) que for usar). Opcional: <code>GEMINI_MODEL</code>/<code>OPENAI_MODEL</code>/<code>ANTHROPIC_MODEL</code> pra trocar o modelo padrão de cada um (<code>gemini-3.6-flash</code>/<code>gpt-6.1-terra</code>/<code>claude-sonnet-5-5</code>) sem reeditar o código.</li>
+<li><strong>Deploy</strong> → em <em>Edge Functions</em>, crie/edite a função <code>ai-ask</code>, cole o conteúdo de <a href="https://github.com/LuizPF42/QualiLab/blob/main/supabase/functions/ai-ask/index.ts"><code>supabase/functions/ai-ask/index.ts</code></a> e clique em <strong>Deploy</strong>. (Sem CLI necessária.)</li>
+</ol>
+<p>Sem nenhuma chave configurada, as telas de IA retornam um erro claro; o restante do app funciona normalmente.</p>
+<p><strong>Chave pessoal (BYOK)</strong>: em <strong>Minha Conta</strong>, cada pesquisador pode informar a própria chave (de qualquer provedor da lista acima) e escolher o modelo. Ela fica salva só no navegador dele (nunca no servidor), e ao sair da conta o app pergunta se ele quer apagá-la de lá; ela vale pras análises dele — que vão <strong>direto</strong> do navegador ao provedor. Os provedores <strong>Azure</strong> e <strong>Personalizado</strong> são BYOK puro (nunca usam chave de servidor) e são os únicos que podem recair na Edge Function, quando o endpoint não libera o navegador. O <strong>Ollama local</strong> dispensa toda esta configuração de servidor (veja <a href="#ia-desligada-por-padr%C3%A3o-e-com-a-sua-chave">IA: desligada por padrão, e com a sua chave</a>, acima).</p>
+<hr>
+<h2 id="formatos-e-interoperabilidade" data-title="Formatos e interoperabilidade">Formatos e interoperabilidade<a class="headerlink" href="#formatos-e-interoperabilidade" aria-hidden="true" title="Link para esta seção">#</a></h2>
+<p>Nada do que você produz aqui fica preso aqui. Esta seção reúne o que entra, o que sai, e o que cada formato preserva ou perde.</p>
+<h3 id="importação-e-exportação" data-title="Importação e exportação">Importação e exportação<a class="headerlink" href="#importação-e-exportação" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Formato</th>
+<th align="center">Importa</th>
+<th align="center">Exporta</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>.qualilab</code></strong> (nativo)</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td>O projeto inteiro, sem perda de análise, em qualquer modo. Ao importar num projeto coletivo, <strong>preserva a resposta de cada pesquisador</strong> de origem. Formato aberto e documentado (<a href="#o-qualilab-n%C3%A3o-%C3%A9-um-formato-m%C3%A1gico">abaixo</a>)</td>
+</tr>
+<tr>
+<td><strong>QDPX</strong> (REFI-QDA)</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td>Intercâmbio com ATLAS.ti, MAXQDA, NVivo, Quirkos, QualCoder. O pacote gerado é <strong>validado contra o <code>Project.xsd</code> oficial (v1.0)</strong> por um harness de round-trip mantido no repositório de desenvolvimento — o que é <strong>tentativa de intercompatibilidade, não garantia</strong>. Importa <code>.qdpx</code> do ATLAS.ti com os PDFs</td>
+</tr>
+<tr>
+<td><strong>QDC</strong> (codebook REFI-QDA)</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td>Só o livro de códigos (é o que o formato tem). Compatível com o codebook do Taguette</td>
+</tr>
+<tr>
+<td><strong><code>.sqlite3</code></strong> (Taguette)</td>
+<td align="center">✅</td>
+<td align="center">✕</td>
+<td>O projeto nativo do Taguette lido direto no navegador, via <a href="https://github.com/sql-js/sql.js">sql.js</a>: documentos, tags com hierarquia e trechos</td>
+</tr>
+<tr>
+<td><strong>Zotero RDF</strong> (pasta)</td>
+<td align="center">✅</td>
+<td align="center">✕</td>
+<td>Coleção exportada com arquivos. Você escolhe quais metadados viram categorias e o que é listado, pelo nome, antes de entrar</td>
+</tr>
+<tr>
+<td><strong>Planilha</strong> (<code>.csv</code>/<code>.xlsx</code>)</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td>Uma linha por documento na ida; e o <strong>CSV de atributos tem caminho de volta</strong> — preencha na planilha e reimporte, com prévia do que muda antes de gravar</td>
+</tr>
+<tr>
+<td><strong>Web Annotation (W3C)</strong> · <strong>Leitor ATI</strong></td>
+<td align="center">✕</td>
+<td align="center">✅</td>
+<td>Na aba Relatório. Censura mascarada</td>
+</tr>
+<tr>
+<td><strong>CSV de trechos</strong> · <strong>JSON</strong></td>
+<td align="center">✕</td>
+<td align="center">✅</td>
+<td>Um trecho por linha (documento, código, camada, autor); ou, no JSON, documentos, categorias, códigos e codificações com camada, autor e página, sem memos, IA, histórico nem conexões (para isso, o <code>.qualilab</code>)</td>
+</tr>
+</tbody></table></div>
+<blockquote class="callout">
+<p>Os formatos de <strong>trabalho e migração</strong> saem <strong>crus, censura inclusive</strong>: é por eles que você leva o seu material para outra ferramenta e o traz de volta, e mascarar ali seria perda irreversível. Quem mascara são as saídas de <strong>transparência</strong>. O menu de exportação avisa isso na hora.</p>
+</blockquote>
+<h3 id="o-qualilab-não-é-um-formato-mágico" data-title="O .qualilab não é um formato mágico">O <code>.qualilab</code> não é um formato mágico<a class="headerlink" href="#o-qualilab-não-é-um-formato-mágico" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<p>O formato nativo é <strong>deliberadamente legível por máquina</strong>, e isso é resposta direta à queixa do levantamento contra formatos de projeto fechados que viram silos de dados. Não há binário proprietário, não há esquema secreto, e <strong>não é preciso ter o QualiLab para ler um <code>.qualilab</code></strong>.</p>
+<p>São duas formas, escolhidas pelo conteúdo:</p>
+<ul>
+<li><strong>Sem PDF: JSON puro.</strong> Um projeto só-texto abre em qualquer editor de texto.</li>
+<li><strong>Com PDF: um zip</strong> com <code>project.json</code>, <code>pdfs/&lt;docId&gt;.pdf</code> (guardados sem recompressão) e <code>pdfindex/&lt;docId&gt;.json</code> (a correspondência trecho ↔ página ↔ retângulo, que é o que faz &quot;ver original&quot;, o número de página e o OCR sobreviverem à ida e volta).</li>
+</ul>
+<p>A leitura decide pelo <strong>primeiro byte</strong> (<code>PK</code> = zip), então arquivos antigos, anteriores ao contêiner, continuam abrindo. O <code>project.json</code> tem estas chaves de topo: <code>_meta</code>, <code>documents</code>, <code>categories</code>, <code>doc_values</code>, <code>codes</code>, <code>codings</code>, <code>memos</code>, <code>ia_results</code>, <code>ia_memory</code>, <code>activity</code> (o histórico), <code>link_relations</code> e <code>links</code> (as conexões) e <code>disagreements</code> (as discordâncias); as quatro últimas podem faltar em arquivos anteriores a elas.</p>
+<p>O núcleo da estrutura, simplificado (memos, IA, histórico, conexões e discordâncias ficam fora do desenho; um memo se prende ao projeto, a um documento, a um código ou a um trecho pelo par <code>scope</code> + <code>target_id</code>):</p>
+<pre><code class="language-mermaid">erDiagram
+    codes ||--o{ codings : &quot;rotula&quot;
+    documents ||--o{ codings : &quot;tem trechos&quot;
+    documents ||--o{ doc_values : &quot;recebe respostas&quot;
+    categories ||--o{ doc_values : &quot;define&quot;
+
+    codes {
+        uuid id
+        text name
+        uuid parent_id &quot;família&quot;
+    }
+    codings {
+        uuid document_id
+        uuid code_id
+        int span_start
+        int span_end
+        text layer &quot;individual ou final&quot;
+        text author_name
+        text quote &quot;fatia exata de content&quot;
+    }
+    documents {
+        uuid id
+        text name
+        text content &quot;texto puro&quot;
+    }
+    doc_values {
+        uuid document_id
+        uuid category_id
+        text value
+        text layer
+    }
+    categories {
+        uuid id
+        text name
+        text kind &quot;select, date, number...&quot;
+    }
+</code></pre>
+<p><strong>Tudo se ancora em posição de caractere.</strong> Cada trecho é <code>(document_id, span_start, span_end)</code> sobre o <code>content</code> do documento, que é texto puro, e o <code>quote</code> gravado é exatamente essa fatia. Nos exemplos do repositório isso vale para todos os trechos. É a mesma invariante que o servidor MCP e os testes de censura verificam, e é ela que permite reprocessar o corpus fora do app sem depender de nada proprietário.</p>
+<details>
+<summary>Ler e conferir um <code>.qualilab</code> em Python, só com a biblioteca padrão</summary>
+
+<pre><code class="language-python">import json, zipfile
+
+def abrir(caminho):
+    with open(caminho, &quot;rb&quot;) as f:
+        zipado = f.read(2) == b&quot;PK&quot;
+    if zipado:
+        with zipfile.ZipFile(caminho) as z:
+            return json.loads(z.read(&quot;project.json&quot;))
+    with open(caminho, encoding=&quot;utf-8&quot;) as f:
+        return json.load(f)
+
+db = abrir(&quot;meu_projeto.qualilab&quot;)
+nome = {c[&quot;id&quot;]: c[&quot;name&quot;] for c in db[&quot;codes&quot;]}
+texto = {d[&quot;id&quot;]: d[&quot;content&quot;] for d in db[&quot;documents&quot;]}
+
+for t in db[&quot;codings&quot;]:
+    print(nome[t[&quot;code_id&quot;]], &quot;|&quot;, t[&quot;layer&quot;], &quot;|&quot;, t[&quot;author_name&quot;], &quot;|&quot;, t[&quot;quote&quot;])
+
+# a promessa: todo quote é a fatia do texto do documento
+assert all(t[&quot;quote&quot;] == texto[t[&quot;document_id&quot;]][t[&quot;span_start&quot;]:t[&quot;span_end&quot;]]
+           for t in db[&quot;codings&quot;])
+</code></pre>
+</details>
+
+<p>Duas coisas que <strong>não</strong> estão no arquivo, e é bom saber: a <strong>distribuição de documentos</strong> (ela depende de identificadores de usuário que só existem na nuvem) e os <strong>caches derivados</strong>, como o índice da busca semântica, que é refeito quando o corpus muda. E uma que <strong>está</strong>: o <code>.qualilab</code> é formato de <strong>trabalho</strong>, então carrega o texto <strong>cru, censura inclusive</strong> — mascarar aqui destruiria dado de forma irreversível. Quem mascara são as saídas do Relatório (Padrão, ATI e W3C) e o que vai para a IA.</p>
+<h3 id="formato-de-intercâmbio" data-title="Formato de intercâmbio">Formato de intercâmbio<a class="headerlink" href="#formato-de-intercâmbio" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<p>Os formatos <strong>QDPX</strong> (projeto completo) e <strong>QDC</strong> (livro de códigos) são definidos pela <strong><a href="https://www.qdasoftware.org/">REFI-QDA Standard</a></strong>, o padrão aberto criado pela <em>Rotterdam Exchange Format Initiative (REFI)</em> para permitir a troca de projetos entre ferramentas de análise qualitativa. A importação e exportação desses formatos no QualiLab seguem essa especificação; todo o crédito pelo formato é da iniciativa REFI-QDA. Conheça e apoie o padrão em <a href="https://www.qdasoftware.org/">qdasoftware.org</a>.</p>
+<p><strong>Declaração de conformidade</strong> (a versão 1.0 do padrão, §6, pede que o software diga a que partes ele reivindica conformidade): o QualiLab <strong>importa e exporta as duas</strong> — <em>Project exchange</em> (<code>.qdpx</code>) e <em>Codebook exchange</em> (<code>.qdc</code>). Os pacotes gerados são validados contra o <code>Project.xsd</code> oficial (v1.0) por um harness de round-trip mantido no repositório de desenvolvimento. Duas ressalvas honestas, porque conformidade de schema não é compatibilidade: o padrão não tem onde guardar autoria de atributo por pesquisador nem camada de codificação, então o <code>.qdpx</code> sempre perde algo em relação ao <code>.qualilab</code> (o app diz o quê no momento em que você exporta, e pergunta quais codificações levar); e schema válido não substitui testar na ferramenta de destino real.</p>
+<h3 id="transparência-ativa-da-rt-qdr-ati" data-title="Transparência ativa (DA-RT / QDR / ATI)">Transparência ativa (DA-RT / QDR / ATI)<a class="headerlink" href="#transparência-ativa-da-rt-qdr-ati" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<p>Além do intercâmbio entre ferramentas de QDA, o QualiLab mira o ecossistema de <strong>transparência da pesquisa qualitativa</strong> ligado ao movimento <strong>DA-RT</strong> (<em>Data Access and Research Transparency</em>) e ao <strong><a href="https://qdr.syr.edu/">Qualitative Data Repository (QDR)</a></strong>. O método atual do QDR é a <strong>Annotation for Transparent Inquiry (ATI)</strong>: anotar passagens de um texto com notas analíticas, excertos e links para as fontes que sustentam cada afirmação.</p>
+<p>A camada técnica sob o ATI (e sob o <a href="https://web.hypothes.is/">hypothes.is</a>, o Anno-REP e o repositório Dataverse) é o <strong><a href="https://www.w3.org/TR/annotation-model/">W3C Web Annotation Data Model</a></strong>, uma recomendação aberta do W3C. O QualiLab <strong>mira nesse padrão</strong>, não numa ferramenta específica: a aba <strong>Relatório</strong> gera tanto o <strong>Relatório Interativo (ATI)</strong> (uma página HTML auto-contida equivalente ao <em>overlay</em> do ATI, hospedável por você) quanto a exportação <strong>Web Annotation (W3C)</strong> em JSON-LD, interoperável com qualquer ferramenta que fale o padrão. Assim, a &quot;nota analítica&quot; de cada trecho (e dos códigos, documentos e do projeto) vira um apêndice de transparência publicável, sem depender de nenhum fornecedor.</p>
+<hr>
+<h2 id="como-é-feito-e-como-se-verifica" data-title="Como é feito, e como se verifica">Como é feito, e como se verifica<a class="headerlink" href="#como-é-feito-e-como-se-verifica" aria-hidden="true" title="Link para esta seção">#</a></h2>
+<p>Sem build, sem bundler, sem framework pesado.</p>
+<ul>
+<li><strong>UI</strong>: <a href="https://preactjs.com/">Preact</a> + <a href="https://github.com/developit/htm">htm</a>, <strong>embutidos no <code>index.html</code></strong> (UMD, ~17 KB) — é o que faz o app renderizar sem depender de rede</li>
+<li><strong>PDF</strong>: <a href="https://github.com/mozilla/pdf.js">pdf.js</a></li>
+<li><strong>DOCX</strong>: <a href="https://github.com/mwilliamson/mammoth.js">mammoth</a></li>
+<li><strong>QDPX</strong>: <a href="https://stuk.github.io/jszip/">JSZip</a></li>
+<li><strong>Import Taguette (<code>.sqlite3</code>)</strong>: <a href="https://github.com/sql-js/sql.js">sql.js</a> (SQLite compilado para WASM)</li>
+<li><strong>Busca semântica</strong>: <a href="https://github.com/huggingface/transformers.js">transformers.js</a> + o modelo de <em>embeddings</em> <a href="https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2"><code>paraphrase-multilingual-MiniLM-L12-v2</code></a> (ONNX, baixado sob demanda e executado <strong>no navegador</strong>; nenhuma chave, nenhuma chamada a servidor de IA)</li>
+<li><strong>Armazenamento local</strong>: File System Access API + IndexedDB (nativos do navegador)</li>
+<li><strong>Nuvem</strong> (opcional): <a href="https://supabase.com/">Supabase</a></li>
+<li><strong>Entrega das dependências</strong>: import map com <strong>SRI</strong> (<code>integrity</code> por URL), servindo do <strong>jsdelivr</strong> com o <code>esm.sh</code> de reserva (a biblioteca de planilhas vem do site do fabricante, sem reserva). O hash cobre o módulo de topo; o <em>worker</em> do pdf.js e o <code>.wasm</code> do sql.js não são <em>module script</em> e ficam declaradamente fora. É defesa em profundidade, não garantia.</li>
+</ul>
+<pre><code>QualiLab/
+├── docs/index.html   # o app, publicado pelo GitHub Pages
+├── docs/MANUAL.md    # manual do usuário (e manual.html, que o renderiza)
+├── scripts/          # as verificações que rodam aqui (invariantes, SRI)
+├── supabase/
+│   ├── schema.sql              # backend: tabelas, RPCs, políticas de RLS, realtime
+│   ├── functions/ai-ask/       # Edge Function: proxy de reserva (chave de servidor / CORS)
+│   └── functions/server-setup/ # Edge Function: cria a nuvem do grupo e registra o nome curto dela
+├── examples/         # projetos de exemplo (.qualilab, .qdpx)
+├── CHANGELOG.md      # o que mudou em cada versão
+├── CITATION.cff      # como citar
+├── SECURITY.md       # política de segurança
+└── LICENSE           # MIT
+</code></pre>
+<p>O <code>docs/index.html</code> deste repositório é o <strong>artefato publicado</strong>: um arquivo único, sem bundler, sem npm e sem etapa de compilação do seu lado. Ele é <strong>gerado</strong> a partir de uma fonte modular (dezenas de fragmentos concatenados em bytes, sem transformação nenhuma) mantida no repositório de desenvolvimento.</p>
+<p>A seção <a href="#limites-e-responsabilidade">Sustentabilidade</a> diz que há verificação a cada mudança. <strong>Neste repositório</strong> ela roda a cada push, e você pode inspecionar o <code>ci.yml</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Verificação</th>
+<th>O que ela prova</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>scripts/check_index.py</code> + <code>node --check</code></td>
+<td>as invariantes do arquivo único (um só <code>&lt;script type=&quot;module&quot;&gt;</code>, nenhuma aspa tipográfica em atributo, nenhum <code>&lt;/script&gt;</code> literal dentro do módulo) e a sintaxe do módulo</td>
+</tr>
+<tr>
+<td><code>scripts/sri.py</code> + <code>sri_selftest.py</code></td>
+<td>as dependências de CDN conferem com o hash declarado no import map</td>
+</tr>
+<tr>
+<td>checagem de credenciais</td>
+<td>o app publicado aponta o projeto Supabase <strong>público</strong>, e nenhum outro</td>
+</tr>
+</tbody></table></div>
+<p>O restante da bateria roda no repositório de desenvolvimento, a cada push, sobre a fonte modular: testes de funções puras (censura, âncoras de trecho, offsets, parsing dos formatos), <strong>40 suítes de navegador</strong> que verificam que cada tela renderiza e que as regras que falham <strong>mudas</strong> continuam valendo (o modo cego não vazar o gabarito, a indução não ver os documentos guardados, o código de confirmação não perder dígito, <strong>zero requisição externa no boot</strong>), e <strong>pgTAP</strong> sobre as políticas de RLS (papéis, codificação cega, distribuição, acesso à IA). O harness de round-trip, que valida o <code>.qdpx</code> gerado contra o <code>Project.xsd</code> oficial, também mora lá, mas roda à mão, fora do CI.</p>
+<p>Além disso, o código passa periodicamente por <strong>revisão adversarial de modelos de linguagem que não participam do desenvolvimento</strong>, à procura de falhas de segurança e de bugs; o que se confirma é corrigido, ou fica registrado como pendência no changelog. A revisão mais recente foi feita em 01/11/2026 por Kimi K3.1 Pro, ChatGPT 6 Astra e Gemini Argon. Isso não substitui uma auditoria de segurança independente, que o projeto ainda não teve (veja <a href="#limites-e-responsabilidade">Sustentabilidade, com franqueza</a>).</p>
+<hr>
+<h2 id="limites-e-responsabilidade" data-title="Limites e responsabilidade">Limites e responsabilidade<a class="headerlink" href="#limites-e-responsabilidade" aria-hidden="true" title="Link para esta seção">#</a></h2>
+<p>Projeto em desenvolvimento ativo. Vale conhecer os limites antes de adotar num trabalho importante.</p>
+<ul>
+<li><strong>Modo Arquivo local só em Chromium.</strong> A File System Access API que o sustenta só existe em Chrome e Edge; Firefox e Safari caem no rascunho (<code>localStorage</code>, ~5 MB).</li>
+<li><strong>Nem tudo sincroniza ao vivo.</strong> Só codificações e respostas de categoria. Mudar o esquema de códigos, as categorias ou a distribuição de documentos exige recarregar a página.</li>
+<li><strong>A fila de escrita não é modo offline.</strong> Ela guarda e reenvia o que você <em>escreve</em> quando a nuvem falha, mas <strong>ler</strong> continua exigindo rede: sem conexão, abrir um documento ainda não carregado ou trocar de projeto não funciona. Para trabalhar sem rede, use o modo Arquivo.</li>
+<li><strong>Capacidade da nuvem.</strong> Cada nuvem tem os limites do plano do Supabase em que foi criada. No plano gratuito, o teto é da ordem de 500 MB de banco (sujeito a mudança — confira em <a href="https://supabase.com/pricing">supabase.com/pricing</a>), e o projeto é pausado depois de um período sem uso. Projetos muito grandes podem exigir um plano maior ou o modo Arquivo, que não tem esse teto.</li>
+<li><strong>O QualiLab NÃO anonimiza.</strong> A censura mascara <strong>só os trechos que você marcou à mão</strong>, e só no que sai de perto de você: as saídas do Relatório e o que vai para a IA, inclusive o assistente externo (salvo quando você mesmo inclui um código de censura numa análise, e com a ressalva dos clientes agênticos, acima). Ela não detecta o que é sensível (a Repetir Codificação acha só as repetições <strong>idênticas</strong> do que você já marcou, veja acima), não esconde nada na sua própria tela, não cobre as exportações de trabalho (<code>.qualilab</code>, QDPX, QDC, CSV e JSON saem crus) e não alcança <strong>título do documento, valor de categoria nem memo</strong>. O manual traz o <a href="manual-pt.html">fluxo de publicação</a> que cuida desses três.</li>
+<li><strong>A trilha de auditoria registra operações, não linhas, e não desfaz.</strong> O histórico do projeto (Memos ▸ Histórico) lista importações, mesclagens e divisões de código, exclusões, edições de texto, aplicações em lote, consolidações e exportações, com autor e data, mas não guarda o conteúdo do que foi apagado: o <strong>Ctrl+Z</strong> segue desfazendo só a última codificação da sessão. O que devolve o conteúdo é o <strong>espelho</strong> (desde a 1.4.52): um retrato do projeto inteiro, criado à mão ou sozinho antes de limpar, excluir, mesclar, dividir, editar texto ou restaurar, que se restaura a partir da pílula do projeto — sem os PDFs originais e sem o histórico, que registra a restauração em vez de voltar atrás. Ele começa no primeiro evento depois da 1.4.51 (nada é reconstruído para trás), e na nuvem é só-acréscimo pela API, não prova forense: quem opera o servidor, ou o dono do arquivo, sempre pode alterá-lo.</li>
+<li><strong>QDPX perde o que o formato não modela</strong>: a separação entre o gabarito e as camadas individuais (ao exportar você escolhe quais codificações levar: só o gabarito, as de cada pessoa ou tudo junto) e a autoria de atributo por pesquisador (limite do REFI-QDA, não nosso). E o tipo das categorias vindas de outra ferramenta é <strong>inferido</strong> quando ela não o declara — o resumo do import diz quantas foram, e vale revisar no esquema.</li>
+<li><strong>A fidelidade do round-trip é medida, não presumida</strong> (harness mantido no repositório de desenvolvimento, com corpus adversarial e matriz de sobrevive/degrada/se perde). Ainda assim, <strong>validade de schema não substitui testar na ferramenta de destino real</strong>, que pode ler o padrão de outro jeito.</li>
+<li><strong>PDF original na nuvem é opt-in</strong>, com consentimento explícito no envio: quem administra o banco passa a poder abrir o arquivo inteiro, e não só o texto codificado. Para dado sensível, mantenha o PDF no modo Arquivo.</li>
+<li><strong>Distribuição e codificação cega só existem na nuvem coletiva</strong> (dependem de contas de vários pesquisadores) e <strong>não</strong> viajam no <code>.qualilab</code>.</li>
+<li><strong>Livro de códigos sem etapa de aprovação</strong>: por padrão, qualquer membro cria e renomeia códigos (necessário para codificar em equipe), e o administrador pode tirar isso dos membros nas regras do projeto; excluir, mesclar e mexer na censura são de admin. Não há um estado intermediário antes de um código novo ficar visível a todos.</li>
+<li><strong>E-mail da conta não pode ser trocado</strong> no app; nome de exibição e senha, sim.</li>
+<li><strong>Áudio, vídeo, imagem e planilha não são material codificável</strong> — é escopo declarado, não pendência (veja acima).</li>
+</ul>
+<p><strong>A responsabilidade pelo tratamento dos dados é inteiramente do pesquisador.</strong> Trabalhando com dados pessoais, sigilosos ou protegidos (LGPD, aprovação de comitê de ética, segredo de justiça, dados de saúde), cabe a você anonimizar, obter consentimento e escolher o modo adequado. <strong>Para material sensível, use o modo Arquivo local, offline, e não o coloque na nuvem.</strong></p>
+<p><strong>Sustentabilidade, com franqueza.</strong> O QualiLab é mantido por uma pessoa, sem financiamento, e <strong>o código foi escrito por um modelo de linguagem</strong> (<a href="https://claude.com/claude-code">Claude Code</a>), sob direção e revisão do autor. Pese isso antes de adotar a ferramenta num projeto importante. A favor: um projeto deste tamanho não existiria de outra forma; cada decisão de desenho fica registrada por escrito, porque documentá-la é parte do método de trabalho e não um extra; e há testes automatizados e verificações rodando no CI a cada mudança. Contra: o código <strong>não</strong> passou por revisão por pares nem por auditoria de segurança independente. Vale notar que o levantamento citado acima excluiu qualidade de código do seu escopo por exigir inspeção profunda, ou seja, esse aspecto não foi medido em nenhuma das 28 ferramentas comparadas, nem nesta.</p>
+<p>O risco de abandono é mitigado pelo desenho, não por uma promessa: licença MIT, um arquivo HTML que roda offline, e todos os dados exportáveis a qualquer momento em formatos abertos (<code>.qualilab</code>, REFI-QDA, W3C, CSV, JSON). Se o projeto parar amanhã, o seu material não fica preso nele.</p>
+<hr>
+<h2 id="backlog" data-title="Backlog">Backlog<a class="headerlink" href="#backlog" aria-hidden="true" title="Link para esta seção">#</a></h2>
+<p>O backlog completo é mantido no repositório de desenvolvimento, com o raciocínio de cada item e também o que foi <strong>avaliado e descartado</strong>, com o porquê. As prioridades declaradas hoje:</p>
+<ul>
+<li><strong>Conexões entre trechos</strong>, criadas no leitor: ligar um trecho a outro (&quot;esta afirmação contradiz aquela&quot;). As conexões de hoje ligam códigos e categorias, e são criadas no Esquema.</li>
+<li><strong>Desfazer em lote</strong>: reverter uma única operação (uma importação, uma aplicação de sugestões) sem restaurar o projeto inteiro. O histórico de operações e os espelhos já existem (<a href="#trilha-de-auditoria-e-espelhos">Trilha de auditoria e espelhos</a>), mas o espelho volta o projeto todo a um instante.</li>
+<li><strong>Escrita com aprovação pelo assistente externo</strong>: ele propõe codificações numa caixa que você revisa dentro do app; nada é aplicado sozinho.</li>
+<li><strong>Criptografia ponta a ponta</strong> com passkey, para colaboração ao vivo sem que o operador do servidor possa ler o corpus: desenho pronto, nada decidido.</li>
+</ul>
+<hr>
+<h2 id="créditos-referência-e-licença" data-title="Créditos, referência e licença">Créditos, referência e licença<a class="headerlink" href="#créditos-referência-e-licença" aria-hidden="true" title="Link para esta seção">#</a></h2>
+<p>O QualiLab foi desenvolvido por <strong><a href="https://orcid.org/0000-0002-5165-6232">Luiz Pimenta Filho</a></strong> no âmbito do <strong><a href="https://direitosp.fgv.br/nucleos-de-pesquisa/laboratorio-dados-pesquisa-empirica-direito-labdados">LabDados / FGV Direito SP</a></strong> como projeto pessoal. Não representa posição institucional da FGV, que não tem qualquer responsabilidade pelo software.</p>
+<p>O código deste projeto foi escrito por um modelo de linguagem (<a href="https://claude.com/claude-code">Claude Code</a>, da Anthropic), sob direção e revisão do autor.</p>
+<p>As principais inspirações foram:</p>
+<ul>
+<li><strong><a href="https://www.taguette.org/about.html">Taguette</a></strong>: ferramenta de QDA aberto, pioneira em simplicidade e funcionamento on-line, com suporte a múltiplos formatos de importação de documentos e exportação do codebook em REFI-QDA (<code>.qdc</code>).</li>
+<li><strong><a href="https://www.caledavis.eu/magnolia.html">Magnolia</a></strong>: QDA com foco em poder e intuitividade, transcrição de áudio/vídeo e análise de surveys. Um projeto impressionante e totalmente gratuito que merece sua atenção.</li>
+<li><strong><a href="https://github.com/ccbogel/qualcoder">QualCoder</a></strong>: QDA maduro e completo (codificação de texto, imagem, áudio e vídeo; relatórios e medidas de concordância), livre e de código aberto. Uma referência robusta para quem precisa de uma ferramenta de desktop full-featured.</li>
+<li><strong><a href="https://openqda.org/">OpenQDA</a></strong> (<a href="https://github.com/openqda/openqda">código</a>, AGPL-3.0): QDA aberto e colaborativo, feito na Universidade de Bremen, com arquitetura pensada desde o começo para receber extensões da comunidade. É o projeto de Jan Küster e Karsten D. Wolf, os autores do levantamento que enquadra a <a href="#por-que-existe">motivação</a> deste README: a crítica que abre o texto vem de quem também está construindo uma resposta para ela.</li>
+</ul>
+<p>Todos demonstram que é possível fazer ferramentas de qualidade sem cobrar das pessoas que mais precisam delas, e que vale a pena apoiá-las.</p>
+<h3 id="referência" data-title="Referência">Referência<a class="headerlink" href="#referência" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<p>O enquadramento da <a href="#por-que-existe">motivação</a> e a tabela <a href="#onde-o-qualilab-est%C3%A1-nessa-r%C3%A9gua">Onde o QualiLab está nessa régua</a> se apoiam em:</p>
+<blockquote class="callout">
+<p>Küster, J.; Wolf, K. D. <em>The Current State of CAQDAS is Insufficient for Open Science Qualitative Research.</em> <strong>Electronic Communications of the EASST</strong>, v. 85 (deRSE25: Selected Contributions of the 5th Conference for Research Software Engineering in Germany), 2025. DOI <a href="https://doi.org/10.14279/eceasst.v85.2709">10.14279/eceasst.v85.2709</a>. Licença CC-BY 4.0.</p>
+</blockquote>
+<p>Os dados do levantamento estão publicados em domínio público (CC-0) no Zenodo e no Harvard Dataverse, e a metodologia é mantida no repositório <a href="https://github.com/zemki/state-of-caqdas">zemki/state-of-caqdas</a>, que aceita contribuições da comunidade.</p>
+<h3 id="licença" data-title="Licença">Licença<a class="headerlink" href="#licença" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<p>MIT License: livre para usar, modificar e distribuir, com ou sem fins comerciais, desde que o aviso de copyright seja mantido.</p>
+<pre><code>Copyright (c) 2026 Luiz Pimenta Filho
+</code></pre>
+<h3 id="licenças-de-terceiros" data-title="Licenças de terceiros">Licenças de terceiros<a class="headerlink" href="#licenças-de-terceiros" aria-hidden="true" title="Link para esta seção">#</a></h3>
+<p>O QualiLab ser MIT não muda o que as licenças das bibliotecas que ele usa pedem — e as duas
+coisas convivem sem conflito. A lista completa, com quem é quem, está em
+<strong><a href="https://github.com/LuizPF42/QualiLab/blob/main/THIRD-PARTY-NOTICES.md"><code>THIRD-PARTY-NOTICES.md</code></a></strong>.</p>
+<p>O que decide obrigação é uma distinção só: <strong>o que está embutido no <code>docs/index.html</code> é
+redistribuído pelo QualiLab; o que vem de CDN não é</strong> (ali o QualiLab só aponta uma URL, e quem busca
+o arquivo é o navegador do pesquisador). Por isso os avisos dos componentes embutidos — o htm,
+sob Apache-2.0, e as três fontes, sob SIL Open Font License 1.1 — <strong>viajam dentro do próprio
+arquivo</strong>, e não apenas num arquivo do repositório: a cópia que a pessoa baixa é o <code>index.html</code>
+sozinho, e a OFL pede o aviso em <em>cada cópia</em>. Os dois avisos são <strong>invariante do arquivo</strong>, e a
+checagem roda <strong>neste repositório</strong>, a cada push: o <a href="https://github.com/LuizPF42/QualiLab/blob/main/scripts/check_index.py"><code>scripts/check_index.py</code></a>
+recusa um <code>docs/index.html</code> de que qualquer um deles tenha sumido.</p>
+</div>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<button class="backtop" id="backtop" aria-label="Voltar ao topo" title="Voltar ao topo">&#8593;</button>
+
+<!-- formatador (marked) omitido: esta pagina ja vem pronta -->
+<!-- MANUAL-RENDER:BEGIN. A conversao do markdown em pagina, escrita UMA vez: roda aqui, no navegador,
+     e no scripts/gen-manual-static.mjs, que escreve as paginas prontas docs/manual-pt.html,
+     manual-en.html e manual-es.html (as que o buscador indexa). Mudou este bloco ou um MANUAL*.md:
+     rode  node scripts/gen-manual-static.mjs  (o CI confere com --check). Sem DOM de proposito,
+     porque o gerador roda no node: o que antes era feito no DOM depois do innerHTML (ancoras dos
+     titulos, tabelas com rolagem, figuras com legenda, caixas de aviso, indice) sai aqui como texto. -->
+<script>
+(function(root){
+'use strict';
+const LANGS = ['pt', 'en', 'es'];
+const GITHUB_BLOB = 'https://github.com/LuizPF42/QualiLab/blob/main/';
+/* qual arquivo e qual pagina em cada idioma: fonte unica do seletor de idioma, do link cruzado
+   manual <-> Sobre e dos geradores (scripts/paginas-estaticas.mjs). O endereco oficial e o mesmo
+   nome sem ".html" (o Cloudflare responde x.html com 307 para /x). */
+const PAGES = {
+  manual: { pt: 'manual-pt.html', en: 'manual-en.html', es: 'manual-es.html' },
+  sobre:  { pt: 'sobre.html',     en: 'about.html',     es: 'acerca.html' },
+};
+const LABELS = {
+  "pt": {
+    "title": "Manual do QualiLab",
+    "menu": "Abrir menu",
+    "theme": "Alternar tema claro/escuro",
+    "search": "Buscar no manual...",
+    "contents": "Índice do manual",
+    "loading": "Carregando o manual...",
+    "top": "Voltar ao topo",
+    "section": "Link para esta seção",
+    "expand": "Expandir",
+    "light": "Tema claro",
+    "dark": "Tema escuro",
+    "language": "Idioma do manual",
+    "fileTitle": "Sirva a pasta para ler o manual",
+    "fileHelp": "O navegador bloqueia a leitura do Markdown em file://. Sirva a raiz do projeto e abra o endereço abaixo.",
+    "formatterTitle": "Não consegui carregar o formatador",
+    "formatterHelp": "Recarregue a página. Se não resolver, o manual em texto está disponível no link abaixo.",
+    "loadTitle": "Não consegui abrir o manual",
+    "loadHelp": "Confirme que o arquivo está na mesma pasta desta página.",
+    "description": "Guia completo de uso do QualiLab, do primeiro acesso à publicação dos resultados.",
+    "openApp": "Abrir o QualiLab",
+    "aboutLink": "Sobre",
+    "manualLink": "Manual",
+    "aboutTag": "Sobre",
+    "aboutTitle": "Sobre o QualiLab, software livre de análise qualitativa (QDA)",
+    "aboutSearch": "Buscar nesta página...",
+    "aboutContents": "Índice da página",
+    "aboutDescription": "O que é o QualiLab, software livre e gratuito de análise qualitativa (QDA) que roda no navegador: recursos, onde ficam os dados, formatos e limites."
+  },
+  "en": {
+    "title": "QualiLab Manual",
+    "menu": "Open menu",
+    "theme": "Toggle light/dark theme",
+    "search": "Search the manual...",
+    "contents": "Manual contents",
+    "loading": "Loading the manual...",
+    "top": "Back to top",
+    "section": "Link to this section",
+    "expand": "Expand",
+    "light": "Light theme",
+    "dark": "Dark theme",
+    "language": "Manual language",
+    "fileTitle": "Serve the folder to read the manual",
+    "fileHelp": "The browser blocks Markdown loading over file://. Serve the project root and open the address below.",
+    "formatterTitle": "Could not load the formatter",
+    "formatterHelp": "Reload the page. If that does not help, the text manual is available at the link below.",
+    "loadTitle": "Could not open the manual",
+    "loadHelp": "Check that the file is in the same folder as this page.",
+    "description": "Complete guide to QualiLab, from first access to publishing results.",
+    "openApp": "Open QualiLab",
+    "aboutLink": "About",
+    "manualLink": "Manual",
+    "aboutTag": "About",
+    "aboutTitle": "About QualiLab, free qualitative data analysis software (QDA)",
+    "aboutSearch": "Search this page...",
+    "aboutContents": "Page contents",
+    "aboutDescription": "What QualiLab is: free, open-source qualitative data analysis (QDA) software that runs in your browser. Features, where your data lives, formats and limits."
+  },
+  "es": {
+    "title": "Manual de QualiLab",
+    "menu": "Abrir menú",
+    "theme": "Alternar tema claro/oscuro",
+    "search": "Buscar en el manual...",
+    "contents": "Índice del manual",
+    "loading": "Cargando el manual...",
+    "top": "Volver arriba",
+    "section": "Enlace a esta sección",
+    "expand": "Expandir",
+    "light": "Tema claro",
+    "dark": "Tema oscuro",
+    "language": "Idioma del manual",
+    "fileTitle": "Inicia un servidor para leer el manual",
+    "fileHelp": "El navegador bloquea la lectura del Markdown mediante file://. Sirve la raíz del proyecto y abre la dirección de abajo.",
+    "formatterTitle": "No se pudo cargar el formateador",
+    "formatterHelp": "Recarga la página. Si no se resuelve, el manual en texto está disponible en el enlace de abajo.",
+    "loadTitle": "No se pudo abrir el manual",
+    "loadHelp": "Comprueba que el archivo esté en la misma carpeta que esta página.",
+    "description": "Guía completa de QualiLab, desde el primer acceso hasta la publicación de resultados.",
+    "openApp": "Abrir QualiLab",
+    "aboutLink": "Acerca de",
+    "manualLink": "Manual",
+    "aboutTag": "Acerca de",
+    "aboutTitle": "Acerca de QualiLab, software libre de análisis cualitativo (QDA)",
+    "aboutSearch": "Buscar en esta página...",
+    "aboutContents": "Índice de la página",
+    "aboutDescription": "Qué es QualiLab: software libre y gratuito de análisis cualitativo (QDA) que funciona en el navegador. Funciones, dónde quedan los datos, formatos y límites."
+  }
+};
+
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* O textContent de um trecho que o marked produziu: tira as tags e desfaz as entidades que ele
+   escreve. E o que o DOM dava, e e dele que saem a ancora e o titulo do indice. */
+function textOf(html){
+  return String(html).replace(/<[^>]*>/g, '')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&');
+}
+
+/* remove o logo do topo e a secao "Indice" (a barra lateral cumpre esse papel); os links entre
+   manuais vao para a pagina pronta do idioma; os do repositorio, para o GitHub */
+function preprocess(md){
+  md = md.replace(/<p align="center">[\s\S]*?logo\.png[\s\S]*?<\/p>\s*/i, '');
+  const lines = md.split('\n');
+  const start = lines.findIndex(l => /^##\s+(?:Índice|Contents|Table of contents)\s*$/i.test(l));
+  if(start !== -1){
+    let end = start + 1;
+    while(end < lines.length && !/^##\s+/.test(lines[end])) end++;
+    lines.splice(start, end - start);
+  }
+  md = lines.join('\n');
+  md = md.replace(/\]\(MANUAL(?:\.(en|es))?\.md(#[^)]*)?\)/g,
+    (_, lang, hash) => '](manual-' + (lang || 'pt') + '.html' + (hash || '') + ')');
+  md = md.replace(/\]\((?:\.\.\/)?((?:README|CLAUDE)(?:\.(?:en|es))?\.md)(#[^)]*)?\)/g,
+    (_, file, hash) => '](' + GITHUB_BLOB + file + (hash || '') + ')');
+  return md;
+}
+
+function buildToc(heads, ui){
+  const groups = []; let cur = null;
+  heads.forEach(h => {
+    if(h.level === 2){ cur = {id:h.id, title:h.title, children:[]}; groups.push(cur); }
+    else if(h.level === 3){ if(!cur){ cur = {id:null, title:'', children:[]}; groups.push(cur); } cur.children.push({id:h.id, title:h.title}); }
+  });
+  let html = '';
+  groups.forEach((g, gi) => {
+    const gid = g.id || ('grp' + gi);
+    html += '<div class="toc-group" data-group="' + gid + '">';
+    html += '<div class="toc-grouphead">';
+    html += g.children.length
+      ? '<button class="toc-caret" data-caret="' + gid + '" aria-label="' + ui.expand + '">&#9656;</button>'
+      : '<span class="toc-caret empty"></span>';
+    html += g.id
+      ? '<a class="toc-link toc-l2" href="#' + g.id + '" data-id="' + g.id + '">' + escapeHtml(g.title) + '</a>'
+      : '<span class="toc-link toc-l2">' + escapeHtml(g.title) + '</span>';
+    html += '</div>';
+    if(g.children.length){
+      html += '<div class="toc-sub">';
+      g.children.forEach(c => { html += '<a class="toc-link toc-l3" href="#' + c.id + '" data-id="' + c.id + '">' + escapeHtml(c.title) + '</a>'; });
+      html += '</div>';
+    }
+    html += '</div>';
+  });
+  return html;
+}
+
+/* markdown -> { html do conteudo, html do indice, titulo }. markedNs e o objeto do marked embutido
+   (window.marked no navegador; o mesmo bloco avaliado no node pelo gerador). opts.preprocess troca o
+   tratamento de links do manual pelo de outra pagina (o README, nas paginas Sobre). */
+function render(md, lang, markedNs, opts){
+  const ui = LABELS[lang] || LABELS.en;
+  // ancora identica a do GitHub: minusculas, sem pontuacao, espacos viram hifen, acentos ficam
+  const seen = {};
+  const slug = text => {
+    let s = text.toLowerCase().trim()
+      .replace(/[^\p{L}\p{N}\s-]/gu, '')
+      .replace(/\s+/g, '-')
+      .replace(/-{2,}/g, '-')
+      .replace(/^-+|-+$/g, '');
+    if(s in seen){ seen[s]++; s = s + '-' + seen[s]; }
+    else seen[s] = 0;
+    return s;
+  };
+  const heads = [];
+  const parser = new markedNs.Marked({ gfm:true, breaks:false, renderer: {
+    heading(text, level){
+      if(level > 4) return false;   // como sempre foi: so h1 a h4 ganham ancora
+      const plain = textOf(text);
+      const id = slug(plain), title = plain.trim();
+      heads.push({ level, id, title });
+      return '<h' + level + ' id="' + id + '" data-title="' + escapeHtml(title) + '">' + text
+        + '<a class="headerlink" href="#' + id + '" aria-hidden="true" title="' + escapeHtml(ui.section) + '">#</a></h' + level + '>\n';
+    },
+    blockquote(quote){
+      const t = textOf(quote);
+      const cls = /⚠️/.test(t) ? ' warn' : /⚡/.test(t) ? ' tip' : '';
+      return '<blockquote class="callout' + cls + '">\n' + quote + '</blockquote>\n';
+    },
+  }});
+  let html = parser.parse(((opts && opts.preprocess) || preprocess)(md));
+  // tabelas com rolagem horizontal
+  html = html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>');
+  // imagem sozinha no paragrafo -> figura com legenda (o texto alternativo)
+  html = html.replace(/<p>(<img [^>]*>)<\/p>/g, (_, img) => {
+    const m = / alt="([^"]*)"/.exec(img);
+    const alt = m ? m[1].trim() : '';
+    return '<figure class="figure">' + img.replace(/>$/, ' loading="lazy">')
+      + (alt ? '<figcaption>' + alt + '</figcaption>' : '') + '</figure>';
+  });
+  const h1 = heads.find(h => h.level === 1);
+  return { html, toc: buildToc(heads, ui), title: h1 ? h1.title : ui.title };
+}
+
+root.qlManualRender = { LANGS, PAGES, LABELS, GITHUB_BLOB, escapeHtml, render };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<!-- MANUAL-RENDER:END -->
+<script type="module">
+// The formatter is embedded above (scripts/vendor-marked.py), never fetched: this page shares the
+// app's origin, so a script from a CDN would reach the AI key and the cloud session.
+// The markdown -> page conversion is the MANUAL-RENDER block above, shared with
+// scripts/gen-manual-static.mjs. On a prerendered page (manual-pt/en/es.html, <html data-manual-lang>)
+// the content and the index are already in the HTML, so nothing is fetched or parsed here.
+const R = window.qlManualRender;
+const MANUAL_LANGS = R.LANGS;
+const PRERENDERED = MANUAL_LANGS.includes(document.documentElement.dataset.manualLang)
+  ? document.documentElement.dataset.manualLang : null;
+// the same template serves the About pages (sobre/about/acerca.html, from the READMEs)
+const PAGE = document.documentElement.dataset.page === 'sobre' ? 'sobre' : 'manual';
+const ABOUT = PAGE === 'sobre';
+// A shareable URL wins over the app preference, then the browser language.
+function manualLanguage(){
+  if(PRERENDERED) return PRERENDERED;
+  const requested = new URLSearchParams(location.search).get('lang');
+  if(MANUAL_LANGS.includes(requested)) return requested;
+  try { const saved = localStorage.getItem('qualilab:lang'); if(MANUAL_LANGS.includes(saved)) return saved; } catch(e){}
+  for(const tag of navigator.languages?.length ? navigator.languages : [navigator.language]){
+    const lang = String(tag || '').toLowerCase().split('-')[0];
+    if(MANUAL_LANGS.includes(lang)) return lang;
+  }
+  return 'en';
+}
+const MANUAL_LANG = manualLanguage();
+const MANUAL_PATH = MANUAL_LANG === 'pt' ? 'MANUAL.md' : `MANUAL.${MANUAL_LANG}.md`;
+const ui = R.LABELS[MANUAL_LANG];
+document.documentElement.lang = MANUAL_LANG === 'pt' ? 'pt-BR' : MANUAL_LANG;
+if(!PRERENDERED){
+  document.title = ui.title;
+  // The official address of what this page shows is the prerendered page of its language. Injected,
+  // and the only one: this page has no static canonical because its language comes from the URL.
+  const canonical = document.createElement('link');
+  canonical.rel = 'canonical';
+  canonical.href = 'https://qualilab.app/manual-' + MANUAL_LANG;
+  document.head.appendChild(canonical);
+}
+document.querySelector('meta[name="description"]').content = ABOUT ? ui.aboutDescription : ui.description;
+document.getElementById('hamburger').setAttribute('aria-label', ui.menu);
+document.getElementById('themeBtn').setAttribute('aria-label', ui.theme);
+document.getElementById('search').placeholder = ABOUT ? ui.aboutSearch : ui.search;
+document.getElementById('toc-nav').setAttribute('aria-label', ABOUT ? ui.aboutContents : ui.contents);
+document.getElementById('tagword').textContent = ABOUT ? ui.aboutTag : ui.manualLink;
+const otherPage = document.getElementById('otherPage');
+otherPage.href = R.PAGES[ABOUT ? 'manual' : 'sobre'][MANUAL_LANG];
+otherPage.textContent = ABOUT ? ui.manualLink : ui.aboutLink;
+const openApp = document.getElementById('openApp');
+openApp.href = 'https://qualilab.app/?lang=' + MANUAL_LANG;
+openApp.textContent = ui.openApp;
+const loadingEl = document.querySelector('.loading');
+if(loadingEl) loadingEl.textContent = ui.loading;
+for(const attr of ['title','aria-label']) document.getElementById('backtop').setAttribute(attr, ui.top);
+const languageSelect = document.getElementById('manual-lang');
+languageSelect.value = MANUAL_LANG;
+languageSelect.setAttribute('aria-label', ui.language);
+languageSelect.addEventListener('change', ()=>{
+  // The prerendered page of the chosen language, with no hash: translated headings have other anchors.
+  location.href = new URL(R.PAGES[PAGE][languageSelect.value], location.href).href;
+});
+const GITHUB_BLOB = R.GITHUB_BLOB;
+
+const contentEl = document.getElementById('content');
+const tocEl     = document.getElementById('toc-nav');
+const sidebar   = document.getElementById('sidebar');
+const scrim     = document.getElementById('scrim');
+
+const escapeHtml = R.escapeHtml;
+function norm(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();}
+function closeSidebar(){sidebar.classList.remove('open');scrim.classList.remove('show');}
+function openSidebar(){sidebar.classList.add('open');scrim.classList.add('show');}
+
+function showError(html){contentEl.innerHTML = '<div class="load-error">'+html+'</div>';}
+
+function wire(){
+  const groups = [...tocEl.querySelectorAll('.toc-group')];
+  const links  = [...tocEl.querySelectorAll('.toc-link[data-id]')];
+  const spyHeads = [...contentEl.querySelectorAll('h2,h3')];
+  const headGroup = {};
+  { let g=null; spyHeads.forEach(h=>{ if(h.tagName==='H2') g=h.id; headGroup[h.id]=g||h.id; }); }
+  const groupByGid = {}; groups.forEach(g=>groupByGid[g.dataset.group]=g);
+
+  function openGroup(gid){ groups.forEach(g=>g.classList.toggle('open', g.dataset.group===gid)); }
+  let lastActive=null;
+  function setActive(id){
+    if(id===lastActive) return; lastActive=id;
+    links.forEach(l=>l.classList.toggle('active', l.dataset.id===id));
+    const gid = headGroup[id]; if(gid && groupByGid[gid]) openGroup(gid);
+  }
+
+  // caret: abre/fecha sem rolar (acordeao)
+  tocEl.addEventListener('click', e=>{
+    const c = e.target.closest('[data-caret]');
+    if(c){ e.preventDefault(); const gid=c.getAttribute('data-caret'); const g=groupByGid[gid];
+      const was=g.classList.contains('open'); groups.forEach(x=>x.classList.remove('open')); if(!was) g.classList.add('open'); return; }
+    if(e.target.closest('a.toc-link')) closeSidebar();
+  });
+
+  // scrollspy
+  const OFFSET=96; let ticking=false;
+  function spy(){ ticking=false;
+    let active = spyHeads.length ? spyHeads[0].id : null;
+    for(const h of spyHeads){ if(h.getBoundingClientRect().top<=OFFSET) active=h.id; else break; }
+    if(active) setActive(active);
+  }
+  window.addEventListener('scroll', ()=>{ if(!ticking){ ticking=true; requestAnimationFrame(spy); } }, {passive:true});
+  spy();
+
+  // busca no indice (sem acento)
+  const search = document.getElementById('search');
+  search.addEventListener('input', ()=>{
+    const q = norm(search.value.trim());
+    if(!q){ groups.forEach(g=>{ g.style.display=''; g.querySelectorAll('.toc-l3').forEach(c=>c.style.display=''); }); lastActive=null; spy(); return; }
+    groups.forEach(g=>{
+      const head = g.querySelector('.toc-grouphead .toc-link');
+      const kids = [...g.querySelectorAll('.toc-l3')];
+      const headMatch = norm(head.textContent).includes(q);
+      let any=false;
+      kids.forEach(c=>{ const m=norm(c.textContent).includes(q); c.style.display = (m||headMatch)?'':'none'; if(m) any=true; });
+      if(headMatch||any){ g.style.display=''; g.classList.add('open'); } else g.style.display='none';
+    });
+  });
+}
+
+/* rolagem suave para qualquer ancora #id (sidebar, titulos, links internos) */
+document.addEventListener('click', e=>{
+  const a = e.target.closest('a[href^="#"]'); if(!a) return;
+  const raw = a.getAttribute('href').slice(1); if(!raw) return;
+  const id = decodeURIComponent(raw);
+  const el = document.getElementById(id); if(!el) return;
+  e.preventDefault();
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+  history.pushState(null,'','#'+raw);
+  closeSidebar();
+});
+
+// tema
+const themeBtn = document.getElementById('themeBtn');
+function updateThemeBtn(){ const d=document.documentElement.getAttribute('data-theme')==='dark'; themeBtn.textContent=d?'☀︎':'⏾'; themeBtn.title=d?ui.light:ui.dark; }
+themeBtn.addEventListener('click', ()=>{
+  const next = document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try{ localStorage.setItem('qualilab-manual-theme', next); }catch(e){}
+  updateThemeBtn();
+});
+updateThemeBtn();
+
+// menu mobile + voltar ao topo
+document.getElementById('hamburger').addEventListener('click', openSidebar);
+scrim.addEventListener('click', closeSidebar);
+const backtop = document.getElementById('backtop');
+backtop.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+window.addEventListener('scroll', ()=>{ backtop.classList.toggle('show', window.scrollY>620); }, {passive:true});
+
+function scrollToHash(){
+  if(!location.hash) return;
+  const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(el) setTimeout(()=>el.scrollIntoView(), 60);
+}
+
+async function main(){
+  if(PRERENDERED){ wire(); scrollToHash(); return; }
+  const textLink = '<p><a href="'+GITHUB_BLOB+'docs/'+MANUAL_PATH+'">'+MANUAL_PATH+'</a></p>';
+  if(location.protocol==='file:'){
+    const localUrl = 'http://localhost:8001/docs/manual.html?lang='+MANUAL_LANG;
+    showError('<h2>'+ui.fileTitle+'</h2><p>'+ui.fileHelp+'</p><pre><code>python -m http.server 8001</code></pre><p><a href="'+localUrl+'">'+localUrl+'</a></p>'+textLink);
+    return;
+  }
+  if(!(window.marked && window.marked.Marked)){ showError('<h2>'+ui.formatterTitle+'</h2><p>'+ui.formatterHelp+'</p>'+textLink); return; }
+  let md;
+  try{ const r = await fetch(MANUAL_PATH, {cache:'no-cache'}); if(!r.ok) throw new Error('HTTP '+r.status); md = await r.text(); }
+  catch(e){ showError('<h2>'+ui.loadTitle+'</h2><p><code>'+escapeHtml(String(e.message||e))+'</code>. '+ui.loadHelp+'</p>'+textLink); return; }
+
+  const out = R.render(md, MANUAL_LANG, window.marked);
+  contentEl.innerHTML = out.html;
+  tocEl.innerHTML = out.toc;
+  wire();
+  document.title = out.title;
+  scrollToHash();
+}
+main();
+</script>
+</body>
+</html>

@@ -14,6 +14,16 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.99 (02/12/2026)
+
+### Página "Sobre" no site
+
+O que é o QualiLab, por que existe, o que ele faz, onde ficam os dados, formatos e limites agora
+têm página própria no site, nos três idiomas: [qualilab.app/sobre](https://qualilab.app/sobre),
+[/about](https://qualilab.app/about) e [/acerca](https://qualilab.app/acerca). É o mesmo texto do
+README, com o visual do manual. O manual e o Sobre ganharam, no topo, o botão **Abrir o QualiLab** e
+um link de um para o outro.
+
 ## 1.4.98 (02/12/2026)
 
 ### Cartão de link redesenhado

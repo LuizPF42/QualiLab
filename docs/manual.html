@@ -46,6 +46,8 @@ body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);f
 .spacer{flex:1}
 .top-link{font-size:13px;color:var(--ink-soft);text-decoration:none;padding:6px 9px;border-radius:7px;display:inline-flex;align-items:center;gap:6px}
 .top-link:hover{background:var(--line-soft);color:var(--ink)}
+.top-link.cta{background:var(--teal);color:var(--surface);font-weight:600}
+.top-link.cta:hover{background:var(--teal-deep);color:var(--surface)}
 #manual-lang{background:var(--surface);border:1px solid var(--line);max-width:120px}
 .iconbtn{background:none;border:1px solid var(--line);color:var(--ink-soft);width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:15px;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .iconbtn:hover{background:var(--line-soft);color:var(--ink)}
@@ -156,6 +158,10 @@ blockquote.callout.tip{background:var(--ok-soft);border-left-color:var(--ok)}
   .scrim.show{opacity:1;pointer-events:auto}
 }
 
+/* a barra nao pode estourar: em tela estreita somem primeiro os links secundarios, depois o do app */
+@media(max-width:720px){.top-link.secondary{display:none}}
+@media(max-width:640px){.top-link.cta{display:none}}
+
 @media(max-width:480px){
   .topbar{gap:6px;padding:0 10px}
   .topbar>a.top-link{display:none}
@@ -176,10 +182,12 @@ blockquote.callout.tip{background:var(--ok-soft);border-left-color:var(--ok)}
     <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h14M3 10h14M3 14h14" stroke-linecap="round"/></svg>
   </button>
   <a class="logo" href="#top" aria-label="QualiLab"><b>Q</b>ualiLab</a>
-  <span class="tagword">Manual</span>
+  <span class="tagword" id="tagword">Manual</span>
   <span class="spacer"></span>
   <select id="manual-lang" class="top-link" aria-label="Idioma do manual"><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option></select>
-  <a class="top-link" href="https://github.com/LuizPF42/QualiLab" target="_blank" rel="noopener">GitHub</a>
+  <a class="top-link secondary" id="otherPage" href="sobre.html">Sobre</a>
+  <a class="top-link cta" id="openApp" href="https://qualilab.app/">Abrir o QualiLab</a>
+  <a class="top-link secondary" href="https://github.com/LuizPF42/QualiLab" target="_blank" rel="noopener">GitHub</a>
   <button class="iconbtn" id="themeBtn" aria-label="Alternar tema claro/escuro">⏾</button>
 </header>
 
@@ -266,6 +274,13 @@ This software is provided by the copyright holders and contributors “as is” 
 'use strict';
 const LANGS = ['pt', 'en', 'es'];
 const GITHUB_BLOB = 'https://github.com/LuizPF42/QualiLab/blob/main/';
+/* qual arquivo e qual pagina em cada idioma: fonte unica do seletor de idioma, do link cruzado
+   manual <-> Sobre e dos geradores (scripts/paginas-estaticas.mjs). O endereco oficial e o mesmo
+   nome sem ".html" (o Cloudflare responde x.html com 307 para /x). */
+const PAGES = {
+  manual: { pt: 'manual-pt.html', en: 'manual-en.html', es: 'manual-es.html' },
+  sobre:  { pt: 'sobre.html',     en: 'about.html',     es: 'acerca.html' },
+};
 const LABELS = {
   "pt": {
     "title": "Manual do QualiLab",
@@ -286,7 +301,15 @@ const LABELS = {
     "formatterHelp": "Recarregue a página. Se não resolver, o manual em texto está disponível no link abaixo.",
     "loadTitle": "Não consegui abrir o manual",
     "loadHelp": "Confirme que o arquivo está na mesma pasta desta página.",
-    "description": "Guia completo de uso do QualiLab, do primeiro acesso à publicação dos resultados."
+    "description": "Guia completo de uso do QualiLab, do primeiro acesso à publicação dos resultados.",
+    "openApp": "Abrir o QualiLab",
+    "aboutLink": "Sobre",
+    "manualLink": "Manual",
+    "aboutTag": "Sobre",
+    "aboutTitle": "Sobre o QualiLab, software livre de análise qualitativa (QDA)",
+    "aboutSearch": "Buscar nesta página...",
+    "aboutContents": "Índice da página",
+    "aboutDescription": "O que é o QualiLab, software livre e gratuito de análise qualitativa (QDA) que roda no navegador: recursos, onde ficam os dados, formatos e limites."
   },
   "en": {
     "title": "QualiLab Manual",
@@ -307,7 +330,15 @@ const LABELS = {
     "formatterHelp": "Reload the page. If that does not help, the text manual is available at the link below.",
     "loadTitle": "Could not open the manual",
     "loadHelp": "Check that the file is in the same folder as this page.",
-    "description": "Complete guide to QualiLab, from first access to publishing results."
+    "description": "Complete guide to QualiLab, from first access to publishing results.",
+    "openApp": "Open QualiLab",
+    "aboutLink": "About",
+    "manualLink": "Manual",
+    "aboutTag": "About",
+    "aboutTitle": "About QualiLab, free qualitative data analysis software (QDA)",
+    "aboutSearch": "Search this page...",
+    "aboutContents": "Page contents",
+    "aboutDescription": "What QualiLab is: free, open-source qualitative data analysis (QDA) software that runs in your browser. Features, where your data lives, formats and limits."
   },
   "es": {
     "title": "Manual de QualiLab",
@@ -328,7 +359,15 @@ const LABELS = {
     "formatterHelp": "Recarga la página. Si no se resuelve, el manual en texto está disponible en el enlace de abajo.",
     "loadTitle": "No se pudo abrir el manual",
     "loadHelp": "Comprueba que el archivo esté en la misma carpeta que esta página.",
-    "description": "Guía completa de QualiLab, desde el primer acceso hasta la publicación de resultados."
+    "description": "Guía completa de QualiLab, desde el primer acceso hasta la publicación de resultados.",
+    "openApp": "Abrir QualiLab",
+    "aboutLink": "Acerca de",
+    "manualLink": "Manual",
+    "aboutTag": "Acerca de",
+    "aboutTitle": "Acerca de QualiLab, software libre de análisis cualitativo (QDA)",
+    "aboutSearch": "Buscar en esta página...",
+    "aboutContents": "Índice de la página",
+    "aboutDescription": "Qué es QualiLab: software libre y gratuito de análisis cualitativo (QDA) que funciona en el navegador. Funciones, dónde quedan los datos, formatos y límites."
   }
 };
 
@@ -392,8 +431,9 @@ function buildToc(heads, ui){
 }
 
 /* markdown -> { html do conteudo, html do indice, titulo }. markedNs e o objeto do marked embutido
-   (window.marked no navegador; o mesmo bloco avaliado no node pelo gerador). */
-function render(md, lang, markedNs){
+   (window.marked no navegador; o mesmo bloco avaliado no node pelo gerador). opts.preprocess troca o
+   tratamento de links do manual pelo de outra pagina (o README, nas paginas Sobre). */
+function render(md, lang, markedNs, opts){
   const ui = LABELS[lang] || LABELS.en;
   // ancora identica a do GitHub: minusculas, sem pontuacao, espacos viram hifen, acentos ficam
   const seen = {};
@@ -423,7 +463,7 @@ function render(md, lang, markedNs){
       return '<blockquote class="callout' + cls + '">\n' + quote + '</blockquote>\n';
     },
   }});
-  let html = parser.parse(preprocess(md));
+  let html = parser.parse(((opts && opts.preprocess) || preprocess)(md));
   // tabelas com rolagem horizontal
   html = html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>');
   // imagem sozinha no paragrafo -> figura com legenda (o texto alternativo)
@@ -437,7 +477,7 @@ function render(md, lang, markedNs){
   return { html, toc: buildToc(heads, ui), title: h1 ? h1.title : ui.title };
 }
 
-root.qlManualRender = { LANGS, LABELS, GITHUB_BLOB, escapeHtml, render };
+root.qlManualRender = { LANGS, PAGES, LABELS, GITHUB_BLOB, escapeHtml, render };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <!-- MANUAL-RENDER:END -->
@@ -451,6 +491,9 @@ const R = window.qlManualRender;
 const MANUAL_LANGS = R.LANGS;
 const PRERENDERED = MANUAL_LANGS.includes(document.documentElement.dataset.manualLang)
   ? document.documentElement.dataset.manualLang : null;
+// the same template serves the About pages (sobre/about/acerca.html, from the READMEs)
+const PAGE = document.documentElement.dataset.page === 'sobre' ? 'sobre' : 'manual';
+const ABOUT = PAGE === 'sobre';
 // A shareable URL wins over the app preference, then the browser language.
 function manualLanguage(){
   if(PRERENDERED) return PRERENDERED;
@@ -476,11 +519,18 @@ if(!PRERENDERED){
   canonical.href = 'https://qualilab.app/manual-' + MANUAL_LANG;
   document.head.appendChild(canonical);
 }
-document.querySelector('meta[name="description"]').content = ui.description;
+document.querySelector('meta[name="description"]').content = ABOUT ? ui.aboutDescription : ui.description;
 document.getElementById('hamburger').setAttribute('aria-label', ui.menu);
 document.getElementById('themeBtn').setAttribute('aria-label', ui.theme);
-document.getElementById('search').placeholder = ui.search;
-document.getElementById('toc-nav').setAttribute('aria-label', ui.contents);
+document.getElementById('search').placeholder = ABOUT ? ui.aboutSearch : ui.search;
+document.getElementById('toc-nav').setAttribute('aria-label', ABOUT ? ui.aboutContents : ui.contents);
+document.getElementById('tagword').textContent = ABOUT ? ui.aboutTag : ui.manualLink;
+const otherPage = document.getElementById('otherPage');
+otherPage.href = R.PAGES[ABOUT ? 'manual' : 'sobre'][MANUAL_LANG];
+otherPage.textContent = ABOUT ? ui.manualLink : ui.aboutLink;
+const openApp = document.getElementById('openApp');
+openApp.href = 'https://qualilab.app/?lang=' + MANUAL_LANG;
+openApp.textContent = ui.openApp;
 const loadingEl = document.querySelector('.loading');
 if(loadingEl) loadingEl.textContent = ui.loading;
 for(const attr of ['title','aria-label']) document.getElementById('backtop').setAttribute(attr, ui.top);
@@ -489,7 +539,7 @@ languageSelect.value = MANUAL_LANG;
 languageSelect.setAttribute('aria-label', ui.language);
 languageSelect.addEventListener('change', ()=>{
   // The prerendered page of the chosen language, with no hash: translated headings have other anchors.
-  location.href = new URL('manual-' + languageSelect.value + '.html', location.href).href;
+  location.href = new URL(R.PAGES[PAGE][languageSelect.value], location.href).href;
 });
 const GITHUB_BLOB = R.GITHUB_BLOB;
 

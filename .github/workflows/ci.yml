@@ -57,6 +57,13 @@ jobs:
             echo "::warning title=SRI pendente::docs/index.html ainda nao tem o bloco SRI. Gere no ai-lab com 'py -3 scripts/sri.py --update' e regenere com gen-estavel.sh. Ate la as 7 dependencias de CDN carregam sem verificacao de integridade."
           fi
 
+      # As paginas Sobre (docs/sobre.html, about.html, acerca.html) sao GERADAS dos READMEs daqui
+      # por scripts/gen-sobre.mjs (copiado do ai-lab pelo gen-estavel.sh, como o check_index.py).
+      # README editado aqui sem regerar: vermelho, em vez de o site mostrar o texto antigo. Para
+      # consertar: node scripts/gen-sobre.mjs  na raiz deste repositorio, e commite as tres.
+      - name: Paginas Sobre em dia com os READMEs
+        run: node scripts/gen-sobre.mjs --check
+
       # A regeneracao troca DUAS linhas: url e anon key do projeto publico. Se o arquivo
       # publicado apontar pro Supabase do ai-lab (experimental), os dados dos pesquisadores
       # iriam pro projeto errado — falha silenciosa e cara. Barato conferir.
