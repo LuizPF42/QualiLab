@@ -98,6 +98,8 @@
 <meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)" />
 <link rel="apple-touch-icon" href="pwa/icon-192.png" />
 <script>
+  // marca "ha JavaScript" antes de o corpo ser lido: esconde o resumo para robos (abaixo)
+  document.documentElement.setAttribute('data-js','');
   // captura erros do modulo (import falho, sintaxe, runtime) e mostra na tela
   function showFatal(msg){
     var el=document.getElementById('app'); if(!el) return;
@@ -140,6 +142,24 @@
     window.dispatchEvent(new Event('qlpwa-installable'));
   });
 </script>
+<style>html[data-js] .ql-static{display:none}</style>
+</head>
+<body>
+<!-- RESUMO PARA QUEM NAO RODA JAVASCRIPT (robos de busca e de IA, leitores de link, quem desligou
+     o script). Fica AQUI, nos primeiros KB do arquivo, e nao depois das fontes e do CSS (mais de
+     250 KB), porque muito leitor de pagina corta o HTML no comeco e so via o titulo (SINTOMA,
+     dez/2026: uma IA leu qualilab.app e recebeu "praticamente so o titulo"). E fica FORA de
+     <noscript>, que muito extrator descarta. Com JavaScript ele nao aparece (html[data-js], posto
+     pelo script do <head>) e o boot o tira do #app antes do primeiro render. O <style> com as
+     fontes e o CSS vem logo abaixo, ainda antes do modulo: nada e pintado sem estilo. -->
+<div id="app"><div class="ql-static" style="font-family:system-ui,sans-serif;max-width:720px;margin:32px auto;padding:0 20px;color:#1A1B1E;line-height:1.55">
+<h1 style="font-family:Georgia,serif;color:#00427A">QualiLab</h1>
+<p lang="pt-BR"><b>Software livre e gratuito de análise qualitativa de dados (CAQDAS)</b> que roda no navegador, sem instalar. Codificação hierárquica de trechos em texto e PDF, categorias por documento, trabalho em equipe com reconciliação entre codificadores, codificação cega, gráficos, relatórios de transparência e interoperabilidade REFI-QDA (QDPX). Os dados ficam num arquivo seu ou na nuvem do seu grupo. A análise com IA usa a sua própria chave, com o prompt inteiro visível. O QualiLab precisa de JavaScript ligado.</p>
+<p lang="en"><b>Free, open-source qualitative data analysis software (CAQDAS)</b> that runs in your browser, with nothing to install. Hierarchical coding of text and PDF passages, document attributes, teamwork with reconciliation between coders, blind coding, charts, transparency reports and REFI-QDA (QDPX) interoperability. Your data stays in a file of yours or in your group's own cloud. AI-assisted analysis uses your own key, with the whole prompt visible. QualiLab needs JavaScript enabled.</p>
+<p lang="es"><b>Software libre y gratuito de análisis cualitativo de datos (CAQDAS)</b> que funciona en el navegador, sin instalar. Codificación jerárquica de fragmentos en texto y PDF, atributos por documento, trabajo en equipo con reconciliación entre codificadores, codificación ciega, gráficos, informes de transparencia e interoperabilidad REFI-QDA (QDPX). Los datos quedan en un archivo tuyo o en la nube de tu grupo. QualiLab necesita JavaScript.</p>
+<p>Sobre: <a href="https://qualilab.app/sobre">português</a> · <a href="https://qualilab.app/about">English</a> · <a href="https://qualilab.app/acerca">español</a></p>
+<p>Manual: <a href="https://qualilab.app/manual-pt">português</a> · <a href="https://qualilab.app/manual-en">English</a> · <a href="https://qualilab.app/manual-es">español</a> · <a href="https://github.com/LuizPF42/QualiLab">GitHub</a> · <a href="https://doi.org/10.5281/zenodo.21935682">DOI 10.5281/zenodo.21935682</a> · MIT</p>
+</div></div>
 <style>
   /* FONTES EMBUTIDAS — GERADO por scripts/vendor-fonts.py. NAO EDITE A MAO.
      Por que embutir em vez de chamar o Google (e o que fica de fora): o cabecalho do
@@ -836,22 +856,6 @@
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
 </style>
-</head>
-<body>
-<div id="app"></div>
-<!-- Para quem nao roda JavaScript: robos de busca por IA (em geral nao executam script), leitores de
-     link e quem desligou o JavaScript. E o mesmo texto para todos, visivel sem script, entao nao e
-     texto escondido. Links absolutos para qualilab.app, o endereco oficial. -->
-<noscript>
-<div style="font-family:system-ui,sans-serif;max-width:720px;margin:32px auto;padding:0 20px;color:#1A1B1E;line-height:1.55">
-<h1 style="font-family:Georgia,serif;color:#00427A">QualiLab</h1>
-<p lang="pt-BR"><b>Software livre e gratuito de análise qualitativa de dados (CAQDAS)</b> que roda no navegador, sem instalar. Codificação hierárquica de trechos em texto e PDF, categorias por documento, trabalho em equipe com reconciliação entre codificadores, codificação cega, gráficos, relatórios de transparência e interoperabilidade REFI-QDA (QDPX). Os dados ficam num arquivo seu ou na nuvem do seu grupo. A análise com IA usa a sua própria chave, com o prompt inteiro visível. O QualiLab precisa de JavaScript ligado.</p>
-<p lang="en"><b>Free, open-source qualitative data analysis software (CAQDAS)</b> that runs in your browser, with nothing to install. Hierarchical coding of text and PDF passages, document attributes, teamwork with reconciliation between coders, blind coding, charts, transparency reports and REFI-QDA (QDPX) interoperability. Your data stays in a file of yours or in your group's own cloud. AI-assisted analysis uses your own key, with the whole prompt visible. QualiLab needs JavaScript enabled.</p>
-<p lang="es"><b>Software libre y gratuito de análisis cualitativo de datos (CAQDAS)</b> que funciona en el navegador, sin instalar. Codificación jerárquica de fragmentos en texto y PDF, atributos por documento, trabajo en equipo con reconciliación entre codificadores, codificación ciega, gráficos, informes de transparencia e interoperabilidad REFI-QDA (QDPX). Los datos quedan en un archivo tuyo o en la nube de tu grupo. QualiLab necesita JavaScript.</p>
-<p>Sobre: <a href="https://qualilab.app/sobre">português</a> · <a href="https://qualilab.app/about">English</a> · <a href="https://qualilab.app/acerca">español</a></p>
-<p>Manual: <a href="https://qualilab.app/manual-pt">português</a> · <a href="https://qualilab.app/manual-en">English</a> · <a href="https://qualilab.app/manual-es">español</a> · <a href="https://github.com/LuizPF42/QualiLab">GitHub</a> · <a href="https://doi.org/10.5281/zenodo.21935682">DOI 10.5281/zenodo.21935682</a> · MIT</p>
-</div>
-</noscript>
 <!-- NUCLEO EMBUTIDO (scripts/vendor-core.py): preact + hooks + htm em UMD.
      Sem isto o boot exige rede e a maquina offline ve erro fatal em vez do app.
      As demais dependencias continuam vindo de CDN, sob demanda. -->
@@ -1081,7 +1085,7 @@ try {
 // motivo pratico: sem build nem cache-busting, o pesquisador que relata um problema nao tem
 // como dizer QUAL build ele esta usando (o navegador pode estar servindo uma copia antiga).
 // A cada release, suba isto E acrescente a entrada no CHANGELOG.md.
-const QUALILAB_VERSION = '1.4.100';
+const QUALILAB_VERSION = '1.4.101';
 // QUALILAB_SCHEMA_VERSION — a versao do BANCO que este app espera. Nao e a do app: muda so quando o
 // app passa a PRECISAR de algo novo no servidor (tabela, coluna, funcao que ele chama). O assistente
 // do servidor compara com o que a qualilab_server_check() do banco responde e, se o servidor estiver
@@ -12030,16 +12034,16 @@ function mdLite(text){
       continue;
     }
     flushTable();                                            // qualquer outra linha fecha a tabela
-    if(m = line.match(/^\s*(#{1,6})\s+(.*\S)\s*$/)){          // cabecalho ###
+    if((m = line.match(/^\s*(#{1,6})\s+(.*\S)\s*$/))){          // cabecalho ###
       flushPara(); closeList();
       out.push('<div class="md-h md-h'+Math.min(4,m[1].length)+'">'+inline(m[2])+'</div>');
     } else if(/^\s*([-*_])\1\1+\s*$/.test(line)){             // regua --- *** ___
       flushPara(); closeList();
       out.push('<hr>');
-    } else if(m = line.match(/^\s*[-*+]\s+(.*)$/)){           // item de lista "- "
+    } else if((m = line.match(/^\s*[-*+]\s+(.*)$/))){           // item de lista "- "
       flushPara(); if(list!=='ul'){ closeList(); out.push('<ul>'); list='ul'; }
       out.push('<li>'+inline(m[1])+'</li>');
-    } else if(m = line.match(/^\s*\d+[.)]\s+(.*)$/)){         // item numerado "1. "
+    } else if((m = line.match(/^\s*\d+[.)]\s+(.*)$/))){         // item numerado "1. "
       flushPara(); if(list!=='ol'){ closeList(); out.push('<ol>'); list='ol'; }
       out.push('<li>'+inline(m[1])+'</li>');
     } else if(line.trim()===''){                             // linha em branco: fecha o paragrafo (sem <br>)
@@ -13716,11 +13720,8 @@ function reflowOcrText(raw){
   return out.join('\n').replace(/[ \t]{2,}/g,' ').replace(/\n{3,}/g,'\n\n').trim();
 }
 
-async function importQualilab(file, store, projectId, projectMode, onProgress, origin){
-  const parsed = await readQualilabForImport(file);
-  return mergeQualilabDb(parsed.db, store, projectId, projectMode, onProgress, parsed.pdfs, parsed.pdfIndex, origin || { file:file.name, via:'import' });
-}
-/* The READING half of importQualilab, on its own since 1.4.73: the App reads the file ONCE, asks
+/* The READING half of an import, on its own since 1.4.73 (the one-call `importQualilab` wrapper
+   was removed in the ESLint cleanup, dec/2026: it had no caller left, and re-wiring it would skip the AI-memory question): the App reads the file ONCE, asks
    about AI memories when it carries any (aiMemoriesToAsk), and only then merges what it already read
    -- a .qualilab with PDFs runs to tens of MB. */
 async function readQualilabForImport(file){
@@ -20139,8 +20140,6 @@ function App(){
   const wantCloud = !!(SUPABASE_URL && SUPABASE_ANON_KEY) && !FORCE_LOCAL;
   const [store, setStore] = useState(null);
   const [mode, setMode] = useState(wantCloud ? 'cloud' : 'local');
-  // modo derivado inclui 'file' quando o store ativo é FileStore
-  const effectiveMode = store?.mode==='file' ? 'file' : mode;
   const [phase, setPhase] = useState('boot');     // boot | welcome | auth | recover | gate | work
   const [err, setErr] = useState(null);
   const [project, setProject] = useState(null);
@@ -27940,8 +27939,6 @@ function VizExcerpts({ docs, codes, codeById, codePath, allCodings, allValues, m
     return s;
   }, [allCodings]);
   const isFinalAlready = (c)=> finalSet.has(c.document_id+'|'+c.code_id+'|'+c.span_start+'|'+c.span_end);
-  // admin no projeto coletivo pode consolidar no gabarito (só faz sentido pra trecho individual ainda não final)
-  const canAccept = (c)=> isAdmin && projectMode==='collective' && c.layer!=='final' && !isFinalAlready(c);
   // remover: o próprio autor sempre; admin remove de qualquer um; fora da nuvem/individual tudo é do usuário
   const canRemove = (c)=> mode!=='cloud' || projectMode==='individual' || c.created_by===userId || isAdmin;
 
@@ -28111,7 +28108,6 @@ function PdfView({ bytes, onPickText, onOcrRegion, initialPage, onPageChange, re
   const [scale, setScale] = useState(1.4);
   const [err, setErr] = useState(null);
   const [rendering, setRendering] = useState(true);
-  const [hasText, setHasText] = useState(true);
   const [bodyNative, setBodyNative] = useState(true);   // PDF-BLOCK: o CORPO da página tem texto nativo? (senão é escaneada -> retângulo)
   const [rectMode, setRectMode] = useState(false);   // PDF-BLOCK: modo "OCR de área" (arrastar retângulo)
   const [rect, setRect] = useState(null);            // retângulo sendo desenhado {x,y,w,h}
@@ -28167,11 +28163,10 @@ function PdfView({ bytes, onPickText, onOcrRegion, initialPage, onPageChange, re
             // antes de escrever os transforms (evita reflow por span)
             const kids=[...layer.children], ws=kids.map(sp=>sp.offsetWidth);
             kids.forEach((sp,i)=>{ const tw=+sp.dataset.w; if(tw>0 && ws[i]>0) sp.style.transform=`scaleX(${tw/ws[i]})`; });
-            setHasText(kids.length>0);
             // corpo escaneado? MESMO heuristico do OCR, agora literalmente a mesma funcao
             const vp1 = pg.getViewport({ scale:1 });
             setBodyNative(pdfBodyIsNative(tc.items, vp1.width, vp1.height));
-          }catch(e){ setHasText(false); setBodyNative(false); }
+          }catch(e){ setBodyNative(false); }
         }
         if(!cancelled) setRendering(false);
       }
@@ -28403,7 +28398,6 @@ function SchemaCodesView({ codes, codeById, codePath, count, isAdmin, store, pro
 
   // evita ciclo: nao deixa mover um codigo pra dentro de um dos seus proprios descendentes
   const isDescendantOf = (nodeId, maybeAncestorId)=>{
-    let p = codeById[nodeId]?.parent_id;
     // S05: por ancestorsOf, que para no primeiro repetido — antes um ciclo travava a tela aqui
     if(ancestorsOf(nodeId, x=>codeById[x]?.parent_id).includes(maybeAncestorId)) return true;
     return false;
@@ -32099,7 +32093,7 @@ function QdpxExportModal({ camadas, perdas, onExport, onCancel }){
    Com chave do pesquisador (BYOK) o navegador fala DIRETO com o provedor; a Edge Function
    ai-ask (supabase/functions/ai-ask) sobrou como caminho da chave do SERVIDOR e fallback de
    CORS de custom/azure. Ver o bloco "BYOK CLIENTE-DIRETO" mais abaixo. Toda tela de IA passa
-   por askAIChat(); askAI() e o caso de uma rodada so. */
+   por askAIChat(). */
 // catalogo de modelos por provedor pro seletor de botoes em "Minha Conta" — ordenados do
 // mais rapido/barato pro mais capaz/lento/caro (mesmo padrao "tamanho" nos tres provedores).
 // O array tambem decide a ordem dos botoes de provedor.
@@ -32792,11 +32786,6 @@ async function askAITools({ system, messages, tools, signal }){
     throw e;
   }
 }
-// caminho de UMA rodada (pergunta -> resposta), sobre o mesmo motor
-async function askAI(prompt){
-  return askAIChat({ messages:[{ role:'user', content: prompt }] });
-}
-
 function lastAiUsage(){ return LAST_AI_USAGE; }
 // MAPA DE MODELOS DO OPENROUTER, a partir do JSON publico deles. Puro de proposito: a conversao
 // de unidade e o que erra em silencio. `pricing.prompt`/`completion` vem em STRING de US$ por
@@ -33164,7 +33153,7 @@ const iaCutDocMsg = (n)=> t('ia.cutDoc',{n, pages:iaPages(IA_DOC_CHAR_LIMIT)});
 // cinco fragmentos de IA e e a decisao mais importante deles:
 //   - INTERFACE (rotulo, botao, aviso, placeholder, o `label` de uma postura ou de um modo) passa
 //     pelo catalogo. E o que o pesquisador LE.
-//   - PROMPT (esta constituicao, o `text` das posturas, os IA_MODES_*, role/materialDesc/taskLead/
+//   - PROMPT (esta constituicao, o `text` das posturas, os IA_MODES_*, role/materialDesc/
 //     cite, os cabecalhos do material) NAO passa, e nao e esquecimento: traduzir prompt MUDA
 //     COMPORTAMENTO do modelo, e nao ha como saber se para melhor sem MEDIR. O instrumento existe
 //     (rodar o modo cego nas duas linguas sobre o mesmo corpus e comparar o blindScore), e e a
@@ -33564,11 +33553,10 @@ function IAAnalisarPanel({ project, docs, codes, codeById, codePath, allCodings,
     const memo = projectMemo?.content?.trim() || '(nenhum memo de projeto registrado)';
     const codeNames = (ids)=> ids.map(id=>codePath(id).join(' ▸ ')).join('; ');
 
-    let role, materialDesc, taskLead, cite;
+    let role, materialDesc, cite;
     if(scope==='docs'){
       role = 'Analise o texto bruto de documentos, sem nenhuma codificação aplicada.';
       materialDesc = `É o texto integral de ${selDocs.length} documento(s) escolhido(s) pelo pesquisador. Não há códigos nem trechos destacados: trate o conteúdo como dado empírico bruto.`;
-      taskLead = 'Analisando o conteúdo dos documentos,';
       cite = 'Ao fazer uma observação, cite a fonte (nome exato do documento).';
     } else if(scope==='codes'){
       role = 'Analise os trechos selecionados e já codificados, agrupados pelo código que receberam.';
@@ -33576,7 +33564,6 @@ function IAAnalisarPanel({ project, docs, codes, codeById, codePath, allCodings,
         + 'O texto integral dos documentos não está incluído: você vê somente os trechos extraídos. '
         + 'Outros códigos e trechos existem no projeto e foram deliberadamente deixados de fora desta seleção; não trate a ausência deles como lacuna, falha ou achado. '
         + 'Tensões, silêncios ou contradições internos ao próprio material selecionado podem ser analisados normalmente.';
-      taskLead = 'Analisando os trechos e o que cada código reúne,';
       cite = 'Ao fazer uma observação, cite a fonte (nome do documento e código correspondente, exatamente como aparecem no material).';
     } else { // docs_codes
       const filtered = selCodes.length > 0;
@@ -33588,7 +33575,6 @@ function IAAnalisarPanel({ project, docs, codes, codeById, codePath, allCodings,
               + 'Não interprete a ausência de outros códigos, nem documentos que apareçam sem trechos, como lacuna de codificação, falha do pesquisador ou achado: o recorte é intencional. '
               + 'Tensões ou contradições internas ao material que aparece podem ser analisadas normalmente.'
             : 'Estão incluídas todas as codificações deste tipo presentes nesses documentos.');
-      taskLead = 'Analisando os documentos em conjunto com a codificação aplicada (relacionando o que os trechos codificados dizem com o texto em volta),';
       cite = 'Ao fazer uma observação, cite a fonte (nome do documento e, quando for sobre um trecho, o código correspondente).';
     }
     if(maskedCodeIds.size){
@@ -33599,8 +33585,9 @@ function IAAnalisarPanel({ project, docs, codes, codeById, codePath, allCodings,
       materialDesc += ' Cada documento pode trazer, entre colchetes após seu identificador, as categorias que o pesquisador lhe atribuiu (atributos do caso, por exemplo tipo de ator ou período). Use-as apenas para situar e comparar os casos; não as converta em contagens, porcentagens ou proporções, e não trate a ausência de uma categoria como lacuna ou achado.';
     }
 
-    // tarefa: modo pre-definido usa taskLead + instrucao; "Personalizado" usa a
-    // instrucao livre do pesquisador como tarefa inteira (controle total do verbo).
+    // tarefa: a instrucao do pesquisador e a tarefa inteira (controle total do verbo); os
+    // IA_MODES_* so preenchem essa instrucao. (O `taskLead` por escopo nunca chegava ao prompt e
+    // saiu na faxina do ESLint, dez/2026.)
     const task = customInstr.trim() || '(escreva a tarefa ou use uma sugestão da biblioteca)';
 
     return { role, memo, materialDesc, material: buildMaterial(), cite, task };
@@ -37644,6 +37631,10 @@ document.documentElement.lang = QL_LANG === 'pt' ? 'pt-BR' : QL_LANG;
 // canonical, titulo e descricao no idioma vigente (src/base/seo.js)
 applySeoHead();
 try {
+  // o #app chega com o resumo para robos (src/pagina/cabeca.html): sai antes do primeiro render.
+  // O render do Preact ja descarta o que acha no container (medido: sem esta linha o #8 do
+  // seo.spec passa igual); esvaziar antes so deixa isso explicito, sem depender dele.
+  document.getElementById('app').textContent = '';
   render(html`<${App} />`, document.getElementById('app'));
   // boot concluido: a partir daqui, erro/rejection global NAO pode mais derrubar a tela
   // (o listener do <head> troca showFatal por banner via __qlNotify — ver B1 no plano)

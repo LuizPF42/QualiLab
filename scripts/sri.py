@@ -140,7 +140,7 @@ def montar_bloco(mapa):
 
 def cmd_update(caminho, texto, saida_bloco=None):
     urls = [u for u in urls_usadas(texto) if u not in NAO_COBERTO]
-    mapa, i, j = {}, *ler_bloco(texto)[1:]
+    i, j = ler_bloco(texto)[1:]
     novo, falhas, relatorio = {}, [], []
     for u in urls:
         try:

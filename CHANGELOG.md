@@ -14,6 +14,19 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.101 (02/12/2026)
+
+### Assistentes de IA e buscadores leem o que é o QualiLab
+
+Quem pedia a um assistente de IA para ler qualilab.app podia receber só o título da página: o texto
+que apresenta o QualiLab a quem não roda JavaScript vinha depois de quase 260 KB de fontes e
+estilos, e muitos leitores de página param antes disso. Agora esse resumo (em português, inglês e
+espanhol, com os links do Sobre e do manual) é a primeira coisa da página. Para quem usa o app,
+nada muda: com JavaScript ele não aparece.
+
+Por dentro, saiu código sem uso que uma verificação automática nova apontou; nada muda no que você
+vê.
+
 ## 1.4.100 (02/12/2026)
 
 ### Abrir arquivo pelo Windows: o erro agora aparece
