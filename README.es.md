@@ -26,7 +26,7 @@ QualiLab es una herramienta **gratuita y de código abierto** para el análisis 
 
 **⬇ [Instalar como aplicación](docs/MANUAL.es.md#instalar-como-aplicación-y-abrir-sin-internet)** — abre sin internet, tiene ventana e ícono propios, y el doble clic en un `.qualilab` pasa a abrirlo en QualiLab. **En Windows, instálalo con Edge.**
 
-**📖 [Manual de uso](https://qualilab.app/manual?lang=es)** — guía completa, paso a paso, de todas las pantallas. Lo que cambió en cada versión está en el [`CHANGELOG.md`](CHANGELOG.md) *(en portugués)*.
+**📖 [Manual de uso](https://qualilab.app/manual-es)** — guía completa, paso a paso, de todas las pantallas. Lo que cambió en cada versión está en el [`CHANGELOG.md`](CHANGELOG.md) *(en portugués)*.
 
 > Inspirado en **[Taguette](https://www.taguette.org/about.html)**, **[Magnolia](https://www.caledavis.eu/magnolia.html)**, **[QualCoder](https://github.com/ccbogel/qualcoder)** y **[OpenQDA](https://openqda.org/)** — proyectos que merecen tu apoyo; los créditos están [al final](#créditos-referencia-y-licencia).
 

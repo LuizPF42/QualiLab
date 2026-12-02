@@ -8,10 +8,12 @@
 
   O app: a versao padrao (/) e uma por idioma (?lang=pt|en|es). As alternativas de idioma do app
   sao declaradas no <head> do index.html (hreflang), e NAO aqui, para a mesma lista nao morar em
-  dois lugares. As do manual moram aqui, porque o manual ainda nao tem <head> por idioma.
+  dois lugares. As do manual tambem estao no <head> de cada pagina pronta (manual-pt/en/es.html,
+  scripts/gen-manual-static.mjs); aqui elas so ajudam o buscador a achar as tres juntas.
 
-  Manual em /manual, sem ".html": o Cloudflare responde /manual.html com 307 para /manual, e URL
-  que redireciona no sitemap vira aviso no Search Console.
+  O manual sao as paginas PRONTAS (/manual-pt, /manual-en, /manual-es), sem ".html": o Cloudflare
+  responde manual-pt.html com 307 para /manual-pt, e URL que redireciona no sitemap vira aviso no
+  Search Console. O manual.html que monta no navegador declara essas paginas como oficiais.
 
   Sem <lastmod> de proposito: seria uma data mantida a mao, que envelhece em silencio e passa a
   mentir para o rastreador.
@@ -23,21 +25,21 @@
   <url><loc>https://qualilab.app/?lang=en</loc></url>
   <url><loc>https://qualilab.app/?lang=es</loc></url>
   <url>
-    <loc>https://qualilab.app/manual?lang=pt</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qualilab.app/manual?lang=pt"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qualilab.app/manual?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://qualilab.app/manual?lang=es"/>
+    <loc>https://qualilab.app/manual-pt</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qualilab.app/manual-pt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qualilab.app/manual-en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qualilab.app/manual-es"/>
   </url>
   <url>
-    <loc>https://qualilab.app/manual?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qualilab.app/manual?lang=pt"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qualilab.app/manual?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://qualilab.app/manual?lang=es"/>
+    <loc>https://qualilab.app/manual-en</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qualilab.app/manual-pt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qualilab.app/manual-en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qualilab.app/manual-es"/>
   </url>
   <url>
-    <loc>https://qualilab.app/manual?lang=es</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qualilab.app/manual?lang=pt"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qualilab.app/manual?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://qualilab.app/manual?lang=es"/>
+    <loc>https://qualilab.app/manual-es</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qualilab.app/manual-pt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qualilab.app/manual-en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qualilab.app/manual-es"/>
   </url>
 </urlset>

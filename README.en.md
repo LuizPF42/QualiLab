@@ -23,7 +23,7 @@ QualiLab is a **free and open-source** tool for qualitative data analysis. It ru
 
 **⬇ [Install it as an app](docs/MANUAL.en.md#install-as-an-app-and-open-without-internet)** — it opens without internet, gets its own window and icon, and double-clicking a `.qualilab` starts opening in QualiLab. **On Windows, install through Edge.**
 
-**📖 [User manual](docs/MANUAL.en.md)** — a complete, step-by-step guide to every screen; the [Portuguese manual](https://qualilab.app/manual?lang=pt) is the one with screenshots, and there is a [Spanish one](https://qualilab.app/manual?lang=es) too. What changed in each version is in [`CHANGELOG.md`](CHANGELOG.md) *(Portuguese)*.
+**📖 [User manual](docs/MANUAL.en.md)** — a complete, step-by-step guide to every screen; the [Portuguese manual](https://qualilab.app/manual-pt) is the one with screenshots, and there is a [Spanish one](https://qualilab.app/manual-es) too. What changed in each version is in [`CHANGELOG.md`](CHANGELOG.md) *(Portuguese)*.
 
 > Inspired by **[Taguette](https://www.taguette.org/about.html)**, **[Magnolia](https://www.caledavis.eu/magnolia.html)**, **[QualCoder](https://github.com/ccbogel/qualcoder)** and **[OpenQDA](https://openqda.org/)** — projects that deserve your support; credits are [at the end](#credits-reference-and-license).
 

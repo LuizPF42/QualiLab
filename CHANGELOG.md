@@ -14,6 +14,17 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.97 (02/12/2026)
+
+### O manual em páginas prontas
+
+O manual agora tem uma página por idioma, com o texto inteiro já na página:
+[qualilab.app/manual-pt](https://qualilab.app/manual-pt), [manual-en](https://qualilab.app/manual-en)
+e [manual-es](https://qualilab.app/manual-es). Ele abre mais rápido, funciona até com o
+JavaScript desligado e passa a ser encontrado pelos buscadores. O link "Leia o manual", da
+tela de entrada e da barra de status, abre a página do seu idioma. Os endereços antigos do
+manual continuam funcionando.
+
 ## 1.4.96 (02/12/2026)
 
 ### O QualiLab mais fácil de encontrar
