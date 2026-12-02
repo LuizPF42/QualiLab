@@ -50,10 +50,20 @@ self.addEventListener('install', (e) => {
     try {
       const cache = await caches.open(SHELL_CACHE);
       const fresh = await fetch('index.html', { cache: 'no-cache' });
-      if (fresh && fresh.ok) await cache.put('index.html', fresh);
+      if (fresh && fresh.ok) await cache.put('index.html', await semRedirecionamento(fresh));
     } catch (_) { /* sem rede durante a instalacao: instala mesmo assim */ }
   })());
 });
+
+/* Em qualilab.app (Cloudflare) /index.html responde 307 para /, entao o fetch('index.html') do
+   install chega como resposta REDIRECIONADA. O navegador recusa servir uma dessas a uma navegacao
+   (o modo de redirecionamento dela e 'manual'), e o app instalado abria na pagina de erro na
+   primeira vez sem rede. Guardamos e servimos uma copia limpa, com o mesmo corpo e cabecalhos.
+   Vale tambem para a copia redirecionada que um install anterior ja tenha guardado. */
+async function semRedirecionamento(r) {
+  if (!r || !r.redirected) return r;
+  return new Response(await r.blob(), { status: r.status, statusText: r.statusText, headers: r.headers });
+}
 
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
@@ -84,7 +94,8 @@ self.addEventListener('fetch', (e) => {
         if (fresh && fresh.ok) cache.put(req, fresh.clone());
         return fresh;
       } catch (_) {
-        return (await cache.match(req)) || (await cache.match('index.html')) || Response.error();
+        const hit = (await cache.match(req)) || (await cache.match('index.html'));
+        return hit ? await semRedirecionamento(hit) : Response.error();
       }
     })());
     return;

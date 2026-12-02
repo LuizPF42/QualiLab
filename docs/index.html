@@ -993,7 +993,7 @@ try {
 // motivo pratico: sem build nem cache-busting, o pesquisador que relata um problema nao tem
 // como dizer QUAL build ele esta usando (o navegador pode estar servindo uma copia antiga).
 // A cada release, suba isto E acrescente a entrada no CHANGELOG.md.
-const QUALILAB_VERSION = '1.4.94';
+const QUALILAB_VERSION = '1.4.95';
 // QUALILAB_SCHEMA_VERSION — a versao do BANCO que este app espera. Nao e a do app: muda so quando o
 // app passa a PRECISAR de algo novo no servidor (tabela, coluna, funcao que ele chama). O assistente
 // do servidor compara com o que a qualilab_server_check() do banco responde e, se o servidor estiver
@@ -2498,7 +2498,7 @@ const MSG_PT = {
   'upd.err.stillOld': 'O banco aceitou, mas o servidor ainda diz a versão {v} (este app espera a {want}). Talvez esta cópia do QualiLab esteja velha: recarregue a página e confira de novo.',
   'upd.err.other': 'A atualização parou: {e}',
   'wiz.auto.openDash': 'Abrir o painel do Supabase',
-  'wiz.auto.err.limit': 'Sua conta grátis do Supabase já tem o máximo de projetos ativos (dois). Pause ou apague um no painel e tente de novo.',
+  'wiz.auto.err.limit': 'Sua conta grátis do Supabase já tem o máximo de projetos ativos (dois). O limite vale para você, somando todas as organizações: criar outra organização não abre vaga. Pause ou apague um projeto no painel e tente de novo.',
   'wiz.auto.err.slow': 'O servidor está demorando mais que o normal para ficar pronto. Espere alguns minutos e tente de novo; o projeto já criado aparece no painel.',
   'wiz.auto.err.network': 'A conexão caiu no meio do caminho. Confira a internet e tente de novo.',
   'wiz.auto.err.detail': 'Se tentar de novo não resolver, mande esta mensagem a quem cuida do QualiLab.',
@@ -3916,7 +3916,8 @@ const MSG_PT = {
   'warn.unsaved.file': '(falha ao gravar o arquivo: verifique se o disco/pasta ainda está acessível).',
   'warn.unsaved.hint': 'Continuar trabalhando sem resolver isso arrisca perder o que vier depois. Baixe um backup agora:',
   'warn.backup': 'Baixar .qualilab',
-  'move.title': 'O QualiLab vai mudar de endereço: a partir de **{date}** ele fica em **{home}**.',
+  'move.title': 'O QualiLab já está em **{home}**. Este endereço antigo deixa de funcionar em **{date}**.',
+  'move.go': 'Ir para {home}',
   'move.draft': 'Seu **rascunho** está guardado neste navegador, neste endereço, e não vai junto. Salve-o como arquivo antes dessa data e abra o arquivo no endereço novo.',
   'move.other': 'Lá também será preciso informar de novo a chave de IA e entrar outra vez nas nuvens que você usa. Projetos em arquivo e na nuvem não mudam.',
   'move.openDraft': 'Abrir o rascunho para salvá-lo',
@@ -5248,7 +5249,7 @@ const MSG_EN = {
   'upd.err.stillOld': 'The database accepted it, but the server still says version {v} (this app expects {want}). Maybe this copy of QualiLab is old: reload the page and check again.',
   'upd.err.other': 'The update stopped: {e}',
   'wiz.auto.openDash': 'Open the Supabase dashboard',
-  'wiz.auto.err.limit': 'Your free Supabase account already has the maximum of active projects (two). Pause or delete one on the dashboard and try again.',
+  'wiz.auto.err.limit': 'Your free Supabase account already has the maximum of active projects (two). The limit is per person, across all your organizations: creating another organization does not free a slot. Pause or delete a project on the dashboard and try again.',
   'wiz.auto.err.slow': 'The server is taking longer than usual to come up. Wait a few minutes and try again; the project already created shows on the dashboard.',
   'wiz.auto.err.network': 'The connection dropped halfway. Check the internet and try again.',
   'wiz.auto.err.detail': 'If trying again does not help, send this message to whoever looks after QualiLab.',
@@ -6666,7 +6667,8 @@ const MSG_EN = {
   'warn.unsaved.file': '(could not write the file: check whether the disk or folder is still reachable).',
   'warn.unsaved.hint': 'Carrying on without sorting this out risks losing whatever comes next. Download a backup now:',
   'warn.backup': 'Download .qualilab',
-  'move.title': 'QualiLab is moving: from **{date}** it lives at **{home}**.',
+  'move.title': 'QualiLab now lives at **{home}**. This old address stops working on **{date}**.',
+  'move.go': 'Go to {home}',
   'move.draft': 'Your **draft** is kept in this browser, at this address, and does not move with it. Save it as a file before that date and open the file at the new address.',
   'move.other': 'There you will also need to enter your AI key again and sign in again to the clouds you use. Projects in a file or in the cloud are not affected.',
   'move.openDraft': 'Open the draft to save it',
@@ -7965,7 +7967,7 @@ const MSG_ES = {
   'upd.err.stillOld': 'La base de datos aceptó, pero el servidor todavía dice la versión {v} (esta app espera la {want}). Tal vez esta copia de QualiLab sea vieja: recarga la página y verifica de nuevo.',
   'upd.err.other': 'La actualización se detuvo: {e}',
   'wiz.auto.openDash': 'Abrir el panel de Supabase',
-  'wiz.auto.err.limit': 'Tu cuenta gratuita de Supabase ya tiene el máximo de proyectos activos (dos). Pausa o borra uno en el panel e inténtalo de nuevo.',
+  'wiz.auto.err.limit': 'Tu cuenta gratuita de Supabase ya tiene el máximo de proyectos activos (dos). El límite es por persona, sumando todas tus organizaciones: crear otra organización no libera un lugar. Pausa o borra un proyecto en el panel e inténtalo de nuevo.',
   'wiz.auto.err.slow': 'El servidor está tardando más de lo normal en estar listo. Espera unos minutos e inténtalo de nuevo; el proyecto ya creado aparece en el panel.',
   'wiz.auto.err.network': 'La conexión se cayó a mitad de camino. Revisa internet e inténtalo de nuevo.',
   'wiz.auto.err.detail': 'Si intentarlo de nuevo no lo resuelve, envía este mensaje a quien se ocupa de QualiLab.',
@@ -9383,7 +9385,8 @@ const MSG_ES = {
   'warn.unsaved.file': '(no se pudo grabar el archivo: verifica que el disco/carpeta siga accesible).',
   'warn.unsaved.hint': 'Seguir trabajando sin resolver esto arriesga perder lo que venga después. Descarga una copia ahora:',
   'warn.backup': 'Descargar .qualilab',
-  'move.title': 'QualiLab cambia de dirección: a partir del **{date}** estará en **{home}**.',
+  'move.title': 'QualiLab ya está en **{home}**. Esta dirección antigua deja de funcionar el **{date}**.',
+  'move.go': 'Ir a {home}',
   'move.draft': 'Tu **borrador** está guardado en este navegador, en esta dirección, y no se traslada. Guárdalo como archivo antes de esa fecha y ábrelo en la nueva dirección.',
   'move.other': 'Allí también tendrás que volver a ingresar la clave de IA e iniciar sesión otra vez en las nubes que usas. Los proyectos en archivo y en la nube no cambian.',
   'move.openDraft': 'Abrir el borrador para guardarlo',
@@ -23298,6 +23301,8 @@ function Welcome({ onNewFile, onOpenFile, onCloud, onRascunho, onServer, onReset
    The author chose a notice with a deadline (02/dez/2026) over an automatic bridge page; a bridge
    at luizpf42.github.io/migrar/ (same origin, not redirected) is still possible later, because the
    data stays in the browser.
+   From 1.4.95 the new address is already live (Cloudflare Pages serving the same docs/ as GitHub
+   Pages), so the notice says so and links to it; the old address keeps the app until MOVE_DATE.
    The notice runs only at the old address and is inert everywhere else (qualilab.app, the development copy,
    localhost, file://), so it can stay in the code after the switch without showing to anyone. */
 const MOVE_NEW_HOME = 'qualilab.app';
@@ -23343,11 +23348,11 @@ function MoveNotice({ where, onSave, saveLabel, onOpenDraft }){
         <div class="msg" dangerouslySetInnerHTML=${{__html: mdLite(t('move.title', { date: moveDateLabel(QL_LANG), home: MOVE_NEW_HOME }))}}></div>
         ${draft && html`<div class="msg" style="margin-top:4px" dangerouslySetInnerHTML=${{__html: mdLite(t('move.draft'))}}></div>`}
         <div class="msg" style="margin-top:4px" dangerouslySetInnerHTML=${{__html: mdLite(t('move.other'))}}></div>
-        ${draft && (onSave || (where === 'welcome' && onOpenDraft)) && html`<div style="margin-top:8px">
-          ${onSave
-            ? html`<button class="btn sm primary" onClick=${onSave}>${saveLabel}</button>`
-            : html`<button class="btn sm primary" onClick=${onOpenDraft}>${t('move.openDraft')}</button>`}
-        </div>`}
+        <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+          ${draft && onSave && html`<button class="btn sm primary" onClick=${onSave}>${saveLabel}</button>`}
+          ${draft && !onSave && where === 'welcome' && onOpenDraft && html`<button class="btn sm primary" onClick=${onOpenDraft}>${t('move.openDraft')}</button>`}
+          <a class="btn sm" href=${'https://' + MOVE_NEW_HOME + '/'}>${t('move.go', { home: MOVE_NEW_HOME })}</a>
+        </div>
       </div>
       <button class="icon-btn" title=${t('common.hideNotice')} onClick=${hide}>✕</button>
     </div>

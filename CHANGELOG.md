@@ -14,6 +14,24 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.95 (02/12/2026)
+
+### O QualiLab já está em qualilab.app
+
+O endereço novo, **qualilab.app**, já funciona. O antigo (`luizpf42.github.io/QualiLab/`)
+continua funcionando até **31/12/2026**, e o aviso dele agora traz o botão **Ir para qualilab.app**.
+
+Os dois endereços guardam coisas separadas no navegador: o rascunho, a chave de IA e as nuvens
+de um não aparecem no outro. Se você usa o rascunho, salve-o como arquivo e abra o arquivo
+no endereço novo.
+
+Instalado a partir de qualilab.app, o QualiLab abre sem internet desde a primeira vez, como já
+fazia no endereço antigo.
+
+Ao criar a nuvem do grupo, se a sua conta grátis do Supabase já tiver dois projetos ativos, o
+aviso agora explica que o limite soma todas as suas organizações: criar outra organização não
+libera vaga.
+
 ## 1.4.94 (02/12/2026)
 
 ### O QualiLab vai mudar de endereço
