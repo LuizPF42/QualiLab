@@ -33,6 +33,18 @@ Os avisos completos das três fontes, com o texto integral da OFL 1.1, estão de
 `scripts/vendor-fonts.py` e conferido pelo `--check` dele, que roda no
 CI). O aviso do htm está no comentário que antecede o `<script>` dele.
 
+## Embutido no `docs/manual.html`
+
+| Componente | Versão | Licença | Titular |
+|---|---|---|---|
+| [marked](https://github.com/markedjs/marked) | 12.0.2 | MIT (e, pela origem no Markdown original, o aviso BSD de John Gruber) | MarkedJS; Christopher Jeffrey |
+
+É o formatador que transforma o `MANUAL.md` na página do manual. Desde dez/2026 ele viaja
+dentro do `manual.html` em vez de vir do CDN, porque o manual roda na mesma origem do app. O
+`LICENSE.md` do pacote, com os dois avisos, vai dentro do próprio arquivo, num comentário logo
+antes do `<script>` (bloco `MARKED:BEGIN`/`MARKED:END`, gerado por `scripts/vendor-marked.py` e
+conferido pelo `--check` dele no CI).
+
 ## Carregado sob demanda, do CDN
 
 | Componente | Versão | Licença | Para quê |
