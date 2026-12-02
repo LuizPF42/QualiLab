@@ -1081,7 +1081,7 @@ try {
 // motivo pratico: sem build nem cache-busting, o pesquisador que relata um problema nao tem
 // como dizer QUAL build ele esta usando (o navegador pode estar servindo uma copia antiga).
 // A cada release, suba isto E acrescente a entrada no CHANGELOG.md.
-const QUALILAB_VERSION = '1.4.99';
+const QUALILAB_VERSION = '1.4.100';
 // QUALILAB_SCHEMA_VERSION — a versao do BANCO que este app espera. Nao e a do app: muda so quando o
 // app passa a PRECISAR de algo novo no servidor (tabela, coluna, funcao que ele chama). O assistente
 // do servidor compara com o que a qualilab_server_check() do banco responde e, se o servidor estiver
@@ -2056,6 +2056,7 @@ const MSG_PT = {
   'err.remap.partial': 'parte dos grifos não pôde ser reancorada',
   'err.http.notFound': 'arquivo não encontrado ({status})',
   'err.file.permission': 'Permissão para o arquivo não concedida. Tente "Reabrir" de novo e permita o acesso, ou use "Abrir arquivo existente".',
+  'err.file.launch': 'O arquivo {name} chegou do sistema, mas não foi possível abri-lo ({e}). Use "Abrir arquivo existente".',
   'err.zotero.noRdf': 'Pasta sem arquivo .rdf. No Zotero: clique com o botão direito na coleção → "Exportar coleção…" → formato "Zotero RDF", com "Exportar arquivos" marcado; depois escolha aqui a PASTA que ele criou.',
   'err.zotero.manyRdf': 'A pasta tem {n} arquivos .rdf. Escolha uma pasta com uma exportação só.',
   'err.zotero.empty': 'nenhum item bibliográfico encontrado no .rdf.',
@@ -4809,6 +4810,7 @@ const MSG_EN = {
   'err.remap.partial': 'some of the highlights could not be re-anchored',
   'err.http.notFound': 'file not found ({status})',
   'err.file.permission': 'Permission for the file was not granted. Try "Reopen" again and allow access, or use "Open existing file".',
+  'err.file.launch': 'The file {name} arrived from the system, but it could not be opened ({e}). Use "Open existing file".',
   'err.zotero.noRdf': 'The folder has no .rdf file. In Zotero: right-click the collection → "Export Collection…" → format "Zotero RDF", with "Export Files" ticked; then choose here the FOLDER it created.',
   'err.zotero.manyRdf': 'The folder has {n} .rdf files. Choose a folder with a single export.',
   'err.zotero.empty': 'no bibliographic item found in the .rdf.',
@@ -7562,6 +7564,7 @@ const MSG_ES = {
   'err.remap.partial': 'parte de los resaltados no se pudo volver a anclar',
   'err.http.notFound': 'archivo no encontrado ({status})',
   'err.file.permission': 'No se concedió permiso para el archivo. Prueba "Reabrir" de nuevo y permite el acceso, o usa "Abrir archivo existente".',
+  'err.file.launch': 'El archivo {name} llegó del sistema, pero no se pudo abrir ({e}). Usa "Abrir archivo existente".',
   'err.zotero.noRdf': 'Carpeta sin archivo .rdf. En Zotero: clic derecho en la colección → "Exportar colección…" → formato "Zotero RDF", con "Exportar archivos" marcado; después elige aquí la CARPETA que creó.',
   'err.zotero.manyRdf': 'La carpeta tiene {n} archivos .rdf. Elige una carpeta con una sola exportación.',
   'err.zotero.empty': 'no se encontró ningún ítem bibliográfico en el .rdf.',
@@ -37678,7 +37681,18 @@ try{
     window.launchQueue.setConsumer(async (params)=>{
       const h = params.files && params.files[0];
       if(!h) return;
-      try{ await IDB.saveHandle('qualilab:file', h); location.reload(); }catch(e){}
+      /* Falha ao guardar o arquivo AVISA na tela (M6). Antes o catch era mudo, e o sintoma era
+         identico ao de o arquivo nunca ter chegado: a tela inicial com o arquivo ANTERIOR em
+         "Continuar de onde parou" (o teste do pacote da Microsoft Store, 02/dez/2026, custou
+         uma rodada para separar os dois). O aviso da App so existe depois da primeira pintura,
+         e o arquivo pode chegar antes: espera o __qlNotify ficar pronto em vez de perder. */
+      try{ await IDB.saveHandle('qualilab:file', h); location.reload(); }
+      catch(e){
+        try{ console.error('QualiLab: arquivo recebido do sistema, mas nao guardado', e); }catch(_){}
+        const msg = t('err.file.launch', { name: h.name || '', e: String((e && e.message) || e) });
+        const avisa = (n)=>{ if(window.__qlNotify) window.__qlNotify(msg); else if(n < 40) setTimeout(()=>avisa(n + 1), 250); };
+        avisa(0);
+      }
     });
   }
 }catch(e){ /* cromo opcional: falha aqui nunca pode virar tela de erro */ }

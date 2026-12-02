@@ -14,6 +14,16 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.100 (02/12/2026)
+
+### Abrir arquivo pelo Windows: o erro agora aparece
+
+Com o QualiLab instalado, abrir um `.qualilab` com duplo clique e o app não conseguir guardá-lo
+caía na tela inicial sem dizer nada, como se o arquivo nunca tivesse chegado. Agora aparece um
+aviso com o nome do arquivo. Se o duplo clique abrir a tela inicial sem o arquivo nem aviso, confira
+em **Configurações → Aplicativos → Aplicativos padrão** qual aplicativo o Windows usa para
+`.qualilab`.
+
 ## 1.4.99 (02/12/2026)
 
 ### Página "Sobre" no site
