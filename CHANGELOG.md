@@ -14,6 +14,25 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.94 (02/12/2026)
+
+### O QualiLab vai mudar de endereço
+
+Em **31/12/2026** o QualiLab passa a morar em **qualilab.app**, e o endereço antigo
+(`luizpf42.github.io/QualiLab/`) passa a levar para lá.
+
+O navegador guarda o que você deixa nele **por endereço**. Por isso, depois da troca, o que
+estava guardado no endereço antigo não aparece no novo:
+
+- o **rascunho** (o modo "Só testar"). **Salve-o como arquivo antes de 31/12** e abra o arquivo
+  no endereço novo. A partir desta versão, quem abre o QualiLab no endereço antigo vê um aviso,
+  e quem tem rascunho com documentos ou códigos encontra nele o botão para salvar;
+- a **chave de IA**, que você informa de novo em Minha conta;
+- as **nuvens** que você usava, onde é só entrar de novo.
+
+Projetos em arquivo `.qualilab` e projetos na nuvem não mudam: o arquivo continua no seu
+computador e a nuvem continua no servidor.
+
 ## 1.4.93 (01/12/2026)
 
 ### O manual a um clique

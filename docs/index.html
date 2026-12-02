@@ -993,7 +993,7 @@ try {
 // motivo pratico: sem build nem cache-busting, o pesquisador que relata um problema nao tem
 // como dizer QUAL build ele esta usando (o navegador pode estar servindo uma copia antiga).
 // A cada release, suba isto E acrescente a entrada no CHANGELOG.md.
-const QUALILAB_VERSION = '1.4.93';
+const QUALILAB_VERSION = '1.4.94';
 // QUALILAB_SCHEMA_VERSION — a versao do BANCO que este app espera. Nao e a do app: muda so quando o
 // app passa a PRECISAR de algo novo no servidor (tabela, coluna, funcao que ele chama). O assistente
 // do servidor compara com o que a qualilab_server_check() do banco responde e, se o servidor estiver
@@ -3916,6 +3916,10 @@ const MSG_PT = {
   'warn.unsaved.file': '(falha ao gravar o arquivo: verifique se o disco/pasta ainda está acessível).',
   'warn.unsaved.hint': 'Continuar trabalhando sem resolver isso arrisca perder o que vier depois. Baixe um backup agora:',
   'warn.backup': 'Baixar .qualilab',
+  'move.title': 'O QualiLab vai mudar de endereço: a partir de **{date}** ele fica em **{home}**.',
+  'move.draft': 'Seu **rascunho** está guardado neste navegador, neste endereço, e não vai junto. Salve-o como arquivo antes dessa data e abra o arquivo no endereço novo.',
+  'move.other': 'Lá também será preciso informar de novo a chave de IA e entrar outra vez nas nuvens que você usa. Projetos em arquivo e na nuvem não mudam.',
+  'move.openDraft': 'Abrir o rascunho para salvá-lo',
   'warn.rejected': '{n} alteração(ões) a nuvem recusou e não estão salvas',
   'warn.rejected.why': 'Em geral é permissão (o seu papel no projeto mudou) ou o alvo ter sido excluído por outra pessoa enquanto você estava sem conexão. Baixe um backup antes de refazer:',
   'warn.rejected.hide': 'já resolvi, ocultar este aviso',
@@ -6662,6 +6666,10 @@ const MSG_EN = {
   'warn.unsaved.file': '(could not write the file: check whether the disk or folder is still reachable).',
   'warn.unsaved.hint': 'Carrying on without sorting this out risks losing whatever comes next. Download a backup now:',
   'warn.backup': 'Download .qualilab',
+  'move.title': 'QualiLab is moving: from **{date}** it lives at **{home}**.',
+  'move.draft': 'Your **draft** is kept in this browser, at this address, and does not move with it. Save it as a file before that date and open the file at the new address.',
+  'move.other': 'There you will also need to enter your AI key again and sign in again to the clouds you use. Projects in a file or in the cloud are not affected.',
+  'move.openDraft': 'Open the draft to save it',
   'warn.rejected': '{n} change(s) the cloud refused, and they are not saved',
   'warn.rejected.why': 'Usually it is permissions (your role in the project changed) or the target having been deleted by someone else while you were offline. Download a backup before redoing them:',
   'warn.rejected.hide': 'sorted out, hide this warning',
@@ -9375,6 +9383,10 @@ const MSG_ES = {
   'warn.unsaved.file': '(no se pudo grabar el archivo: verifica que el disco/carpeta siga accesible).',
   'warn.unsaved.hint': 'Seguir trabajando sin resolver esto arriesga perder lo que venga después. Descarga una copia ahora:',
   'warn.backup': 'Descargar .qualilab',
+  'move.title': 'QualiLab cambia de dirección: a partir del **{date}** estará en **{home}**.',
+  'move.draft': 'Tu **borrador** está guardado en este navegador, en esta dirección, y no se traslada. Guárdalo como archivo antes de esa fecha y ábrelo en la nueva dirección.',
+  'move.other': 'Allí también tendrás que volver a ingresar la clave de IA e iniciar sesión otra vez en las nubes que usas. Los proyectos en archivo y en la nube no cambian.',
+  'move.openDraft': 'Abrir el borrador para guardarlo',
   'warn.rejected': 'La nube rechazó {n} cambio(s), que no están guardados',
   'warn.rejected.why': 'En general es un permiso (tu rol en el proyecto cambió) o que otra persona eliminó el objetivo mientras estabas sin conexión. Descarga una copia antes de rehacerlo:',
   'warn.rejected.hide': 'ya lo resolví, ocultar este aviso',
@@ -22369,6 +22381,7 @@ function App(){
       <button class="icon-btn" title=${t('warn.hide')} onClick=${()=>setSmallWarnHidden(true)}>✕</button>
     </div>`}
 
+    <${MoveNotice} where="work" onSave=${store?.mode==='local' ? (supportsFileAPI ? saveAsFile : saveQualilab) : null} saveLabel=${supportsFileAPI ? t('draft.saveAsFile') : t('warn.backup')} />
     ${store?.mode==='local' && !nudgeHidden && html`<div class="nudge">
       <span class="msg" dangerouslySetInnerHTML=${{__html: mdLite(t('warn.draft'))}}></span>
       ${supportsFileAPI && html`<button class="btn sm" onClick=${saveAsFile}>${t('draft.saveAsFile')}</button>`}
@@ -23237,6 +23250,7 @@ function Welcome({ onNewFile, onOpenFile, onCloud, onRascunho, onServer, onReset
       <p class="meta wel-manual" style="margin:8px 0 0;font-size:.8125rem">${t('wel.manual.q')} <a href=${manualUrl()} target="_blank" rel="noopener" style="color:var(--teal);text-decoration:underline;text-underline-offset:2px">${t('wel.manual.go')}</a></p>
     </div>
     ${err && html`<div class="banner err" style="margin:10px 0 0">${humanizeError(err)||err}</div>`}
+    <${MoveNotice} where="welcome" onOpenDraft=${onRascunho} />
     ${jc && html`<div class="wel-jc" style="margin:12px 0 0;padding:14px;border:2px solid var(--teal);border-radius:var(--r-lg)">
       <div class="wtitle" style="margin:0 0 4px">${jc==='owner' ? t('wel.jc.owner.title') : t('wel.jc.member.title')}</div>
       <p class="wdesc" style="margin:0 0 10px">${jc==='owner' ? t('wel.jc.owner.p',{host}) : t('wel.jc.member.p',{host})}</p>
@@ -23276,6 +23290,69 @@ function Welcome({ onNewFile, onOpenFile, onCloud, onRascunho, onServer, onReset
   </div></div>`;
 }
 
+// ===================== MUDANÇA DE ENDEREÇO (luizpf42.github.io/QualiLab → qualilab.app) =====================
+/* The public app moves to its own domain on MOVE_DATE. The browser keeps data per ORIGIN, so once
+   GitHub starts redirecting the old address, everything this browser holds there stays behind and
+   can no longer be opened: the draft (qualilab:local + IndexedDB), the AI key, the cloud list, the
+   session and the handle of the file last opened. Nothing is erased, it just becomes unreachable.
+   The author chose a notice with a deadline (02/dez/2026) over an automatic bridge page; a bridge
+   at luizpf42.github.io/migrar/ (same origin, not redirected) is still possible later, because the
+   data stays in the browser.
+   The notice runs only at the old address and is inert everywhere else (qualilab.app, the development copy,
+   localhost, file://), so it can stay in the code after the switch without showing to anyone. */
+const MOVE_NEW_HOME = 'qualilab.app';
+const MOVE_DATE = '2026-12-31';
+const MOVE_HIDE_KEY = 'qualilab:move_notice_hidden';
+
+// the public app's old address: the host AND the /QualiLab/ path (the development copy lives elsewhere)
+function movingFromOldHome(hostname, pathname){
+  return hostname === 'luizpf42.github.io' && /^\/QualiLab(\/|$)/.test(pathname || '');
+}
+
+// does the draft hold any work? An unreadable draft counts as having some: the notice errs toward
+// telling (M3 does not apply here, the cost of a needless notice is one line of text)
+function draftHasContent(raw){
+  if(!raw) return false;
+  try{
+    const db = JSON.parse(raw);
+    return !!db && ((db.documents || []).length > 0 || (db.codes || []).length > 0);
+  }catch(_){ return true; }
+}
+
+// the date in the reader's language; noon UTC so no time zone moves it to the day before (M11)
+function moveDateLabel(lang){
+  const loc = lang === 'pt' ? 'pt-BR' : (lang || 'en');
+  try{ return new Date(MOVE_DATE + 'T12:00:00Z').toLocaleDateString(loc, { timeZone:'UTC', day:'numeric', month:'long', year:'numeric' }); }
+  catch(_){ return MOVE_DATE; }
+}
+
+/* where: 'welcome' (offers to open the draft) or 'work'. onSave is given only when the open
+   project IS the draft: then the button saves it right there. Hidden for the rest of the session
+   by its ✕; it comes back on the next visit, on purpose, until the switch. */
+function MoveNotice({ where, onSave, saveLabel, onOpenDraft }){
+  const [hidden, setHidden] = useState(()=>{ try{ return sessionStorage.getItem(MOVE_HIDE_KEY) === '1'; }catch(_){ return false; } });
+  if(hidden || typeof location === 'undefined' || !movingFromOldHome(location.hostname, location.pathname)) return null;
+  let raw = null;
+  try{ raw = localStorage.getItem('qualilab:local'); }catch(_){}
+  const draft = draftHasContent(raw);
+  const hide = ()=>{ try{ sessionStorage.setItem(MOVE_HIDE_KEY, '1'); }catch(_){} setHidden(true); };
+  const style = where === 'welcome' ? 'margin:12px 0 0;text-align:left' : '';
+  return html`<div class="banner warn move-notice" role="status" style=${style}>
+    <div class="row" style="gap:8px;align-items:flex-start">
+      <div style="flex:1">
+        <div class="msg" dangerouslySetInnerHTML=${{__html: mdLite(t('move.title', { date: moveDateLabel(QL_LANG), home: MOVE_NEW_HOME }))}}></div>
+        ${draft && html`<div class="msg" style="margin-top:4px" dangerouslySetInnerHTML=${{__html: mdLite(t('move.draft'))}}></div>`}
+        <div class="msg" style="margin-top:4px" dangerouslySetInnerHTML=${{__html: mdLite(t('move.other'))}}></div>
+        ${draft && (onSave || (where === 'welcome' && onOpenDraft)) && html`<div style="margin-top:8px">
+          ${onSave
+            ? html`<button class="btn sm primary" onClick=${onSave}>${saveLabel}</button>`
+            : html`<button class="btn sm primary" onClick=${onOpenDraft}>${t('move.openDraft')}</button>`}
+        </div>`}
+      </div>
+      <button class="icon-btn" title=${t('common.hideNotice')} onClick=${hide}>✕</button>
+    </div>
+  </div>`;
+}
 /* ============ AUTH (login / cadastro por e-mail e senha) ============ */
 /* ============ SERVER CONNECT (Supabase pessoal a partir das telas de entrada) ============
    Botao violeta ("nuvem pessoal") reusado no Welcome e no Auth: conecta ao Supabase do proprio
