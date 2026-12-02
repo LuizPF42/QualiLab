@@ -14,6 +14,15 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.98 (02/12/2026)
+
+### Cartão de link redesenhado
+
+A imagem que aparece ao compartilhar o endereço do QualiLab (WhatsApp, LinkedIn, X) foi
+redesenhada pelo centro: o ícone e o nome agora aparecem inteiros também na miniatura quadrada do
+WhatsApp, que antes cortava o "Q" pela metade. Quem já tinha visto o cartão antigo pode continuar
+vendo-o por alguns dias, até o aplicativo atualizar a prévia.
+
 ## 1.4.97 (02/12/2026)
 
 ### O manual em páginas prontas

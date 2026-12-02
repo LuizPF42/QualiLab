@@ -23,7 +23,7 @@
 <meta property="og:locale" content="pt_BR" />
 <meta property="og:locale:alternate" content="en_US" />
 <meta property="og:locale:alternate" content="es_ES" />
-<meta property="og:image" content="https://qualilab.app/pwa/og-image.png" />
+<meta property="og:image" content="https://qualilab.app/pwa/og-image.png?v=2" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="QualiLab — análise qualitativa de dados (QDA)" />
@@ -47,7 +47,7 @@
   "operatingSystem": "Web browser (Windows, macOS, Linux, ChromeOS)",
   "browserRequirements": "Requer JavaScript. Chrome ou Edge para abrir e salvar arquivos .qualilab.",
   "url": "https://qualilab.app/",
-  "image": "https://qualilab.app/pwa/og-image.png",
+  "image": "https://qualilab.app/pwa/og-image.png?v=2",
   "description": "Ferramenta livre de análise qualitativa de dados (CAQDAS) que roda inteira no navegador, a partir de um único arquivo HTML, sem instalação e sem servidor próprio. Codificação hierárquica de trechos em texto e PDF, categorias por documento, pesquisa coletiva em camadas com reconciliação, interoperabilidade REFI-QDA (QDPX/QDC) e W3C Web Annotation, e análise assistida por IA em modo BYOK com o prompt inteiro visível ao pesquisador.",
   "inLanguage": ["pt-BR", "en", "es"],
   "isAccessibleForFree": true,
@@ -1080,7 +1080,7 @@ try {
 // motivo pratico: sem build nem cache-busting, o pesquisador que relata um problema nao tem
 // como dizer QUAL build ele esta usando (o navegador pode estar servindo uma copia antiga).
 // A cada release, suba isto E acrescente a entrada no CHANGELOG.md.
-const QUALILAB_VERSION = '1.4.97';
+const QUALILAB_VERSION = '1.4.98';
 // QUALILAB_SCHEMA_VERSION — a versao do BANCO que este app espera. Nao e a do app: muda so quando o
 // app passa a PRECISAR de algo novo no servidor (tabela, coluna, funcao que ele chama). O assistente
 // do servidor compara com o que a qualilab_server_check() do banco responde e, se o servidor estiver
