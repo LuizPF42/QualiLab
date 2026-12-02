@@ -1,0 +1,16 @@
+# QualiLab - https://qualilab.app/
+#
+# Buscadores e respostas de IA podem ler e citar o site; treino de modelos, nao
+# (decisao do autor, 02/dez/2026). O sinal segue a Content Signals Policy:
+# search = indice de busca; ai-input = respostas de IA com link (RAG, busca com IA);
+# ai-train = treino ou ajuste de modelos.
+#
+# Mora na raiz do fork e o gen-estavel.sh o copia para docs/, que e a raiz de qualilab.app.
+# No endereco antigo (luizpf42.github.io/QualiLab/robots.txt) ele e ignorado, e tudo bem:
+# robots.txt so vale na raiz do dominio.
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: https://qualilab.app/sitemap.xml

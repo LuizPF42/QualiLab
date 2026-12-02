@@ -22,7 +22,7 @@ authors:
     website: "http://lattes.cnpq.br/1096752907228813"
 license: MIT
 repository-code: "https://github.com/LuizPF42/QualiLab"
-url: "https://luizpf42.github.io/QualiLab"
+url: "https://qualilab.app"
 identifiers:
   # DOI de CONCEITO: representa o projeto inteiro e sempre resolve para a versao mais
   # recente. E este que se cita. Cada release ganha um DOI de VERSAO proprio, mintado

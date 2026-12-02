@@ -3,13 +3,88 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>QualiLab · laboratório de pesquisa qualitativa</title>
+<title>QualiLab · análise qualitativa (QDA) gratuita no navegador</title>
 <!-- descricao para pre-visualizacao de link (o app e divulgado por WhatsApp/e-mail entre
      pesquisadores; sem isto o cartao do link vem vazio) -->
-<meta name="description" content="Ferramenta livre de análise qualitativa (QDA): codifique documentos, reconcilie entre pesquisadores, gere gráficos e relatórios de transparência. Roda no navegador, sem instalar." />
-<meta property="og:title" content="QualiLab · laboratório de pesquisa qualitativa" />
-<meta property="og:description" content="Ferramenta livre de análise qualitativa (QDA) que roda no navegador, sem instalar. Seus dados ficam num arquivo seu ou na nuvem, como você escolher." />
+<meta name="description" content="Software livre e gratuito de análise qualitativa (CAQDAS): codifique textos e PDFs, trabalhe em equipe e exporte em REFI-QDA. Roda no navegador, sem instalar." />
+<meta property="og:title" content="QualiLab · análise qualitativa (QDA) gratuita no navegador" />
+<meta property="og:description" content="Software livre e gratuito de análise qualitativa (QDA) que roda no navegador, sem instalar. Seus dados ficam num arquivo seu ou na nuvem do seu grupo." />
 <meta property="og:type" content="website" />
+<!-- As URLs abaixo sao ABSOLUTAS e apontam para https://qualilab.app/, ao contrario de todo o resto
+     deste arquivo, e isso e deliberado: og:image, og:url e hreflang so funcionam absolutas (o
+     raspador do WhatsApp/X/LinkedIn nao resolve caminho relativo), e qualilab.app e o endereco
+     OFICIAL mesmo quando a pagina e aberta no endereco antigo (luizpf42.github.io/QualiLab/, que
+     serve o mesmo arquivo ate 31/12/2026). O fork herda as mesmas tags apontando para o publico, o
+     que e inofensivo e nao custa requisicao nenhuma no boot: meta e link rel=alternate nao buscam
+     nada. Nao "conserte" para relativo. O canonical NAO mora aqui: ele e injetado pelo
+     applySeoHead (src/base/seo.js), porque cada versao de idioma aponta para si mesma. -->
+<meta property="og:url" content="https://qualilab.app/" />
+<meta property="og:site_name" content="QualiLab" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:image" content="https://qualilab.app/pwa/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="QualiLab — análise qualitativa de dados (QDA)" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- Uma versao por idioma (?lang=, lido em base/idioma.js) e a padrao, que segue o navegador.
+     A lista mora SO aqui; o sitemap.xml lista as URLs sem repeti-la. -->
+<link rel="alternate" hreflang="pt-BR" href="https://qualilab.app/?lang=pt" />
+<link rel="alternate" hreflang="en" href="https://qualilab.app/?lang=en" />
+<link rel="alternate" hreflang="es" href="https://qualilab.app/?lang=es" />
+<link rel="alternate" hreflang="x-default" href="https://qualilab.app/" />
+<!-- Dados estruturados: fazem o buscador entender que isto e um SOFTWARE (categoria, licenca,
+     preco, idiomas) em vez de uma pagina qualquer. Os campos de autoria, DOI, licenca e URL sao
+     os MESMOS do CITATION.cff, que e a fonte: mudou la, mude aqui. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "QualiLab",
+  "applicationCategory": "EducationalApplication",
+  "applicationSubCategory": "CAQDAS — análise qualitativa de dados",
+  "operatingSystem": "Web browser (Windows, macOS, Linux, ChromeOS)",
+  "browserRequirements": "Requer JavaScript. Chrome ou Edge para abrir e salvar arquivos .qualilab.",
+  "url": "https://qualilab.app/",
+  "image": "https://qualilab.app/pwa/og-image.png",
+  "description": "Ferramenta livre de análise qualitativa de dados (CAQDAS) que roda inteira no navegador, a partir de um único arquivo HTML, sem instalação e sem servidor próprio. Codificação hierárquica de trechos em texto e PDF, categorias por documento, pesquisa coletiva em camadas com reconciliação, interoperabilidade REFI-QDA (QDPX/QDC) e W3C Web Annotation, e análise assistida por IA em modo BYOK com o prompt inteiro visível ao pesquisador.",
+  "inLanguage": ["pt-BR", "en", "es"],
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "license": "https://opensource.org/license/mit",
+  "author": {
+    "@type": "Person",
+    "name": "Luiz Cláudio Pimenta Filho",
+    "identifier": "https://orcid.org/0000-0002-5165-6232"
+  },
+  "sameAs": [
+    "https://github.com/LuizPF42/QualiLab",
+    "https://doi.org/10.5281/zenodo.21935682"
+  ],
+  "softwareHelp": { "@type": "CreativeWork", "url": "https://qualilab.app/manual" },
+  "keywords": "caqdas, qda, análise qualitativa, qualitative data analysis, pesquisa qualitativa, refi-qda, qdpx, codificação temática, ciência aberta",
+  "featureList": [
+    "Codificação hierárquica de trechos em texto e PDF",
+    "Categorias (atributos) por documento",
+    "Pesquisa coletiva em camadas, com reconciliação entre codificadores",
+    "Codificação cega e distribuição de corpus",
+    "Interoperabilidade REFI-QDA (QDPX/QDC), W3C Web Annotation, CSV e JSON",
+    "Análise assistida por IA em modo BYOK, com o prompt visível",
+    "Relatórios de transparência (DA-RT/ATI) e censura de trechos sensíveis"
+  ]
+}
+</script>
+<!-- O nome do SITE nos resultados de busca (o Google o tira do bloco WebSite da pagina inicial). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "QualiLab",
+  "url": "https://qualilab.app/",
+  "inLanguage": ["pt-BR", "en", "es"]
+}
+</script>
 <!-- favicon SVG inline (sem arquivo externo): "Q" serifada branca sobre quadrado azul-marinho FGV -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2300427A'/><text x='16.02' y='23.13' font-family='Georgia,serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'>Q</text></svg>" />
 <!-- PWA (ago/2026): manifest + service worker (sw.js, registrado no boot) tornam o app
@@ -764,6 +839,18 @@
 </head>
 <body>
 <div id="app"></div>
+<!-- Para quem nao roda JavaScript: robos de busca por IA (em geral nao executam script), leitores de
+     link e quem desligou o JavaScript. E o mesmo texto para todos, visivel sem script, entao nao e
+     texto escondido. Links absolutos para qualilab.app, o endereco oficial. -->
+<noscript>
+<div style="font-family:system-ui,sans-serif;max-width:720px;margin:32px auto;padding:0 20px;color:#1A1B1E;line-height:1.55">
+<h1 style="font-family:Georgia,serif;color:#00427A">QualiLab</h1>
+<p lang="pt-BR"><b>Software livre e gratuito de análise qualitativa de dados (CAQDAS)</b> que roda no navegador, sem instalar. Codificação hierárquica de trechos em texto e PDF, categorias por documento, trabalho em equipe com reconciliação entre codificadores, codificação cega, gráficos, relatórios de transparência e interoperabilidade REFI-QDA (QDPX). Os dados ficam num arquivo seu ou na nuvem do seu grupo. A análise com IA usa a sua própria chave, com o prompt inteiro visível. O QualiLab precisa de JavaScript ligado.</p>
+<p lang="en"><b>Free, open-source qualitative data analysis software (CAQDAS)</b> that runs in your browser, with nothing to install. Hierarchical coding of text and PDF passages, document attributes, teamwork with reconciliation between coders, blind coding, charts, transparency reports and REFI-QDA (QDPX) interoperability. Your data stays in a file of yours or in your group's own cloud. AI-assisted analysis uses your own key, with the whole prompt visible. QualiLab needs JavaScript enabled.</p>
+<p lang="es"><b>Software libre y gratuito de análisis cualitativo de datos (CAQDAS)</b> que funciona en el navegador, sin instalar. Codificación jerárquica de fragmentos en texto y PDF, atributos por documento, trabajo en equipo con reconciliación entre codificadores, codificación ciega, gráficos, informes de transparencia e interoperabilidad REFI-QDA (QDPX). Los datos quedan en un archivo tuyo o en la nube de tu grupo. QualiLab necesita JavaScript.</p>
+<p>Manual: <a href="https://qualilab.app/manual?lang=pt">português</a> · <a href="https://qualilab.app/manual?lang=en">English</a> · <a href="https://qualilab.app/manual?lang=es">español</a> · <a href="https://github.com/LuizPF42/QualiLab">GitHub</a> · <a href="https://doi.org/10.5281/zenodo.21935682">DOI 10.5281/zenodo.21935682</a> · MIT</p>
+</div>
+</noscript>
 <!-- NUCLEO EMBUTIDO (scripts/vendor-core.py): preact + hooks + htm em UMD.
      Sem isto o boot exige rede e a maquina offline ve erro fatal em vez do app.
      As demais dependencias continuam vindo de CDN, sob demanda. -->
@@ -993,7 +1080,7 @@ try {
 // motivo pratico: sem build nem cache-busting, o pesquisador que relata um problema nao tem
 // como dizer QUAL build ele esta usando (o navegador pode estar servindo uma copia antiga).
 // A cada release, suba isto E acrescente a entrada no CHANGELOG.md.
-const QUALILAB_VERSION = '1.4.95';
+const QUALILAB_VERSION = '1.4.96';
 // QUALILAB_SCHEMA_VERSION — a versao do BANCO que este app espera. Nao e a do app: muda so quando o
 // app passa a PRECISAR de algo novo no servidor (tabela, coluna, funcao que ele chama). O assistente
 // do servidor compara com o que a qualilab_server_check() do banco responde e, se o servidor estiver
@@ -1627,6 +1714,17 @@ function stripServerLink(){
 const QL_LANGS = ['pt', 'en', 'es'];
 const QL_LANG_KEY = 'qualilab:lang';
 
+/* ?lang=pt|en|es na URL (dez/2026, SEO): vence a preferencia salva e o navegador, SEM gravar nada.
+   E o que da ao buscador uma URL por idioma (o robo navega em ingles e nao guarda preferencia), e
+   faz um link compartilhado abrir no idioma de quem mandou. Valor desconhecido e ignorado.
+   O setLang tira o parametro antes de recarregar: sem isso, a escolha feita em Minha Conta
+   perderia para a URL e pareceria nao funcionar. */
+function langFromSearch(search){
+  try { const l = new URLSearchParams(search || '').get('lang'); return QL_LANGS.includes(l) ? l : null; }
+  catch(e){ return null; }
+}
+const QL_URL_LANG = langFromSearch(typeof location !== 'undefined' ? location.search : '');
+
 /* A lingua do navegador -> um dos nossos. Le navigator.languages (a lista de PREFERENCIA, na
    ordem em que a pessoa a montou) e cai no navigator.language. So 'pt*' da portugues e 'es*'
    da espanhol; todo o resto, inclusive lingua desconhecida ou ausente, da ingles. */
@@ -1652,9 +1750,11 @@ function detectLang(){
    que apagar para voltar ao automatico. Mesma forma do useTheme, que guarda 'auto' em vez de
    resolver cedo demais. */
 const langIsExplicit = (function(){
+  if(QL_URL_LANG) return true;   // o seletor acende o idioma da URL, e "automatico" o desfaz
   try { return QL_LANGS.includes(localStorage.getItem(QL_LANG_KEY)); } catch(e){ return false; }
 })();
 const QL_LANG = (function(){
+  if(QL_URL_LANG) return QL_URL_LANG;
   try {
     const salvo = localStorage.getItem(QL_LANG_KEY);
     if(QL_LANGS.includes(salvo)) return salvo;
@@ -1670,6 +1770,10 @@ function setLang(l){
     else if(QL_LANGS.includes(l)) localStorage.setItem(QL_LANG_KEY, l);
     else return;
   } catch(e){ return; }
+  try {
+    const u = new URL(location.href);
+    if(u.searchParams.has('lang')){ u.searchParams.delete('lang'); location.replace(u.toString()); return; }
+  } catch(e){}
   location.reload();
 }
 
@@ -1698,6 +1802,35 @@ function t(chave, vars){
    com catNumberValue/catDateISO, que produzem VALOR GRAVADO e continuam canonicos (ponto decimal,
    ISO): estes aqui so desenham. */
 const QL_LOCALE = ()=> (QL_LANG === 'en' ? 'en-US' : QL_LANG === 'es' ? 'es' : 'pt-BR');
+// ===================== SEO: o endereço oficial e o cabeçalho por idioma (dez/2026) =====================
+/* O app público mora em qualilab.app desde 02/dez/2026 e, até 31/12, o MESMO index.html também é
+   servido no endereço antigo (luizpf42.github.io/QualiLab/). Para o buscador não ver dois sites
+   iguais, toda página declara qualilab.app como a versão oficial (canonical), inclusive quando
+   aberta no endereço antigo.
+
+   POR QUE O CANONICAL É INJETADO, E NÃO ESCRITO NO cabeca.html. Há uma versão por idioma
+   (?lang=pt|en|es, lida em base/idioma.js), e cada uma precisa apontar para SI MESMA, senão o
+   Google ignora as alternativas de idioma declaradas no <head>. Um canonical estático só poderia
+   dizer uma coisa. O Google lê o canonical que o JavaScript põe, desde que ele seja o ÚNICO na
+   página: por isso o cabeca.html não tem nenhum, e aqui se cria um só, ou se reaproveita.
+
+   O título e a descrição da página seguem o idioma pelo mesmo motivo. Robô de rede social não roda
+   JavaScript e fica com os do cabeca.html, que são em português (a versão padrão). */
+const PUBLIC_HOME = 'https://qualilab.app/';
+
+function seoCanonical(urlLang){
+  return PUBLIC_HOME + (urlLang ? '?lang=' + urlLang : '');
+}
+
+function applySeoHead(){
+  if(typeof document === 'undefined' || !document.head) return;
+  let link = document.querySelector('link[rel="canonical"]');
+  if(!link){ link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link); }
+  link.href = seoCanonical(QL_URL_LANG);
+  const desc = document.querySelector('meta[name="description"]');
+  if(desc) desc.setAttribute('content', t('seo.description'));
+  document.title = t('seo.title');
+}
 /* ============ CATALOGO PT ============
    O catalogo de referencia: e contra ELE que o scripts/check_i18n.py mede o ingles, e e para ele
    que o t() cai quando uma chave falta no outro (ver a nota do fallback em base/idioma.js).
@@ -3918,6 +4051,8 @@ const MSG_PT = {
   'warn.backup': 'Baixar .qualilab',
   'move.title': 'O QualiLab já está em **{home}**. Este endereço antigo deixa de funcionar em **{date}**.',
   'move.go': 'Ir para {home}',
+  'seo.title': 'QualiLab · análise qualitativa (QDA) gratuita no navegador',
+  'seo.description': 'Software livre e gratuito de análise qualitativa (CAQDAS): codifique textos e PDFs, trabalhe em equipe e exporte em REFI-QDA. Roda no navegador, sem instalar.',
   'move.draft': 'Seu **rascunho** está guardado neste navegador, neste endereço, e não vai junto. Salve-o como arquivo antes dessa data e abra o arquivo no endereço novo.',
   'move.other': 'Lá também será preciso informar de novo a chave de IA e entrar outra vez nas nuvens que você usa. Projetos em arquivo e na nuvem não mudam.',
   'move.openDraft': 'Abrir o rascunho para salvá-lo',
@@ -6669,6 +6804,8 @@ const MSG_EN = {
   'warn.backup': 'Download .qualilab',
   'move.title': 'QualiLab now lives at **{home}**. This old address stops working on **{date}**.',
   'move.go': 'Go to {home}',
+  'seo.title': 'QualiLab · free qualitative analysis (QDA) in your browser',
+  'seo.description': 'Free, open-source qualitative data analysis software (CAQDAS): code texts and PDFs, work as a team, export to REFI-QDA. Runs in your browser, no install.',
   'move.draft': 'Your **draft** is kept in this browser, at this address, and does not move with it. Save it as a file before that date and open the file at the new address.',
   'move.other': 'There you will also need to enter your AI key again and sign in again to the clouds you use. Projects in a file or in the cloud are not affected.',
   'move.openDraft': 'Open the draft to save it',
@@ -9387,6 +9524,8 @@ const MSG_ES = {
   'warn.backup': 'Descargar .qualilab',
   'move.title': 'QualiLab ya está en **{home}**. Esta dirección antigua deja de funcionar el **{date}**.',
   'move.go': 'Ir a {home}',
+  'seo.title': 'QualiLab · análisis cualitativo (QDA) gratuito en el navegador',
+  'seo.description': 'Software libre y gratuito de análisis cualitativo (CAQDAS): codifica textos y PDF, trabaja en equipo y exporta en REFI-QDA. Funciona en el navegador, sin instalar.',
   'move.draft': 'Tu **borrador** está guardado en este navegador, en esta dirección, y no se traslada. Guárdalo como archivo antes de esa fecha y ábrelo en la nueva dirección.',
   'move.other': 'Allí también tendrás que volver a ingresar la clave de IA e iniciar sesión otra vez en las nubes que usas. Los proyectos en archivo y en la nube no cambian.',
   'move.openDraft': 'Abrir el borrador para guardarlo',
@@ -19823,6 +19962,9 @@ function useChrome({ project, activeDocName, queuePending, storeMode, hasDocs })
   const [swWaiting, setSwWaiting] = useState(false);
   const [persisted, setPersisted] = useState(null);
   useEffect(()=>{
+    /* Sem projeto aberto (a tela de entrada, que e o que o buscador ve), o titulo e o de busca.
+       Antes ele virava so "QualiLab", e o resultado do Google mostraria isso e nada mais. */
+    if(!activeDocName && !project?.name){ document.title = t('seo.title'); return; }
     const parts = [];
     if(activeDocName) parts.push(activeDocName);
     if(project?.name) parts.push(project.name);
@@ -23134,8 +23276,9 @@ function useNewFileTip(onNewFile){
 const WEL_CLOUD_ROWS = 3;
 
 // absolute on purpose: the manual sits in docs/ here and next to the app on the public site, so no
-// relative path serves both (and on file:// there may be no manual next to the app at all)
-const MANUAL_URL = 'https://luizpf42.github.io/QualiLab/manual.html';
+// relative path serves both (and on file:// there may be no manual next to the app at all). On the
+// official address, without ".html": Cloudflare answers /manual.html with a redirect to /manual.
+const MANUAL_URL = 'https://qualilab.app/manual';
 const manualUrl = ()=> MANUAL_URL + '?lang=' + QL_LANG;
 
 function Welcome({ onNewFile, onOpenFile, onCloud, onRascunho, onServer, onResetServer, err, pendingFile, onReopenFile }){
@@ -37493,6 +37636,8 @@ function AgentPanel({ project, projectMode, docs, codes, cats, allCodings, allVa
 
 // Match the rendered catalog for screen readers, spellcheck and browser translation.
 document.documentElement.lang = QL_LANG === 'pt' ? 'pt-BR' : QL_LANG;
+// canonical, titulo e descricao no idioma vigente (src/base/seo.js)
+applySeoHead();
 try {
   render(html`<${App} />`, document.getElementById('app'));
   // boot concluido: a partir daqui, erro/rejection global NAO pode mais derrubar a tela

@@ -12,6 +12,7 @@ Uso:
 Saida: 0 = tudo certo; 1 = alguma invariante quebrada (imprime o que e onde).
 """
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -99,6 +100,22 @@ def checar(texto: str, bruto: bytes):
                 f"REDISTRIBUIDO por nos, e a copia que a pessoa baixa e este arquivo sozinho."
             )
 
+    # JSON-LD (dados estruturados, nov/2026). Modo de falha MUDO: JSON invalido nao quebra a
+    # pagina, nao aparece no console e nao da erro em lugar nenhum — o buscador apenas ignora o
+    # bloco, e o resultado de busca volta a ser o de uma pagina qualquer. Como o bloco e escrito
+    # a mao no cabeca.html, uma virgula sobrando basta para perde-lo sem ninguem notar.
+    for i, bloco in enumerate(re.findall(r'<script type="application/ld\+json">(.*?)</script>',
+                                         texto, re.S)):
+        try:
+            dado = json.loads(bloco)
+        except Exception as e:
+            erros.append(f"JSON-LD #{i + 1} nao e JSON valido: {e}")
+            continue
+        if dado.get("@context") != "https://schema.org":
+            erros.append(f"JSON-LD #{i + 1}: @context deveria ser 'https://schema.org'.")
+        if not dado.get("@type"):
+            erros.append(f"JSON-LD #{i + 1}: sem @type — o bloco nao diz o que ele descreve.")
+
     return erros, modulo
 
 
@@ -134,7 +151,7 @@ def main():
             print(f"  - {e}", file=sys.stderr)
         return 1
 
-    print(f"ok — {caminho.name}: sem BOM, sem aspa curva em atributo, {FECHA} balanceado, avisos de licenca no lugar.")
+    print(f"ok — {caminho.name}: sem BOM, sem aspa curva em atributo, {FECHA} balanceado, avisos de licenca no lugar, JSON-LD valido.")
     return 0
 
 

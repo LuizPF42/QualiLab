@@ -14,6 +14,21 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.96 (02/12/2026)
+
+### O QualiLab mais fácil de encontrar
+
+- **Endereço oficial**: a página diz aos buscadores que o endereço do QualiLab é **qualilab.app**,
+  também quando aberta no endereço antigo.
+- **Três idiomas pela URL**: `qualilab.app/?lang=pt`, `?lang=en` e `?lang=es` abrem o app nesse
+  idioma, sem mudar a sua preferência. É o que dá aos buscadores uma página por idioma, e um link
+  compartilhado abre no idioma de quem mandou. Trocar o idioma em Minha conta continua valendo.
+- **Título e descrição** da página acompanham o idioma. Antes, a tela de entrada aparecia nos
+  buscadores só como "QualiLab".
+- **Cartão de link**: compartilhar o endereço no WhatsApp, no LinkedIn ou no X mostra imagem,
+  título e descrição.
+- O link para o manual, na tela de entrada e na barra de status, passa a abrir em qualilab.app.
+
 ## 1.4.95 (02/12/2026)
 
 ### O QualiLab já está em qualilab.app

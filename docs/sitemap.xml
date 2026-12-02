@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Sitemap do app PUBLICO, em https://qualilab.app/.
+
+  Mora na raiz do fork e o gen-estavel.sh o copia MAPEADO para docs/, como o manifest e o sw.js,
+  porque o Cloudflare (qualilab.app) e o Pages servem docs/ como raiz do site. O robots.txt ao lado
+  o anuncia, entao o buscador o acha sozinho; submeter no Search Console so acelera.
+
+  O app: a versao padrao (/) e uma por idioma (?lang=pt|en|es). As alternativas de idioma do app
+  sao declaradas no <head> do index.html (hreflang), e NAO aqui, para a mesma lista nao morar em
+  dois lugares. As do manual moram aqui, porque o manual ainda nao tem <head> por idioma.
+
+  Manual em /manual, sem ".html": o Cloudflare responde /manual.html com 307 para /manual, e URL
+  que redireciona no sitemap vira aviso no Search Console.
+
+  Sem <lastmod> de proposito: seria uma data mantida a mao, que envelhece em silencio e passa a
+  mentir para o rastreador.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://qualilab.app/</loc></url>
+  <url><loc>https://qualilab.app/?lang=pt</loc></url>
+  <url><loc>https://qualilab.app/?lang=en</loc></url>
+  <url><loc>https://qualilab.app/?lang=es</loc></url>
+  <url>
+    <loc>https://qualilab.app/manual?lang=pt</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qualilab.app/manual?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qualilab.app/manual?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qualilab.app/manual?lang=es"/>
+  </url>
+  <url>
+    <loc>https://qualilab.app/manual?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qualilab.app/manual?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qualilab.app/manual?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qualilab.app/manual?lang=es"/>
+  </url>
+  <url>
+    <loc>https://qualilab.app/manual?lang=es</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qualilab.app/manual?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qualilab.app/manual?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://qualilab.app/manual?lang=es"/>
+  </url>
+</urlset>

@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://luizpf42.github.io/QualiLab"><img src="images/logo.png" alt="QualiLab" width="150"></a>
+  <a href="https://qualilab.app"><img src="images/logo.png" alt="QualiLab" width="150"></a>
 </p>
 
 <p align="center"><b>Português</b> · <a href="README.en.md">English</a> · <a href="README.es.md">Español</a></p>
@@ -20,11 +20,11 @@
 
 QualiLab é uma ferramenta **gratuita e de código aberto** para análise qualitativa de dados. Roda inteira em um único arquivo `index.html`: sem instalação, sem servidor próprio, sem assinatura.
 
-**▶ [Abrir o QualiLab no navegador](https://luizpf42.github.io/QualiLab)** — é uma URL, não há nada para instalar.
+**▶ [Abrir o QualiLab no navegador](https://qualilab.app)** — é uma URL, não há nada para instalar.
 
 **⬇ [Instalar como aplicativo](docs/MANUAL.md#instalar-como-aplicativo-e-abrir-sem-internet)** — abre sem internet, ganha janela e ícone próprios, e o duplo clique num `.qualilab` passa a abrir no QualiLab. **No Windows, instale pelo Edge.**
 
-**📖 [Manual de uso](https://luizpf42.github.io/QualiLab/manual.html)** — guia completo, passo a passo, de todas as telas. O que mudou em cada versão está no [`CHANGELOG.md`](CHANGELOG.md). A interface e o manual também existem em **inglês e espanhol**: a interface segue o idioma do navegador, e **Minha conta → Idioma** troca.
+**📖 [Manual de uso](https://qualilab.app/manual?lang=pt)** — guia completo, passo a passo, de todas as telas. O que mudou em cada versão está no [`CHANGELOG.md`](CHANGELOG.md). A interface e o manual também existem em **inglês e espanhol**: a interface segue o idioma do navegador, e **Minha conta → Idioma** troca.
 
 > Inspirado por **[Taguette](https://www.taguette.org/about.html)**, **[Magnolia](https://www.caledavis.eu/magnolia.html)**, **[QualCoder](https://github.com/ccbogel/qualcoder)** e **[OpenQDA](https://openqda.org/)** — projetos que merecem o seu apoio; os créditos estão [no fim](#créditos-referência-e-licença).
 
@@ -268,7 +268,7 @@ Não há etapa de build. Basta abrir o arquivo:
 
 **Opção mais simples:** acesse diretamente em:
 ```
-https://luizpf42.github.io/QualiLab
+https://qualilab.app
 ```
 
 **Instalável como aplicativo (PWA):** "Instalar QualiLab" na barra de endereço dá janela própria e ícone no menu iniciar/dock. Instalado, o app **abre sem internet desde a primeira visita** (a cópia offline é guardada na instalação; com rede, vem sempre a versão mais nova, e a barra de status avisa quando há atualização) e o **duplo clique num `.qualilab` abre no QualiLab**, como um `.docx` abre no Word. **No Windows, instale pelo Edge**: é ele que registra o `.qualilab` no sistema com nome de tipo e ícone próprios — pelo Chrome a instalação funciona, mas os ícones dos `.qualilab` saem **quebrados** — a folha em branco genérica do Explorer (limitação do Chrome no Windows, não do QualiLab). O que é um PWA, por que instalar e o passo a passo estão no manual, em **[Instalar como aplicativo](docs/MANUAL.md#instalar-como-aplicativo-e-abrir-sem-internet)**.
