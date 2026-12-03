@@ -205,7 +205,7 @@ En un **proyecto individual**, todo va directamente a la referencia. En un **pro
 | Forma | Cómo | Cuándo usarla |
 |---|---|---|
 | **En línea** | Abre [luizpf42.github.io/QualiLab](https://luizpf42.github.io/QualiLab) | El camino habitual |
-| **Instalado (sin conexión)** | [Instálalo como aplicación](#instalar-como-aplicación-y-abrir-sin-internet); en Windows, **mediante Edge** | Abrir sin internet, ventana propia, doble clic en `.qualilab` |
+| **Instalado (sin conexión)** | [Instálalo como aplicación](#instalar-como-aplicación-y-abrir-sin-internet); en Windows, **desde Microsoft Store** | Abrir sin internet, ventana propia, doble clic en `.qualilab` |
 | **Archivo único** | [Descarga `index.html`](https://github.com/LuizPF42/QualiLab/releases/download/alpha/index.html) y haz doble clic | Sin internet ni instalación; datos sensibles |
 
 El archivo único se abre directamente en el navegador (`file://`), sin servidor ni internet. Solo al usar PDF, DOCX, hojas de cálculo, OCR o búsqueda semántica se descarga la biblioteca correspondiente (el navegador suele conservarla en caché). Si la política del navegador lo bloquea, ejecuta `python -m http.server 8000` en la carpeta del archivo.
@@ -1147,9 +1147,9 @@ QualiLab **guarda automáticamente** después de cada acción. El lugar depende 
 
 ### Instalar como aplicación (y abrir sin internet)
 
-> **En Windows, se recomienda instalar mediante Edge.** Chrome permite instalar, pero puede mostrar los `.qualilab` con el icono genérico del Explorador. Edge registra nombre de tipo e icono propios.
+> **En Windows, el camino más sencillo es [Microsoft Store](https://apps.microsoft.com/detail/9pd7qqgp75g2)**, donde la aplicación aparece como **QualiLab QDA** (en la tienda hay otra aplicación llamada solo «QualiLab», sin relación con esta). Es el mismo QualiLab de este manual, y los `.qualilab` tienen nombre de tipo e icono propios. En otros sistemas, o sin la tienda, instálalo desde el navegador, como se explica abajo.
 
-**Qué significa.** El navegador puede guardar QualiLab como una **PWA** (*Progressive Web App*), sin tienda ni instalador aparte. Es el mismo app del sitio, con los mismos datos de ese navegador, pero tiene ventana propia sin pestañas ni barra de direcciones, icono en Inicio/dock y presencia en la barra de tareas.
+**Qué significa.** El navegador puede guardar QualiLab como una **PWA** (*Progressive Web App*), sin tienda ni instalador aparte; la versión de Microsoft Store es esa misma aplicación, empaquetada para Windows. Es el mismo app del sitio, con los mismos datos de ese navegador, pero tiene ventana propia sin pestañas ni barra de direcciones, icono en Inicio/dock y presencia en la barra de tareas.
 
 **Ventajas:**
 
@@ -1159,7 +1159,9 @@ QualiLab **guarda automáticamente** después de cada acción. El lugar depende 
 - **Continúa actualizándose**: `nueva versión disponible · recargar` aplica la actualización sin perder lo guardado.
 - **Desinstalar** desde el menú ⋯ no elimina tus archivos `.qualilab`.
 
-**Cómo instalar.** Usa **Instalar QualiLab** en la entrada. En Chrome para Windows, **Instalar desde Edge** abre la misma dirección en Edge; **Instalar aquí** permite seguir en Chrome. La franja solo aparece cuando el navegador ofrece esa instalación y desaparece tras instalar. También puedes usar el icono de instalación junto a la URL o, en Edge, **⋯ → Aplicaciones → Instalar este sitio como una aplicación**. Edge registra el tipo e icono de `.qualilab`; Chrome en Windows puede dejar el icono genérico. En macOS no se espera ese mismo problema. Puedes seguir navegando normalmente con Chrome aunque instales QualiLab mediante Edge; sus almacenamientos de navegador son separados.
+**Cómo instalar.** En Windows, abre la página de la aplicación en [Microsoft Store](https://apps.microsoft.com/detail/9pd7qqgp75g2) (o busca **QualiLab QDA** en la aplicación de la tienda) y haz clic en **Obtener**; para desinstalarla, haz como con cualquier programa de Windows.
+
+**Desde el navegador.** Usa **Instalar QualiLab** en la entrada. En Chrome para Windows, **Instalar desde Edge** abre la misma dirección en Edge; **Instalar aquí** permite seguir en Chrome. La franja solo aparece cuando el navegador ofrece esa instalación y desaparece tras instalar. También puedes usar el icono de instalación junto a la URL o, en Edge, **⋯ → Aplicaciones → Instalar este sitio como una aplicación**. Edge registra el tipo e icono de `.qualilab`; Chrome en Windows puede dejar el icono genérico. En macOS no se espera ese mismo problema. Puedes seguir navegando normalmente con Chrome aunque instales QualiLab mediante Edge; sus almacenamientos de navegador son separados.
 
 Instalar **no cambia el modo de almacenamiento**. Archivo continúa en disco y nube continúa en Supabase. **No es obligatorio**: las funciones del manual también se usan en una pestaña.
 

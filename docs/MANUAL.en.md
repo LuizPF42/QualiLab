@@ -205,7 +205,7 @@ In an **individual project**, everything goes straight to the reference layer. I
 | Way | How | When to use |
 |---|---|---|
 | **Online** | Open [luizpf42.github.io/QualiLab](https://luizpf42.github.io/QualiLab) | The normal path |
-| **Installed (offline)** | [Install it as an app](#install-as-an-app-and-open-without-internet) — on Windows, **through Edge** | Opens without internet, own window, double-click on `.qualilab` files |
+| **Installed (offline)** | [Install it as an app](#install-as-an-app-and-open-without-internet) — on Windows, **from the Microsoft Store** | Opens without internet, own window, double-click on `.qualilab` files |
 | **Single file** | [Download the `index.html`](https://github.com/LuizPF42/QualiLab/releases/download/alpha/index.html) and double-click it | No internet and nothing to install; sensitive data |
 
 Once the single file is downloaded, it opens straight in the browser (`file://`) with no server needed, and it opens without internet. Only when you use PDF, DOCX, spreadsheets, OCR or semantic search does it download the corresponding library (the browser usually keeps it in cache). (If your browser policy blocks it, serve it with `python -m http.server 8000` in the file's folder.)
@@ -1295,14 +1295,16 @@ QualiLab **saves by itself** on every action. *Where* it saves depends on the mo
 
 ### Install as an app (and open without internet)
 
-> **Recommendation: on Windows, install through Edge.** Installing through Chrome works, but the
-> `.qualilab` file icons come out **broken** (the Explorer's generic blank sheet) —
-> a Chrome-on-Windows limitation, not QualiLab's. Edge registers the full type, with its own name
-> and icon. The why and the step by step are just below.
+> **On Windows, the simplest path is the [Microsoft Store](https://apps.microsoft.com/detail/9pd7qqgp75g2)**,
+> where the app is listed as **QualiLab QDA** (the store has another app called just "QualiLab",
+> unrelated to this one). It is the same QualiLab as in this manual, and `.qualilab` files get
+> their own type name and icon. On other systems, or without the store, install it from the
+> browser, as explained just below.
 
-**What this is.** QualiLab can be **installed as an application**, with no store, no installer
-and nothing to download beyond what the browser already has: the browser itself keeps the site as
-a program (the technology is called **PWA**, *Progressive Web App*).
+**What this is.** QualiLab can be **installed as an application**. From the browser, this needs
+no store, no installer and nothing to download beyond what the browser already has: the browser
+itself keeps the site as a program (the technology is called **PWA**, *Progressive Web App*).
+The Microsoft Store version is this same application, packaged for Windows.
 It is exactly the same QualiLab at the same address, with the same data; what changes is how the **computer**
 treats it: it gets its own window (no address bar or tabs), an icon in the start menu/dock, and
 shows in the taskbar like any other program — instead of living as a tab lost
@@ -1325,7 +1327,11 @@ among thirty.
 - **Uninstalling is one click** (in the app window's ⋯ menu), and it does not delete your
   `.qualilab` files.
 
-**How to install — and, on Windows, prefer Edge.** The shortest path is the
+**How to install.** On Windows, open the app's page in the
+[Microsoft Store](https://apps.microsoft.com/detail/9pd7qqgp75g2) (or search for **QualiLab QDA** in the store app)
+and click **Get**. To uninstall it, do as with any Windows program.
+
+**From the browser — and, on Windows, prefer Edge.** The shortest path is the
 **"Instalar o QualiLab"** (Install QualiLab) banner on the entry screen: one click on it opens the
 browser's install dialog. (It only appears when installing is actually possible — it is absent in
 Firefox and Safari, which do not install, and it goes away after you install.) The usual path still
