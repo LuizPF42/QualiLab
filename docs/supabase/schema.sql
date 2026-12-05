@@ -157,6 +157,10 @@ create table if not exists public.doc_values (
 );
 alter table public.doc_values add column if not exists layer text not null default 'individual';
 alter table public.doc_values drop constraint if exists doc_values_document_id_category_id_key;
+-- (dec/2026) a fresh database got the four-column uniqueness TWICE: the inline `unique (...)` of the
+-- create table above (named by Postgres) and doc_values_uniq below. Two identical unique indexes, both
+-- checked on every write. The named one stays (the do block below creates it where it is missing).
+alter table public.doc_values drop constraint if exists doc_values_document_id_category_id_set_by_layer_key;
 do $$ begin
   if not exists (select 1 from pg_constraint where conname = 'doc_values_uniq') then
     alter table public.doc_values add constraint doc_values_uniq
@@ -210,9 +214,14 @@ alter table public.codings add column if not exists source text not null default
 -- scan -> timeout no PostgREST ("Thread killed by timeout manager") ->
 -- retry do cliente -> estouro de egress no Free Plan. Ver migrations/2026-08-indices-performance.sql.
 create index if not exists codings_document_id_idx    on public.codings (document_id);
-create index if not exists codings_project_id_idx     on public.codings (project_id);
+-- (dec/2026) (project_id, id) and not (project_id) alone: the project-wide reads page by key
+-- (`where project_id = $1 and id > $2 order by id limit 1000`, pageAllByKey), and this is the
+-- index that query wants; the one-column index it replaces is its prefix, so nothing loses.
+create index if not exists codings_project_id_id_idx  on public.codings (project_id, id);
+drop index if exists public.codings_project_id_idx;
 create index if not exists codings_code_id_idx        on public.codings (code_id);
-create index if not exists doc_values_project_id_idx  on public.doc_values (project_id);
+create index if not exists doc_values_project_id_id_idx on public.doc_values (project_id, id);
+drop index if exists public.doc_values_project_id_idx;
 create index if not exists doc_values_category_id_idx on public.doc_values (category_id);
 create index if not exists documents_project_id_idx   on public.documents (project_id);
 
@@ -244,7 +253,9 @@ do $$ begin
       foreign key (document_id, project_id) references public.documents (id, project_id) on delete cascade;
   end if;
 end $$;
-create index if not exists assignments_doc_idx     on public.assignments (document_id, user_id);
+-- (dec/2026) assignments_doc_idx was (document_id, user_id), the same columns as the table's unique
+-- constraint, whose index already serves every lookup: one more index to write, nothing to gain
+drop index if exists public.assignments_doc_idx;
 create index if not exists assignments_user_idx    on public.assignments (user_id);
 create index if not exists assignments_project_idx on public.assignments (project_id);
 
@@ -1192,10 +1203,23 @@ create policy codings_delete on public.codings for delete
 -- categorias: membros leem; apenas admins escrevem
 drop policy if exists categories_all    on public.categories;
 drop policy if exists categories_select on public.categories;
+-- WRITE POLICIES ARE PER COMMAND, NEVER `for all` (dec/2026). A permissive `for all` policy also
+-- applies to SELECT, and Postgres ORs every permissive SELECT policy, so each write policy's USING ran
+-- on every row READ: a few more security definer calls per row on top of the one call of the select
+-- policy (the 10x of sep/2026 never reached doc_values or memos, and on doc_values the write policies
+-- even come first, by name). Nothing changes in what anyone may do: every USING below was already
+-- contained in the table's select policy (no row was visible through a write policy that the select
+-- policy hid), so SELECT returns the same rows, and INSERT, UPDATE and DELETE keep their exact
+-- predicates. pgTAP 002 asserts that no `for all` policy is left.
 drop policy if exists categories_write  on public.categories;
+drop policy if exists categories_insert on public.categories;
+drop policy if exists categories_update on public.categories;
+drop policy if exists categories_delete on public.categories;
 create policy categories_select on public.categories for select using (public.is_member(project_id));
-create policy categories_write  on public.categories for all
+create policy categories_insert on public.categories for insert with check (public.is_admin(project_id));
+create policy categories_update on public.categories for update
   using (public.is_admin(project_id)) with check (public.is_admin(project_id));
+create policy categories_delete on public.categories for delete using (public.is_admin(project_id));
 
 -- valores de categoria: membros leem; cada um escreve o seu; admin escreve o gabarito;
 -- linhas importadas (set_by null) sao tratadas como um "pesquisador" separado, igual created_by
@@ -1210,22 +1234,46 @@ drop policy if exists doc_values_imported on public.doc_values;
 create policy doc_values_select on public.doc_values for select using (
   public.can_read_doc_value(project_id, document_id, set_by)
 );
-create policy doc_values_own on public.doc_values for all
+-- per command, never `for all`: see the note above categories_select
+drop policy if exists doc_values_own_insert   on public.doc_values;
+drop policy if exists doc_values_own_update   on public.doc_values;
+drop policy if exists doc_values_own_delete   on public.doc_values;
+drop policy if exists doc_values_final_insert on public.doc_values;
+drop policy if exists doc_values_final_update on public.doc_values;
+drop policy if exists doc_values_final_delete on public.doc_values;
+create policy doc_values_own_insert on public.doc_values for insert
+  with check (public.role_can(project_id, 'code') and public.can_see_doc(project_id, document_id)
+         and set_by = auth.uid() and layer = 'individual');
+create policy doc_values_own_update on public.doc_values for update
   using (public.role_can(project_id, 'code') and public.can_see_doc(project_id, document_id)
          and set_by = auth.uid() and layer = 'individual')
   with check (public.role_can(project_id, 'code') and public.can_see_doc(project_id, document_id)
          and set_by = auth.uid() and layer = 'individual');
-create policy doc_values_final on public.doc_values for all
+create policy doc_values_own_delete on public.doc_values for delete
+  using (public.role_can(project_id, 'code') and public.can_see_doc(project_id, document_id)
+         and set_by = auth.uid() and layer = 'individual');
+create policy doc_values_final_insert on public.doc_values for insert
+  with check (public.is_admin(project_id) and layer = 'final');
+create policy doc_values_final_update on public.doc_values for update
   using (public.is_admin(project_id) and layer = 'final')
   with check (public.is_admin(project_id) and layer = 'final');
+create policy doc_values_final_delete on public.doc_values for delete
+  using (public.is_admin(project_id) and layer = 'final');
 -- linhas importadas (set_by null): so admin insere/altera/apaga. O import passou a ser
 -- admin em coletivo — antes qualquer membro inseria set_by null + author_name livre,
 -- forjando a proveniencia de respostas "importadas".
 drop policy if exists doc_values_imported_insert on public.doc_values;
 drop policy if exists doc_values_imported_admin  on public.doc_values;
-create policy doc_values_imported_admin on public.doc_values for all
+drop policy if exists doc_values_imported_insert on public.doc_values;
+drop policy if exists doc_values_imported_update on public.doc_values;
+drop policy if exists doc_values_imported_delete on public.doc_values;
+create policy doc_values_imported_insert on public.doc_values for insert
+  with check (public.is_admin(project_id) and set_by is null and layer = 'individual');
+create policy doc_values_imported_update on public.doc_values for update
   using (public.is_admin(project_id) and set_by is null and layer = 'individual')
   with check (public.is_admin(project_id) and set_by is null and layer = 'individual');
+create policy doc_values_imported_delete on public.doc_values for delete
+  using (public.is_admin(project_id) and set_by is null and layer = 'individual');
 
 -- ---------- RLS: assignments (o plano de distribuicao) ----------
 -- membro ve so a PROPRIA distribuicao (nao o plano inteiro do projeto); admin ve e escreve tudo.
@@ -1233,8 +1281,14 @@ drop policy if exists assignments_select on public.assignments;
 drop policy if exists assignments_write  on public.assignments;
 create policy assignments_select on public.assignments for select
   using (public.is_member(project_id) and (public.is_admin(project_id) or user_id = auth.uid()));
-create policy assignments_write on public.assignments for all
+-- per command, never `for all`: see the note above categories_select
+drop policy if exists assignments_insert on public.assignments;
+drop policy if exists assignments_update on public.assignments;
+drop policy if exists assignments_delete on public.assignments;
+create policy assignments_insert on public.assignments for insert with check (public.is_admin(project_id));
+create policy assignments_update on public.assignments for update
   using (public.is_admin(project_id)) with check (public.is_admin(project_id));
+create policy assignments_delete on public.assignments for delete using (public.is_admin(project_id));
 
 -- ---------- RLS: storage (PDF original) ----------
 -- Este bloco MOROU no topo (junto do create do bucket) ate jul/2026; desceu para ca porque
@@ -1361,7 +1415,19 @@ create policy memos_select on public.memos for select
 -- A TRAVA DO VERBETE entra como um CASE, e nao como mais um OR: com a flag ligada o escopo
 -- 'code' sai do ramo do viewer E do ramo do membro de uma vez (admin, e so). Nao encosta no
 -- SELECT — quem le e a memos_select, ao lado, e policies permissivas se somam em OR.
-create policy memos_write on public.memos for all
+-- (dec/2026) the write policy is now per command, never `for all`: see the note above
+-- categories_select. The same predicate in the three; the select policy above is unchanged.
+drop policy if exists memos_insert on public.memos;
+drop policy if exists memos_update on public.memos;
+drop policy if exists memos_delete on public.memos;
+create policy memos_insert on public.memos for insert
+  with check (public.is_member(project_id) and public.memo_visible(project_id, scope, target_id)
+         and (case when scope = 'code' and public.code_memos_locked(project_id)
+                   then public.is_admin(project_id)
+                   when scope = 'code' then public.role_can(project_id, 'edit_code_memos')
+                   when public.memo_is_note(scope) then public.role_can(project_id, 'comment')
+                   else public.can_edit(project_id) end));
+create policy memos_update on public.memos for update
   using (public.is_member(project_id) and public.memo_visible(project_id, scope, target_id)
          and (case when scope = 'code' and public.code_memos_locked(project_id)
                    then public.is_admin(project_id)
@@ -1369,6 +1435,13 @@ create policy memos_write on public.memos for all
                    when public.memo_is_note(scope) then public.role_can(project_id, 'comment')
                    else public.can_edit(project_id) end))
   with check (public.is_member(project_id) and public.memo_visible(project_id, scope, target_id)
+         and (case when scope = 'code' and public.code_memos_locked(project_id)
+                   then public.is_admin(project_id)
+                   when scope = 'code' then public.role_can(project_id, 'edit_code_memos')
+                   when public.memo_is_note(scope) then public.role_can(project_id, 'comment')
+                   else public.can_edit(project_id) end));
+create policy memos_delete on public.memos for delete
+  using (public.is_member(project_id) and public.memo_visible(project_id, scope, target_id)
          and (case when scope = 'code' and public.code_memos_locked(project_id)
                    then public.is_admin(project_id)
                    when scope = 'code' then public.role_can(project_id, 'edit_code_memos')
@@ -1444,6 +1517,9 @@ create index if not exists links_origin_idx on public.links (origin_kind, origin
 create index if not exists links_target_idx on public.links (target_kind, target_id);
 -- migracao p/ bancos que ja tenham a tabela sem a coluna (D6 entrou depois da spec fechada)
 alter table public.links add column if not exists evidence_coding_id uuid references public.codings(id) on delete set null;
+-- (dec/2026) the FK's own index: `on delete set null` looks the deleted coding up in links, and with
+-- no index that was a scan of links per deleted coding (a cleared project deletes thousands)
+create index if not exists links_evidence_coding_idx on public.links (evidence_coding_id) where evidence_coding_id is not null;
 
 alter table public.link_relations enable row level security;
 alter table public.links enable row level security;
@@ -2023,7 +2099,11 @@ on conflict (provider, model) do nothing;
 create or replace function public.memos_gc()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  delete from public.memos where scope = TG_ARGV[0] and target_id = old.id;
+  -- WITH the project (dec/2026): the only index of memos is the unique (project_id, scope, target_id),
+  -- and without project_id this delete scanned the whole table (every project) once per deleted
+  -- row: clearing a 15k-coding project was 15k full scans. Same rows: a memo lives in its target's
+  -- project (trg_project_id_guard keeps both from moving).
+  delete from public.memos where project_id = old.project_id and scope = TG_ARGV[0] and target_id = old.id;
   return old;
 end; $$;
 revoke execute on function public.memos_gc() from public, anon, authenticated;

@@ -958,15 +958,21 @@ async function tesseractWorkerOpts(){
 let _ocrWorker = null, _ocrProg = null;
 function ocrWorkerLoaded(){ return !!_ocrWorker; }            // 1a vez baixa o modelo -> a UI avisa
 function setOcrProgress(fn){ _ocrProg = fn || null; }
+/* The worker being CREATED is remembered as a promise (dec/2026): two calls in the same tick each saw
+   `_ocrWorker` empty and each created a worker (~15 MB of WASM), and the first one was never terminated. A creation that fails clears the promise, so the next call tries again. */
+let _ocrWorkerP = null;
 async function getOcrWorker(){
-  if(!_ocrWorker){
+  if(_ocrWorker) return _ocrWorker;
+  if(!_ocrWorkerP) _ocrWorkerP = (async()=>{
     const T = await getTesseract();
-    _ocrWorker = await T.createWorker(['por','eng'], 1,
+    return T.createWorker(['por','eng'], 1,
       { ...((await tesseractWorkerOpts())||{}), logger:(m)=>{ if(_ocrProg) _ocrProg(m); } });
-  }
-  return _ocrWorker;
+  })();
+  const p = _ocrWorkerP;
+  try{ const w = await p; if(_ocrWorkerP === p) _ocrWorker = w; return w; }
+  catch(e){ if(_ocrWorkerP === p) _ocrWorkerP = null; throw e; }
 }
-function terminateOcrWorker(){ const w=_ocrWorker; _ocrWorker=null; _ocrProg=null; if(w){ try{ w.terminate(); }catch(e){} } }
+function terminateOcrWorker(){ const w=_ocrWorker; _ocrWorker=null; _ocrWorkerP=null; _ocrProg=null; if(w){ try{ w.terminate(); }catch(e){} } }
 /* EXCECAO do mammoth: o `+esm` de PACOTE do jsdelivr quebra na avaliacao do modulo no navegador
    ("Cannot read properties of undefined (reading 'split')" — medido ago/2026, pego pelo
    cdn.spec.mjs). A primaria e o `/+esm` sobre o ARQUIVO mammoth.browser.min.js — o build de
@@ -1085,7 +1091,7 @@ try {
 // motivo pratico: sem build nem cache-busting, o pesquisador que relata um problema nao tem
 // como dizer QUAL build ele esta usando (o navegador pode estar servindo uma copia antiga).
 // A cada release, suba isto E acrescente a entrada no CHANGELOG.md.
-const QUALILAB_VERSION = '1.4.101';
+const QUALILAB_VERSION = '1.4.102';
 // QUALILAB_SCHEMA_VERSION — a versao do BANCO que este app espera. Nao e a do app: muda so quando o
 // app passa a PRECISAR de algo novo no servidor (tabela, coluna, funcao que ele chama). O assistente
 // do servidor compara com o que a qualilab_server_check() do banco responde e, se o servidor estiver
@@ -3272,6 +3278,8 @@ const MSG_PT = {
   'rep.page.tip': 'Página no PDF original',
   'rep.ati.preview': 'Prévia do leitor interativo (mesma página que será exportada):',
   'rep.w3c.preview': 'Prévia do JSON-LD (W3C Web Annotation) que será exportado:',
+  'rep.preview.big': 'A prévia não é montada sozinha neste projeto ({n} caracteres de texto): montá-la trava a tela por alguns segundos. A exportação não depende dela.',
+  'rep.preview.make': 'Gerar a prévia',
   'rep.nothingToShow': 'Nenhum documento para exibir.',
   'split.general': '(geral)',
   'split.moveFail': 'não foi possível mover um trecho para "{name}".',
@@ -3873,6 +3881,7 @@ const MSG_PT = {
   'chart.cloud.ignored1': ' 1 palavra ignorada por escolha sua.',
   'chart.cloud.ignoredN': ' {n} palavras ignoradas por escolha sua.',
   'chart.cloud.clickWord': ' Clique numa palavra para ignorá-la.',
+  'chart.cloud.wordTip': ' · clique para ignorar',
   'chart.hint.coverage': '% do corpus coberto por cada código (sobreposições mescladas): peso real, não só contagem.',
   'chart.hint.cooc.axes': 'Trechos sobrepostos no mesmo documento entre os códigos de cada eixo (linha = Y, coluna = X). Diagonal do mesmo código fica vazia.',
   'chart.hint.cooc.auto': 'Trechos sobrepostos no mesmo documento (12 códigos mais frequentes em cada eixo; escolha os eixos no painel à esquerda).',
@@ -3928,13 +3937,12 @@ const MSG_PT = {
   'chart.cloud.noWords': 'Sem palavras nos trechos codificados (no recorte/filtro atual).',
   'chart.noData': 'Sem dados para este gráfico no recorte atual.',
   'prog.pdfIndex': 'índices do PDF',
-  'prog.readCodings': 'lendo codificações atuais',
   'prog.readingDocs': 'lendo documentos',
   'prog.downloadingPdfs': 'baixando PDFs',
-  'prog.readingAnswers': 'lendo respostas atuais',
   'prog.loadingModel': 'carregando o modelo (1ª vez)…',
   'prog.reading': 'lendo',
   'prog.readingCrop': 'lendo o recorte',
+  'busy.exporting': 'Exportando…',
   'busy.toIndividual': 'Convertendo para individual…',
   'busy.updatingMode': 'Atualizando tipo…',
   'busy.readingFiles': 'Lendo arquivos...',
@@ -6026,6 +6034,8 @@ const MSG_EN = {
   'rep.page.tip': 'Page in the original PDF',
   'rep.ati.preview': 'Preview of the interactive reader (the same page that will be exported):',
   'rep.w3c.preview': 'Preview of the JSON-LD (W3C Web Annotation) that will be exported:',
+  'rep.preview.big': 'The preview is not built automatically for this project ({n} characters of text): building it freezes the screen for a few seconds. Exporting does not depend on it.',
+  'rep.preview.make': 'Build the preview',
   'rep.nothingToShow': 'No document to show.',
   'split.general': '(general)',
   'split.moveFail': 'a passage could not be moved to “{name}”.',
@@ -6627,6 +6637,7 @@ const MSG_EN = {
   'chart.cloud.ignored1': ' 1 word ignored by your own choice.',
   'chart.cloud.ignoredN': ' {n} words ignored by your own choice.',
   'chart.cloud.clickWord': ' Click a word to ignore it.',
+  'chart.cloud.wordTip': ' · click to ignore',
   'chart.hint.coverage': '% of the corpus covered by each code (overlaps merged): real weight, not just a count.',
   'chart.hint.cooc.axes': 'Passages overlapping within the same document between the codes on each axis (row = Y, column = X). The diagonal of a code with itself is left empty.',
   'chart.hint.cooc.auto': 'Passages overlapping within the same document (the 12 most frequent codes on each axis; pick the axes in the left panel).',
@@ -6682,13 +6693,12 @@ const MSG_EN = {
   'chart.cloud.noWords': 'No words in the coded passages (under the current selection/filter).',
   'chart.noData': 'No data for this chart under the current selection.',
   'prog.pdfIndex': 'PDF indexes',
-  'prog.readCodings': 'reading current codings',
   'prog.readingDocs': 'reading documents',
   'prog.downloadingPdfs': 'downloading PDFs',
-  'prog.readingAnswers': 'reading current answers',
   'prog.loadingModel': 'loading the model (first time)…',
   'prog.reading': 'reading',
   'prog.readingCrop': 'reading the selection',
+  'busy.exporting': 'Exporting…',
   'busy.toIndividual': 'Converting to individual…',
   'busy.updatingMode': 'Updating project type…',
   'busy.readingFiles': 'Reading files...',
@@ -8747,6 +8757,8 @@ const MSG_ES = {
   'rep.page.tip': 'Página en el PDF original',
   'rep.ati.preview': 'Vista previa del lector interactivo (la misma página que se exportará):',
   'rep.w3c.preview': 'Vista previa del JSON-LD (W3C Web Annotation) que se exportará:',
+  'rep.preview.big': 'La vista previa no se arma sola en este proyecto ({n} caracteres de texto): armarla congela la pantalla unos segundos. La exportación no depende de ella.',
+  'rep.preview.make': 'Generar la vista previa',
   'rep.nothingToShow': 'Ningún documento para mostrar.',
   'split.general': '(general)',
   'split.moveFail': 'no se pudo mover un fragmento a "{name}".',
@@ -9348,6 +9360,7 @@ const MSG_ES = {
   'chart.cloud.ignored1': ' 1 palabra ignorada por elección tuya.',
   'chart.cloud.ignoredN': ' {n} palabras ignoradas por elección tuya.',
   'chart.cloud.clickWord': ' Haz clic en una palabra para ignorarla.',
+  'chart.cloud.wordTip': ' · clic para ignorarla',
   'chart.hint.coverage': '% del corpus cubierto por cada código (superposiciones fusionadas): peso real, no solo conteo.',
   'chart.hint.cooc.axes': 'Fragmentos superpuestos en el mismo documento entre los códigos de cada eje (fila = Y, columna = X). La diagonal del mismo código queda vacía.',
   'chart.hint.cooc.auto': 'Fragmentos superpuestos en el mismo documento (los 12 códigos más frecuentes en cada eje; elige los ejes en el panel de la izquierda).',
@@ -9403,13 +9416,12 @@ const MSG_ES = {
   'chart.cloud.noWords': 'No hay palabras en los fragmentos codificados (en el recorte/filtro actual).',
   'chart.noData': 'No hay datos para este gráfico en el recorte actual.',
   'prog.pdfIndex': 'índices del PDF',
-  'prog.readCodings': 'leyendo las codificaciones actuales',
   'prog.readingDocs': 'leyendo documentos',
   'prog.downloadingPdfs': 'descargando PDFs',
-  'prog.readingAnswers': 'leyendo las respuestas actuales',
   'prog.loadingModel': 'cargando el modelo (1.ª vez)…',
   'prog.reading': 'leyendo',
   'prog.readingCrop': 'leyendo el recorte',
+  'busy.exporting': 'Exportando…',
   'busy.toIndividual': 'Convirtiendo a individual…',
   'busy.updatingMode': 'Actualizando tipo…',
   'busy.readingFiles': 'Leyendo archivos...',
@@ -10335,7 +10347,9 @@ function catDateBR(s){
 /* Comparador de valores de uma categoria: numerico quando o tipo e numerico, senao alfabetico
    com numeric:true (que ja resolve "Doc 10" depois de "Doc 2"). Valor vazio sempre por ultimo. */
 function catValueCmp(kind){
-  const alpha = (a,b)=> String(a).localeCompare(String(b),'pt',{numeric:true,sensitivity:'base'});
+  // one collator per comparator (same comparison as localeCompare with these options, see docNameCmp)
+  const col = new Intl.Collator('pt',{numeric:true,sensitivity:'base'});
+  const alpha = (a,b)=> col.compare(String(a), String(b));
   if(kind!=='number') return (a,b)=> !a ? (!b?0:1) : !b ? -1 : alpha(a,b);
   return (a,b)=>{
     const na = catNumberValue(a), nb = catNumberValue(b);
@@ -10878,6 +10892,7 @@ function semCentrarTudo(vecs, n, media){
 async function semBuildVocab(pid, docs, onProgress, parar){
   await getSemEmbedder(p=>onProgress && onProgress({ fase:'modelo', pct:p }));
   const termos = extractVocab(docs);
+  semRememberExpected(docs.map(semDocFp).join('|'), semVocabHash(termos));   // the check right after the build is free
   if(!termos.length) return { vazio:true };
   const vecs = new Float32Array(termos.length * SEM_DIM);
   let feitos = 0, interrompido = false;
@@ -10904,11 +10919,44 @@ async function semBuildVocab(pid, docs, onProgress, parar){
   SEM_CACHE.set(pid, rec);
   return interrompido ? { cancelado:true, n:feitos } : { ok:true, n:feitos };
 }
+/* WHICH VOCABULARY THIS CORPUS HAS, without extracting it every time (dec/2026). Checking whether the
+   saved index still fits used to run extractVocab over the whole corpus on EVERY query: measured on a
+   real corpus, 0.5 s for 1.4 M characters and ~6 s at 16.8 M (the size of a real 141-document
+   project), with the tab frozen, and twice per MCP `suggest_terms`. The rule did not change, only
+   its cost: extractVocab reads nothing but `content`, in document order, so the expected hash is
+   remembered per corpus FINGERPRINT (a hash of each document's text, in order). A document's text
+   hash is recomputed only when its text changes (`SEM_DOC_FP` compares the string itself), so a
+   repeated query costs one lookup per document. A fingerprint collision would at worst keep an
+   index after an edit; the suggestions are corpus terms that the literal search then checks. */
+const SEM_DOC_FP = new WeakMap();   // document object -> { c: the text hashed, h: its hash }
+const SEM_EXPECTED = new Map();     // corpus fingerprint -> semVocabHash(extractVocab(docs)), last few
+function semDocFp(d){
+  const c = (d && d.content) || '';
+  const r = d && typeof d === 'object' ? SEM_DOC_FP.get(d) : null;
+  if(r && r.c === c) return r.h;
+  let h1 = 0x811c9dc5, h2 = 5381;
+  for(let i = 0; i < c.length; i++){ const k = c.charCodeAt(i); h1 = Math.imul(h1 ^ k, 16777619); h2 = ((h2 * 33) ^ k) >>> 0; }
+  const h = c.length.toString(36) + '.' + (h1 >>> 0).toString(36) + '.' + h2.toString(36);
+  if(d && typeof d === 'object') SEM_DOC_FP.set(d, { c, h });
+  return h;
+}
+function semRememberExpected(fp, hash){
+  SEM_EXPECTED.delete(fp); SEM_EXPECTED.set(fp, hash);
+  while(SEM_EXPECTED.size > 4) SEM_EXPECTED.delete(SEM_EXPECTED.keys().next().value);
+}
+function semExpectedHash(docs){
+  const fp = docs.map(semDocFp).join('|');
+  const got = SEM_EXPECTED.get(fp);
+  if(got !== undefined) return got;
+  const h = semVocabHash(extractVocab(docs));
+  semRememberExpected(fp, h);
+  return h;
+}
 /* Carrega o indice do projeto e diz se ainda vale para o corpus atual. Auto-suficiente de
    proposito: a busca NAO pode depender de quem aqueceu o cache antes (a 1a versao dependia e
    devolvia zero em silencio quando o efeito de carga ainda nao tinha aterrissado). */
 async function semLoadVocab(pid, docs){
-  const esperado = semVocabHash(extractVocab(docs));
+  const esperado = semExpectedHash(docs);
   let rec = SEM_CACHE.get(pid);
   if(!rec){ rec = await IDB.getSem(pid); if(rec) SEM_CACHE.set(pid, rec); }
   // v:2 = vetores CENTRADOS (a v1 guardava raios de CSLS e vetores crus — incompativel)
@@ -11296,9 +11344,12 @@ async function extractText(file){
     const ab = await file.arrayBuffer();
     const pdfjsLib = await getPdfjs();
     const pdf = await pdfjsLib.getDocument({ data: ab }).promise;
-    const pages = [];
-    for(let p=1;p<=pdf.numPages;p++) pages.push(await pdfPageItems(await pdf.getPage(p), p));
-    return reflowPdfPages(pages).content;
+    // released in `finally`, like the other two extraction paths (it was the only one that kept it)
+    try{
+      const pages = [];
+      for(let p=1;p<=pdf.numPages;p++) pages.push(await pdfPageItems(await pdf.getPage(p), p));
+      return reflowPdfPages(pages).content;
+    } finally { try{ pdf.destroy(); }catch(e){} }
   }
   return await file.text();
 }
@@ -11461,11 +11512,17 @@ function extractionHealth(content, index){
   const flags = [];
   const len = (content||'').length;
   if(!len) return { ok:false, flags:['documento vazio (PDF escaneado sem camada de texto?). Rode o ◎ OCR'] };
+  // one pass over the characters, no allocation: the two `match(/.../g)` built an array with one
+  // string per space, millions of them on a large corpus, and this runs for every document listed
+  let spaces = 0, bad = 0;
+  for(let i = 0; i < len; i++){
+    const k = content.charCodeAt(i);
+    if(k === 32 || k === 10 || k === 9) spaces++;                          // espaco, \n, \t
+    else if(k === 0xFFFD || k === 0x25A0 || k === 0x25A1) bad++;           // � ■ □ (fonte com codificação quebrada)
+  }
   if(len >= 400){
-    const spaces = (content.match(/[ \n\t]/g)||[]).length;
     if(spaces/len < 0.06) flags.push('texto quase sem espaços (PDF sem caractere de espaço). Rode o ◎ OCR');
   }
-  const bad = (content.match(/[�■□]/g)||[]).length;   // � ■ □ (fonte com codificação quebrada)
   if(bad > 3 && bad/len > 0.003) flags.push(bad+' caracteres ilegíveis (fonte com codificação quebrada). Rode o ◎ OCR');
   if(index && index.length){
     const ocr = index.filter(f=>f.origem==='ocr' && typeof f.conf==='number');
@@ -11983,9 +12040,58 @@ function stripGuid(g){ return String(g||'').replace(/[{}]/g,'').trim().replace(/
    confirmado pelo harness de round-trip). Convertendo nos dois sentidos, o offset gravado no
    .qdpx fica em code points (o que o ecossistema REFI-QDA espera) e o app continua correto ao
    reimportar. No-op em texto sem char astral (a esmagadora maioria), entao nao muda nada nos
-   projetos comuns. Ver scripts/roundtrip/. */
-function u16ToCp(str, u16){ return [...str.slice(0, u16)].length; }   // offset UTF-16 -> indice de code point
-function cpToU16(str, cp){ let u=0,n=0; for(const ch of str){ if(n>=cp) break; u+=ch.length; n++; } return u; } // code point -> offset UTF-16
+   projetos comuns. Ver scripts/roundtrip/.
+   INDEXED, SAME ANSWERS (dec/2026). They were `[...str.slice(0, u16)].length` and a code point walk
+   from the start of the text, ON EVERY OFFSET: measured, 0.46 ms per offset in a 120k-character
+   document, so exporting 5,000 passages froze the tab for ~5 s (0.29 ms per offset on import). Now
+   each text is scanned once for its surrogate PAIRS (kept for the last two texts asked about, since
+   import alternates the document and the producer's .txt) and an offset costs a binary search.
+   A text without pairs answers in O(1). The old one-liners are the reference in
+   tests/offsets_cp.test.mjs, which compares both on random strings with lone surrogates, split
+   pairs and odd offsets (NaN, negative, past the end, fractional, string): the edge cases follow
+   `slice` and the `for..of` walk exactly. */
+function cpIndexFor(s){
+  const cache = cpIndexFor.cache || (cpIndexFor.cache = []);
+  for(const e of cache) if(e.s === s) return e;
+  const pairs = [];
+  for(let i = 0; i < s.length; ){
+    const h = s.charCodeAt(i);
+    if(h >= 0xD800 && h <= 0xDBFF && i + 1 < s.length){
+      const l = s.charCodeAt(i + 1);
+      if(l >= 0xDC00 && l <= 0xDFFF){ pairs.push(i); i += 2; continue; }
+    }
+    i++;
+  }
+  const e = { s, pairs };
+  cache.unshift(e); if(cache.length > 2) cache.pop();
+  return e;
+}
+function u16ToCp(str, u16){   // offset UTF-16 -> indice de code point
+  if(typeof str !== 'string') return [...str.slice(0, u16)].length;   // same TypeError as before
+  const len = str.length;
+  let e;
+  if(u16 === undefined) e = len;
+  else { let n = Number(u16); n = Number.isNaN(n) ? 0 : Math.trunc(n); e = n < 0 ? Math.max(len + n, 0) : Math.min(n, len); }
+  const { pairs } = cpIndexFor(str);
+  // pairs wholly inside [0, e): start <= e - 2 (a pair cut by `e` leaves a lone high surrogate: one code point)
+  let lo = 0, hi = pairs.length;
+  while(lo < hi){ const m = (lo + hi) >> 1; if(pairs[m] <= e - 2) lo = m + 1; else hi = m; }
+  return e - lo;
+}
+function cpToU16(str, cp){   // code point -> offset UTF-16
+  if(typeof str !== 'string'){ let u=0,n=0; for(const ch of str){ if(n>=cp) break; u+=ch.length; n++; } return u; }
+  const c = typeof cp === 'number' ? cp : Number(cp);
+  const len = str.length;
+  if(Number.isNaN(c)) return len;                 // `n >= NaN` never breaks the walk
+  const { pairs } = cpIndexFor(str);
+  const total = len - pairs.length;               // code points in the text
+  const k = c <= 0 ? 0 : Math.ceil(c);            // code points the walk consumes before `n >= cp`
+  if(k >= total) return len;
+  // pair j sits at code point index pairs[j] - j (increasing); those before index k each add a unit
+  let lo = 0, hi = pairs.length;
+  while(lo < hi){ const m = (lo + hi) >> 1; if(pairs[m] - m < k) lo = m + 1; else hi = m; }
+  return k + lo;
+}
 
 /* Um BOM (U+FEFF) no inicio do texto e marcador de codificacao, NAO conteudo. Mantê-lo
    desloca todos os offsets de trecho em 1 e quebra a interoperabilidade: o QualCoder (e o
@@ -12165,6 +12271,17 @@ const IA_CONV_CACHE = {};
    same browser would reopen it on entering the same project. The three sign-out paths call this.
    CAT_DRAFTS stays out on purpose: it is the unsaved text of whoever left, and the pending-draft
    warning is theirs. */
+/* MODULE CACHES FOLLOW THE OPEN PROJECT (dec/2026). They only ever grew: the PDF page index of every
+   document of every project opened in the tab (megabytes per PDF) and the semantic index of every
+   project (megabytes of vectors each). Called when the open project's document list arrives: what belongs to a document outside it, or to another project, goes. Both are derived caches; the IndexedDB
+   and the store still have them, and they are read again on demand. */
+function pruneDocCaches(pid, docs){
+  try{
+    const keep = new Set((docs||[]).map(d=>d.id));
+    for(const id of [...PDF_INDEX_CACHE.keys()]) if(!keep.has(id)) PDF_INDEX_CACHE.delete(id);
+    for(const k of [...SEM_CACHE.keys()]) if(k !== pid) SEM_CACHE.delete(k);
+  }catch(e){}
+}
 function clearSessionCaches(){
   for(const k of Object.keys(IA_CONV_CACHE)) delete IA_CONV_CACHE[k];
   try{ linksInvalidate(); }catch(e){}
@@ -12192,7 +12309,14 @@ function csvFormulaUnguard(s){
 }
 function csvEscape(s){ s = csvFormulaGuard(s==null ? "" : String(s)); return /[",\n\r]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }
 function toCSV(rows){ return rows.map(r=>r.map(csvEscape).join(",")).join("\r\n"); }
-function codePathFor(codes,id){ const by={}; codes.forEach(c=>by[c.id]=c); const o=[]; let c=by[id],g=0; while(c&&g++<12){o.unshift(c.name);c=c.parent_id?by[c.parent_id]:null;} return o; }
+// the id map is kept per `codes` array (rebuilt if its length changes): exports call this once per
+// coding, and rebuilding it every call made the W3C, ATI and CSV exports codings x codes (dec/2026)
+function codePathFor(codes,id){
+  const memo = codePathFor.memo || (codePathFor.memo = new WeakMap());
+  let e = memo.get(codes);
+  if(!e || e.n !== codes.length){ const by={}; codes.forEach(c=>by[c.id]=c); e = { n:codes.length, by }; memo.set(codes, e); }
+  const by = e.by; const o=[]; let c=by[id],g=0; while(c&&g++<12){o.unshift(c.name);c=c.parent_id?by[c.parent_id]:null;} return o;
+}
 function downloadBlob(name,blob){ const u=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),1000); }
 function download(name,text,mime){ downloadBlob(name, new Blob([text],{type:mime})); }
 
@@ -12746,7 +12870,11 @@ async function importQDPX(file, store, projectId, projectMode, onProgress, opts)
     });
     return n;
   }
-  function importSelections(parentEl, docId, content, index, geomPages, idxPdf, repText){
+  function importSelections(parentEl, docId, content, makeIndex, geomPages, idxPdf, repText){
+    // the match index is built on FIRST USE (dec/2026): only the fallback paths read it (anchoring by
+    // the quote text), and a document whose selections all land by offset never needs it
+    let indexMemo = null;
+    const index = ()=> indexMemo || (indexMemo = makeIndex());
     // <Description> da selection -> memo de trecho (a nota analitica). O exportQDPX ja gravava e o
     // import DESCARTAVA: a nota saia no .qdpx e nao voltava. Ancora no id da primeira codificacao
     // criada, que e o proprio guid da selection (ver pushCodingsFor). So com n>0: selection sem
@@ -12883,8 +13011,8 @@ async function importQDPX(file, store, projectId, projectMode, onProgress, opts)
         // ainda casa. Preferir a fatia sem a reserva TROCARIA um trecho cortado por trecho nenhum.
         const nm = sel.getAttribute('name');
         const fatia = fatiaDaRepresentacao(sel);
-        let sp = fatia ? findQuoteSpan(index, fatia) : null;
-        if(!sp){ sp = findQuoteSpan(index, nm); porNome = !!sp; }
+        let sp = fatia ? findQuoteSpan(index(), fatia) : null;
+        if(!sp){ sp = findQuoteSpan(index(), nm); porNome = !!sp; }
         if(!sp){ if(!(outroTenta && temGemeo(sel))) skipped.codingsNaoLocalizados += countCodings(sel); return; }
         start = sp.start; end = sp.end; approx = sp.approx;
       }
@@ -12914,7 +13042,7 @@ async function importQDPX(file, store, projectId, projectMode, onProgress, opts)
       if(geomPages){
         const gt = reconstructRectText(geomPages, sel);
         if(gt){
-          sp = (fx && findQuoteSpanScoped(index, gt, fx[0], fx[1])) || findQuoteSpan(index, gt);
+          sp = (fx && findQuoteSpanScoped(index(), gt, fx[0], fx[1])) || findQuoteSpan(index(), gt);
           if(sp) sp.geom = true;
         }
       }
@@ -12927,10 +13055,10 @@ async function importQDPX(file, store, projectId, projectMode, onProgress, opts)
       let porNome = false;
       if(!sp){
         const fatia = fatiaDaRepresentacao(sel);
-        if(fatia) sp = (fx && findQuoteSpanScoped(index, fatia, fx[0], fx[1])) || findQuoteSpan(index, fatia);
+        if(fatia) sp = (fx && findQuoteSpanScoped(index(), fatia, fx[0], fx[1])) || findQuoteSpan(index(), fatia);
       }
       if(!sp && q && !isImageRegionName(q) && !isFilenameName(q)){
-        sp = (fx && findQuoteSpanScoped(index, name, fx[0], fx[1])) || findQuoteSpan(index, name);
+        sp = (fx && findQuoteSpanScoped(index(), name, fx[0], fx[1])) || findQuoteSpan(index(), name);
         porNome = !!sp;
       }
       if(!sp){
@@ -12984,7 +13112,7 @@ async function importQDPX(file, store, projectId, projectMode, onProgress, opts)
         newDocs.push({ id, name, content });
         addDocMemo(src, id);
         lerVariaveisDaFonte(src, id);
-        importSelections(src, id, content, buildMatchIndex(content), null, null);
+        importSelections(src, id, content, ()=>buildMatchIndex(content), null, null);
       } else if(src.tagName==='PDFSource'){
         const id = stripGuid(src.getAttribute('guid'));
         const baseName = src.getAttribute('name') || 'pdf importado';
@@ -13037,7 +13165,7 @@ async function importQDPX(file, store, projectId, projectMode, onProgress, opts)
         lerVariaveisDaFonte(src, id, rep ? [rep] : null);
         // repText so quando o content NAO e ele (senao os offsets ja sao usados direto, e recortar
         // a mesma string seria dar a volta para chegar no mesmo lugar)
-        importSelections(src, id, content, buildMatchIndex(content), geomPages, pdfIndex,
+        importSelections(src, id, content, ()=>buildMatchIndex(content), geomPages, pdfIndex,
                          (geomPages && repText !== content) ? repText : null);
       } else if(src.tagName==='PictureSource'){ skipped.picture++; }
       else if(src.tagName==='AudioSource'){ skipped.audio++; }
@@ -13686,7 +13814,10 @@ async function writeQualilabBlob(db, pdfs, pdfIndex){   // -> Blob (JSON cru sem
   zip.file('project.json', JSON.stringify(db,null,2));
   if(ids.length){ const folder = zip.folder('pdfs');
     for(const id of ids) folder.file(id+'.pdf', pdfs[id], { compression:'STORE' }); }  // PDF já comprimido: não re-deflar (rápido)
-  if(idxIds.length){ const fi = zip.folder('pdfindex');                                // §4: JSON comprime bem (DEFLATE default)
+  // the comment here used to say "DEFLATE default": JSZip's default is STORE, so the whole .qualilab
+  // goes uncompressed. Kept that way on purpose (author's decision, dec/2026): the file store
+  // rewrites it 0.7 s after each edit, and DEFLATE would cost CPU on every save.
+  if(idxIds.length){ const fi = zip.folder('pdfindex');                                // §4
     for(const id of idxIds) fi.file(id+'.json', pdfIndex[id]); }
   return await zip.generateAsync({ type:'blob' });
 }
@@ -15676,6 +15807,26 @@ function maskSlice(content, start, end, ranges){
    citacao inteira e sensivel -> "[trecho censurado]". codingsInDoc = todos os codings do mesmo
    documento (qualquer camada — conservador). Usado por IACodificarPanel, IAAnalisarPanel e
    ReportView, pra censura nunca vazar via quote de codigo analitico que cobre o mesmo trecho. */
+/* What maskQuoteSpans needs to know about the DOCUMENT, once per document instead of once per quote
+   (dec/2026): the Report and the AI panels call it for every passage, and each call filtered all
+   the document's codings and re-checked every redaction anchor, so a document cost its codings
+   squared. Kept per `codingsInDoc` array and used ONLY when nothing it was computed from could
+   have changed: the same array with the same length, the same `maskedIds` Set with the same size,
+   the same `content`. Anything else recomputes, so a stale entry can never mask LESS. The result
+   is the one the inline code gave (tests/equivalencia_desempenho.test.mjs runs both). */
+function maskQuoteDocFacts(codingsInDoc, maskedIds, content){
+  const list = codingsInDoc || [];
+  const keyable = !!codingsInDoc && typeof codingsInDoc === 'object';
+  const memo = maskQuoteDocFacts.memo || (maskQuoteDocFacts.memo = new WeakMap());
+  const hit = keyable ? memo.get(codingsInDoc) : null;
+  if(hit && hit.n === list.length && hit.masked === maskedIds && hit.size === maskedIds.size && hit.content === content) return hit;
+  const cens = list.filter(o=> maskedIds.has(o.code_id));
+  const f = { n:list.length, masked:maskedIds, size:maskedIds.size, content, cens,
+    hasRedaction: cens.some(o=> (o.span_start>=0 && o.span_end>o.span_start) || (o.quote && String(o.quote).length)),
+    broken: brokenRedactionAnchor(content, cens, maskedIds) };
+  if(keyable) memo.set(codingsInDoc, f);
+  return f;
+}
 function maskQuoteSpans(coding, codingsInDoc, maskedIds, content){
   let q = coding.quote || '';
   if(!maskedIds || !maskedIds.size) return q;
@@ -15701,16 +15852,16 @@ function maskQuoteSpans(coding, codingsInDoc, maskedIds, content){
   // Any redaction in the doc counts, INCLUDING one with a broken span but a surviving quote —
   // the old test (valid span only) let a doc whose sole redaction had lost its anchor serve
   // every quote raw, with no check at all (finding 1/2 of the 1.4.21 adversarial review).
-  const censOfDoc = (codingsInDoc||[]).filter(o=> maskedIds.has(o.code_id));
-  const temCensuraNoDoc = censOfDoc.some(o=> (o.span_start>=0 && o.span_end>o.span_start) || (o.quote && String(o.quote).length));
-  if(temCensuraNoDoc && (typeof content !== 'string' || content.slice(coding.span_start, coding.span_end) !== q)) return REDACTED_LABEL;
+  const doc = maskQuoteDocFacts(codingsInDoc, maskedIds, content);
+  if(doc.hasRedaction && (typeof content !== 'string' || content.slice(coding.span_start, coding.span_end) !== q)) return REDACTED_LABEL;
   // The redaction's OWN anchor must also hold: with it desynced, the partial ranges below would
   // mask the wrong portion of the quote. Same fail-closed rule, other side of the equation.
-  if(brokenRedactionAnchor(content, censOfDoc, maskedIds)) return REDACTED_LABEL;
+  if(doc.broken) return REDACTED_LABEL;
   const base = coding.span_start;
   const ov = (bS,bE)=> bS>=0 && bE>bS && coding.span_start>=0 && coding.span_end>coding.span_start && coding.span_start<bE && bS<coding.span_end;
-  const ranges = (codingsInDoc||[])
-    .filter(o=> o.id!==coding.id && maskedIds.has(o.code_id) && ov(o.span_start,o.span_end))
+  // only the document's redaction codings can mask (they were the `maskedIds.has` of this filter)
+  const ranges = doc.cens
+    .filter(o=> o.id!==coding.id && ov(o.span_start,o.span_end))
     .map(o=>[Math.max(o.span_start,coding.span_start)-base, Math.min(o.span_end,coding.span_end)-base])
     .sort((a,b)=>a[0]-b[0]);
   if(!ranges.length) return q;
@@ -16155,7 +16306,7 @@ async function exportQDPX(docs, cats, allV, codes, allC, project, memos, pdfByte
     const descXml = (dmemo && String(dmemo).trim()) ? `<Description>${xmlEsc(dmemo)}</Description>` : ''; // #18: Description (XSD: 1o filho)
     const pdf = pdfBytes && pdfBytes[d.id];
     if(pdf){   // PDFSource (brief §6/§10): guarda os BYTES do PDF + Representation textual (TextSource) com as selecoes
-      srcFolder.file(`${stripGuid(d.id)}.pdf`, pdf);
+      srcFolder.file(`${stripGuid(d.id)}.pdf`, pdf, { compression:'STORE' });   // a PDF is already compressed
       sourcesXml += `<PDFSource guid="${stripGuid(d.id)}" name="${xmlEsc(d.name)}" path="internal://${stripGuid(d.id)}.pdf">`
         + descXml // #18: memo de documento (antes da Representation)
         + `<Representation guid="${uid()}" name="${xmlEsc(d.name)}" plainTextPath="internal://${stripGuid(d.id)}.txt">${selXml}</Representation>`
@@ -16259,7 +16410,12 @@ async function exportQDPX(docs, cats, allV, codes, allC, project, memos, pdfByte
     + `</Project>`;
 
   zip.file('project.qde', qde);
-  const blob = await zip.generateAsync({ type:'blob' });
+  /* COMPRESSED (dec/2026). JSZip's default is STORE, not DEFLATE: the .qdpx went out with the XML and
+     every source text uncompressed. It is a one-shot export meant to be sent, and every REFI-QDA
+     reader (and our own importer, the round-trip scripts and the MCP zip reader) reads DEFLATE.
+     The PDFs stay STORE (file option above). The .qualilab is NOT compressed, on purpose: it is
+     rewritten 0.7 s after every edit, and compressing there would cost CPU on each save. */
+  const blob = await zip.generateAsync({ type:'blob', compression:'DEFLATE', compressionOptions:{ level:6 } });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url; a.download = (project.name||'qualilab_projeto').replace(/[^\w\-]+/g,'_') + '.qdpx';
@@ -17511,6 +17667,23 @@ function LocalStore(){
 function isQualilabProject(parsed){
   return !!parsed && !!parsed.db && Array.isArray(parsed.db.documents);
 }
+/* A WINDOW LISTENER THAT DOES NOT KEEP ITS STORE ALIVE (dec/2026). The file store registered its
+   page-hide flush as a closure inside createFileStore, and in V8 a closure keeps the WHOLE scope it was
+   created in: every .qualilab opened in the tab stayed in memory (its project and the bytes of its
+   PDFs) after the next one was opened. This lives at the top level on purpose, so the listener's scope
+   holds only a WeakRef to the store object (and the object holds the method): once the app drops the
+   store, it can be collected and the listener does nothing. `onlyHidden`: run only when the page hides.
+   No WeakRef (very old browsers): the object is held strongly, which is the behaviour from before. */
+function strongRefOf(o){ return { deref: ()=> o }; }
+function listenWeakly(type, target, method, onlyHidden){
+  const ref = typeof WeakRef === 'function' ? new WeakRef(target) : strongRefOf(target);
+  const hidden = onlyHidden === 'hidden';
+  try{ window.addEventListener(type, ()=>{
+    if(hidden && document.visibilityState !== 'hidden') return;
+    const o = ref.deref();
+    if(o && typeof o[method] === 'function') o[method]();
+  }); }catch(e){}
+}
 async function createFileStore(fileHandle, isNew){
   let db = { _meta:{name:'Projeto',mode:'individual',displayName:'pesquisador'}, documents:[], categories:[], doc_values:[], codes:[], codings:[], memos:[] };
   let pdfBytes = {};   // PDF-BLOCK: docId -> Uint8Array (vive dentro do .qualilab zip)
@@ -17557,12 +17730,14 @@ async function createFileStore(fileHandle, isNew){
   };
   const flushSave = async ()=>{ clearTimeout(saveTimer); if(savePending) await doWrite(); };
   // flush best-effort quando a aba fica oculta/fecha (reduz a janela de perda do debounce)
-  try{ window.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') flushSave(); }); }catch(e){}
+  // the page-hide flush is registered at the end, WEAKLY (listenWeakly): see the note there
   const P = v=>Promise.resolve(v);
   if(isNew){ savePending=true; await doWrite(true); } // #16: 1a gravacao propaga o erro -> rejeita createFileStore antes de IDB.saveHandle
   // persiste o fileHandle no IDB para reabrir na próxima sessão
   await IDB.saveHandle('qualilab:file', fileHandle).catch(()=>{});
-  return {
+  const api = {
+    // what the page-hide listener calls (listenWeakly holds this object weakly, never the closure)
+    flushPending(){ return flushSave(); },
     mode:'file', fileName:fileHandle.name,
     onSaveError(cb){ _onSaveError=cb; },
     beginBatch(){ batching = true; },
@@ -17769,6 +17944,8 @@ async function createFileStore(fileHandle, isNew){
     async getSnapshot(pid, id){ const r = (db.snapshots||[]).find(x=>x && x.meta && x.meta.id===id); return r ? JSON.parse(r.json) : null; },
     async deleteSnapshot(pid, id){ db.snapshots = (db.snapshots||[]).filter(x=>!(x && x.meta && x.meta.id===id)); await save(); },
   };
+  listenWeakly('visibilitychange', api, 'flushPending', 'hidden');
+  return api;
 }
 /* verifica suporte e reabre último arquivo */
 const supportsFileAPI = typeof window!=='undefined' && 'showSaveFilePicker' in window;
@@ -17879,6 +18056,8 @@ function SupabaseStore(sb){
   // true the first time this cloud says it has no content_updated_at, and then stays (one 400, once)
   const DOC_LIGHT_COLS = 'id,project_id,name,created_at,created_by,has_pdf,content_updated_at';
   let docStampMissing = false;
+  // projects whose audit trail is known to have rows (see logActivity): append-only, so it never goes stale
+  const trailKnown = new Set();
 
   /* PAGINACAO POR CHAVE, para as leituras do PROJETO INTEIRO. `range()` vira OFFSET, e com OFFSET
      a pagina k manda o Postgres varrer e DESCARTAR as k*1000 linhas anteriores -- cada uma
@@ -18112,7 +18291,7 @@ function SupabaseStore(sb){
       async ()=>{ must(await sb.from('memos').delete().eq('project_id',pid).eq('scope',scope).eq('target_id',targetId)); });
   };
 
-  if(typeof window !== 'undefined') window.addEventListener('online', ()=>{ qStep = 0; qFlush(); });
+  // the 'online' retry is registered at the end, WEAKLY (listenWeakly, store-arquivo.js): it calls flushQueue
 
   /* PDF-BLOCK: apaga do bucket os objetos dos documentos dados. A ORDEM E O CONSERTO INTEIRO --
      isto roda ANTES de a linha de `documents` sumir, sempre. Depois que ela some, as policies do
@@ -18135,7 +18314,7 @@ function SupabaseStore(sb){
     }
   }
 
-  return {
+  const api = {
     mode:'cloud',
     // retoma sessão de e-mail/senha; sessões anônimas são ignoradas (usuário volta à tela de auth)
     async init(display){
@@ -18302,8 +18481,13 @@ function SupabaseStore(sb){
                              restrict_ai:r.data.restrict_ai||'none', ai_ever_enabled:!!r.data.ai_ever_enabled, snapshots_auto:r.data.snapshots_auto!==false,
                              restrict_code_memos:!!r.data.restrict_code_memos, cats_are_metadata:!!r.data.cats_are_metadata, role_caps:r.data.role_caps||{} } : null; }catch(e){ return null; }
     },
-    // o MEMBRO recebe so a propria distribuicao (policy assignments_select); o admin, o plano inteiro
-    async listAssignments(pid){ try{ return must(await sb.from('assignments').select('document_id,user_id').eq('project_id',pid)); }catch(e){ return []; } },
+    // o MEMBRO recebe so a propria distribuicao (policy assignments_select); o admin, o plano inteiro.
+    // PAGINATED like every other project-wide read (dec/2026): the plan has one row per (document,
+    // person), so 500 documents with 3 people each are 1,500 rows. Unpaginated, PostgREST's max-rows
+    // handed over the first 1,000 as a 200 with no error, and the distribution grid showed assigned
+    // documents as "no owner" (the load bench missed it by using 2 per document: exactly 1,000).
+    // `id` is selected because keyset paging reads the last id of each page.
+    async listAssignments(pid){ try{ return await pageAllByKey(()=> sb.from('assignments').select('id,document_id,user_id').eq('project_id',pid), 'distribuição'); }catch(e){ return []; } },
     async setAssignment(pid, docId, userId, on){
       if(on) must(await sb.from('assignments').upsert({ project_id:pid, document_id:docId, user_id:userId, assigned_by:user.id }, { onConflict:'document_id,user_id' }));
       else   must(await sb.from('assignments').delete().eq('document_id',docId).eq('user_id',userId));
@@ -18899,8 +19083,18 @@ function SupabaseStore(sb){
     async logActivity(pid, entry){
       const ctx = { actor:user?.id||null, actor_name:name };
       const row = activityCloudRow(pid, activityEntry(entry, ctx));
+      /* "Has the trail started?" used to be a server round trip BEFORE EVERY EVENT. The trail only
+         ever gains rows (the GRANT gives no update or delete), so "this project has a row" never
+         stops being true: learned once, it holds for the session (`trailKnown`). Only what the server
+         CONFIRMED goes in (the query found a row, or the write went through or into the queue); a
+         failed query still writes no marker, as before, and a definitive rejection marks nothing.
+         Side effect: with the write still queued, the next event no longer asks for a second
+         "trail started". */
       let first = false;
-      try{ const r = await sb.from('activity').select('id').eq('project_id',pid).limit(1); first = !r.error && !(r.data||[]).length && row.op!=='trail_started'; }catch(e){}
+      if(!trailKnown.has(pid)){
+        try{ const r = await sb.from('activity').select('id').eq('project_id',pid).limit(1);
+             if(!r.error){ if((r.data||[]).length) trailKnown.add(pid); else first = row.op!=='trail_started'; } }catch(e){}
+      }
       const rows = first ? [activityCloudRow(pid, activityEntry({ op:'trail_started' }, ctx)), row] : [row];
       const item = { pid, label:t('q.activity'),
         jobs: rows.map(r=>({ t:'insert', table:'activity', payload:r })),
@@ -18908,7 +19102,7 @@ function SupabaseStore(sb){
         ret: row };
       // 23505 no caminho direto = o marco (ou o evento) ja entrou por outra aba/cliente: sucesso
       const ins = async (r)=>{ const res = await sb.from('activity').insert(r); if(res.error && String(res.error.code)!=='23505') throw res.error; };
-      try{ return await writeQ(item, async ()=>{ for(const r of rows) await ins(r); return row; }); }
+      try{ const out = await writeQ(item, async ()=>{ for(const r of rows) await ins(r); return row; }); trailKnown.add(pid); return out; }
       catch(e){ rejected.push({ ...item, tries:1, lastError:String(e?.message||e) }); qPersistRej(); qNotify(); return row; }
     },
     // eventos de um .qualilab (JA deduplicados por id pelo merge): ator null (uuid de outro mundo),
@@ -18965,6 +19159,8 @@ function SupabaseStore(sb){
     // descarta as rejeitadas depois que o pesquisador baixou o .qualilab (o banner some)
     clearRejected(){ rejected = []; qPersistRej(); qNotify(); },
   };
+  if(typeof window !== 'undefined') listenWeakly('online', api, 'flushQueue');
+  return api;
 }
 
 /* ===== Recorte "Ver:" unificado (camada/codificador) — fonte unica usada em TODAS as telas =====
@@ -20087,6 +20283,26 @@ async function readDocsLight(st, pid, known){
   return m.need.length ? { docs: await st.listDocuments(pid), same:false } : m;
 }
 
+/* THE PROJECT'S ANSWERS AND CODINGS, PER DOCUMENT, IN TWO READS (P01, extended dec/2026). The
+   aggregate reload stopped asking each document in sep/2026, but five other paths kept doing it:
+   export, the two spreadsheet mappings, and the counts that deleting a category and clearing the
+   project write to the trail. 500 documents were up to 1,000 requests each time. This reads the
+   whole project once per table (paged by key, the queue overlay included: the store does both) and
+   hands back what the old per-document pool did: `[{ d, v, co }]` in the order of `docs`, answers
+   in id order, codings by `sortCodingSpans`, rows of documents outside `docs` left out.
+   PARTIAL FAILURE STOPPED EXISTING, and that fixes the export: the pool gave `null` for a document
+   whose read failed and the export skipped it, so the file came out short with no warning (M6).
+   Now the read either completes or throws. Ask only for the table you need. */
+async function readPerDoc(st, pid, docs, { values = false, codings = false } = {}){
+  const [allV, allC] = await Promise.all([
+    values ? st.listAllDocValues(pid) : null,
+    codings ? st.listAllCodings(pid) : null,
+  ]);
+  const group = (rows)=>{ const m = new Map(); for(const x of rows || []){ const a = m.get(x.document_id); if(a) a.push(x); else m.set(x.document_id, [x]); } return m; };
+  const vBy = group(allV), cBy = group(allC);
+  return (docs || []).map(d=>({ d, v: vBy.get(d.id) || [], co: sortCodingSpans(cBy.get(d.id) || []) }));
+}
+
 /* ABRIR O PROJETO: CADA LISTA ENTRA NA TELA QUANDO CHEGA (1.4.85). Era um Promise.all das tres
    (documentos, categorias, codigos), e a tela so mudava quando a ULTIMA chegava. A ultima e
    sempre a de documentos, porque ela traz o TEXTO de cada um: medido num projeto real da nuvem,
@@ -20124,7 +20340,7 @@ async function loadProjectLists(st, pid, { setDocs, setCats, setCodes, setActive
     : st.listDocuments(pid).then(d=>({ docs:d, same:false })).finally(()=>{ if(seq.docsFull === tokD) seq.docsFull = 0; });
   const docs = lida && lida.then(({ docs:d, same })=>{
     if(tokD !== seq.docs || same) return;
-    setDocs(d); marca('docs');
+    setDocs(d); marca('docs'); pruneDocCaches(pid, d);
     // ABRE O PRIMEIRO DA LISTA QUE A PESSOA VE (DocsNav ordena por nome), e nao o primeiro que
     // o store devolveu: num projeto IMPORTADO na nuvem os documentos empatam no created_at
     // (medido num real: 80 documentos, DOIS carimbos), entao `d[0]` era um do meio do corpus --
@@ -20728,23 +20944,16 @@ function App(){
        das quais algumas podem falhar. Ou a consulta paginada completa, ou ela LANCA -- e o throw
        e o que levanta o banner (guard global __qlNotify), que era exatamente o papel do
        `per.some(x=>!x)`. */
-    const [allV, allC] = await Promise.all([
-      store.listAllDocValues(project.id),
-      store.listAllCodings(project.id),
-    ]);
+    const per = await readPerDoc(store, project.id, docs, { values:true, codings:true });
     if(tok !== reqSeqRef.current.all) return; // resposta velha (outro loadAll ja começou)
-    /* REAGRUPA POR DOCUMENTO E MONTA NA ORDEM DE `docs`, para os dois arrays sairem IDENTICOS
-       aos de antes. Nao e zelo: o `sameJson` logo abaixo compara por JSON.stringify, entao uma
-       ordem nova trocaria a referencia e invalidaria o useMemo de TODA tela agregada sem nada
-       ter mudado no dado. `sortCodingSpans` por documento reproduz o que o `listCodings` fazia.
-       Documento fora de `docs` fica de fora, como ja ficava. */
-    const vPorDoc = new Map(), cPorDoc = new Map();
-    for(const x of allV){ const a = vPorDoc.get(x.document_id); if(a) a.push(x); else vPorDoc.set(x.document_id, [x]); }
-    for(const x of allC){ const a = cPorDoc.get(x.document_id); if(a) a.push(x); else cPorDoc.set(x.document_id, [x]); }
+    /* REAGRUPA POR DOCUMENTO E MONTA NA ORDEM DE `docs` (readPerDoc, hooks.js), para os dois arrays
+       sairem IDENTICOS aos de antes. Nao e zelo: o `sameJson` logo abaixo compara por JSON.stringify,
+       entao uma ordem nova trocaria a referencia e invalidaria o useMemo de TODA tela agregada sem
+       nada ter mudado no dado. Documento fora de `docs` fica de fora, como ja ficava. */
     const V=[], C=[];
-    for(const d of docs){
-      for(const x of (vPorDoc.get(d.id)||[])) V.push({ document_id:d.id, category_id:x.category_id, value:x.value, set_by:x.set_by??null, author_name:x.author_name, layer:x.layer||'individual' });
-      for(const x of sortCodingSpans(cPorDoc.get(d.id)||[])) C.push(x);
+    for(const { d, v, co } of per){
+      for(const x of v) V.push({ document_id:d.id, category_id:x.category_id, value:x.value, set_by:x.set_by??null, author_name:x.author_name, layer:x.layer||'individual' });
+      for(const x of co) C.push(x);
     }
     setAllValues(x=> sameJson(x,V) ? x : V);
     setAllCodings(x=> sameJson(x,C) ? x : C);
@@ -20848,8 +21057,10 @@ function App(){
     await store.addMemory(project.id, { ...entry, author_name:authorLabel(user?.name) });
     await loadMemory();
   }
-  async function toggleMemoryActive(id, active){
-    await store.setMemoryActive(id, active);
+  // accepts one id or a list ("enable all"): one reload at the end. N concurrent toggles each with its
+  // own reload let a stale list land last and show switched memories as still off
+  async function toggleMemoryActive(ids, active){
+    for(const id of (Array.isArray(ids) ? ids : [ids])) await store.setMemoryActive(id, active);
     await loadMemory();
   }
   // the AI screens receive only the memories that may go into THIS person's prompt (memoryForPrompt)
@@ -21075,7 +21286,7 @@ function App(){
     if(!confirm(t('confirm.cat.delete',{name:cat?.name||''}) + (nLinks ? t('link.willDelete',{n:nLinks}) : ''))) return;
     await snapshotBefore('category_deleted');   // ESPELHAR BASE
     try{
-      let nVal; try{ const per = await mapPool(docs, 8, async (d)=> ((await store.getDocValues(d.id))||[]).filter(v=>v.category_id===id).length); nVal = per.reduce((a,x)=>a+(x||0),0); }catch(e){}   // TRILHA
+      let nVal; try{ nVal = (await readPerDoc(store, project.id, docs, { values:true })).reduce((a,r)=> a + r.v.filter(v=>v.category_id===id).length, 0); }catch(e){}   // TRILHA
       await store.deleteCategory(id); linksInvalidate(project.id); setCats(x=>x.filter(c=>c.id!==id)); setValues(v=>v.filter(x=>x.category_id!==id));
       logAct({ op:'category_deleted', target_kind:'category', target_id:id, target_name:cat?.name, detail:{ values:nVal } });
     }catch(e){ setErr(t('err.cat.delete',{e:String(e.message||e)})); }
@@ -21624,9 +21835,10 @@ function App(){
       if(!db || !Array.isArray(db.documents)) throw new Error('espelho ilegivel');
       await snapshotNow({ reason:'auto', before:'snapshot_restored' });
       await store.clearProject(project.id);
-      try{ for(const m of ((await store.listMemos?.(project.id))||[])) await store.deleteMemo(m.id); }catch(e){}
-      try{ for(const r of ((await store.listIaResults?.(project.id))||[])) await store.deleteIaResult(r.id); }catch(e){}
-      try{ for(const r of ((await store.listMemory?.(project.id))||[])) await store.deleteMemory(r.id); }catch(e){}
+      // 8 at a time instead of one by one; a failed delete no longer stops the ones after it
+      try{ await mapPool((await store.listMemos?.(project.id))||[], 8, (m)=> store.deleteMemo(m.id)); }catch(e){}
+      try{ await mapPool((await store.listIaResults?.(project.id))||[], 8, (r)=> store.deleteIaResult(r.id)); }catch(e){}
+      try{ await mapPool((await store.listMemory?.(project.id))||[], 8, (r)=> store.deleteMemory(r.id)); }catch(e){}
       setProgress({ done:0, total:0 });
       await mergeQualilabDb(snapshotPayload(db), store, project.id, projectMode, (done,total)=>setProgress({ done, total }), undefined, undefined, { via:'restore' });
       setProgress(null);
@@ -21668,16 +21880,14 @@ function App(){
   }
   async function doExport(kind){
     setMenu(null);
-    setBusy('Exportando...');
-    setProgress({ done:0, total:docs.length, label:t('prog.readingDocs') });   // fase silenciosa antes de gerar
+    setBusy(t('busy.exporting'));
+    setProgress(null);   // one project-wide read now (readPerDoc): no per-document count to show
     try{
       const allV=[], allC=[];
-      // le respostas+codificacoes de cada doc EM PARALELO (era 1 a 1 sobre todos os docs)
-      const per = await mapPool(docs, 8, async (d)=>{
-        const [v,co]=await Promise.all([store.getDocValues(d.id), store.listCodings(project.id,d.id)]);
-        return { d, v, co };
-      }, (done,total)=>setProgress({ done, total, label:t('prog.readingDocs') }));
-      for(const r of per){ if(!r) continue; const d=r.d;
+      // duas leituras do projeto inteiro (readPerDoc, hooks.js); antes eram duas POR documento, e
+      // documento cuja leitura falhava saia do arquivo sem aviso
+      const per = await readPerDoc(store, project.id, docs, { values:true, codings:true });
+      for(const r of per){ const d=r.d;
         r.v.forEach(x=>allV.push({ document_id:d.id, category_id:x.category_id, value:x.value, author:x.author_name||'anonimo', layer:x.layer||'individual' }));
         r.co.forEach(x=>allC.push(x));
       }
@@ -21922,13 +22132,11 @@ function App(){
     const ext = (file.name||'').toLowerCase();
     const isExcel = ext.endsWith('.xlsx') || ext.endsWith('.xls');
     setBusy(t('busy.readSheet'));
-    setProgress({ done:0, total:docs.length, label:t('prog.readingAnswers') });
+    setProgress(null);   // one project-wide read (readPerDoc): the busy line says what is happening
     try{
       const parsed = isExcel ? await parseXLSX(file) : parseCSV(await file.text());
       if(!parsed.headers.length || !parsed.rows.length) throw new Error(t('err.sheet.empty'));
-      const valores = [];
-      await mapPool(docs, 8, async (d)=>{ const v = await store.getDocValues(d.id); (v||[]).forEach(x=>valores.push(x)); },
-        (done,total)=>setProgress({ done, total, label:t('prog.readingAnswers') }));
+      const valores = (await readPerDoc(store, project.id, docs, { values:true })).flatMap(r=>r.v);
       setProgress(null); setBusy(null);
       abrePend('attr', { parsed, fileName:file.name, valores });
     }catch(e){ setBusy(null); setProgress(null); setErr((isExcel?t('err.sheet.readXlsx'):t('err.sheet.readCsv'))+(e.message||e)); }
@@ -21973,13 +22181,11 @@ function App(){
     const ext = (file.name||'').toLowerCase();
     const isExcel = ext.endsWith('.xlsx') || ext.endsWith('.xls');
     setBusy(t('busy.readSheet'));
-    setProgress({ done:0, total:docs.length, label:t('prog.readCodings') });
+    setProgress(null);   // one project-wide read (readPerDoc): the busy line says what is happening
     try{
       const parsed = isExcel ? await parseXLSX(file) : parseCSV(await file.text());
       if(!parsed.headers.length || !parsed.rows.length) throw new Error(t('err.sheet.empty'));
-      const allCod = [];
-      await mapPool(docs, 8, async (d)=>{ const c = await store.listCodings(project.id, d.id); (c||[]).forEach(x=>allCod.push(x)); },
-        (done,total)=>setProgress({ done, total, label:t('prog.readCodings') }));
+      const allCod = (await readPerDoc(store, project.id, docs, { codings:true })).flatMap(r=>r.co);
       setProgress(null); setBusy(null);
       abrePend('quotes', { parsed, fileName:file.name, allCodings:allCod });
     }catch(e){ setBusy(null); setProgress(null); setErr((isExcel?t('err.sheet.readXlsx'):t('err.sheet.readCsv'))+(e.message||e)); }
@@ -22085,7 +22291,7 @@ function App(){
     setBusy(t('busy.clearing'));
     try{
       const nDocs = docs.length, nCats = cats.length, nCodes = codes.length;   // TRILHA: o que sai, contado antes
-      let nCod; try{ const per = await mapPool(docs, 8, async (d)=> ((await store.listCodings(project.id, d.id))||[]).length); nCod = per.reduce((a,x)=>a+(x||0),0); }catch(e){}
+      let nCod; try{ nCod = (await readPerDoc(store, project.id, docs, { codings:true })).reduce((a,r)=>a+r.co.length, 0); }catch(e){}
       await store.clearProject(project.id);
       PDF_INDEX_CACHE.clear();   // os documentos sairam; indice em memoria deles nao volta a ser pedido
       linksInvalidate(project.id);   // as conexoes morreram com as pontas (ver conexoes-painel.js)
@@ -22773,7 +22979,8 @@ function App(){
               : codesAllMode
               ? html`<${ReconcileCodesAllDocs} docs=${docs} allCodings=${allCodings} coders=${coders}
                   codeById=${codeById} codePath=${codePath} isOwner=${isAdmin} userId=${user?.id} selCode=${recon.code} disagree=${disagree} readOnly=${!can('code')}
-                  onConsolidateDoc=${async (docId,codeId,start,end,quote)=>{ await addFinalCoding(docId,codeId,start,end,quote); loadAll(); }}
+                  onConsolidateDoc=${async (docId,codeId,start,end,quote,o)=>{ await addFinalCoding(docId,codeId,start,end,quote); if(!o?.batch) loadAll(); }}
+                  onReload=${loadAll}
                   onAgreeDoc=${async (docId,codeId,start,end,quote)=>{ await addAgreementCoding(docId,codeId,start,end,quote); loadAll(); }}
                   onConsolidated=${(n)=>logAct({ op:'reconcile', layer:'final', target_kind:'project', target_id:project.id, detail:{ codings:n } })}
                   onDelCoding=${async id=>{ await delCoding(id); loadAll(); }} />`
@@ -26130,16 +26337,22 @@ function SelectionToolbar({ sel, recent, onApply, onMenu, onCancel }){
       if(!r || (!r.width && !r.height)){ setPos(null); return; }
       // acima da selecao; perto do topo da janela, cai para baixo dela
       const above = r.top > 64;
-      setPos({ x: Math.max(12, Math.min(r.left + r.width/2, window.innerWidth-180)),
-               y: above ? r.top - 10 : r.bottom + 10, above });
+      const n = { x: Math.max(12, Math.min(r.left + r.width/2, window.innerWidth-180)),
+                  y: above ? r.top - 10 : r.bottom + 10, above };
+      setPos(p=> (p && p.x===n.x && p.y===n.y && p.above===n.above) ? p : n);   // same place, no re-render
     };
+    // ONE measurement per frame (dec/2026): with text selected, every scroll event anywhere in the app
+    // (capture) forced a layout through getBoundingClientRect and re-rendered the bar
+    let raf = 0;
+    const upd = ()=>{ if(!raf) raf = requestAnimationFrame(()=>{ raf = 0; measure(); }); };
     measure();
-    window.addEventListener('scroll', measure, { capture:true, passive:true });
-    window.addEventListener('resize', measure);
-    document.addEventListener('selectionchange', measure);
-    return ()=>{ window.removeEventListener('scroll', measure, { capture:true });
-      window.removeEventListener('resize', measure);
-      document.removeEventListener('selectionchange', measure); };
+    window.addEventListener('scroll', upd, { capture:true, passive:true });
+    window.addEventListener('resize', upd);
+    document.addEventListener('selectionchange', upd);
+    return ()=>{ window.removeEventListener('scroll', upd, { capture:true });
+      window.removeEventListener('resize', upd);
+      document.removeEventListener('selectionchange', upd);
+      if(raf) cancelAnimationFrame(raf); };
   }, [sel]);
   if(!sel || !pos) return null;
   const style = `left:${Math.round(pos.x)}px;top:${Math.round(pos.y)}px;transform:translate(-50%,${pos.above?'-100%':'0'})`;
@@ -26167,15 +26380,32 @@ function ReaderMinimap({ length, codings, codeById, matches, containerRef, darkM
   useEffect(()=>{
     const el = containerRef.current;
     if(!el) return;
-    const upd = ()=>{
+    const measure = ()=>{
       const sh = el.scrollHeight || 1;
-      setView({ top: el.scrollTop/sh, h: Math.max(0.02, el.clientHeight/sh) });
+      const top = el.scrollTop/sh, h = Math.max(0.02, el.clientHeight/sh);
+      setView(v=> (v.top===top && v.h===h) ? v : { top, h });   // same numbers, no re-render
     };
-    upd();
+    // ONE measurement per frame (dec/2026): every scroll event set state and re-rendered the map
+    let raf = 0;
+    const upd = ()=>{ if(!raf) raf = requestAnimationFrame(()=>{ raf = 0; measure(); }); };
+    measure();
     el.addEventListener('scroll', upd, { passive:true });
     const ro = new ResizeObserver(upd); ro.observe(el);
-    return ()=>{ el.removeEventListener('scroll', upd); ro.disconnect(); };
+    return ()=>{ el.removeEventListener('scroll', upd); ro.disconnect(); if(raf) cancelAnimationFrame(raf); };
   }, [containerRef, length]);
+  // the marks depend on the passages, not on the scroll: built once per change, so scrolling re-renders
+  // only the viewport band (the same element objects make Preact skip them)
+  const marks = useMemo(()=>{
+    if(!length) return null;
+    const sample = (list, cap)=> list.length<=cap ? list : list.filter((_,i)=> i % Math.ceil(list.length/cap) === 0);
+    return [sample(codings, 300).map((c,i)=>{
+      const code = codeById[c.code_id];
+      const col = code ? codeColor(code.hue, code.depth, code.hue_deg, darkMode, code.sat) : codeColor(0,0,null,darkMode);
+      const top = (c.span_start/length*100).toFixed(2), h = Math.max(0.25, (c.span_end-c.span_start)/length*100);
+      return html`<span key=${'c'+i} class="mm-mark" style=${`top:${top}%;height:${h.toFixed(2)}%;background:${col.solid};opacity:.75`}></span>`;
+    }), sample(matches, 200).map((m,i)=>html`<span key=${'m'+i} class="mm-mark"
+      style=${`top:${(m[0]/length*100).toFixed(2)}%;height:2px;background:var(--match-ring)`}></span>`)];
+  }, [length, codings, codeById, matches, darkMode]);
   if(!length || (!codings.length && !matches.length)) return null;
   const jump = (e)=>{
     const el = containerRef.current; if(!el) return;
@@ -26183,17 +26413,10 @@ function ReaderMinimap({ length, codings, codeById, matches, containerRef, darkM
     const frac = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
     el.scrollTo({ top: frac*el.scrollHeight - el.clientHeight/2, behavior:'smooth' });
   };
-  // teto de traços: acima disso o mapa vira borrão e o render pesa — amostra uniforme
-  const sample = (list, cap)=> list.length<=cap ? list : list.filter((_,i)=> i % Math.ceil(list.length/cap) === 0);
+  // teto de traços (no `marks` acima): acima disso o mapa vira borrão e o render pesa — amostra uniforme
   return html`<div class="minimap" onClick=${jump} title=${t('minimap.tip')}>
-    ${sample(codings, 300).map((c,i)=>{
-      const code = codeById[c.code_id];
-      const col = code ? codeColor(code.hue, code.depth, code.hue_deg, darkMode, code.sat) : codeColor(0,0,null,darkMode);
-      const top = (c.span_start/length*100).toFixed(2), h = Math.max(0.25, (c.span_end-c.span_start)/length*100);
-      return html`<span key=${'c'+i} class="mm-mark" style=${`top:${top}%;height:${h.toFixed(2)}%;background:${col.solid};opacity:.75`}></span>`;
-    })}
-    ${sample(matches, 200).map((m,i)=>html`<span key=${'m'+i} class="mm-mark"
-      style=${`top:${(m[0]/length*100).toFixed(2)}%;height:2px;background:var(--match-ring)`}></span>`)}
+    ${marks[0]}
+    ${marks[1]}
     <span class="mm-view" style=${`top:${(view.top*100).toFixed(2)}%;height:${(view.h*100).toFixed(2)}%`}></span>
   </div>`;
 }
@@ -27346,9 +27569,12 @@ function filterDocIdsByCats(docs, allValues, catFilter){
   return s;
 }
 
-function docValueOf(allValues, docId, catId){
-  const rows = (allValues||[]).filter(v=>v.document_id===docId && v.category_id===catId);
-  if(!rows.length) return '';
+// What the document list shows for ONE (document, category), given its rows already picked, in their
+// order: the answer key (layer 'final') wins, else the first answer. It replaced docValueOf (dec/2026),
+// which filtered ALL the answers on every call; the navigator now indexes them once and calls this.
+// The old docValueOf is kept as the reference in tests/equivalencia_desempenho.test.mjs.
+function docValueFromRows(rows){
+  if(!rows || !rows.length) return '';
   const fin = rows.find(r=>r.layer==='final');
   const v = fin ? fin.value : rows[0].value;
   return v==null ? '' : String(v);
@@ -27356,7 +27582,7 @@ function docValueOf(allValues, docId, catId){
 
 /* A RESPOSTA HUMANA para (documento, categoria), na precedência das telas de IA: gabarito
    (layer 'final') vence, senão a resposta do PRÓPRIO usuário, senão qualquer uma (importada,
-   com set_by de outro ou nulo). Difere do docValueOf logo acima de propósito — lá a pergunta
+   com set_by de outro ou nulo). Difere do docValueFromRows logo acima de propósito — lá a pergunta
    é "o que mostrar na lista", e aqui é "o que ESTA pessoa respondeu", que precisa preferir a
    própria resposta à de um colega.
    É de topo porque tem DOIS consumidores que não podem discordar: o modo cego (que a compara
@@ -27394,8 +27620,11 @@ function catGaps(docs, catIds, valueOf){
    'base' pra caixa e acento nao decidirem a ordem.
    NAO desempata: quem chama e que sabe qual e o criterio seguinte (no DocsNav e a ordem de
    importacao, pra ordenacao ser estavel entre renders). */
+// one Intl.Collator, kept: localeCompare with locale and options builds a new one per comparison, and
+// by the spec it compares exactly as this one does (dec/2026: sorting 500 names on every keystroke)
 function docNameCmp(a, b){
-  return String(a?.name||'').localeCompare(String(b?.name||''), 'pt', { numeric:true, sensitivity:'base' });
+  const col = docNameCmp.col || (docNameCmp.col = new Intl.Collator('pt', { numeric:true, sensitivity:'base' }));
+  return col.compare(String(a?.name||''), String(b?.name||''));
 }
 
 /* Lista de documentos ordenada por nome, sem mexer no array de origem. E o que as telas que
@@ -27486,9 +27715,16 @@ function DocsNav({ docs, activeId, onPick, health, counts, pageCount, cats, allV
   const groupOk = groupCats.some(c=>c.id===groupBy) ? groupBy : '';
 
   const groupKind = (groupCats.find(c=>c.id===groupOk)||{}).kind || '';
+  // the answers by (document, category), once per allValues: grouping filtered all of them for each
+  // document on every keystroke in the search box (same rows, same order, same rule: docValueFromRows)
+  const valueIx = useMemo(()=>{
+    const m = new Map();
+    for(const v of allValues||[]){ let d = m.get(v.document_id); if(!d){ d = new Map(); m.set(v.document_id, d); } const a = d.get(v.category_id); if(a) a.push(v); else d.set(v.category_id, [v]); }
+    return m;
+  }, [allValues]);
   const groups = useMemo(()=>docsNavGroups(docs, { q, sort, groupBy:groupOk },
-    { counts, groupKind, valueOf:(docId,catId)=>docValueOf(allValues, docId, catId) }),
-    [docs, q, sort, groupOk, groupKind, counts, allValues]);
+    { counts, groupKind, valueOf:(docId,catId)=>docValueFromRows(valueIx.get(docId)?.get(catId)) }),
+    [docs, q, sort, groupOk, groupKind, counts, valueIx]);
   // lista achatada dos VISÍVEIS (grupo fechado não entra): é sobre ela que as setas andam
   const flat = useMemo(()=>groups.flatMap(g=>closed.has(g.key)?[]:g.docs), [groups, closed]);
   const uniq = useMemo(()=>new Set(groups.flatMap(g=>g.docs.map(d=>d.id))).size, [groups]);
@@ -27944,20 +28180,9 @@ function VizExcerpts({ docs, codes, codeById, codePath, allCodings, allValues, m
 
   const docById = useMemo(()=>Object.fromEntries(docs.map(d=>[d.id,d])), [docs]);
 
-  const matchingDocIds = useMemo(()=>{
-    const s=new Set();
-    docs.forEach(d=>{
-      const ok = Object.entries(catFilter).every(([catId,want])=>{
-        if(!want) return true;
-        const rows = allValues.filter(x=>x.document_id===d.id && x.category_id===catId);
-        const fin = rows.find(r=>r.layer==='final');
-        const pool = fin ? [fin.value] : rows.map(r=>r.value);
-        return pool.some(v=>v!=null && String(v).split(CAT_MULTI_SEP).includes(want));
-      });
-      if(ok) s.add(d.id);
-    });
-    return s;
-  }, [docs, allValues, catFilter]);
+  // the shared category filter (P03): this was a fourth copy of the same rule, a full scan of the
+  // answers per document and per filtered category, that the sep/2026 fix did not reach
+  const matchingDocIds = useMemo(()=> filterDocIdsByCats(docs, allValues, catFilter), [docs, allValues, catFilter]);
 
   // codigo selecionado + todos os seus descendentes (familia agrega os subcodigos) — a MESMA regra
   // do filtro de codigo dos leitores, por isso a mesma funcao
@@ -27966,13 +28191,19 @@ function VizExcerpts({ docs, codes, codeById, codePath, allCodings, allValues, m
   const excerpts = useMemo(()=>{
     if(!selCode) return [];
     const extra = [...new Set((crossCodes||[]).filter(Boolean))];
+    // the codings of each extra code, per document: the overlap test looks only at those (it scanned
+    // every coding of the layer for each passage and each extra code)
+    const extraBy = new Map();
+    if(extra.length){ const want = new Set(extra); for(const x of layerCodings){ if(!want.has(x.code_id)) continue;
+      let d = extraBy.get(x.document_id); if(!d){ d = new Map(); extraBy.set(x.document_id, d); }
+      const a = d.get(x.code_id); if(a) a.push(x); else d.set(x.code_id, [x]); } }
     return layerCodings
       .filter(c=> selWithDescendants.has(c.code_id) && matchingDocIds.has(c.document_id))
       .filter(c=>{
         if(!extra.length) return true;
+        const d = extraBy.get(c.document_id);
         return extra.every(xid=>
-          layerCodings.some(x=> x.document_id===c.document_id && x.code_id===xid
-            && x.span_start < c.span_end && c.span_start < x.span_end));
+          ((d && d.get(xid)) || []).some(x=> x.span_start < c.span_end && c.span_start < x.span_end));
       })
       .sort((a,b)=>{
         const na=docById[a.document_id]?.name||'', nb=docById[b.document_id]?.name||'';
@@ -28115,22 +28346,25 @@ function PdfView({ bytes, onPickText, onOcrRegion, initialPage, onPageChange, re
   const dragRef = useRef(null);
   const canvasRef = useRef(null);
   const textRef = useRef(null);
-  useEffect(()=>{ let alive=true; setErr(null);
+  // THE DOCUMENT IS RELEASED when the viewer closes or the PDF changes (dec/2026): it was destroyed
+  // only if the viewer closed BEFORE it finished loading, so every PDF opened in a session kept its
+  // parsed document (and the worker's copy) alive until the tab closed
+  useEffect(()=>{ let alive=true, loaded=null; setErr(null);
     (async()=>{
-      try{ const pdfjs = await getPdfjs(); const doc = await pdfjs.getDocument({ data: bytes.slice() }).promise; if(!alive){ try{ doc.destroy(); }catch(e){} return; } setPdf(doc); setNumPages(doc.numPages); setPageNum(Math.min(Math.max(1, initialPage||1), doc.numPages)); }
+      try{ const pdfjs = await getPdfjs(); const doc = await pdfjs.getDocument({ data: bytes.slice() }).promise; if(!alive){ try{ doc.destroy(); }catch(e){} return; } loaded = doc; setPdf(doc); setNumPages(doc.numPages); setPageNum(Math.min(Math.max(1, initialPage||1), doc.numPages)); }
       catch(e){ if(alive) setErr(String(e.message||e)); }
     })();
-    return ()=>{ alive=false; };
+    return ()=>{ alive=false; if(loaded){ setPdf(null); try{ loaded.destroy(); }catch(e){} } };
   }, [bytes]);
   // PDF-BLOCK: reporta a página atual pro App preservar entre idas/voltas ao PDF (o PdfView desmonta ao voltar pro texto)
   useEffect(()=>{ onPageChange?.(pageNum); }, [pageNum]);
-  useEffect(()=>{ let cancelled=false; let task=null;
+  useEffect(()=>{ let cancelled=false; let task=null, page=null;
     (async()=>{
       if(!pdf || !canvasRef.current) return;
       setRendering(true);
       try{
         const pdfjs = await getPdfjs();
-        const pg = await pdf.getPage(pageNum);
+        const pg = await pdf.getPage(pageNum); page = pg;
         const vp = pg.getViewport({ scale });
         const cv = canvasRef.current; cv.width=Math.ceil(vp.width); cv.height=Math.ceil(vp.height);
         setDims({ w:cv.width, h:cv.height });
@@ -28172,7 +28406,8 @@ function PdfView({ bytes, onPickText, onOcrRegion, initialPage, onPageChange, re
       }
       catch(e){ if(!cancelled && !/cancell?ed/i.test(String(e&&e.message||e))){ setErr(String(e.message||e)); setRendering(false); } }
     })();
-    return ()=>{ cancelled=true; try{ task && task.cancel(); }catch(e){} };
+    // the page's decoded resources go when it stops being shown (pdf.js keeps them until cleanup())
+    return ()=>{ cancelled=true; try{ task && task.cancel(); }catch(e){} try{ page && page.cleanup(); }catch(e){} };
   }, [pdf, pageNum, scale]);
   // §4: a página junto — o App escopa a busca a ela; SEM seleção, clique esquerdo num grifo
   // espelha o leitor (foca a coding e abre a nota na aba Memos, via onPagePick)
@@ -29091,11 +29326,21 @@ function reconcileGroups(indiv){
   const byCode = {};
   indiv.forEach(c=>{ (byCode[c.code_id]=byCode[c.code_id]||[]).push(c); });
   const groups = [];
+  /* LINEAR, AND THE SAME RESULT (dec/2026). Each passage used to search EVERY group of the document,
+     of every code. Only groups of its own code can match, and with the passages sorted by start only
+     the LAST of them can: an earlier group stopped growing when the next one was created, at an end
+     no greater than that creator's start. The proof needs well-formed spans (finite, end > start);
+     a code with any other (only a broken import makes one) keeps the full search over its own
+     groups, so the output is identical either way (tests/pure.test.mjs compares both on random data). */
+  const overlaps = (g, c)=> c.span_start < g.end && g.start < c.span_end;
   Object.entries(byCode).forEach(([codeId,list])=>{
+    const mine = [];
+    const sane = list.every(c=> Number.isFinite(c.span_start) && Number.isFinite(c.span_end) && c.span_end > c.span_start);
     list.slice().sort((a,b)=>a.span_start-b.span_start).forEach(c=>{
-      const cur = groups.find(g=>g.codeId===codeId && c.span_start < g.end && g.start < c.span_end);
+      const last = mine[mine.length-1];
+      const cur = sane ? (last && overlaps(last, c) ? last : null) : mine.find(g=> overlaps(g, c));
       if(cur){ cur.start=Math.min(cur.start,c.span_start); cur.end=Math.max(cur.end,c.span_end); cur.items.push(c); }
-      else groups.push({ codeId, start:c.span_start, end:c.span_end, items:[c] });
+      else { const g = { codeId, start:c.span_start, end:c.span_end, items:[c] }; groups.push(g); mine.push(g); }
     });
   });
   groups.sort((a,b)=>a.start-b.start || a.end-b.end);
@@ -29987,15 +30232,23 @@ function ReconcileNav({ recon, onRecon, docs, cats, codes, codePath, onPickDoc }
    listDocuments no store-supabase). Sem isto, percorrer 80 documentos a procura de um vira
    caca ao tesouro. Mesma regra do DocsNav, que ja ordena por nome por padrao. */
 function ReconcileCatAcrossDocs({ docs, cat, allValues, isOwner, userId, onSetFinalDoc, onSetOwnDoc }){
+  // this category's answers grouped by document, once (it filtered every answer of the project once
+  // per document on every render). Before the early return: a hook must run on every render.
+  const catId = cat?.id;
+  const rowsByDoc = useMemo(()=>{
+    const m = new Map();
+    if(catId) for(const v of allValues){ if(v.category_id!==catId) continue; const a = m.get(v.document_id); if(a) a.push(v); else m.set(v.document_id, [v]); }
+    return m;
+  }, [allValues, catId]);
+  const lista = useMemo(()=> docsByName(docs), [docs]);
   if(!cat) return html`<div class="card"><span class="meta">${t('rec.cat.none')}</span></div>`;
-  const lista = docsByName(docs);
   return html`<div class="section">
     <p class="h">${t('rec.cat.title',{name:cat.name})}</p>
     <p class="hint" dangerouslySetInnerHTML=${{__html: mdLite(t('rec.cat.hint'))}}></p>
     ${cat.description && html`<p class="hint" style="margin-top:-4px;white-space:pre-wrap">${cat.description}</p>`}
     ${lista.length===0 && html`<div class="card"><span class="meta">${t('rec.cat.noDocs')}</span></div>`}
     ${lista.map(d=>{
-      const rows = allValues.filter(v=>v.document_id===d.id && v.category_id===cat.id);
+      const rows = rowsByDoc.get(d.id) || [];
       const finRow = rows.find(r=>r.layer==='final');
       const finalVal = finRow ? finRow.value : '';
       const indivVals = rows.filter(r=>(r.layer||'individual')!=='final');
@@ -30017,8 +30270,8 @@ function ReconcileCatAcrossDocs({ docs, cat, allValues, isOwner, userId, onSetFi
 }
 
 /* Bloco colapsável de UM documento na visão "todos os documentos" da aba Códigos. */
-function ReconcileDocCodes({ d, groups, finalFor, totalCoders, coders, codeById, codePath, isOwner, userId, disagreements, onUndoDisagree, onDisagreeDoc, onConsolidateDoc, onConsolidated, onAgreeDoc, onDelCoding, readOnly }){
-  const [open, setOpen] = useState(true);
+function ReconcileDocCodes({ d, groups, finalFor, totalCoders, coders, codeById, codePath, isOwner, userId, disagreements, onUndoDisagree, onDisagreeDoc, onConsolidateDoc, onConsolidated, onAgreeDoc, onDelCoding, readOnly, startOpen }){
+  const [open, setOpen] = useState(startOpen !== false);
   const nameOf = (id, fallback)=> (coders.find(c=>c.id===id)||{}).name || authorLabel(fallback);
   const pend = groups.filter(g=>!finalFor(g)).length;
   return html`<div style="margin-bottom:14px">
@@ -30063,6 +30316,8 @@ function ReconcileDocCodes({ d, groups, finalFor, totalCoders, coders, codeById,
   </div>`;
 }
 
+// above this many pending passages in the whole project, the per-document blocks start closed
+const RECON_OPEN_MAX_GROUPS = 150;
 /* ============ ReconcileCodesAllDocs — códigos reconciliados em TODOS os documentos ============
    Modo "(Todos os documentos)" da aba Códigos. selCode='all' mostra todos; um id filtra um código.
    Usa allCodings (projeto inteiro) e o conteúdo de cada doc para os trechos; blocos por documento
@@ -30070,26 +30325,49 @@ function ReconcileDocCodes({ d, groups, finalFor, totalCoders, coders, codeById,
    ORDEM POR NOME (docsByName) pelo mesmo motivo do ReconcileCatAcrossDocs: esta tela nao
    oferece escolha de ordenacao, e a ordem do store embaralha em projeto IMPORTADO (empate
    de created_at no lote — ver listDocuments no store-supabase). */
-function ReconcileCodesAllDocs({ docs, allCodings, coders, codeById, codePath, isOwner, userId, selCode, onConsolidateDoc, onConsolidated, onAgreeDoc, onDelCoding, disagree, readOnly }){
+function ReconcileCodesAllDocs({ docs, allCodings, coders, codeById, codePath, isOwner, userId, selCode, onConsolidateDoc, onConsolidated, onAgreeDoc, onDelCoding, onReload, disagree, readOnly }){
   // as discordancias do projeto inteiro, lidas uma vez; cada bloco recebe as do seu documento
   const disc = useReconDisagreements(disagree, null, true);
-  // por documento: grupos individuais + finais, e os pendentes (sem equivalente no gabarito)
-  const perDoc = docsByName(docs).map(d=>{
-    const dc = allCodings.filter(c=>c.document_id===d.id);
-    const indiv = dc.filter(c=>c.layer!=='final');
-    const finals = dc.filter(c=>c.layer==='final');
-    let groups = reconcileGroups(indiv);
-    if(selCode && selCode!=='all') groups = groups.filter(g=>g.codeId===selCode);
-    const finalFor = (g)=> finals.find(f=>f.code_id===g.codeId && f.span_start < g.end && g.start < f.span_end);
-    const totalCoders = new Set(indiv.map(coderKey)).size || 1;   // ver a nota do coderKey: created_by e null em projeto importado
-    return { d, groups, finalFor, totalCoders };
-  }).filter(x=>x.groups.length>0);
+  // por documento: grupos individuais + finais, e os pendentes (sem equivalente no gabarito).
+  // Memoized and grouped in one pass (dec/2026): it re-filtered every coding of the project once per
+  // document on every render, a click on a card included.
+  const perDoc = useMemo(()=>{
+    const byDoc = new Map();
+    for(const c of allCodings){ const a = byDoc.get(c.document_id); if(a) a.push(c); else byDoc.set(c.document_id, [c]); }
+    return docsByName(docs).map(d=>{
+      const dc = byDoc.get(d.id) || [];
+      const indiv = dc.filter(c=>c.layer!=='final');
+      const finals = dc.filter(c=>c.layer==='final');
+      let groups = reconcileGroups(indiv);
+      if(selCode && selCode!=='all') groups = groups.filter(g=>g.codeId===selCode);
+      const finalFor = (g)=> finals.find(f=>f.code_id===g.codeId && f.span_start < g.end && g.start < f.span_end);
+      const totalCoders = new Set(indiv.map(coderKey)).size || 1;   // ver a nota do coderKey: created_by e null em projeto importado
+      return { d, groups, finalFor, totalCoders };
+    }).filter(x=>x.groups.length>0);
+  }, [docs, allCodings, selCode]);
+  const discByDoc = useMemo(()=>{
+    const m = new Map();
+    for(const x of disc.rows || []){ const a = m.get(x.document_id); if(a) a.push(x); else m.set(x.document_id, [x]); }
+    return m;
+  }, [disc.rows]);
+  // a large project opens with the blocks closed: every pending passage of every document as an
+  // open card was tens of thousands of DOM nodes on a 500-document corpus
+  const startOpen = perDoc.reduce((s, x)=> s + x.groups.length, 0) <= RECON_OPEN_MAX_GROUPS;
 
   // pendentes (e os "meus") em todo o projeto, para os botões de consolidar em massa
   const allPending = [], allMine = [];
   // o created_by cru no allMine e proposital — ver a nota gemea no reconciliar.js
   perDoc.forEach(({d, groups, finalFor})=> groups.forEach(g=>{ if(!finalFor(g)){ allPending.push({d,g}); if(g.items.some(i=>i.created_by===userId)) allMine.push({d,g}); } }));
-  const consolidateMany = async (list)=>{ for(const {d,g} of list){ await onConsolidateDoc(d.id, g.codeId, g.start, g.end, (d.content||'').slice(g.start,g.end)); } if(list.length) onConsolidated?.(list.length); };   // TRILHA: N por gesto
+  /* ONE RELOAD PER GESTURE (dec/2026). Each consolidation used to reload the whole project (two
+     paged reads) without waiting for the previous one: "consolidate all" on 500 pending passages
+     sent 500 full reads in flight at once, the avalanche golden rule #11 exists to prevent. The
+     writes stay one by one (same function as the single button); the reload happens once, at the
+     end, also when a write fails halfway, and the trail records what was actually done. */
+  const consolidateMany = async (list)=>{
+    let n = 0;
+    try{ for(const {d,g} of list){ await onConsolidateDoc(d.id, g.codeId, g.start, g.end, (d.content||'').slice(g.start,g.end), { batch:true }); n++; } }
+    finally{ if(n){ onReload?.(); onConsolidated?.(n); } }   // TRILHA: N por gesto
+  };
   const filtTitle = selCode && selCode!=='all' ? ` · ${codePath(selCode).join(' ▸ ')}` : '';
 
   return html`<div class="section">
@@ -30110,7 +30388,7 @@ function ReconcileCodesAllDocs({ docs, allCodings, coders, codeById, codePath, i
     ${perDoc.map(({d, groups, finalFor, totalCoders})=>html`<${ReconcileDocCodes} key=${d.id}
       d=${d} groups=${groups} finalFor=${finalFor} totalCoders=${totalCoders}
       coders=${coders} codeById=${codeById} codePath=${codePath} userId=${userId}
-      disagreements=${disc.rows.filter(x=>x.document_id===d.id)} onUndoDisagree=${disc.undo} onDisagreeDoc=${disc.add}
+      disagreements=${discByDoc.get(d.id) || []} onUndoDisagree=${disc.undo} onDisagreeDoc=${disc.add} startOpen=${startOpen}
       isOwner=${isOwner} onConsolidateDoc=${onConsolidateDoc} onConsolidated=${onConsolidated} onAgreeDoc=${onAgreeDoc} onDelCoding=${onDelCoding} readOnly=${readOnly} />`)}
   </div>`;
 }
@@ -30679,14 +30957,30 @@ function tokenizeWords(text, opt={}){
   return out;
 }
 /* nuvem de palavras posicionada por espiral de Arquimedes com colisão por retângulo
-   (mesma ideia do d3-cloud, sem lib). items: [{label,value,color}] já ordenados desc. */
-function svgWordCloud(items, opt={}){
-  const { w=900, h=520, onClick=null } = opt;
-  if(!items.length) return null;
+   (mesma ideia do d3-cloud, sem lib). items: [{label,value,color}] já ordenados desc.
+   THE LAYOUT IS ITS OWN PURE FUNCTION (dec/2026), and the collision test goes through a GRID: each
+   spiral step used to test the candidate against EVERY word already placed, so "all words" froze
+   the tab (words x spiral steps x words). Each placed box now goes into the grid cells its box
+   (with the 1.5 margin) covers, and a test looks only at the cells the candidate covers. Two boxes
+   that collide share a cell, so the candidates are a superset and the exact test below is the old
+   one: the answer, and therefore the layout, is identical (tests/equivalencia_desempenho.test.mjs
+   compares it with the old loop). */
+const WORD_CLOUD_CELL = 64;
+function wordCloudLayout(items, w, h){
   const fr=items.map(i=>i.value), maxF=Math.max(...fr), minF=Math.min(...fr);
   const sizeOf=(f)=>{ if(maxF===minF) return 26; const t=(Math.sqrt(f)-Math.sqrt(minF))/(Math.sqrt(maxF)-Math.sqrt(minF)); return Math.round(12+t*34); };
   const placed=[]; // {x,y,hw,hh,label,size,color,value}
-  const hit=(x,y,hw,hh)=> placed.some(p=> Math.abs(x-p.x)<(hw+p.hw+1.5) && Math.abs(y-p.y)<(hh+p.hh+1.5));
+  const grid = new Map(), C = WORD_CLOUD_CELL;
+  const cellsOf = (x0, x1, y0, y1, fn)=>{
+    const a = Math.floor(x0/C), b = Math.floor(x1/C), c = Math.floor(y0/C), d = Math.floor(y1/C);
+    for(let i=a;i<=b;i++) for(let j=c;j<=d;j++){ if(fn(i*1000003 + j) === true) return true; }
+    return false;
+  };
+  const hit=(x,y,hw,hh)=> cellsOf(x-hw, x+hw, y-hh, y+hh, k=>{
+    const bucket = grid.get(k);
+    return !!bucket && bucket.some(p=> Math.abs(x-p.x)<(hw+p.hw+1.5) && Math.abs(y-p.y)<(hh+p.hh+1.5));
+  });
+  const put = (p)=> cellsOf(p.x-p.hw-1.5, p.x+p.hw+1.5, p.y-p.hh-1.5, p.y+p.hh+1.5, k=>{ const b = grid.get(k); if(b) b.push(p); else grid.set(k, [p]); });
   let minX=0,maxX=0,minY=0,maxY=0;
   // empacota na PROPORÇÃO da área visível (w/h): a nuvem nasce parecida com o container,
   // pra que ao caber (contain) sobre pouca margem. VF achata/estica a espiral p/ isso.
@@ -30697,9 +30991,16 @@ function svgWordCloud(items, opt={}){
     const hw=Math.max(5, it.label.length*size*0.285), hh=size*0.58;
     let x=0,y=0;
     for(let t=0; t<6000; t+=0.22){ const r=2.4*t; x=r*Math.cos(t); y=r*Math.sin(t)*VF; if(!hit(x,y,hw,hh)) break; }
-    placed.push({x,y,hw,hh,label:it.label,size,color:it.color,value:it.value});
+    const p = {x,y,hw,hh,label:it.label,size,color:it.color,value:it.value};
+    placed.push(p); put(p);
     minX=Math.min(minX,x-hw); maxX=Math.max(maxX,x+hw); minY=Math.min(minY,y-hh); maxY=Math.max(maxY,y+hh);
   });
+  return { placed, minX, maxX, minY, maxY };
+}
+function svgWordCloud(items, opt={}){
+  const { w=900, h=520, onClick=null } = opt;
+  if(!items.length) return null;
+  const { placed, minX, maxX, minY, maxY } = wordCloudLayout(items, w, h);
   const pad=10, W=Math.round((maxX-minX)+pad*2), H=Math.round((maxY-minY)+pad*2);
   const ox=-minX+pad, oy=-minY+pad;
   // width/height = 100% do contêiner (que tem tamanho fixo = área visível) + preserveAspectRatio
@@ -30709,7 +31010,7 @@ function svgWordCloud(items, opt={}){
      espiral usa largura ESTIMADA por constante, entao a troca de familia nao quebra o layout. */
   return html`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;font-family:var(--serif)" xmlns="http://www.w3.org/2000/svg">
     ${placed.map((p,i)=>html`<text key=${i} x=${(p.x+ox).toFixed(1)} y=${(p.y+oy).toFixed(1)} font-size=${p.size} font-weight="600" fill=${p.color} text-anchor="middle" dominant-baseline="middle"
-      style=${onClick?'cursor:pointer':''} onClick=${onClick?()=>onClick(p):null}><title>${p.label}: ${p.value}${onClick?' · clique para ignorar':''}</title>${p.label}</text>`)}
+      style=${onClick?'cursor:pointer':''} onClick=${onClick?()=>onClick(p):null}><title>${p.label}: ${p.value}${onClick?t('chart.cloud.wordTip'):''}</title>${p.label}</text>`)}
   </svg>`;
 }
 /* ============ GRAFICOS — explorador interativo ============
@@ -30838,13 +31139,18 @@ function ChartsPanel({ docs, cats, codes, codeById, codePath, allCodings, allVal
   // the bars) was not enough: the word under the mask came in through the slice of any OTHER
   // overlapping coding, and the chart exports to SVG/PNG. With the filter on, mask with `fill`: it
   // keeps the slice offsets, and the mask block is not a letter, so it never becomes a word.
+  // EACH TAB COMPUTES ONLY WHILE IT IS OPEN (dec/2026): every chart below was computed on every
+  // filter change whatever the tab, the masked text of the whole corpus included. Each one is read
+  // only inside its own `tab===` branch, so a closed tab gets an empty value and nothing else changes.
   const docContentById = useMemo(()=>{
+    if(tab!=='nuvem') return {};
     const m={}, red = hideRedaction ? new Set(codes.filter(c=>c.is_redaction).map(c=>c.id)) : null;
     const byDoc = {}; if(red && red.size) (allCodings||[]).forEach(c=>{ (byDoc[c.document_id]=byDoc[c.document_id]||[]).push(c); });
     docs.forEach(d=>{ m[d.id] = (red && red.size) ? maskRedactedContent(d.content||'', byDoc[d.id]||[], red, { fill:true }) : (d.content||''); });
     return m;
-  }, [docs, codes, allCodings, hideRedaction]);
+  }, [tab, docs, codes, allCodings, hideRedaction]);
   const wordCloud = useMemo(()=>{
+    if(tab!=='nuvem') return [];
     const src = cloudCodeSet ? cod.filter(c=>cloudCodeSet.has(c.code_id)) : cod;
     const wf={}; // palavra -> { total, codes:{codeId:n} }
     src.forEach(c=>{
@@ -30855,19 +31161,22 @@ function ChartsPanel({ docs, cats, codes, codeById, codePath, allCodings, allVal
       let best=null,bn=-1; for(const k in e.codes){ if(e.codes[k]>bn){ bn=e.codes[k]; best=k; } }
       return { key:w, label:w, value:e.total, color:codeColorOf(best) };
     }).sort((a,b)=>b.value-a.value);
-  }, [cod, cloudCodeSet, docContentById, codeById, stopMatcher, stopCfg.pt]);
+  }, [tab, cod, cloudCodeSet, docContentById, codeById, stopMatcher, stopCfg.pt]);
 
   // ---- co-ocorrência: matriz código×código (nº de pares de trechos sobrepostos no mesmo doc).
   // eixos escolhidos pelo usuário: Y = linhas (coocY), X = colunas (coocX). Vazio = top-12 por
   // frequência, na ordem de freqItems (pra não abrir vazio). Conta só os pares úteis (X×Y).
   const cooc = useMemo(()=>{
+    if(tab!=='cooc') return { rows:[], cols:[], m:{}, max:1 };
     const rank = freqItems.map(i=>i.key);
     const order = (s)=> rank.filter(id=>s.has(id)).concat([...s].filter(id=>!rank.includes(id)));
     const rows = coocY.size ? order(coocY) : rank.slice(0,12); // ids das linhas
     const cols = coocX.size ? order(coocX) : rank.slice(0,12); // ids das colunas
     const rowSet=new Set(rows), colSet=new Set(cols);
     const m={}; rows.forEach(a=>m[a]={});
-    Object.values(codingsByDoc).forEach(list=>{
+    // only codings of a row or column code can make a pair: filter first (same counts, far fewer pairs)
+    Object.values(codingsByDoc).forEach(all=>{
+      const list = all.filter(c=> rowSet.has(c.code_id) || colSet.has(c.code_id));
       for(let i=0;i<list.length;i++) for(let j=0;j<list.length;j++){
         if(i===j) continue;
         const a=list[i], b=list[j];
@@ -30880,13 +31189,20 @@ function ChartsPanel({ docs, cats, codes, codeById, codePath, allCodings, allVal
     // sobrepostos — sem dobra, pois (x,y) e (y,x) caem em células distintas (linha×coluna ≠ coluna×linha).
     let max=1; rows.forEach(a=>cols.forEach(b=>{ if(a!==b) max=Math.max(max, m[a][b]||0); }));
     return { rows: rows.map(id=>({ id, label:codeLabelOf(id) })), cols, m, max };
-  }, [freqItems, codingsByDoc, coocX, coocY, codePath]);
+  }, [tab, freqItems, codingsByDoc, coocX, coocY, codePath]);
 
   // ---- código × categoria (heatmap): valor consolidado (gabarito) por documento
-  const finalVal = (docId,cId)=>{ const f=allValues.find(v=>v.document_id===docId && v.category_id===cId && v.layer==='final'); return f?f.value:null; };
+  // the gold-standard answer per (document, category), indexed once: it was an allValues.find per
+  // document, twice per chart. The FIRST final row wins, as find did.
+  const finalByDoc = useMemo(()=>{
+    const m = new Map();
+    for(const v of allValues||[]){ if(v.layer!=='final') continue; let d = m.get(v.document_id); if(!d){ d = new Map(); m.set(v.document_id, d); } if(!d.has(v.category_id)) d.set(v.category_id, v.value); }
+    return m;
+  }, [allValues]);
+  const finalVal = (docId,cId)=>{ const d = finalByDoc.get(docId); return d && d.has(cId) ? d.get(cId) : null; };
   const splitVals = (val)=> val==null ? [t('chart.noValue')] : String(val).split(CAT_MULTI_SEP).filter(Boolean);
   const crossTab = useMemo(()=>{
-    if(!cat) return { cols:[], rows:[], max:1 };
+    if(!cat || tab!=='cruz') return { cols:[], rows:[], max:1 };
     const docVals={}; fdocs.forEach(d=>{ docVals[d.id]=splitVals(finalVal(d.id,catId)); });
     const colSet=new Set(); Object.values(docVals).forEach(vs=>vs.forEach(v=>colSet.add(v)));
     const cols=[...colSet];
@@ -30895,19 +31211,19 @@ function ChartsPanel({ docs, cats, codes, codeById, codePath, allCodings, allVal
       .sort((a,b)=>{ const sa=Object.values(a.cells).reduce((x,y)=>x+y,0), sb=Object.values(b.cells).reduce((x,y)=>x+y,0); return sb-sa; });
     let max=1; rows.forEach(r=>cols.forEach(v=>{ max=Math.max(max,r.cells[v]||0); }));
     return { cols, rows, max };
-  }, [cat, fdocs, cod, codes, catId, allValues, codePath]);
+  }, [tab, cat, fdocs, cod, codes, catId, finalByDoc, codePath]);
 
   // ---- série temporal: trechos por ano (via categoria de data, gabarito do documento)
   const timeData = useMemo(()=>{
-    if(!dateCatId) return [];
+    if(!dateCatId || tab!=='tempo') return [];
     const yearOf={}; fdocs.forEach(d=>{ const y=parseDate(finalVal(d.id,dateCatId)).y; if(y) yearOf[d.id]=y; });
     const counts={}; cod.forEach(c=>{ const y=yearOf[c.document_id]; if(y) counts[y]=(counts[y]||0)+1; });
     return Object.entries(counts).map(([y,value])=>({ key:y, label:y, value })).sort((a,b)=>a.label.localeCompare(b.label));
-  }, [dateCatId, fdocs, cod, allValues]);
+  }, [tab, dateCatId, fdocs, cod, finalByDoc]);
 
   // ---- por codificador (só coletivo): produção e concordância sobre a camada individual,
   // respeitando o filtro de categorias (documentos que passam no filtro).
-  const indiv = useMemo(()=> allCodings.filter(c=>c.layer!=='final' && matchingDocIds.has(c.document_id) && (!hideRedaction || !isRedactionCoding(c))), [allCodings, matchingDocIds, hideRedaction, codeById]);
+  const indiv = useMemo(()=> tab!=='coders' ? [] : allCodings.filter(c=>c.layer!=='final' && matchingDocIds.has(c.document_id) && (!hideRedaction || !isRedactionCoding(c))), [tab, allCodings, matchingDocIds, hideRedaction, codeById]);
   // usa o coderKey de TOPO (fonte unica da identidade de codificador) com o balde 'anonimo' que
   // este grafico precisa: aqui toda codificacao tem de cair em ALGUMA barra. Era um const local
   // de mesmo NOME, que sombreava a funcao de topo com semantica diferente (nunca devolvia null)
@@ -30923,6 +31239,12 @@ function ChartsPanel({ docs, cats, codes, codeById, codePath, allCodings, allVal
       .sort((a,b)=>b.value-a.value);
   }, [indiv, codes, codePath]);
 
+  // the cloud's SVG, memoized: the layout ran again on every render of the panel, each keystroke in
+  // the ignored-words box included. The click reads the CURRENT addStopWords through a ref, so the
+  // memoized chart never saves an old list of ignored words.
+  const addStopRef = useRef(addStopWords); addStopRef.current = addStopWords;
+  const cloudSvg = useMemo(()=> tab!=='nuvem' || wordCloud.length===0 ? null
+    : svgWordCloud(wordCloud.slice(0,topN), { w:cw, h:ch, onClick:(p)=>addStopRef.current(p.label) }), [tab, wordCloud, topN, cw, ch]);
   const empty = allCodings.length===0 && (allValues||[]).length===0;
   const TABS = [['freq',t('chart.tab.freq')],['nuvem',t('chart.tab.cloud')],['cooc',t('chart.tab.cooc')],['cruz',t('chart.tab.cross')],['cobertura',t('chart.tab.coverage')]];
   if(dateCats.length) TABS.push(['tempo',t('chart.tab.time')]);
@@ -30943,7 +31265,7 @@ function ChartsPanel({ docs, cats, codes, codeById, codePath, allCodings, allVal
       + (stopCfg.pt ? t('chart.cloud.stopOn') : t('chart.cloud.stopOff')) + t('chart.cloud.noLemma')
       + (stopCfg.words.length ? (stopCfg.words.length===1 ? t('chart.cloud.ignored1') : t('chart.cloud.ignoredN',{n:stopCfg.words.length})) : '')
       + t('chart.cloud.clickWord');
-    chart = wordCloud.length===0 ? null : svgWordCloud(wordCloud.slice(0,topN), { w:cw, h:ch, onClick:(p)=>addStopWords(p.label) });
+    chart = cloudSvg;
   } else if(tab==='cobertura'){
     hint = t('chart.hint.coverage') + (onOpenCode?t('chart.hint.clickBar'):'');
     chart = coverItems.length===0 ? null
@@ -31091,7 +31413,7 @@ function ChartsPanel({ docs, cats, codes, codeById, codePath, allCodings, allVal
       <div class="row" style="gap:10px;flex-wrap:wrap;margin-left:auto">
         <${ViewSelect} value=${view} onChange=${onView} coders=${coders} userId=${userId} projectMode=${projectMode} mode=${mode} />
         ${(tab==='freq'||tab==='cobertura'||tab==='nuvem') && html`<label class="meta" style="display:flex;gap:5px;align-items:center">${tab==='nuvem'?t('chart.words'):t('chart.top')}
-          <select class="opt" value=${String(topN)} onChange=${e=>setTopN(e.target.value==='all'?9999:+e.target.value)}>
+          <select class="opt" value=${topN===9999?'all':String(topN)} onChange=${e=>setTopN(e.target.value==='all'?9999:+e.target.value)}>
             <option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="all">${t('chart.all')}</option>
           </select></label>`}
         ${tab==='cruz' && closedCats.length>0 && html`<label class="meta" style="display:flex;gap:5px;align-items:center">${t('chart.cat')}
@@ -31160,6 +31482,8 @@ const REPORT_GROUPS = [
   ]},
 ];
 
+// above this many characters of text, the Report's ATI/W3C preview waits for a click (see showPreview)
+const RPT_PREVIEW_AUTO_CHARS = 1500000;
 function ReportView({ project, projectMode, docs, cats, codes, codeById, codePath, allCodings, allValues, store, view, onView, coders:projCoders, userId, mode, memos, pdfIdx,
                       restrictAi, aiEverEnabled, nConversasIa, nMemoriasIa, iaParcial, activity, onLog, blind, catsAreMetadata }){
   // §4: offset -> página no PDF original (mapa docPdfIdx carregado pelo App; null = sem índice)
@@ -31238,23 +31562,28 @@ function ReportView({ project, projectMode, docs, cats, codes, codeById, codePat
   const anyEsq = ['cat_count','cat_list','code_count','sub_count','code_list','sub_list'].some(on);
 
   // distribuição por categoria fechada: contagem de documentos por valor (usa gabarito quando há)
+  // only the standard mode shows it (and copies it), and only with its section ticked (dec/2026: it was
+  // computed in every mode); the answers are grouped by document first, valuesForView filtered all of them
+  const valuesByDoc = useMemo(()=>{ const m = new Map(); for(const v of allValues||[]){ const a = m.get(v.document_id); if(a) a.push(v); else m.set(v.document_id, [v]); } return m; }, [allValues]);
   const catDist = useMemo(()=>{
+    if(rmode!=='padrao' || !enabled.has('categorias')) return [];
     const closed = cats.filter(c=>CAT_CLOSED(c.kind)||c.kind==='date');
     return closed.map(cat=>{
       const counts={};
       docs.forEach(d=>{
         // segue o recorte "Ver:": gabarito usa só o final; individuais usam as respostas individuais
-        const vals = valuesForView(allValues, d.id, cat.id, view, userId, projectMode);
+        const vals = valuesForView(valuesByDoc.get(d.id) || [], d.id, cat.id, view, userId, projectMode);
         const seen=new Set();
         vals.forEach(v=>{ if(v==null) return; String(v).split(CAT_MULTI_SEP).forEach(part=>{ const k=part.trim(); if(k && !seen.has(k)){ seen.add(k); counts[k]=(counts[k]||0)+1; } }); });
       });
       const rows = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
       return { cat, rows };
     }).filter(x=>x.rows.length>0);
-  }, [cats, docs, allValues, view, userId, projectMode]);
+  }, [rmode, enabled, cats, docs, valuesByDoc, view, userId, projectMode]);
 
   // trechos por código: agrupa codings por código, depois por documento
   const trechosByCode = useMemo(()=>{
+    if(rmode!=='padrao' || !enabled.has('trechos')) return [];
     const byCode={};
     codingsForReport.forEach(c=>{ (byCode[c.code_id]=byCode[c.code_id]||[]).push(c); });
     return freq.map(({code})=>{
@@ -31267,7 +31596,7 @@ function ReportView({ project, projectMode, docs, cats, codes, codeById, codePat
         .sort((a,b)=>a.name>b.name?1:-1);
       return { code, docs:docs2 };
     }).filter(x=>x.docs.length>0);
-  }, [codingsForReport, freq, docById]);
+  }, [rmode, enabled, codingsForReport, freq, docById]);
 
   const totalCodings = codingsForReport.filter(c=>!redactionIds.has(c.code_id)).length;
 
@@ -31332,15 +31661,26 @@ function ReportView({ project, projectMode, docs, cats, codes, codeById, codePat
   }
 
   // --- modos de transparência: prévia ao vivo + exportação (só constrói no modo ativo) ---
-  const readerHTML = useMemo(()=> rmode==='ati' ? buildTransparencyReaderHTML(docs, codes, allCodings, memos||[], project, anonAuthors, pageOfR, aiDecl, histDecl, designDecl) : ''
-  , [rmode, docs, codes, allCodings, memos, project, anonAuthors, pdfIdx, aiDecl, histDecl, designDecl]);
+  /* THE PREVIEWS BUILD THEMSELVES ONLY ON A SMALL CORPUS (dec/2026). Opening the Report built the
+     interactive reader of the WHOLE corpus (or its JSON-LD) at once and parsed it in an iframe: on a
+     real 141-document project, 16.8 M characters, the screen froze. Above RPT_PREVIEW_AUTO_CHARS the
+     preview waits for a click and the screen says why; the export buttons never depended on it. */
+  const corpusChars = useMemo(()=> docs.reduce((s,d)=> s + (d.content||'').length, 0), [docs]);
+  const [previewAsked, setPreviewAsked] = useState(false);
+  const showPreview = previewAsked || corpusChars <= RPT_PREVIEW_AUTO_CHARS;
+  const readerHTML = useMemo(()=> rmode==='ati' && showPreview ? buildTransparencyReaderHTML(docs, codes, allCodings, memos||[], project, anonAuthors, pageOfR, aiDecl, histDecl, designDecl) : ''
+  , [rmode, showPreview, docs, codes, allCodings, memos, project, anonAuthors, pdfIdx, aiDecl, histDecl, designDecl]);
   // um único build por render (texto + total saem da mesma coleção — antes construía 2×)
   const w3c = useMemo(()=>{
-    if(rmode!=='w3c') return { text:'', total:0 };
+    if(rmode!=='w3c' || !showPreview) return { text:'', total:0 };
     const coll = buildWebAnnotations(docs, codes, allCodings, memos||[], project, anonAuthors, pageOfR, aiDecl, histDecl, designDecl);
     return { text: JSON.stringify(coll, null, 2), total: coll.total||0 };
-  }, [rmode, docs, codes, allCodings, memos, project, anonAuthors, pdfIdx, aiDecl, histDecl, designDecl]);
+  }, [rmode, showPreview, docs, codes, allCodings, memos, project, anonAuthors, pdfIdx, aiDecl, histDecl, designDecl]);
   const w3cText = w3c.text, w3cTotal = w3c.total;
+  const previewGate = html`<div class="card" style="padding:12px 14px">
+    <p class="hint" style="margin:0 0 10px">${t('rep.preview.big',{ n: corpusChars.toLocaleString(QL_LOCALE()) })}</p>
+    <button class="btn sm" onClick=${()=>setPreviewAsked(true)}>${t('rep.preview.make')}</button>
+  </div>`;
   const RMODES = [
     { id:'ati',    label:t('rep.m.ati'), desc:t('rep.m.ati.d') },
     { id:'padrao', label:t('rep.m.std'),         desc:t('rep.m.std.d') },
@@ -31404,7 +31744,7 @@ function ReportView({ project, projectMode, docs, cats, codes, codeById, codePat
         </div>`}
         ${rmode==='w3c' && html`<div class="meta" style="font-size:12px;line-height:1.6">
           <span dangerouslySetInnerHTML=${{__html: mdLite(t('rep.w3c.hint'))}}></span>
-          <p style="margin:8px 0 0">${t('rep.w3c.count',{n:w3cTotal})}</p>
+          ${showPreview && html`<p style="margin:8px 0 0">${t('rep.w3c.count',{n:w3cTotal})}</p>`}${/* the count comes from the built collection: without the preview it would say 0 (M6) */''}
         </div>`}
         ${rmode!=='padrao' && html`<label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-soft)">
           <input type="checkbox" checked=${anonAuthors} onChange=${()=>setAnonAuthors(v=>!v)} style="margin-top:2px" />
@@ -31517,6 +31857,7 @@ function ReportView({ project, projectMode, docs, cats, codes, codeById, codePat
         <p class="meta" style="margin:0 0 8px;flex:none">${t('rep.ati.preview')}</p>
         ${docs.length===0
           ? html`<p class="hint">${t('rep.nothingToShow')}</p>`
+          : !showPreview ? previewGate
           : html`<iframe srcdoc=${readerHTML} sandbox="allow-scripts" style="flex:1;width:100%;min-height:0;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>`}
       </div>`}
 
@@ -31524,6 +31865,7 @@ function ReportView({ project, projectMode, docs, cats, codes, codeById, codePat
         <p class="meta" style="margin:0 0 8px;flex:none">${t('rep.w3c.preview')}</p>
         ${docs.length===0
           ? html`<p class="hint">${t('rep.nothingToShow')}</p>`
+          : !showPreview ? previewGate
           : html`<pre style="flex:1;min-height:0;margin:0;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;font-family:var(--mono);font-size:11.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word">${w3cText}</pre>`}
       </div>`}
     </div>
@@ -33421,6 +33763,8 @@ function IAAnalisarPanel({ project, docs, codes, codeById, codePath, allCodings,
   const codingsByDoc = useMemo(()=>{
     const m = {}; (allCodings||[]).forEach(c=>{ (m[c.document_id]=m[c.document_id]||[]).push(c); }); return m;
   }, [allCodings]);
+  // the text of each document by id, for the quote masks (a `docs.find` per quote before; the first match wins, as find did)
+  const docContentById = useMemo(()=>{ const m = new Map(); for(const d of docs||[]) if(!m.has(d.id)) m.set(d.id, d.content); return m; }, [docs]);
 
   // documentos cujo conteudo entra no material do escopo atual — base UNICA de deteccao de
   // censura pros TRES escopos: docs/docs_codes mostram o texto integral dos documentos
@@ -33456,7 +33800,7 @@ function IAAnalisarPanel({ project, docs, codes, codeById, codePath, allCodings,
   // por posicao (maskGroupedRanges) — em serie, a 1a mascara deslocaria os offsets da 2a.
   const maskedDocContent = (d)=>{
     const ocrR = ocrMaskByDoc && ocrMaskByDoc[d.id];
-    if(!ocrR) return maskRedactedContent(d.content||'', (allCodings||[]).filter(c=>c.document_id===d.id), maskedCodeIds);
+    if(!ocrR) return maskRedactedContent(d.content||'', codingsByDoc[d.id] || [], maskedCodeIds);
     return maskGroupedRanges(d.content||'', [
       { ranges: redactionRanges(allCodings||[], maskedCodeIds, d.id, d.content||''), label: REDACTED_LABEL },
       { ranges: ocrR, label: '[trecho de OCR omitido]' },
@@ -33479,7 +33823,7 @@ function IAAnalisarPanel({ project, docs, codes, codeById, codePath, allCodings,
   // codings de censura de OUTROS codificadores sobrepostos. Respeita allowRedact (via maskedCodeIds).
   const maskQuoteText = (c)=>{
     // o content vai junto: sem ele o maskQuoteSpans nao consegue conferir o quote e fecha (mascara inteira)
-    let q = maskQuoteSpans(c, codingsByDoc[c.document_id], maskedCodeIds, (docs||[]).find(d=>d.id===c.document_id)?.content);
+    let q = maskQuoteSpans(c, codingsByDoc[c.document_id], maskedCodeIds, docContentById.get(c.document_id));
     // §4: omissao de OCR na citacao — SO quando a censura nao mexeu no texto (a censura e
     // exata por posicao e tem prioridade; a omissao de OCR e qualidade, best-effort)
     const ocrR = ocrMaskByDoc && ocrMaskByDoc[c.document_id];
@@ -34030,12 +34374,19 @@ function useOcrToggle(store, docs, docIds){
       const cur = ocrByDoc[d.id];
       return !(cur && cur.content === (d.content||''));
     });
+    // ONE state update for the batch (dec/2026): one per PDF re-ran the panel's material memo, which
+    // re-masks every selected document, once per PDF. The OCR omission is quality, not privacy (see
+    // maskQuoteText), so waiting for the batch opens nothing.
     if(pend.length) mapPool(pend, 8, async (d)=>{
-      if(!alive) return;
+      if(!alive) return null;
       let info = null;
       try{ const idx = await resolveDocIndexNoBytes(store, d); info = idx ? ocrRangesOfIndex(idx) : null; }catch(e){}
+      return { id: d.id, content: d.content||'', info };
+    }).then(rs=>{
       if(!alive) return;
-      setOcrByDoc(m=>({ ...m, [d.id]: { content: d.content||'', info } }));
+      const add = {};
+      for(const r of rs || []) if(r) add[r.id] = { content: r.content, info: r.info };
+      if(Object.keys(add).length) setOcrByDoc(m=>({ ...m, ...add }));
     });
     return ()=>{ alive = false; };
   }, [idsKey, docs]); // eslint-disable-line
@@ -35065,8 +35416,11 @@ function IACategorizarPanel({ onLog, project, docs, cats, codePath, allValues, s
   const resolveDoc = ref=>{ const k=String(ref??'').replace(/^#/,'').trim(); return d2i[k] || (docById[k]?k:null); };
   const resolveCat = ref=>{ const k=String(ref??'').replace(/^#/,'').trim(); return t2i[k] || (catById[k]?k:null); };
 
-  const selCatObjs = cats.filter(c=>selCats.includes(c.id));
-  const selDocObjs = docs.filter(d=>selDocs.includes(d.id));
+  // memoized (dec/2026): as fresh arrays on every render they defeated the useMemo of docBlock and
+  // catBlock, which re-masked the whole selected material on every keystroke and every progress tick
+  const selCatObjs = useMemo(()=> cats.filter(c=>selCats.includes(c.id)), [cats, selCats]);
+  const selDocObjs = useMemo(()=> docs.filter(d=>selDocs.includes(d.id)), [docs, selDocs]);
+  const codingsByDoc = useMemo(()=>{ const m={}; (allCodings||[]).forEach(c=>{ (m[c.document_id]=m[c.document_id]||[]).push(c); }); return m; }, [allCodings]);
   const redactionIds = useMemo(()=> new Set((codes||[]).filter(c=>c.is_redaction).map(c=>c.id)), [codes]);
   const ocrT = useOcrToggle(store, docs, selDocs);   // §4: toggle "texto obtido por OCR" (texto integral dos docs entra)
   const toggle = (arr,set,id)=> set(arr.includes(id)?arr.filter(x=>x!==id):[...arr,id]);
@@ -35110,7 +35464,7 @@ function IACategorizarPanel({ onLog, project, docs, cats, codePath, allValues, s
     const ocrR = ocrT.maskByDoc && ocrT.maskByDoc[d.id];   // §4: censura+OCR numa reconstrução só (em série desalinharia)
     return ocrR
       ? maskGroupedRanges(d.content||'', [ { ranges: redactionRanges(allCodings||[], redactionIds, d.id, d.content||''), label:REDACTED_LABEL }, { ranges: ocrR, label:'[trecho de OCR omitido]' } ])
-      : maskRedactedContent(d.content||'', (allCodings||[]).filter(c=>c.document_id===d.id), redactionIds);
+      : maskRedactedContent(d.content||'', codingsByDoc[d.id] || [], redactionIds);
   };
   // o documento como ele vai no CEGO: sem os valores preenchidos, que sao justamente o que o
   // avaliador nao pode ver. E o mesmo corpo do chunk do docBlock, menos aquele bloco.
@@ -35781,11 +36135,12 @@ function IADefinirPanel({ project, docs, cats, allValues, store, isAdmin, user, 
   const podeDireto = (()=>{ try{ return canAskDirect(getAIConfig()); }catch(e){ return false; } })();
   const poucos = pares.length < 6;
 
+  const codingsByDoc = useMemo(()=>{ const m={}; (allCodings||[]).forEach(c=>{ (m[c.document_id]=m[c.document_id]||[]).push(c); }); return m; }, [allCodings]);
   const docText = (d)=>{
     const ocrR = ocrT.maskByDoc && ocrT.maskByDoc[d.id];
     return ocrR
       ? maskGroupedRanges(d.content||'', [ { ranges: redactionRanges(allCodings||[], redactionIds, d.id, d.content||''), label:REDACTED_LABEL }, { ranges: ocrR, label:'[trecho de OCR omitido]' } ])
-      : maskRedactedContent(d.content||'', (allCodings||[]).filter(c=>c.document_id===d.id), redactionIds);
+      : maskRedactedContent(d.content||'', codingsByDoc[d.id] || [], redactionIds);
   };
   const docById = useMemo(()=>Object.fromEntries(docs.map(d=>[d.id,d])), [docs]);
 
@@ -35843,12 +36198,15 @@ function IADefinirPanel({ project, docs, cats, allValues, store, isAdmin, user, 
      porque o buildProv roda a CADA RENDER (ele monta o rotulo do botao ⚙) e cada item aqui
      mascara um documento inteiro: sem o memo, digitar no painel remascararia o corpus a cada
      tecla. Mesma licao do blindChars do Sugerir Categorizacao. */
-  const chamadas = useMemo(()=>{
-    const loc = previa.treino.filter(p=> !isNoInfoAnswer(p.value))
+  // SPLIT (dec/2026): the localization calls mask whole documents and do not read the rules; the
+  // induction call reads the rules and masks nothing. In one memo, every keystroke in the rules box
+  // re-masked every training document.
+  const chamadasLoc = useMemo(()=> previa.treino.filter(p=> !isNoInfoAnswer(p.value))
       .map(p=> docById[p.docId] ? sysLocaliza(p, docById[p.docId]).length : 0)
-      .filter(n=> n>0);
-    return { loc, inducao: provChars() };
-  }, [previa, docById, cat, allCodings, redactionIds, ocrT.maskByDoc, ocrT.note, memos, project, regras]);
+      .filter(n=> n>0),
+    [previa, docById, cat, allCodings, redactionIds, ocrT.maskByDoc, ocrT.note, memos, project]); // eslint-disable-line
+  const chamadaInducao = useMemo(()=> provChars(), [previa, docById, cat, redactionIds, ocrT.note, memos, project, regras]); // eslint-disable-line
+  const chamadas = { loc: chamadasLoc, inducao: chamadaInducao };
   // M6: the per-document cut WARNS ON SCREEN (the marker inside the prompt only tells the model). It
   // counts the two passes that send full text: the training localization and the held-out test. Its
   // own memo, outside `chamadas`: that one depends on the rules and would re-mask on every keystroke.
@@ -36297,8 +36655,10 @@ function IACodificacaoPanel({ onLog, project, docs, codes, codeById, codePath, s
   const resolveDoc = ref=>{ const k=String(ref??'').replace(/^#/,'').trim(); return d2i[k] || (docById[k]?k:null); };
   const resolveCode = ref=>{ const k=String(ref??'').replace(/^#/,'').trim(); return c2i[k] || (codeById[k]?k:null); };
 
-  const selDocObjs = docs.filter(d=>selDocs.includes(d.id));
-  const selCodeObjs = selectableCodes.filter(c=>selCodes.includes(c.id));
+  // memoized (dec/2026): as fresh arrays on every render they defeated the useMemo of docBlock below,
+  // which re-masked the whole selected material (up to 600 KB) on every keystroke and every click
+  const selDocObjs = useMemo(()=> docs.filter(d=>selDocs.includes(d.id)), [docs, selDocs]);
+  const selCodeObjs = useMemo(()=> selectableCodes.filter(c=>selCodes.includes(c.id)), [selectableCodes, selCodes]);
   const redactionIds = useMemo(()=> new Set(codes.filter(c=>c.is_redaction).map(c=>c.id)), [codes]);
   const ocrT = useOcrToggle(store, docs, selDocs);   // §4: toggle "texto obtido por OCR" (texto integral + citações entram)
   const codingsByDoc = useMemo(()=>{ const m={}; (allCodings||[]).forEach(c=>{ (m[c.document_id]=m[c.document_id]||[]).push(c); }); return m; }, [allCodings]);
@@ -36316,7 +36676,7 @@ function IACodificacaoPanel({ onLog, project, docs, codes, codeById, codePath, s
   const docBlock = useMemo(()=>{
     let total = 0, omitidos = 0, cortados = 0; const parts = [];
     for(const d of selDocObjs){
-      const inDoc = (allCodings||[]).filter(c=>c.document_id===d.id);
+      const inDoc = codingsByDoc[d.id] || [];   // same rows, same order as filtering allCodings
       const ocrR = ocrT.maskByDoc && ocrT.maskByDoc[d.id];
       // consolida por PEDAÇO DE TEXTO (groupCodingSpans, top-level): em coletivo, o mesmo trecho
       // marcado com o mesmo código por 3 pessoas — ou por alguém e pelo gabarito — produzia 3
@@ -36339,7 +36699,7 @@ function IACodificacaoPanel({ onLog, project, docs, codes, codeById, codePath, s
       parts.push(chunk); total += chunk.length;
     }
     return { text: 'DOCUMENTOS:\n' + (parts.join('\n\n') || '(nenhum documento selecionado)'), omitidos, cortados };
-  }, [selDocObjs, selCodes, allCodings, redactionIds, ocrT.maskByDoc, codeById, i2d, i2c]);
+  }, [selDocObjs, selCodes, allCodings, codingsByDoc, redactionIds, ocrT.maskByDoc, codeById, i2d, i2c]);
 
   // SECOES NOMEADAS do prompt — FONTE UNICA (alimenta o `system` enviado E o PromptInspector).
   // Papel = constituicao + papel deste painel + instrucoes proprias; Memo = memos injetados
@@ -36742,8 +37102,8 @@ function MemoryPanel({ memory, onToggle, onDelete, onAdd, showAdd=true, bare=fal
     <p class="hint" style="margin:0 0 ${list.length>0?'8px':'10px'}">${activeN===1?t('mem.activeOf',{on:activeN, n:list.length}):t('mem.activeOfN',{on:activeN, n:list.length})}</p>
     ${isolated && html`<p class="hint" style="margin:0 0 10px">${t('mem.isolatedHint')}</p>`}
     ${list.length>0 && html`<div class="row" style="gap:6px;margin-bottom:10px">
-      <button class="btn sm ghost" onClick=${()=>list.forEach(m=>{ if(!m.active && !locked(m)) onToggle(m.id,true); })}>${t('mem.enableAll')}</button>
-      <button class="btn sm ghost" onClick=${()=>list.forEach(m=>{ if(m.active && !locked(m)) onToggle(m.id,false); })}>${t('mem.disableAll')}</button>
+      <button class="btn sm ghost" onClick=${()=>{ const ids = list.filter(m=>!m.active && !locked(m)).map(m=>m.id); if(ids.length) onToggle(ids,true); }}>${t('mem.enableAll')}</button>
+      <button class="btn sm ghost" onClick=${()=>{ const ids = list.filter(m=>m.active && !locked(m)).map(m=>m.id); if(ids.length) onToggle(ids,false); }}>${t('mem.disableAll')}</button>
     </div>`}
     ${list.length===0 && html`<span class="meta">${showAdd?t('mem.emptyAdd'):t('mem.empty')}</span>`}
     ${list.map(m=>html`<div key=${m.id} class="card" style="margin-bottom:8px;padding:8px 10px;${m.active?'':'opacity:.55'}">
@@ -36963,6 +37323,14 @@ function qlPage(items, a, extra){
   const slice = items.slice(off, off+lim);
   return { items: slice, total: items.length, returned: slice.length,
     next_offset: (off+slice.length < items.length) ? off+slice.length : null, ...(extra||{}) };
+}
+/* The same envelope, building only the items ON THE PAGE (dec/2026). `fn` is a 1:1 map with no side
+   effects, so total, order and next_offset are exactly what qlPage(items.map(fn)) gave; list_codings
+   used to mask documents and resolve pages for every matching passage to return 100 of them, and
+   list_documents ran the extraction check on the whole corpus. */
+function qlPageMap(items, a, fn, extra){
+  const p = qlPage(items, a, extra);
+  return { ...p, items: p.items.map(x=>fn(x)) };
 }
 /* 'auto' = the gold standard WHERE it exists, individual work elsewhere — resolved per UNIT (the
    reconciled group, for codings: same document, same code, overlapping span; the document and
@@ -37207,7 +37575,7 @@ function makeQlToolRunner(ctx){
           const temData = list.every(d=>Number.isFinite(quando(d)));
           list.sort((x,y)=>(temData ? quando(x)-quando(y) : 0) || pos.get(x.id)-pos.get(y.id));
         }
-        return qlPage(list.map(d=>{
+        return qlPageMap(list, a, d=>{
           const saude = extractionHealth(d.content||'', (pdfIdx && pdfIdx[d.id]) ? pdfIdx[d.id].index : null);
           const pgs = pagesOf(d.id);
           const row = { id:d.id, name:d.name, length:(d.content||'').length, codings_count:nC[d.id]||0 };
@@ -37219,7 +37587,7 @@ function makeQlToolRunner(ctx){
                 value:v.value, layer:v.layer||'individual', author:authorLabel(v.author_name) }));
           }
           return row;
-        }), a, notes.length ? { notes } : null);
+        }, notes.length ? { notes } : null);
       }
       case 'get_document_content': {
         const d = docById[a.document_id];
@@ -37411,7 +37779,7 @@ function makeQlToolRunner(ctx){
         // cannot be verified against the served document.
         const semAncora = trechos.filter(g=>!(g.rep.span_start>=0 && g.rep.span_end>g.rep.span_start)).length;
         if(semAncora) notes.push(`${semAncora} trecho(s) sem âncora válida no documento: o campo quote veio vazio porque o texto guardado não pôde ser conferido contra o texto servido. Não trate como citação perdida do corpus — é defeito de ancoragem do dado.`);
-        return qlPage(trechos.map(codingRow), a, notes.length ? { notes } : null);
+        return qlPageMap(trechos, a, codingRow, notes.length ? { notes } : null);
       }
       case 'list_memos': {
         const escopos = ['project','document','code','coding'];

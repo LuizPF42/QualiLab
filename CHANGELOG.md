@@ -14,6 +14,47 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.102 (05/12/2026)
+
+### Mais rápido em projetos grandes
+
+Uma leva dedicada a desempenho, a partir de uma auditoria externa conferida item por item no código.
+Nada muda no que o app faz; muda o quanto ele demora e o quanto ele pesa.
+
+- **Busca semântica (≈ termos)**: cada consulta refazia a leitura do vocabulário do corpus inteiro,
+  com a tela parada, por cerca de 6 segundos num projeto de 141 documentos. Agora isso só acontece
+  quando algum texto muda.
+- **Reconciliação**: "Consolidar tudo" relia o projeto inteiro da nuvem uma vez para cada trecho, e
+  500 trechos eram 500 leituras ao mesmo tempo. Agora é uma leitura, no fim. Em projetos grandes os
+  blocos de cada documento começam fechados.
+- **Exportar QDPX**: a conversão de posições, que travava a tela por segundos em projetos grandes, é
+  instantânea, e o arquivo sai comprimido (bem menor; qualquer programa que lê QDPX abre igual).
+- **Exportar e importar planilhas** e as contagens do histórico: duas leituras do projeto em vez de
+  uma ou duas por documento. Exportar deixou também de pular, sem avisar, um documento cuja leitura
+  falhava: ou o arquivo sai completo, ou aparece o erro.
+- **Relatório**: num projeto grande (mais de 1,5 milhão de caracteres), a prévia interativa e a do
+  W3C não se montam sozinhas ao abrir a tela, porque isso a travava. Um botão **Gerar a prévia** a
+  monta quando você quiser; exportar continua igual.
+- **Gráficos**: cada aba calcula só quando está aberta, e a nuvem com **todas** as palavras deixou
+  de travar a aba (o desenho é o mesmo).
+- **Telas de IA**: digitar nos campos não remascara mais o material selecionado a cada tecla.
+- **Navegação**: a lista de documentos, o filtro por categoria da Leitura, o minimapa do leitor e a
+  barra de seleção ficaram mais leves.
+- **Memória**: PDFs abertos, o OCR e os índices de projetos fechados passam a ser liberados; antes
+  ficavam na memória até fechar a aba.
+- **Banco da nuvem**: as regras de escrita deixaram de ser avaliadas também em cada leitura, a
+  limpeza de notas ao apagar trechos deixou de varrer a tabela inteira, e as leituras paginadas
+  ganharam o índice que pedem. Nada muda em quem pode o quê. Na nuvem pública isso já está valendo.
+  Quem tem a própria nuvem recebe ao rodar de novo o `supabase/schema.sql` (o app não pede isso,
+  porque nada deixa de funcionar sem).
+
+### Corrigido
+
+- **Distribuição de documentos**: com mais de 1.000 atribuições (por exemplo, 500 documentos com 3
+  pessoas cada), a grade mostrava parte dos documentos atribuídos como "sem dono". Agora lê o plano
+  inteiro.
+- A dica das palavras da nuvem aparecia em português em qualquer idioma.
+
 ## 1.4.101 (02/12/2026)
 
 ### Assistentes de IA e buscadores leem o que é o QualiLab
