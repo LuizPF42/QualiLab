@@ -1091,7 +1091,7 @@ try {
 // motivo pratico: sem build nem cache-busting, o pesquisador que relata um problema nao tem
 // como dizer QUAL build ele esta usando (o navegador pode estar servindo uma copia antiga).
 // A cada release, suba isto E acrescente a entrada no CHANGELOG.md.
-const QUALILAB_VERSION = '1.4.102';
+const QUALILAB_VERSION = '1.4.103';
 // QUALILAB_SCHEMA_VERSION — a versao do BANCO que este app espera. Nao e a do app: muda so quando o
 // app passa a PRECISAR de algo novo no servidor (tabela, coluna, funcao que ele chama). O assistente
 // do servidor compara com o que a qualilab_server_check() do banco responde e, se o servidor estiver
@@ -11266,8 +11266,11 @@ function _parasToIndexed(paras, origem){          // [{text,frags}] -> { text (j
 async function pdfPageItems(page, pageNum){
   const vp = page.getViewport({ scale:1 });
   const tc = await page.getTextContent({ includeMarkedContent:false });
-  const items = tc.items.filter(it=>'str' in it && it.str.trim().length>0).map(it=>({
-    str: it.str, x: it.transform[4], y: it.transform[5],
+  // cleanTextControls BEFORE the empty-item filter and before any offset: every extraction path
+  // (extractText, the reversible index, geometry, OCR) comes through here, so content and index
+  // stay identical by construction (U+0000 from a broken ToUnicode map, see the helper)
+  const items = tc.items.filter(it=>'str' in it && cleanTextControls(it.str).trim().length>0).map(it=>({
+    str: cleanTextControls(it.str), x: it.transform[4], y: it.transform[5],
     w: it.width||0, h: Math.abs(it.height) || Math.abs(it.transform[3]) || 10,
   }));
   return { page: pageNum, w: vp.width, h: vp.height, items };
@@ -11332,13 +11335,13 @@ function reflowPdfPages(pages){                  // pages: [{items:[{str,x,y,w,h
 async function extractText(file){
   const n = (file.name||'').toLowerCase();
   if(n.endsWith('.txt')||n.endsWith('.md')||n.endsWith('.markdown')|| (file.type||'').startsWith('text/'))
-    return stripLeadingBom(await file.text());
+    return cleanTextControls(stripLeadingBom(await file.text()));
   if(n.endsWith('.docx')){
     const ab = await file.arrayBuffer();
     // convertToHtml (nao extractRawText) preserva titulos/listas/tabelas/quebras; docxHtmlToText
     // reconstitui um texto puro bem espacado, sem marcadores injetados (offsets limpos).
     const r = await (await getMammoth()).convertToHtml({ arrayBuffer: ab });
-    return stripLeadingBom(docxHtmlToText((r && r.value) || ''));
+    return cleanTextControls(stripLeadingBom(docxHtmlToText((r && r.value) || '')));
   }
   if(n.endsWith('.pdf')){
     const ab = await file.arrayBuffer();
@@ -11351,7 +11354,7 @@ async function extractText(file){
       return reflowPdfPages(pages).content;
     } finally { try{ pdf.destroy(); }catch(e){} }
   }
-  return await file.text();
+  return cleanTextControls(await file.text());
 }
 
 /* ===== PDF-BLOCK: INDICE REVERSIVEL (brief da Camada 2, §4) =====
@@ -12100,6 +12103,28 @@ function cpToU16(str, cp){   // code point -> offset UTF-16
    ingestao (arquivo de texto, import QDPX) pra o conteudo guardado nunca conta-lo. Ver
    scripts/roundtrip/ (round-trip real com o QualCoder). */
 function stripLeadingBom(s){ return (s && s.charCodeAt(0) === 0xFEFF) ? s.slice(1) : s; }
+/* Characters a document's text must not carry: C0 controls other than tab, line feed and carriage
+   return, and lone UTF-16 surrogates. SYMPTOM that motivated it (dec/2026): sending some PDFs to the
+   cloud failed with "unsupported Unicode escape sequence" (Postgres 22P05). The ToUnicode map of
+   Calibri in PDFs printed by the SEI/Chrome (Skia) sends the ligature glyphs ("ti", "tí", "fí",
+   "tt") and .notdef to U+0000; pdf.js hands that to us in item.str, and Postgres refuses U+0000 in
+   text/jsonb (a lone surrogate gets the same refusal).
+   Each one becomes U+FFFD, ONE code unit for ONE code unit, never removed: the length is kept, so
+   it is safe both before offsets exist (extraction) and after (the store's last defense, where a
+   quote computed from the raw text still equals content.slice of the cleaned text, because the two
+   go through the same function). U+FFFD and not empty or a space because the ligature is lost
+   either way, and the replacement character says so on screen and in extractionHealth (which
+   counts it), while a space would silently split "atividade" into "a vidade". */
+const TEXT_BAD_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g;
+function cleanTextControls(s){ return (typeof s === 'string' && s) ? s.replace(TEXT_BAD_CHARS, '\uFFFD') : s; }
+// the quote of a coding row AND of a disagreement row (coding_disagreements.quote, which comes from a
+// merged .qualilab) is a slice of the document text: it gets the same cleaning, so a project
+// whose stored text still carries U+0000 (rascunho, .qualilab) reaches the cloud with quote ===
+// content.slice(span) intact (a mismatch would make the redaction mask fail closed on the document)
+function cleanQuote(row){
+  if(row && typeof row.quote === 'string'){ const q = cleanTextControls(row.quote); if(q !== row.quote) return { ...row, quote:q }; }
+  return row;
+}
 
 /* markdown bem leve, so pra exibir as respostas da IA (que vem em markdown)
    sem precisar carregar uma lib: negrito/italico e quebras de linha. */
@@ -12839,12 +12864,12 @@ async function importQDPX(file, store, projectId, projectMode, onProgress, opts)
     // descarta um BOM inicial: ferramentas como o QualCoder gravam o BOM no .txt mas contam os
     // offsets SEM ele — mantê-lo desalinharia todo trecho do documento (ver stripLeadingBom).
     const inline = firstChild(srcEl, 'PlainTextContent');
-    if(inline) return stripLeadingBom(inline.textContent || '');
+    if(inline) return cleanTextControls(stripLeadingBom(inline.textContent || ''));
     const path = srcEl.getAttribute('plainTextPath') || '';
     if(path.startsWith('internal://')){
       const fname = path.replace('internal://','');
       const entry = Object.keys(textCache).find(k=>k.toLowerCase().endsWith('/'+fname.toLowerCase()) || k.toLowerCase()===('sources/'+fname.toLowerCase()) || k.toLowerCase().endsWith(fname.toLowerCase()));
-      if(entry) return stripLeadingBom(textCache[entry]);
+      if(entry) return cleanTextControls(stripLeadingBom(textCache[entry]));
     }
     if(path.startsWith('relative://') || path.startsWith('absolute://')){ skipped.fonteExterna++; }
     return null;
@@ -18537,16 +18562,16 @@ function SupabaseStore(sb){
       }
       return pageAll(c=> ordered(sb.from('documents').select('*', conta(c))), 'documentos');
     },
-    async addDocument(pid,{id,name:dn,content}){ const row={project_id:pid,name:dn,content,created_by:user.id}; if(id) row.id=id; return must(await sb.from('documents').insert(row).select().single()); },
+    async addDocument(pid,{id,name:dn,content}){ const row={project_id:pid,name:dn,content:cleanTextControls(content),created_by:user.id}; if(id) row.id=id; return must(await sb.from('documents').insert(row).select().single()); },
     // PERF: usado por mergeQualilabDb quando o store suporta lote (ver bulkWrite). items ja
     // trazem `id` pre-gerado (uid(), igual ao docMap do merge) — nao precisa .select() de volta.
     // Payload por linha pode ser grande (content de documento inteiro) -> chunk menor que os demais.
     async addDocumentsBulk(pid, items){
-      const rows = items.map(it=>({ project_id:pid, id:it.id, name:it.name, content:it.content, created_by:user.id }));
+      const rows = items.map(it=>({ project_id:pid, id:it.id, name:it.name, content:cleanTextControls(it.content), created_by:user.id }));
       return bulkWrite('documents', rows, { chunk:40 });
     },
     async renameDocument(id,dn){ mustHit(await sb.from('documents').update({name:dn}).eq('id',id).select('id')); },
-    async setDocumentContent(id,content){ mustHit(await sb.from('documents').update({content}).eq('id',id).select('id')); },
+    async setDocumentContent(id,content){ mustHit(await sb.from('documents').update({content:cleanTextControls(content)}).eq('id',id).select('id')); },
     /* PDF-BLOCK: bytes no Supabase Storage (bucket 'pdfs') — requer o bucket + coluna
        documents.has_pdf + RLS (ver supabase/schema.sql). Só usado com consentimento explícito
        (decisão do autor); ausência do bucket/coluna degrada com erro claro, não quebra o resto. */
@@ -18573,7 +18598,7 @@ function SupabaseStore(sb){
        da erro). Trocaria um banner por perda silenciosa de dados. Mexeu aqui? Releia isto. */
     // A coding that exists only in the queue also comes back empty here. The moveCodings contract
     // (failed>0 aborts before deleteCode, which cascades) depends on the failure THROWING.
-    async updateCoding(id,patch){ mustHit(await sb.from('codings').update(patch).eq('id',id).select('id')); },
+    async updateCoding(id,patch){ mustHit(await sb.from('codings').update(cleanQuote(patch)).eq('id',id).select('id')); },
     /* THE MEMOS LEAVE ONLY AFTER THE ROW LEFT. In that order mustHit is what stands between a refused
        delete and the loss of the document memo and of every note on its excerpts. The purge cannot
        wait for the row (see purgePdfObjects), so someone refused here can still lose the `.idx.json`:
@@ -18769,7 +18794,7 @@ function SupabaseStore(sb){
          do caminho direto, e (b) replay idempotente — 23505 depois de um 504 prova que a linha ja
          entrou. O created_at tambem vem do cliente pra que as duas linhas sejam iguais; o caminho
          direto continua devolvendo a linha do SERVIDOR, que e a canonica. */
-      const row = { id:uid(), project_id:pid, created_by:user.id, author_name:name, created_at:new Date().toISOString(), ...co };
+      const row = cleanQuote({ id:uid(), project_id:pid, created_by:user.id, author_name:name, created_at:new Date().toISOString(), ...co });
       if(hasCB && co.created_by===null) row.created_by = null;
       return writeQ(
         { pid, label:t('q.coding'),
@@ -18786,7 +18811,7 @@ function SupabaseStore(sb){
     async addCodingsBulk(pid, items){
       const rows = items.map(co=>{
         const hasCB = Object.prototype.hasOwnProperty.call(co,'created_by');
-        const row = { project_id:pid, created_by:user.id, author_name:name, ...co };
+        const row = cleanQuote({ project_id:pid, created_by:user.id, author_name:name, ...co });
         if(hasCB && co.created_by===null) row.created_by = null;
         return row;
       });
@@ -18817,7 +18842,7 @@ function SupabaseStore(sb){
     },
     async addDisagreement(pid, d){
       const hasCB = Object.prototype.hasOwnProperty.call(d,'created_by');
-      const row = { id:uid(), project_id:pid, created_by:user.id, author_name:name, created_at:new Date().toISOString(), ...d };
+      const row = cleanQuote({ id:uid(), project_id:pid, created_by:user.id, author_name:name, created_at:new Date().toISOString(), ...d });
       if(hasCB && d.created_by===null) row.created_by = null;
       return writeQ(
         { pid, label:t('q.disagree'),
@@ -18830,14 +18855,14 @@ function SupabaseStore(sb){
     async addDisagreementsBulk(pid, items){
       const rows = items.map(d=>{
         const hasCB = Object.prototype.hasOwnProperty.call(d,'created_by');
-        const row = { project_id:pid, created_by:user.id, author_name:name, ...d };
+        const row = cleanQuote({ project_id:pid, created_by:user.id, author_name:name, ...d });
         if(hasCB && d.created_by===null) row.created_by = null;
         return row;
       });
       return bulkWrite('coding_disagreements', rows);
     },
     // so o remap de edicao de texto (reancorar o trecho); a policy de UPDATE e de admin
-    async updateDisagreement(id, patch){ mustHit(await sb.from('coding_disagreements').update(patch).eq('id',id).select('id')); },
+    async updateDisagreement(id, patch){ mustHit(await sb.from('coding_disagreements').update(cleanQuote(patch)).eq('id',id).select('id')); },
     async deleteDisagreement(id){
       return writeQ(
         { pid:null, label:t('q.disagreeDel'),

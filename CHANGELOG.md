@@ -14,6 +14,22 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.103 (06/12/2026)
+
+### PDFs que não entravam na nuvem
+
+- Alguns PDFs gerados pelo SEI (e por outros sistemas que imprimem pelo Chrome) eram recusados ao
+  enviar com a mensagem "Falha ao ler *arquivo*.pdf: unsupported Unicode escape sequence". A fonte
+  desses arquivos (Calibri) mapeia as ligaduras "ti", "tí", "fí" e "tt" para um caractere nulo, que o
+  banco recusa. Agora o documento entra. Cada ligadura perdida aparece no texto como **�**: o arquivo
+  não diz que letras eram, e o app não as inventa. Quando há muitas, a pílula âmbar de extração ruim
+  aparece no leitor e sugere rodar o OCR, que lê a página como imagem e recupera as letras.
+- A mesma limpeza vale para texto colado, `.txt`, `.docx` e QDPX, e para projetos de rascunho ou
+  arquivo que já tinham esse caractere e forem enviados à nuvem, inclusive as discordâncias marcadas
+  na Leitura e na Reconciliação. Os trechos codificados continuam no mesmo lugar: a troca não muda o
+  tamanho do texto.
+- Não é preciso atualizar o banco da sua nuvem para esta versão.
+
 ## 1.4.102 (05/12/2026)
 
 ### Mais rápido em projetos grandes
