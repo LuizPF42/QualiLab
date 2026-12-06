@@ -1091,7 +1091,7 @@ try {
 // motivo pratico: sem build nem cache-busting, o pesquisador que relata um problema nao tem
 // como dizer QUAL build ele esta usando (o navegador pode estar servindo uma copia antiga).
 // A cada release, suba isto E acrescente a entrada no CHANGELOG.md.
-const QUALILAB_VERSION = '1.4.103';
+const QUALILAB_VERSION = '1.4.104';
 // QUALILAB_SCHEMA_VERSION — a versao do BANCO que este app espera. Nao e a do app: muda so quando o
 // app passa a PRECISAR de algo novo no servidor (tabela, coluna, funcao que ele chama). O assistente
 // do servidor compara com o que a qualilab_server_check() do banco responde e, se o servidor estiver
@@ -2002,7 +2002,7 @@ const MSG_PT = {
 
   'confirm.ai.on': 'Ativar os recursos de IA neste projeto?\n\nAtivar fica registrado no projeto, e o registro gera uma declaração sobre o uso de IA — opcional — nos relatórios de pesquisa.',
   'confirm.pdf.cloud': 'Guardar o PDF ORIGINAL na nuvem?\n\nO arquivo vai pro Storage do projeto no Supabase. Diferente do texto e das codificações, o PDF é o documento original: o operador do servidor e os outros membros do projeto poderão acessá-lo.\n\n(Em modo Arquivo/Rascunho o PDF fica só na sua máquina.)\n\nGuardar o PDF na nuvem?',
-  'confirm.ocr.run': 'Rodar OCR reconstrói o texto deste documento a partir do PDF (lendo as páginas escaneadas). As {n} codificações atuais podem ficar desalinhadas. Continuar?',
+  'confirm.ocr.run': 'Rodar OCR reconstrói o texto deste documento a partir do PDF (lendo as páginas escaneadas e as de texto ilegível). As {n} codificações atuais podem ficar desalinhadas. Continuar?',
   'confirm.doc.remove': 'Remover o documento "{name}"? As codificações, respostas de categoria e notas dele serão apagadas. Não pode ser desfeito.',
   'confirm.doc.removeN': 'Remover o documento "{name}"? As {n} codificações, respostas de categoria e notas dele serão apagadas. Não pode ser desfeito.',
   'confirm.cat.delete': 'Excluir a categoria "{name}"? As respostas dela em TODOS os documentos (de todos os pesquisadores, inclusive o gabarito) serão apagadas. Não pode ser desfeito.',
@@ -4043,7 +4043,7 @@ const MSG_PT = {
   'zot.noFile': '{n} item(ns) sem PDF na pasta',
   'zot.badPdf': '{n} PDF(s) que não puderam ser lidos',
   'zot.looseNotes': '{n} nota(s) avulsa(s) do Zotero',
-  'zot.noTextLayer': ' {n} PDF(s) sem camada de texto entraram vazios: abra o documento e use "⋯ → OCR: ler páginas escaneadas" (disponível se o PDF original foi guardado).',
+  'zot.noTextLayer': ' {n} PDF(s) sem camada de texto entraram vazios: abra o documento e use "⋯ → OCR: ler páginas escaneadas ou ilegíveis" (disponível se o PDF original foi guardado).',
   'zot.notes': ' {n} nota(s) do Zotero foram para o memo do documento.',
   'zot.pdfFail': ' Atenção: {n} PDF(s) originais não puderam ser guardados (o texto entrou, mas "ver original"/OCR podem não aparecer neles).',
   'zot.untitled': '(sem título)',
@@ -4124,8 +4124,8 @@ const MSG_PT = {
   // -- selecao e OCR --
   'sel.title': 'Trecho selecionado',
   'sel.hint': 'escolha um código à direita para aplicar, **ou clique com o botão direito**',
-  'ocr.run': 'OCR: ler páginas escaneadas',
-  'ocr.run.tip': 'Ler o texto das páginas escaneadas com OCR (tesseract) e reconstruir o texto do documento',
+  'ocr.run': 'OCR: ler páginas escaneadas ou ilegíveis',
+  'ocr.run.tip': 'Ler com OCR (tesseract) as páginas escaneadas e as de texto ilegível ("�", ou "Ɵ" no lugar de "ti") e reconstruir o texto do documento',
   'ocr.page': 'página {n} de {total}',
   'ocr.mode.image': ', lendo imagem…',
   'ocr.mode.native': ', texto nativo',
@@ -4757,7 +4757,7 @@ const MSG_EN = {
 
   'confirm.ai.on': 'Turn the AI features on in this project?\n\nTurning them on is recorded in the project, and that record produces a statement about AI use — optional — in the research reports.',
   'confirm.pdf.cloud': 'Store the ORIGINAL PDF in the cloud?\n\nThe file goes to the project Storage on Supabase. Unlike the text and the codings, the PDF is the original document: the server operator and the other project members will be able to open it.\n\n(In File/Draft mode the PDF stays on your machine only.)\n\nStore the PDF in the cloud?',
-  'confirm.ocr.run': 'Running OCR rebuilds this document’s text from the PDF (reading the scanned pages). The {n} current codings may end up misaligned. Continue?',
+  'confirm.ocr.run': 'Running OCR rebuilds this document’s text from the PDF (reading the scanned pages and those whose text is unreadable). The {n} current codings may end up misaligned. Continue?',
   'confirm.doc.remove': 'Remove the document "{name}"? Its codings, attribute answers and notes will be deleted. This cannot be undone.',
   'confirm.doc.removeN': 'Remove the document "{name}"? Its {n} codings, attribute answers and notes will be deleted. This cannot be undone.',
   'confirm.cat.delete': 'Delete the attribute "{name}"? Its answers in ALL documents (from every researcher, the reference layer included) will be deleted. This cannot be undone.',
@@ -6799,7 +6799,7 @@ const MSG_EN = {
   'zot.noFile': '{n} item(s) with no PDF in the folder',
   'zot.badPdf': '{n} PDF(s) that could not be read',
   'zot.looseNotes': '{n} standalone Zotero note(s)',
-  'zot.noTextLayer': ' {n} PDF(s) with no text layer came in empty: open the document and use "⋯ → OCR: read scanned pages" (available if the original PDF was kept).',
+  'zot.noTextLayer': ' {n} PDF(s) with no text layer came in empty: open the document and use "⋯ → OCR: read scanned or unreadable pages" (available if the original PDF was kept).',
   'zot.notes': ' {n} Zotero note(s) went into the document memo.',
   'zot.pdfFail': ' Warning: {n} original PDF(s) could not be stored (the text came in, but "view original" and OCR may not show up on them).',
   'zot.untitled': '(untitled)',
@@ -6880,8 +6880,8 @@ const MSG_EN = {
   // -- selection and OCR --
   'sel.title': 'Selected passage',
   'sel.hint': 'choose a code on the right to apply it, **or right-click**',
-  'ocr.run': 'OCR: read scanned pages',
-  'ocr.run.tip': 'Read the text of the scanned pages with OCR (tesseract) and rebuild the document text',
+  'ocr.run': 'OCR: read scanned or unreadable pages',
+  'ocr.run.tip': 'Read with OCR (tesseract) the scanned pages and the pages whose text is unreadable ("�", or "Ɵ" in place of "ti") and rebuild the document text',
   'ocr.page': 'page {n} of {total}',
   'ocr.mode.image': ', reading the image…',
   'ocr.mode.native': ', native text',
@@ -7514,7 +7514,7 @@ const MSG_ES = {
 
   'confirm.ai.on': '¿Activar los recursos de IA en este proyecto?\n\nLa activación queda registrada en el proyecto, y ese registro genera una declaración sobre el uso de IA (opcional) en los informes de investigación.',
   'confirm.pdf.cloud': '¿Guardar el PDF ORIGINAL en la nube?\n\nEl archivo va al Storage del proyecto en Supabase. A diferencia del texto y de las codificaciones, el PDF es el documento original: el operador del servidor y los demás miembros del proyecto podrán acceder a él.\n\n(En modo Archivo/Borrador el PDF queda solo en tu equipo.)\n\n¿Guardar el PDF en la nube?',
-  'confirm.ocr.run': 'Ejecutar el OCR reconstruye el texto de este documento a partir del PDF (leyendo las páginas escaneadas). Las {n} codificaciones actuales pueden quedar desalineadas. ¿Continuar?',
+  'confirm.ocr.run': 'Ejecutar el OCR reconstruye el texto de este documento a partir del PDF (leyendo las páginas escaneadas y las de texto ilegible). Las {n} codificaciones actuales pueden quedar desalineadas. ¿Continuar?',
   'confirm.doc.remove': '¿Eliminar el documento "{name}"? Se borrarán sus codificaciones, respuestas de categoría y notas. No se puede deshacer.',
   'confirm.doc.removeN': '¿Eliminar el documento "{name}"? Se borrarán sus {n} codificaciones, respuestas de categoría y notas. No se puede deshacer.',
   'confirm.cat.delete': '¿Eliminar la categoría "{name}"? Se borrarán sus respuestas en TODOS los documentos (de todos los investigadores, incluida la referencia). No se puede deshacer.',
@@ -9522,7 +9522,7 @@ const MSG_ES = {
   'zot.noFile': '{n} ítem(s) sin PDF en la carpeta',
   'zot.badPdf': '{n} PDF(s) que no se pudieron leer',
   'zot.looseNotes': '{n} nota(s) sueltas de Zotero',
-  'zot.noTextLayer': ' {n} PDF(s) sin capa de texto entraron vacíos: abre el documento y usa "⋯ → OCR: leer páginas escaneadas" (disponible si se guardó el PDF original).',
+  'zot.noTextLayer': ' {n} PDF(s) sin capa de texto entraron vacíos: abre el documento y usa "⋯ → OCR: leer páginas escaneadas o ilegibles" (disponible si se guardó el PDF original).',
   'zot.notes': ' {n} nota(s) de Zotero fueron al memo del documento.',
   'zot.pdfFail': ' Atención: {n} PDF(s) originales no se pudieron guardar (el texto entró, pero "ver original"/OCR pueden no aparecer en ellos).',
   'zot.untitled': '(sin título)',
@@ -9603,8 +9603,8 @@ const MSG_ES = {
   // -- selection and OCR --
   'sel.title': 'Fragmento seleccionado',
   'sel.hint': 'elige un código a la derecha para aplicarlo, **o haz clic con el botón derecho**',
-  'ocr.run': 'OCR: leer páginas escaneadas',
-  'ocr.run.tip': 'Leer el texto de las páginas escaneadas con OCR (tesseract) y reconstruir el texto del documento',
+  'ocr.run': 'OCR: leer páginas escaneadas o ilegibles',
+  'ocr.run.tip': 'Leer con OCR (tesseract) las páginas escaneadas y las de texto ilegible ("�", o "Ɵ" en lugar de "ti") y reconstruir el texto del documento',
   'ocr.page': 'página {n} de {total}',
   'ocr.mode.image': ', leyendo imagen…',
   'ocr.mode.native': ', texto nativo',
@@ -11166,7 +11166,9 @@ function _reflowBlockToParas(items){             // bloco de coluna unica -> par
   const rows = _reflowGroupRows(items, avgH);
   rows.forEach(r=> r.sort((a,b)=>a.x-b.x));
   const lineText = (line)=>{ let t=line[0].str; const frags=[{s:0,e:line[0].str.length,it:line[0]}];
-    for(let i=1;i<line.length;i++){ const gap=line[i].x-(line[i-1].x+line[i-1].w); if(gap>sp && !t.endsWith(' ') && !line[i].str.startsWith(' ')) t+=' '; frags.push({s:t.length,e:t.length+line[i].str.length,it:line[i]}); t+=line[i].str; } return _paraTrim({text:t,frags}); };
+    // `sp`: the PDF declared a space before this item (see pdfItemsFromTextContent); it counts even when
+    // the gap is narrow, but not when the item overlaps the previous one (that is not "the next word")
+    for(let i=1;i<line.length;i++){ const gap=line[i].x-(line[i-1].x+line[i-1].w); if((gap>sp || (line[i].sp && gap>-sp)) && !t.endsWith(' ') && !line[i].str.startsWith(' ')) t+=' '; frags.push({s:t.length,e:t.length+line[i].str.length,it:line[i]}); t+=line[i].str; } return _paraTrim({text:t,frags}); };
   // deteccao de paragrafo INDEPENDENTE DA ALTURA do item. O antigo gapY>localH*1.6 dependia da
   // altura do glifo, que o pdf.js reporta menor que a entrelinha -> em PDF de entrelinha generosa
   // (JSTOR etc.) TODA linha virava um paragrafo (leitor com espacamento duplo). Agora quebra se:
@@ -11266,14 +11268,32 @@ function _parasToIndexed(paras, origem){          // [{text,frags}] -> { text (j
 async function pdfPageItems(page, pageNum){
   const vp = page.getViewport({ scale:1 });
   const tc = await page.getTextContent({ includeMarkedContent:false });
-  // cleanTextControls BEFORE the empty-item filter and before any offset: every extraction path
-  // (extractText, the reversible index, geometry, OCR) comes through here, so content and index
-  // stay identical by construction (U+0000 from a broken ToUnicode map, see the helper)
-  const items = tc.items.filter(it=>'str' in it && cleanTextControls(it.str).trim().length>0).map(it=>({
-    str: cleanTextControls(it.str), x: it.transform[4], y: it.transform[5],
-    w: it.width||0, h: Math.abs(it.height) || Math.abs(it.transform[3]) || 10,
-  }));
-  return { page: pageNum, w: vp.width, h: vp.height, items };
+  return { page: pageNum, w: vp.width, h: vp.height, items: pdfItemsFromTextContent(tc.items) };
+}
+/* The raw pdf.js items of one page -> the items the reflow eats. Pure, so it can be tested.
+   cleanTextControls BEFORE the empty-item filter and before any offset: every extraction path
+   (extractText, the reversible index, geometry, OCR) comes through here, so content and index stay
+   identical by construction (U+0000 from a broken ToUnicode map, see the helper).
+   A WHITESPACE-ONLY item is a space the PDF DECLARED, and it is dropped here (the reflow never wanted
+   empty items), so the next item on the same line carries it as `sp:true` and the line joiner puts the
+   space back even when the gap is narrow. SYMPTOM that motivated it (dec/2026): "daAIR", "evidenciarque"
+   in a Word/Calibri PDF of justified text, where pdf.js gives " " as its own item and the gap left
+   between the words (2.4 pt) is under the joiner's threshold (a quarter of the line height, 2.75 pt). */
+function pdfItemsFromTextContent(raw){
+  const items = [];
+  let space = null;                              // the last whitespace-only item, if no text came after it yet
+  for(const it of raw){
+    if(!('str' in it)) continue;
+    const str = cleanTextControls(it.str);
+    if(!str.trim()){ if(str.length) space = it; continue; }
+    const h = Math.abs(it.height) || Math.abs(it.transform[3]) || 10;
+    const item = { str, x: it.transform[4], y: it.transform[5], w: it.width||0, h };
+    // same line only: a space that ended the previous line says nothing about the first word of this one
+    if(space && Math.abs(space.transform[5] - it.transform[5]) < h*0.5) item.sp = true;
+    space = null;
+    items.push(item);
+  }
+  return items;
 }
 
 /* PDF-BLOCK: o CORPO da pagina tem texto nativo, ou e escaneada (imagem)? Detecta por CORPO e
@@ -11299,6 +11319,43 @@ function pdfBodyIsNative(items, W, H){
     if(y < H*PDF_BODY_TOPO && y > H*PDF_BODY_BASE && x < W*PDF_BODY_DIR) n += it.str.replace(/\s/g,'').length;
   }
   return n >= PDF_BODY_MIN_CHARS;
+}
+
+/* Text the PDF declares but that cannot be read (dec/2026). Two kinds:
+   - U+FFFD, the replacement character (it is what cleanTextControls leaves of a U+0000);
+   - a ligature declared as ANOTHER letter. A Word document in Calibri printed to PDF (Microsoft Print to
+     PDF, Chrome/Skia, PDFium) declares "ti" as "Ɵ" (U+019F), "tt" as "Ʃ" (U+01A9) and "tí" as "ơ" (U+01A1):
+     "iniciaƟva", "hƩps", "liơgios". Measured on 164 public reports: 4 PDFs, 1,414 occurrences, 1,363 of
+     them between two letters. Counted only BETWEEN two letters, so an IPA "Ʃ" or an "Ɵ" standing alone
+     is not taken for damage. KNOWN FALSE POSITIVE: Vietnamese writes "ơ" inside words ("mới"); a
+     Vietnamese corpus would light the pill and the page OCR would redo its pages. Accepted: the corpora of
+     this tool are Portuguese/Spanish/English, and the OCR only runs when the person asks for it.
+   Nothing here rewrites text: it only DETECTS, for the health pill and for the page OCR (pdfPageTextIsBad).
+   The replacement itself is the OCR's job; a table of substitutions was considered and set aside. */
+const PDF_LIGATURE_ARTIFACTS = new Set([0x019F, 0x01A9, 0x01A1]);
+const IS_LETTER = /\p{L}/u;
+function isUnreadableAt(s, i){
+  const k = s.charCodeAt(i);
+  if(k === 0xFFFD) return true;
+  return PDF_LIGATURE_ARTIFACTS.has(k) && i > 0 && i < s.length - 1 && IS_LETTER.test(s[i-1]) && IS_LETTER.test(s[i+1]);
+}
+function textUnreadableCount(s){
+  let n = 0;
+  if(s) for(let i = 0; i < s.length; i++) if(isUnreadableAt(s, i)) n++;
+  return n;
+}
+/* A page whose body is native text but whose text cannot be read: the page OCR redoes it from the image
+   instead of keeping the native text. Before (until 1.4.103) every page with native text was kept as it
+   was, so running the OCR on a document with "�" or "Ɵ" changed nothing at all. Three characters on the
+   page, so a stray one does not throw away a page of good native text. The items are joined with no
+   separator because the artifact often comes as its own item ("ú" + "Ɵ" + "l para"). */
+const PDF_UNREADABLE_PAGE_MIN = 3;
+function pdfPageTextIsBad(items){
+  return textUnreadableCount(items.map(it=> it.str || '').join('')) >= PDF_UNREADABLE_PAGE_MIN;
+}
+// the page OCR's decision, in one place: a scanned body, or a native body that cannot be read
+function pdfPageNeedsOcr(items, W, H){
+  return !pdfBodyIsNative(items, W, H) || pdfPageTextIsBad(items);
 }
 
 function reflowPdfPages(pages){                  // pages: [{items:[{str,x,y,w,h}], w?, h?, page?}] -> {content, removedRunning, index}
@@ -11522,6 +11579,7 @@ function extractionHealth(content, index){
     const k = content.charCodeAt(i);
     if(k === 32 || k === 10 || k === 9) spaces++;                          // espaco, \n, \t
     else if(k === 0xFFFD || k === 0x25A0 || k === 0x25A1) bad++;           // � ■ □ (fonte com codificação quebrada)
+    else if(k >= 0x019F && k <= 0x01A9 && isUnreadableAt(content, i)) bad++;   // "Ɵ" for "ti" etc. (range test first: this loop runs per character of every listed document)
   }
   if(len >= 400){
     if(spaces/len < 0.06) flags.push('texto quase sem espaços (PDF sem caractere de espaço). Rode o ◎ OCR');
@@ -11667,7 +11725,9 @@ async function ocrPdfToText(bytes, opts){
       const pg = await pdfPageItems(page, p);     // mesmo mapeamento dos outros 3 caminhos
       const W = pg.w, H = pg.h;
       let mode;
-      if(pdfBodyIsNative(pg.items, W, H)){       // corpo com texto nativo: usa o nativo
+      // native body whose text can be read: keep it. Native but unreadable ("�", "Ɵ" for "ti"): OCR it
+      // like a scanned page (pdfPageNeedsOcr); until 1.4.103 such a page was kept and the OCR changed nothing
+      if(!pdfPageNeedsOcr(pg.items, W, H)){
         const r = reflowPdfPages([pg]);
         addPart(r.content, r.index); mode='nativo';
       } else {                                    // pagina escaneada (imagem): OCR

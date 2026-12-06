@@ -14,6 +14,28 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.104 (06/12/2026)
+
+### O OCR recupera as letras de PDFs feitos no Word
+
+- Um documento do Word em Calibri, salvo ou impresso em PDF, pode trazer as ligaduras como outra letra:
+  "iniciaƟva" no lugar de "iniciativa", "hƩps" no lugar de "https", "liơgios" no lugar de "litígios".
+  A busca não acha essas palavras, e até aqui nada avisava. Agora, quando há muitas, a pílula âmbar de
+  extração ruim aparece no leitor.
+- **O OCR passa a refazer as páginas de texto ilegível**, e não só as escaneadas. Antes, rodar o OCR
+  num documento com "Ɵ" ou com **�** (a ligadura perdida da 1.4.103) não mudava nada: toda página que
+  já tinha texto ficava como estava. Agora a página com texto ilegível é lida pela imagem, e as letras
+  voltam. O botão passou a se chamar **OCR: ler páginas escaneadas ou ilegíveis**. A página inteira é
+  refeita, e o OCR pode errar alguma letra que estava certa; as páginas com texto legível continuam
+  como estavam. Rode o OCR antes de codificar o documento: ele reconstrói o texto.
+
+### Palavras coladas em PDFs com texto justificado
+
+- Em alguns PDFs (comum em documentos do Word com texto justificado), palavras saíam coladas:
+  "daAIR", "evidenciarque". O espaço estava no PDF, mas o app o descartava quando o vão entre as
+  palavras era estreito. Vale para documentos enviados a partir desta versão; os que já estão no
+  projeto ficam como estavam, e rodar o OCR neles reconstrói o texto.
+
 ## 1.4.103 (06/12/2026)
 
 ### PDFs que não entravam na nuvem
@@ -23,7 +45,8 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
   desses arquivos (Calibri) mapeia as ligaduras "ti", "tí", "fí" e "tt" para um caractere nulo, que o
   banco recusa. Agora o documento entra. Cada ligadura perdida aparece no texto como **�**: o arquivo
   não diz que letras eram, e o app não as inventa. Quando há muitas, a pílula âmbar de extração ruim
-  aparece no leitor e sugere rodar o OCR, que lê a página como imagem e recupera as letras.
+  aparece no leitor e sugere rodar o OCR. *(Correção: nesta versão o OCR ainda mantinha o texto dessas
+  páginas como estava e não recuperava as letras. Isso foi corrigido na 1.4.104.)*
 - A mesma limpeza vale para texto colado, `.txt`, `.docx` e QDPX, e para projetos de rascunho ou
   arquivo que já tinham esse caractere e forem enviados à nuvem, inclusive as discordâncias marcadas
   na Leitura e na Reconciliação. Os trechos codificados continuam no mesmo lugar: a troca não muda o

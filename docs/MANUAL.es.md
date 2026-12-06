@@ -477,9 +477,9 @@ En **Codificación**, arriba del lector, pulsa **＋ subir ▾ → subir archivo
 ### Ver el PDF original y OCR (documentos escaneados)
 Si el documento proviene de un **PDF**, **▤ original** alterna con **≡ texto** y muestra las páginas reales, con zoom y navegación. Los resaltados se dibujan con el color de cada código; seleccionar texto sobre la página permite codificar como en el lector de texto (clic derecho → menú de códigos).
 
-Para un **PDF escaneado**, usa **◎ OCR: leer páginas escaneadas** en **⋯**. Reconstruye el texto página por página, aprovecha el texto nativo existente y usa OCR en las imágenes, localmente en el navegador, con progreso y cancelación. **▭ OCR de área**, en la vista original, permite dibujar un rectángulo; el texto reconocido aparece en un cuadro **editable** para corregirlo antes de aplicar y codificar. La primera ejecución descarga el modelo (~15 MB); tarda varios segundos por página.
+Para un **PDF escaneado**, usa **◎ OCR: leer páginas escaneadas o ilegibles** en **⋯**. Reconstruye el texto página por página, aprovecha el texto nativo cuando es legible y usa OCR en las imágenes y donde el texto nativo es ilegible, localmente en el navegador, con progreso y cancelación. **▭ OCR de área**, en la vista original, permite dibujar un rectángulo; el texto reconocido aparece en un cuadro **editable** para corregirlo antes de aplicar y codificar. La primera ejecución descarga el modelo (~15 MB); tarda varios segundos por página.
 
-> **Calidad de extracción.** Un documento vacío, sin espacios, con glifos dañados `�■□` o OCR de baja confianza recibe **⚠︎** en la lista (la ayuda explica el motivo) y un indicador ámbar **⚠︎ extracción** en el lector. **Revísalo y límpialo** con **✏ editar** o ejecuta **OCR** antes de codificar.
+> **Calidad de extracción.** Un documento vacío, sin espacios, con glifos dañados `�■□`, ligaduras declaradas como otra letra (como `Ɵ` en lugar de "ti" en PDF hechos en Word con Calibri) o OCR de baja confianza recibe **⚠︎** en la lista (la ayuda explica el motivo) y un indicador ámbar **⚠︎ extracción** en el lector. **Revísalo y límpialo** con **✏ editar** o ejecuta **OCR**, que rehace desde la imagen las páginas de texto ilegible, antes de codificar: reconstruye el texto, y las codificaciones que ya existan pueden quedar desalineadas.
 
 > **Números de página.** QualiLab conserva la correspondencia fragmento ↔ página del PDF: **p. N** acompaña al fragmento en **Lectura**, **Informe**, exportaciones **CSV/JSON** y anotaciones **W3C**. **▤ original** se abre en la página del fragmento seleccionado.
 
@@ -1074,7 +1074,7 @@ Los menús están en el encabezado. **exportar ▾** aparece si hay documentos; 
    - Si se conserva el **PDF original**, necesario para vista original, páginas y OCR.
 4. Revisa **Lo que no se importará**: referencias sin PDF, con página web guardada o con archivo ausente.
 
-- Se extrae como en **＋ subir**. Un **PDF escaneado entra vacío deliberadamente**: abre **⋯ → OCR: leer páginas escaneadas**, si conservaste el original.
+- Se extrae como en **＋ subir**. Un **PDF escaneado entra vacío deliberadamente**: abre **⋯ → OCR: leer páginas escaneadas o ilegibles**, si conservaste el original.
 - **Referencia completa, resumen y notas de Zotero** van al **memo del documento**, no a categorías.
 - El **año** se convierte en **Fecha**, habilitando Tiempo en Gráficos. Si la fecha es ambigua, se conserva **solo el año** sin adivinar el día.
 - No se importan códigos ni fragmentos codificados: la biblioteca bibliográfica no los contiene y las marcas del lector PDF de Zotero no se incluyen en esa exportación.
