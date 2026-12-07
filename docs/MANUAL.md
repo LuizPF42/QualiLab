@@ -1637,6 +1637,7 @@ Isso muda o tipo de pergunta que cabe. Nas outras telas você pergunta sobre um 
 
 - *"Que documentos falam de prazo, e como o tema aparece em cada um?"*
 - *"Compare como os codificadores usaram a família Riscos."*
+- *"Onde os codificadores discordaram, e quem concordou ou discordou de cada trecho?"* (a IA vê o **Concordo**, o **Discordo** e as notas analíticas dos trechos)
 - *"Ache trechos que contradigam a nota que escrevi no projeto."*
 
 **O que ela pode e o que não pode.** Todas as ferramentas são de **leitura**: nenhuma cria, altera ou apaga nada no seu projeto. A censura vale aqui como vale em todo lugar — trechos marcados chegam mascarados, e a máscara preserva o tamanho do texto, então as posições continuam corretas. E a tela mostra **o que de fato foi pedido**, não o que a IA diz que pediu: se a resposta afirmar algo que nenhuma leitura sustenta, a lista de chamadas denuncia.

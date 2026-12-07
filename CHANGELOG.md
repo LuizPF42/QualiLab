@@ -14,6 +14,20 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.107 (07/12/2026)
+
+### Explorar com IA vê o Concordo e o Discordo
+
+- Num projeto coletivo, a tela **Explorar com IA** passa a ver a revisão entre codificadores. Um
+  **Concordo** chegava à IA como uma codificação qualquer daquela pessoa; agora vem marcado como
+  concordância, e a IA é avisada de que concordar não é uma leitura independente do trecho. Uma
+  codificação que nasceu de sugestão da IA aprovada por você também vem marcada.
+- O **Discordo** não chegava à IA. Agora cada trecho diz quem discordou e quando. O texto guardado
+  na discordância não é enviado, e discordância sobre código de censura fica de fora.
+- Dá para perguntar direto, por exemplo "onde os codificadores discordaram?": a IA pode pedir só os
+  trechos com Concordo, ou só os com Discordo, sem ler o projeto inteiro.
+- As notas analíticas dos trechos a IA já via.
+
 ## 1.4.106 (07/12/2026)
 
 ### "Esqueci minha senha" passa a ser por código

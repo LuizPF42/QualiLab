@@ -1447,6 +1447,7 @@ Puedes preguntar por el corpus completo sin saber dónde está la respuesta:
 
 - «¿Qué documentos hablan de plazos y cómo aparece el tema?»
 - «Compara cómo los codificadores usaron la familia Riesgos».
+- «¿Dónde discreparon los codificadores, y quién estuvo de acuerdo o discrepó de cada fragmento?» (la IA ve el **De acuerdo**, el **Discrepo** y las notas analíticas de los fragmentos)
 - «Busca fragmentos que contradigan mi memo del proyecto».
 
 **Solo lectura.** Ninguna herramienta crea, modifica ni elimina. La censura conserva la longitud mediante bloques, manteniendo posiciones válidas. La pantalla muestra **las llamadas reales**, lo que permite comprobar si la respuesta se apoya en material efectivamente leído.

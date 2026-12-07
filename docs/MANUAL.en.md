@@ -1638,6 +1638,7 @@ That changes the kind of question that fits. On the other screens you ask about 
 
 - *"Which documents talk about deadlines, and how does the theme appear in each?"*
 - *"Compare how the coders used the Risks family."*
+- *"Where did the coders disagree, and who agreed or disagreed with each excerpt?"* (the AI sees the **I agree**, the **I disagree** and the analytic notes on excerpts)
 - *"Find passages that contradict the note I wrote on the project."*
 
 **What it can and cannot do.** All the tools are **read-only**: none creates, changes or deletes anything in your project. Redaction applies here as it applies everywhere — flagged passages arrive masked, and the mask preserves the text's length, so positions stay correct. And the screen shows **what was actually requested**, not what the AI says it requested: if the answer claims something no reading supports, the call list gives it away.

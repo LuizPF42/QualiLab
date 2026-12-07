@@ -1091,7 +1091,7 @@ try {
 // motivo pratico: sem build nem cache-busting, o pesquisador que relata um problema nao tem
 // como dizer QUAL build ele esta usando (o navegador pode estar servindo uma copia antiga).
 // A cada release, suba isto E acrescente a entrada no CHANGELOG.md.
-const QUALILAB_VERSION = '1.4.106';
+const QUALILAB_VERSION = '1.4.107';
 // QUALILAB_SCHEMA_VERSION — a versao do BANCO que este app espera. Nao e a do app: muda so quando o
 // app passa a PRECISAR de algo novo no servidor (tabela, coluna, funcao que ele chama). O assistente
 // do servidor compara com o que a qualilab_server_check() do banco responde e, se o servidor estiver
@@ -1439,10 +1439,6 @@ function pendingInvite(now){
     if((now || Date.now()) - (o.at || 0) > 7 * 24 * 3600 * 1000){ localStorage.removeItem(PENDING_JOIN_KEY); return null; }
     return { code: o.code, embedded: o.embedded === true };
   } catch(e){ return null; }
-}
-function pendingJoinGet(now){
-  const p = pendingInvite(now);
-  return p ? p.code : null;
 }
 /* The code the project screen offers: not an invitation to the built-in server while this page is
    on a group's own server (`custom`), where the code would be "not found" or, worse, another
@@ -23263,7 +23259,7 @@ function App(){
       <!-- MCP/RAG: chat sobre o laco agentico. Sem painel de configuracao de proposito — o
            material nao e escolhido antes da pergunta; o modelo pede o que precisa pelos tools -->
       <${AgentPanel} project=${project} projectMode=${projectMode} docs=${docs} codes=${codes} cats=${cats}
-        allCodings=${allCodings} allValues=${allValues} memos=${memos} coders=${coders} pdfIdx=${docPdfIdx} />
+        allCodings=${allCodings} allValues=${allValues} memos=${memos} coders=${coders} pdfIdx=${docPdfIdx} store=${store} />
     </div>`
     : mainView==='ia_analisar' && !aiHidden ? html`<div class="split">
       <!-- ANALISAR COM IA: barra de Material no topo + duas telas (config | chat) -->
@@ -37402,7 +37398,9 @@ Código: um rótulo do esquema de análise, organizado em árvore. Código COM F
 Trecho (coding): a aplicação de UM código a UM intervalo de caracteres de UM documento, por UM codificador, em UMA camada. Dois códigos no mesmo intervalo são dois trechos. Já o MESMO código no MESMO intervalo, aplicado por várias pessoas, são várias codificações de um pedaço de texto só: list_codings devolve esse pedaço UMA vez, com o campo codings listando cada aplicação — três pessoas concordando não é evidência três vezes maior.
 Camada: "individual" é o trabalho de cada pesquisador; "final" é o gabarito consolidado da equipe. Quando as duas existem, a final é a que a equipe sustenta.
 Categoria (atributo): um campo preenchido por documento (tipo, ano, tribunal). É metadado do documento, não codificação de trecho.
-Memo: texto escrito pelo pesquisador sobre o projeto, um documento, um código ou um trecho. É o raciocínio dele, não dado bruto.
+Memo: texto escrito pelo pesquisador sobre o projeto, um documento, um código ou um trecho. É o raciocínio dele, não dado bruto. O memo de um trecho é a NOTA ANALÍTICA dele: vem no campo memo de cada aplicação em list_codings, e em list_memos com escopo coding.
+Proveniência (source): uma aplicação em list_codings sem o campo source foi feita à mão. "ai" é sugestão de um modelo que o pesquisador revisou e aprovou; "agreement" é um Concordo.
+Concordo e Discordo: num projeto coletivo, cada codificador revisa os trechos dos outros. Concordar grava uma codificação DELE no mesmo trecho, com source "agreement": conta como trabalho dele, mas nasceu de concordar com outra pessoa, não de uma leitura independente. Discordar registra que, para ele, aquele código NÃO se aplica ali; não é codificação, e vem no campo disagreements do trecho, com quem discordou. Trecho alheio sem nenhum dos dois ainda não foi revisado por aquela pessoa: não leia silêncio como recusa.
 
 Conduta, sem exceção:
 1. Chame get_project antes de qualquer outra coisa.
@@ -37420,7 +37418,7 @@ const QL_LAYER_PARAM = { type:'string', enum:['auto','final','individual','all']
 const QL_TOOLS = [
   {
     name: 'get_project',
-    description: 'Retrato do projeto e do que existe nele. CHAME ANTES DE QUALQUER OUTRA FERRAMENTA: é aqui que você descobre se o projeto é individual ou coletivo, quais codificadores existem, se há gabarito (camada final), quais categorias podem filtrar documentos e quanto do corpus está sob censura. Se redaction.codings for maior que zero, avise o pesquisador, uma vez, de que a análise corre sobre texto parcialmente mascarado.',
+    description: 'Retrato do projeto e do que existe nele. CHAME ANTES DE QUALQUER OUTRA FERRAMENTA: é aqui que você descobre se o projeto é individual ou coletivo, quais codificadores existem, se há gabarito (camada final), quais categorias podem filtrar documentos e quanto do corpus está sob censura. Se redaction.codings for maior que zero, avise o pesquisador, uma vez, de que a análise corre sobre texto parcialmente mascarado. review conta os Concordo e os Discordo da revisão entre codificadores; disagreements nulo quer dizer que as discordâncias não puderam ser lidas, não que não há nenhuma.',
     parameters: { type:'object', properties:{} },
   },
   {
@@ -37479,7 +37477,7 @@ const QL_TOOLS = [
   },
   {
     name: 'list_codings',
-    description: 'Os trechos codificados, com o texto de cada um. É a evidência: quando você afirma que o corpus diz algo, a citação sai daqui ou de get_document_content. O campo quote é o texto real do documento naquele intervalo — cite verbatim, e nunca atribua a um codificador o que veio de outro, nem trate trabalho individual de uma pessoa como posição da equipe. Um item é UM PEDAÇO DE TEXTO, não uma aplicação de código: quando o mesmo intervalo recebeu o mesmo código de mais de um codificador (ou de um codificador e do gabarito), o item traz coding_count e codings — uma entrada por aplicação, com autor e camada — no lugar dos campos author/layer do topo. Trechos de códigos de censura não são listados.',
+    description: 'Os trechos codificados, com o texto de cada um. É a evidência: quando você afirma que o corpus diz algo, a citação sai daqui ou de get_document_content. O campo quote é o texto real do documento naquele intervalo — cite verbatim, e nunca atribua a um codificador o que veio de outro, nem trate trabalho individual de uma pessoa como posição da equipe. Um item é UM PEDAÇO DE TEXTO, não uma aplicação de código: quando o mesmo intervalo recebeu o mesmo código de mais de um codificador (ou de um codificador e do gabarito), o item traz coding_count e codings — uma entrada por aplicação, com autor e camada — no lugar dos campos author/layer do topo. Cada aplicação traz memo (a nota analítica sobre o trecho) quando houver, e source quando não foi feita à mão. O item traz disagreements quando alguém registrou Discordo naquele trecho. Para achar a revisão sem ler o corpus inteiro, use review. Trechos de códigos de censura não são listados.',
     parameters: { type:'object', properties:{
       code_id: { type:'string', description:'id como retornado por list_codes' },
       include_descendants: { type:'boolean', description:'inclui a subárvore do código (padrão falso)' },
@@ -37487,6 +37485,7 @@ const QL_TOOLS = [
       layer: QL_LAYER_PARAM,
       author: { type:'string', description:'nome exato como listado em get_project.coders; traz o trabalho dessa pessoa em qualquer camada' },
       order: { type:'string', enum:['spread','document'], description:'spread (padrão): um trecho de cada documento antes do segundo de qualquer um, para a primeira página cobrir o corpus; document: documento a documento, na ordem do texto' },
+      review: { type:'string', enum:['agreed','disagreed'], description:'agreed: só trechos com ao menos um Concordo; disagreed: só trechos com ao menos um Discordo' },
       offset: { type:'integer' }, limit: { type:'integer' },
     } },
   },
@@ -37622,6 +37621,34 @@ function makeQlToolRunner(ctx){
   const kidsOf = {}; codes.forEach(c=>{ if(c.parent_id) (kidsOf[c.parent_id] = kidsOf[c.parent_id] || []).push(c); });
   const memoOf = {}; (memos||[]).forEach(m=>{ memoOf[m.scope+':'+m.target_id] = m; });
   const codingById = {}; allCodings.forEach(c=>{ codingById[c.id] = c; });
+  // CONCORDO / DISCORDO. The agreement is a coding (source 'agreement'), so it was already in
+  // allCodings; the disagreement lives in its own table (coding_disagreements) and arrives in
+  // ctx.disagreements. Not an array = NOT READ (the screen still loading it, or the read failed),
+  // which is not "none": without the difference the model would read a network failure as
+  // consensus (M6). get_project says null and review:'disagreed' refuses.
+  const dissentLida = Array.isArray(ctx.disagreements);
+  const sobrepoe = (x, y) => x.span_start < y.span_end && y.span_start < x.span_end;
+  const individuaisDe = {};
+  allCodings.forEach(c=>{ if(!redIds.has(c.code_id) && c.layer!=='final') (individuaisDe[c.document_id+':'+c.code_id] = individuaisDe[c.document_id+':'+c.code_id] || []).push(c); });
+  // Live = on an analytic code, anchored, and with no individual coding of the SAME person with the
+  // same code over it: the own/agreed > disagreed precedence of agreementState, which the
+  // Reconciliation follows. Identity by coderKey, because an imported disagreement has created_by
+  // null. Censorship codes are out like everywhere here, and the stored quote is never served.
+  const dissentVivo = (dissentLida ? ctx.disagreements : []).filter(d => d && codeById[d.code_id] && !redIds.has(d.code_id)
+    && docById[d.document_id] && d.span_end > d.span_start
+    && !(individuaisDe[d.document_id+':'+d.code_id] || []).some(c => coderKey(c) === coderKey(d) && sobrepoe(c, d)));
+  const dissentDe = {};
+  dissentVivo.forEach(d=>{ (dissentDe[d.document_id+':'+d.code_id] = dissentDe[d.document_id+':'+d.code_id] || []).push(d); });
+  // who disagrees with ONE excerpt: same code, overlapping span, each person once
+  const dissentOf = c => {
+    const vistos = new Set(), out = [];
+    for(const d of (dissentDe[c.document_id+':'+c.code_id] || [])){
+      const k = coderKey(d);
+      if(!sobrepoe(c, d) || vistos.has(k)) continue;
+      vistos.add(k); out.push(d);
+    }
+    return out;
+  };
   const analyticCodings = allCodings.filter(c=>!redIds.has(c.code_id));
   // Counts over ANALYTIC codings only. A censorship code living under an analytic family used to add
   // its marks to the family total, which then disagreed with what list_codings returns for it.
@@ -37674,12 +37701,17 @@ function makeQlToolRunner(ctx){
       // adversarial review. The omission is declared in the list_codings envelope notes.
       quote: (c.span_start>=0 && c.span_end>c.span_start) ? m.slice(c.span_start, c.span_end) : '',
       ...(pg!=null ? { page:pg } : {}) };
-    const quem = x => { const nota = memoOf['coding:'+x.id];
+    // source only when it is not manual: absent = by hand, as the preamble says, so the dominant
+    // case costs no tokens
+    const quem = x => { const nota = memoOf['coding:'+x.id]; const origem = codingSource(x);
       return { layer: x.layer||'individual', author: authorLabel(x.author_name), created_at: x.created_at,
+        ...(origem !== CODING_SOURCES.MANUAL ? { source:origem } : {}),
         ...(nota ? { memo:nota.content } : {}) }; };
+    const dis = dissentOf(c).map(d=>({ author:authorLabel(d.author_name), created_at:d.created_at }));
+    const revisao = dis.length ? { disagreements:dis } : {};
     return g.items.length === 1
-      ? { id:c.id, ...base, ...quem(c) }
-      : { ...base, coding_count: g.items.length, codings: g.items.map(x=>({ id:x.id, ...quem(x) })) };
+      ? { id:c.id, ...base, ...quem(c), ...revisao }
+      : { ...base, coding_count: g.items.length, codings: g.items.map(x=>({ id:x.id, ...quem(x) })), ...revisao };
   };
 
   async function run(name, args){
@@ -37702,6 +37734,8 @@ function makeQlToolRunner(ctx){
           layers_present: [...new Set(allCodings.map(c=>c.layer||'individual'))],
           counts: { documents: docs.length, codes: codes.filter(c=>!redIds.has(c.id)).length,
             codings: analyticCodings.length, corpus_chars: docs.reduce((s,d)=>s+(d.content||'').length, 0) },
+          review: { agreements: analyticCodings.filter(c=>codingSource(c)===CODING_SOURCES.AGREEMENT).length,
+            disagreements: dissentLida ? dissentVivo.length : null },
           categories: (cats||[]).map(c=>({ id:c.id, name:c.name, kind:c.kind, ...((c.options||[]).length ? { options:c.options } : {}) })),
           redaction: { codes: redIds.size, codings: redC.length, chars_masked: mascarados,
             code_names: codes.filter(c=>redIds.has(c.id)).map(c=>c.name) },
@@ -37909,12 +37943,16 @@ function makeQlToolRunner(ctx){
       case 'list_codings': {
         const ordem = a.order || 'spread';
         if(!['spread','document'].includes(ordem)) return { error:`order inválido: ${ordem}`, hint:'use spread (padrão: um trecho de cada documento por vez) ou document (documento a documento)' };
-        let rows = analyticCodings;
+        let rows = analyticCodings, alvo = null;
         if(a.code_id){
           if(!codeById[a.code_id]) return { error:'code_id desconhecido', hint:'os ids de código vêm de list_codes' };
-          const alvo = a.include_descendants ? subtree(a.code_id) : new Set([a.code_id]);
+          alvo = a.include_descendants ? subtree(a.code_id) : new Set([a.code_id]);
           rows = rows.filter(c=>alvo.has(c.code_id));
         }
+        if(a.review != null && !['agreed','disagreed'].includes(a.review))
+          return { error:`review inválido: ${a.review}`, hint:'use agreed (trechos com ao menos um Concordo) ou disagreed (com ao menos um Discordo)' };
+        if(a.review === 'disagreed' && !dissentLida)
+          return { error:'as discordâncias deste projeto não puderam ser lidas', hint:'não conclua que não há nenhuma; diga ao pesquisador que a lista de discordâncias não está disponível agora' };
         if(a.document_id){
           if(!docById[a.document_id]) return { error:'document_id desconhecido', hint:'os ids vêm de list_documents' };
           rows = rows.filter(c=>c.document_id===a.document_id);
@@ -37962,6 +38000,15 @@ function makeQlToolRunner(ctx){
         }
         if(trechos.length < rows.length)
           notes.push(`${rows.length} codificações do mesmo texto consolidadas em ${trechos.length} trecho(s): quando mais de um codificador (ou o gabarito) marca o MESMO intervalo com o MESMO código, o trecho vem uma vez e o campo codings lista cada aplicação, com autor e camada. O counts.codings de get_project conta aplicações, não trechos.`);
+        if(a.review === 'agreed') trechos = trechos.filter(g=>g.items.some(x=>codingSource(x)===CODING_SOURCES.AGREEMENT));
+        if(a.review === 'disagreed'){
+          trechos = trechos.filter(g=>dissentOf(g.rep).length);
+          // A disagreement nobody's listed excerpt covers (the coding was deleted, or the layer or
+          // author filter left it out) would vanish from a list asked for disagreements: counted.
+          const cobre = d => trechos.some(g=>g.rep.document_id===d.document_id && g.rep.code_id===d.code_id && sobrepoe(g.rep, d));
+          const fora = dissentVivo.filter(d=>(!a.document_id || d.document_id===a.document_id) && (!alvo || alvo.has(d.code_id)) && !cobre(d)).length;
+          if(fora) notes.push(`${fora} discordância(s) dentro deste filtro de documento e código não aparecem na lista: nenhum trecho listado aqui as cobre (o trecho discordado foi apagado, ou ficou fora do filtro de camada ou de autor). Não as conte como inexistentes.`);
+        }
         // Declared, never silent (same rule as every other partial result in this envelope):
         // a coding whose anchor is invalid ships with an empty quote, because the stored text
         // cannot be verified against the served document.
@@ -38023,7 +38070,7 @@ function makeQlToolRunner(ctx){
 const QL_CTX_ERR = /prompt is too long|context[ _]length|maximum context|context window|too many tokens|input token count|exceeds the maximum number of tokens/i;
 const qlErrMsg = (m)=> QL_CTX_ERR.test(m) ? t('mcp.ctxFull') : m;
 
-function AgentPanel({ project, projectMode, docs, codes, cats, allCodings, allValues, memos, coders, pdfIdx }){
+function AgentPanel({ project, projectMode, docs, codes, cats, allCodings, allValues, memos, coders, pdfIdx, store }){
   const [msgs, setMsgs] = useState([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
@@ -38033,8 +38080,23 @@ function AgentPanel({ project, projectMode, docs, codes, cats, allCodings, allVa
   const abortRef = useRef(null);
   const bodyRef = useRef(null);
   useEffect(()=>{ if(!AI_PRICES) loadAiPrices().then(setAiPrices); }, []);   // calculadora de custo
-  const runner = useMemo(()=>makeQlToolRunner({ project, projectMode, docs, codes, cats, allCodings, allValues, memos, coders, pdfIdx }),
-    [project, projectMode, docs, codes, cats, allCodings, allValues, memos, coders, pdfIdx]);
+  // DISCORDO lives in its own table and the App does not hold it (the readers keep it as local
+  // state, and the S5 ratchet keeps it out of App), so the panel reads it here, once per mount: the
+  // screen remounts when the researcher comes back from the Reading. Null until it arrives and when
+  // the read fails, and the runner then answers "could not be read", never "none" (M6). A store
+  // without the method has no disagreements to read.
+  const [discordancias, setDiscordancias] = useState(null);
+  const pid = project && project.id;
+  useEffect(()=>{
+    setDiscordancias(null);
+    if(!pid || !store) return;
+    if(!store.listDisagreements){ setDiscordancias([]); return; }
+    let vivo = true;
+    store.listDisagreements(pid).then(r=>{ if(vivo) setDiscordancias(Array.isArray(r) ? r : []); }, ()=>{});
+    return ()=>{ vivo = false; };
+  }, [store, pid]);
+  const runner = useMemo(()=>makeQlToolRunner({ project, projectMode, docs, codes, cats, allCodings, allValues, memos, coders, pdfIdx, disagreements:discordancias }),
+    [project, projectMode, docs, codes, cats, allCodings, allValues, memos, coders, pdfIdx, discordancias]);
   useEffect(()=>()=>{ try{ abortRef.current?.abort(); }catch(e){} }, []);
   // Empty conversations start at the introduction; only messages should follow the bottom.
   useEffect(()=>{ const el = bodyRef.current; if(el) el.scrollTop = msgs.length ? el.scrollHeight : 0; }, [msgs, busy]);
