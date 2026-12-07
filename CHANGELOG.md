@@ -14,6 +14,22 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.105 (07/12/2026)
+
+### O link de convite leva a pessoa ao projeto
+
+- Quem abria o link de **copiar link** de um convite da nuvem pública num navegador que nunca usou o
+  QualiLab caía na tela de entrada comum, sem nenhuma menção ao convite, e as portas em destaque
+  ("Com meu grupo") levam à nuvem do próprio grupo, não à pública. O código ficava guardado, mas só
+  aparecia depois de a pessoa achar sozinha o botão "Conectar à nuvem pública (deprecado)".
+- Agora a tela de entrada mostra o cartão **Você recebeu um convite para um projeto**, com o código e
+  o botão **Continuar para a nuvem pública**, e o login de lá diz que o convite espera do outro lado
+  da conta. Depois de criar a conta (ou entrar), a pessoa cai em **Entrar no projeto** com o código
+  preenchido, como o manual promete. **Ignorar o convite** o esquece.
+- Numa página conectada à nuvem de um grupo, esse convite não é mais oferecido na tela de projetos
+  daquele servidor (o código é de outro); o cartão leva de volta à nuvem pública. Os convites de uma
+  nuvem de grupo já levavam o servidor no link e continuam como estavam.
+
 ## 1.4.104 (06/12/2026)
 
 ### O OCR recupera as letras de PDFs feitos no Word

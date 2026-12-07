@@ -960,7 +960,7 @@ Abre el **indicador del proyecto** y comparte el **código de acceso**. Se usa e
 
 - **Correo opcional**: restringe el código a esa cuenta. Otra cuenta recibe «código inválido» sin revelar el destinatario.
 - La tarjeta muestra los permisos del rol, derivados de la [matriz](#qué-puede-hacer-cada-rol-se-decide-al-crear); son los mismos incluidos en el mensaje.
-- **QualiLab no envía correos de invitación.** Tú compartes el código. **abrir correo** prepara un mensaje con código y rol en **tu programa de correo**; no lo envía por el servidor. El botón **copiar enlace** da un enlace que ya lleva el código; en una nube privada lleva también el servidor, y quien lo abre solo verifica y confirma.
+- **QualiLab no envía correos de invitación.** Tú compartes el código. **abrir correo** prepara un mensaje con código y rol en **tu programa de correo**; no lo envía por el servidor. El botón **copiar enlace** da un enlace que ya lleva el código; en una nube privada lleva también el servidor, y quien lo abre solo verifica y confirma. En la nube pública, quien abre el enlace ve en la pantalla de entrada la tarjeta **Recibiste una invitación a un proyecto**, con el botón **Continuar a la nube pública**: allí crea la cuenta (o entra) y llega a **Entrar en el proyecto** con el código completado.
 - Por defecto es de **un solo uso**. **Reutilizable** permite varias personas con el mismo rol.
 - La lista muestra rol, destinatario y usos. **Revocar** invalida el código para quienes aún no entraron.
 

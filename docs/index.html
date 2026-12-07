@@ -1091,7 +1091,7 @@ try {
 // motivo pratico: sem build nem cache-busting, o pesquisador que relata um problema nao tem
 // como dizer QUAL build ele esta usando (o navegador pode estar servindo uma copia antiga).
 // A cada release, suba isto E acrescente a entrada no CHANGELOG.md.
-const QUALILAB_VERSION = '1.4.104';
+const QUALILAB_VERSION = '1.4.105';
 // QUALILAB_SCHEMA_VERSION — a versao do BANCO que este app espera. Nao e a do app: muda so quando o
 // app passa a PRECISAR de algo novo no servidor (tabela, coluna, funcao que ele chama). O assistente
 // do servidor compara com o que a qualilab_server_check() do banco responde e, se o servidor estiver
@@ -1423,17 +1423,33 @@ function setupFailureKind(e){
    project screen where it can be used (the server confirmation reloads the page, and creating the
    account is another screen in between). A week, then it is forgotten. */
 const PENDING_JOIN_KEY = 'qualilab:pending_join';
-function pendingJoinSet(code){
+/* `embedded`: the link had no server, so the project lives on the server built into the app (the
+   public cloud). A browser that never used the app does not "already talk" to any server since the
+   welcome screen leads with the group's own cloud, so the welcome screen and the public sign-in
+   read this to say where the invitation goes (pendingInvite), and the project screen of ANOTHER
+   server does not offer that code as if it were its own (pendingJoinHere). */
+function pendingJoinSet(code, embedded){
   const c = joinCodeOf(code);
-  try { if(c) localStorage.setItem(PENDING_JOIN_KEY, JSON.stringify({ code: c, at: Date.now() })); } catch(e){}
+  try { if(c) localStorage.setItem(PENDING_JOIN_KEY, JSON.stringify(embedded ? { code: c, at: Date.now(), embedded: true } : { code: c, at: Date.now() })); } catch(e){}
 }
-function pendingJoinGet(now){
+function pendingInvite(now){
   try {
     const o = JSON.parse(localStorage.getItem(PENDING_JOIN_KEY) || 'null');
     if(!o || !joinCodeOf(o.code)) return null;
     if((now || Date.now()) - (o.at || 0) > 7 * 24 * 3600 * 1000){ localStorage.removeItem(PENDING_JOIN_KEY); return null; }
-    return o.code;
+    return { code: o.code, embedded: o.embedded === true };
   } catch(e){ return null; }
+}
+function pendingJoinGet(now){
+  const p = pendingInvite(now);
+  return p ? p.code : null;
+}
+/* The code the project screen offers: not an invitation to the built-in server while this page is
+   on a group's own server (`custom`), where the code would be "not found" or, worse, another
+   project's. It stays kept, and the welcome screen points to the public cloud. */
+function pendingJoinHere(custom, now){
+  const p = pendingInvite(now);
+  return p && !(p.embedded && custom) ? p.code : null;
 }
 function pendingJoinClear(){ try { localStorage.removeItem(PENDING_JOIN_KEY); } catch(e){} }
 /* Just connected to a group server by the wizard. Connecting reloads the page onto the ordinary
@@ -1680,15 +1696,17 @@ function stripServerLink(){
     history.replaceState(null, '', u.pathname + u.search + u.hash);
   } catch(e){}
 }
-/* An invitation link WITHOUT a server (?join=CODE, the project lives on the server this app already
-   talks to): nothing to confirm, so the code is kept at once and leaves the address bar. With a
-   server, the code waits for the person to accept that server (ServerConnect keeps it then). */
+/* An invitation link WITHOUT a server (?join=CODE, the project lives on the server built into the
+   app): nothing to confirm, so the code is kept at once, marked as the built-in server's, and leaves
+   the address bar; the welcome screen then says where to go with it (a card that leads to the
+   public sign-in). With a server, the code waits for the person to accept that server
+   (ServerConnect keeps it then). */
 (() => {
   try {
     if(typeof location === 'undefined' || SERVER_LINK_INTENT) return;
     const q = new URLSearchParams(location.search);
     if(!q.has('join')) return;
-    pendingJoinSet(q.get('join'));
+    pendingJoinSet(q.get('join'), true);
     stripServerLink();
   } catch(e){}
 })();
@@ -2436,6 +2454,12 @@ const MSG_PT = {
   'wel.jc.member.title': 'Você está no servidor do seu grupo',
   'wel.jc.member.p': 'Crie a sua conta nele ({host}), ou entre se já tiver uma. Ela vale só para este servidor.',
   'wel.jc.go': 'Criar minha conta',
+  'wel.invite.title': 'Você recebeu um convite para um projeto',
+  'wel.invite.p': 'O projeto (código {code}) está na nuvem pública do QualiLab. Entre por ela: crie a sua conta, ou entre se já tiver uma, e depois o código já estará em "Entrar no projeto".',
+  'wel.invite.other': 'O projeto (código {code}) está na nuvem pública do QualiLab, e esta página está conectada a outro servidor ({host}). Volte à nuvem pública para usar o convite: crie a sua conta lá, ou entre se já tiver uma.',
+  'wel.invite.go': 'Continuar para a nuvem pública',
+  'wel.invite.goPublic': 'Voltar à nuvem pública',
+  'wel.invite.drop': 'Ignorar o convite',
   'wel.devSees': 'Dados visíveis para o desenvolvedor',
   'wel.draft': 'Só testar (rascunho)',
   'wel.draft.desc': 'fica só neste navegador, e dá para levar para um arquivo ou uma nuvem depois',
@@ -2699,6 +2723,7 @@ const MSG_PT = {
   'auth.haveAccount': 'Já tenho conta',
   'auth.jc.owner': 'Esta é a primeira conta da nuvem do grupo ({host}): a sua. Escolha o e-mail e uma senha; não chega código por e-mail.',
   'auth.jc.member': 'Crie a sua conta no servidor do grupo ({host}). Se já tiver uma aqui, use "Já tenho conta".',
+  'auth.invite': 'Convite para o projeto {code}: crie a sua conta (ou entre, se já tiver uma) e você cai em "Entrar no projeto" com o código já preenchido.',
   'auth.back': '← Voltar',
   'gate.title': 'Meus projetos',
   'gate.account': '⏣ Minha conta',
@@ -5192,6 +5217,12 @@ const MSG_EN = {
   'wel.jc.member.title': 'You are on your group server',
   'wel.jc.member.p': 'Create your account on it ({host}), or sign in if you already have one. It is valid only for this server.',
   'wel.jc.go': 'Create my account',
+  'wel.invite.title': 'You were invited to a project',
+  'wel.invite.p': 'The project (code {code}) is on the QualiLab public cloud. Go in through it: create your account, or sign in if you already have one, and the code will be waiting in "Join the project".',
+  'wel.invite.other': 'The project (code {code}) is on the QualiLab public cloud, and this page is connected to another server ({host}). Go back to the public cloud to use the invitation: create your account there, or sign in if you already have one.',
+  'wel.invite.go': 'Continue to the public cloud',
+  'wel.invite.goPublic': 'Back to the public cloud',
+  'wel.invite.drop': 'Ignore the invitation',
   'wel.devSees': 'Data visible to the developer',
   'wel.draft': 'Just try it (draft)',
   'wel.draft.desc': 'stays in this browser only, and you can move it to a file or a cloud later',
@@ -5455,6 +5486,7 @@ const MSG_EN = {
   'auth.haveAccount': 'I already have an account',
   'auth.jc.owner': 'This is the first account of the group cloud ({host}): yours. Choose the email and a password; no code is emailed.',
   'auth.jc.member': 'Create your account on the group server ({host}). If you already have one here, use "I already have an account".',
+  'auth.invite': 'Invitation to project {code}: create your account (or sign in, if you already have one) and you land on "Join the project" with the code already filled in.',
   'auth.back': '← Back',
   'gate.title': 'My projects',
   'gate.account': '⏣ My account',
@@ -7915,6 +7947,12 @@ const MSG_ES = {
   'wel.jc.member.title': 'Estás en el servidor de tu grupo',
   'wel.jc.member.p': 'Crea tu cuenta en él ({host}), o entra si ya tienes una. Vale solo para este servidor.',
   'wel.jc.go': 'Crear mi cuenta',
+  'wel.invite.title': 'Recibiste una invitación a un proyecto',
+  'wel.invite.p': 'El proyecto (código {code}) está en la nube pública de QualiLab. Entra por ella: crea tu cuenta, o entra si ya tienes una, y después el código ya estará en "Entrar en el proyecto".',
+  'wel.invite.other': 'El proyecto (código {code}) está en la nube pública de QualiLab, y esta página está conectada a otro servidor ({host}). Vuelve a la nube pública para usar la invitación: crea tu cuenta allí, o entra si ya tienes una.',
+  'wel.invite.go': 'Continuar a la nube pública',
+  'wel.invite.goPublic': 'Volver a la nube pública',
+  'wel.invite.drop': 'Ignorar la invitación',
   'wel.devSees': 'Datos visibles para el desarrollador',
   'wel.draft': 'Solo probar (borrador)',
   'wel.draft.desc': 'queda solo en este navegador, y se puede llevar a un archivo o a una nube después',
@@ -8178,6 +8216,7 @@ const MSG_ES = {
   'auth.haveAccount': 'Ya tengo cuenta',
   'auth.jc.owner': 'Esta es la primera cuenta de la nube del grupo ({host}): la tuya. Elige el correo y una contraseña; no llega ningún código por correo.',
   'auth.jc.member': 'Crea tu cuenta en el servidor del grupo ({host}). Si ya tienes una aquí, usa "Ya tengo cuenta".',
+  'auth.invite': 'Invitación al proyecto {code}: crea tu cuenta (o entra, si ya tienes una) y llegas a "Entrar en el proyecto" con el código ya completado.',
   'auth.back': '← Volver',
   'gate.title': 'Mis proyectos',
   'gate.account': '⏣ Mi cuenta',
@@ -23589,6 +23628,13 @@ function Welcome({ onNewFile, onOpenFile, onCloud, onRascunho, onServer, onReset
   // e a tela diz isso no topo em vez de esperar que a pessoa adivinhe "Entrar na nuvem" + "Criar conta"
   const jc = CUSTOM_SUPABASE ? justConnectedGet() : null;
   const host = serverHostOf(SUPABASE_URL);
+  /* An invitation link without a server (?join=CODE) left a code for the server built into the app.
+     Without this card the screen was the one of a first visit, and the doors in front ("Com meu
+     grupo") lead to the group's own cloud, never to that server: the only way that worked was the
+     small "nuvem pública (deprecado)" button at the bottom. The card names the project code and goes
+     to the public sign-in; on a group's server it goes back to the public one first. */
+  const [convite, setConvite] = useState(()=>{ const p = pendingInvite(); return p && p.embedded ? p : null; });
+  const esquecerConvite = ()=>{ pendingJoinClear(); setConvite(null); };
   // the cloud wizard lives in ServerConnect (bottom of the screen, always mounted: it also holds the
   // team-link dialog); the doors and the panel open it through this ref. 0 = create, 1 = connect by hand
   const wizOpen = useRef(null);
@@ -23697,6 +23743,14 @@ function Welcome({ onNewFile, onOpenFile, onCloud, onRascunho, onServer, onReset
       <div class="wtitle" style="margin:0 0 4px">${jc==='owner' ? t('wel.jc.owner.title') : t('wel.jc.member.title')}</div>
       <p class="wdesc" style="margin:0 0 10px">${jc==='owner' ? t('wel.jc.owner.p',{host}) : t('wel.jc.member.p',{host})}</p>
       <button class="btn primary" style="width:100%" onClick=${onCloud}>${t('wel.jc.go')}</button>
+    </div>`}
+    ${convite && !jc && !grupo && html`<div class="wel-invite" style="margin:12px 0 0;padding:14px;border:2px solid var(--teal);border-radius:var(--r-lg)">
+      <div class="wtitle" style="margin:0 0 4px">${t('wel.invite.title')}</div>
+      <p class="wdesc" style="margin:0 0 10px">${CUSTOM_SUPABASE ? t('wel.invite.other', { code: convite.code, host }) : t('wel.invite.p', { code: convite.code })}</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <button class="btn primary" style="flex:1 1 200px" onClick=${CUSTOM_SUPABASE ? onResetServer : onCloud}>${CUSTOM_SUPABASE ? t('wel.invite.goPublic') : t('wel.invite.go')}</button>
+        <button class="btn ghost" onClick=${esquecerConvite}>${t('wel.invite.drop')}</button>
+      </div>
     </div>`}
     ${CUSTOM_SUPABASE && html`<${ServerUpdateNotice} variant="card" />`}
     ${grupo ? painel : html`${continuar}${portas}`}
@@ -23873,6 +23927,8 @@ function Auth({ onSignIn, onSignUp, onGoogle, onBack, onServer, onResetServer, o
   // the errand chosen on the "Entrar" card of the welcome screen (one-shot: read once, then gone)
   const [intent0]=useState(()=> CUSTOM_SUPABASE ? authIntentTake() : null);
   const [jc]=useState(()=> CUSTOM_SUPABASE ? justConnectedGet() : null);
+  // an invitation link to a project on THIS (built-in) server: say the code waits on the other side of the account
+  const [convite]=useState(()=>{ if(CUSTOM_SUPABASE) return null; const p = pendingInvite(); return p && p.embedded ? p.code : null; });
   const [tab,setTab]=useState(intent0 ? intent0.tab : (jc ? 'up' : 'in'));   // in = entrar | up = criar conta | forgot = redefinir senha
   // num servidor PROPRIO o login com Google so existe se alguem o configurou la (a criacao automatica
   // nao configura): pergunta a configuracao publica de login antes de oferecer o botao, e na duvida
@@ -23960,6 +24016,7 @@ function Auth({ onSignIn, onSignUp, onGoogle, onBack, onServer, onResetServer, o
     <h2>${tab==='forgot'?t('auth.forgot.title'):t('auth.title')}</h2>
     <p class="hint">${tab==='forgot' ? t('auth.forgot.hint') : t('auth.hint')}</p>
     ${jc && tab!=='forgot' && html`<div class="banner jc" style="margin:0 0 12px;border:1px solid var(--teal);color:var(--ink)">${jc==='owner' ? t('auth.jc.owner',{host:serverHostOf(SUPABASE_URL)}) : t('auth.jc.member',{host:serverHostOf(SUPABASE_URL)})}</div>`}
+    ${convite && tab!=='forgot' && html`<div class="banner invite" style="margin:0 0 12px;border:1px solid var(--teal);color:var(--ink)">${t('auth.invite',{code:convite})}</div>`}
     ${err && html`<div class="banner err" style="margin:0 0 12px">${humanizeError(err)||err}</div>`}
     ${confirmMsg && html`<div class="banner warn" style="margin:0 0 12px">${t('auth.created')}</div>`}
     ${sentMsg && html`<div class="banner warn" style="margin:0 0 12px">${t('auth.sent')}</div>`}
@@ -24959,7 +25016,7 @@ function Gate({ onCreate, onJoin, onOpen, onOpenFile, onNewFile, err, user, proj
   const [access,setAccess]=useState({ flags:{ blind:false, restrict_docs:false, restrict_code_memos:false, cats_are_metadata:false }, caps:{} });
   // a convite que chegou por link (?join=): o codigo ja vem no campo e ganha um cartao no topo;
   // e esquecido no clique de entrar (se o codigo falhar, ele continua digitado no campo)
-  const [invited]=useState(()=> mode==='cloud' ? pendingJoinGet() : null);
+  const [invited]=useState(()=> mode==='cloud' ? pendingJoinHere(CUSTOM_SUPABASE) : null);
   const [code,setCode]=useState(invited||'');
   const join = ()=>{ pendingJoinClear(); onJoin(code,name); };
   // chegou aqui com a conta aberta: o aviso de "acabou de conectar ao servidor do grupo" ja cumpriu o papel
