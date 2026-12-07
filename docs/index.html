@@ -1091,7 +1091,7 @@ try {
 // motivo pratico: sem build nem cache-busting, o pesquisador que relata um problema nao tem
 // como dizer QUAL build ele esta usando (o navegador pode estar servindo uma copia antiga).
 // A cada release, suba isto E acrescente a entrada no CHANGELOG.md.
-const QUALILAB_VERSION = '1.4.105';
+const QUALILAB_VERSION = '1.4.106';
 // QUALILAB_SCHEMA_VERSION — a versao do BANCO que este app espera. Nao e a do app: muda so quando o
 // app passa a PRECISAR de algo novo no servidor (tabela, coluna, funcao que ele chama). O assistente
 // do servidor compara com o que a qualilab_server_check() do banco responde e, se o servidor estiver
@@ -2701,9 +2701,14 @@ const MSG_PT = {
   'auth.otp.resend': 'Reenviar código',
   'auth.otp.already': 'Já confirmei — quero entrar',
   'auth.otp.other': '← Usar outro e-mail',
+  'auth.rec.title': 'Digite o código para redefinir a senha',
+  'auth.rec.hint': 'Se existir uma conta com **{email}**, mandamos um código para lá. Digite aqui todos os números dele para criar uma senha nova. Se não achar, veja a caixa de spam. O código vale por pouco tempo.',
+  'auth.rec.confirm': 'Confirmar código',
+  'auth.rec.linkNote': 'Se o e-mail trouxer um link em vez de um código, clique no link.',
+  'auth.rec.already': 'Lembrei a senha: quero entrar',
   'auth.forgot.title': 'Redefinir a senha',
   'auth.title': 'Acessar o QualiLab',
-  'auth.forgot.hint': 'Informe o e-mail da sua conta. Enviaremos um link para você criar uma senha nova.',
+  'auth.forgot.hint': 'Informe o e-mail da sua conta. Enviaremos um código para você criar uma senha nova.',
   'auth.hint': 'Acesse sua conta para que seus projetos e codificações fiquem salvos na nuvem, em qualquer dispositivo.',
   'auth.created': 'Conta criada. Verifique seu e-mail para confirmar o cadastro e depois entre.',
   'auth.sent': 'Se existir uma conta com este e-mail, o link de redefinição já está a caminho. Verifique a caixa de entrada e o spam. O link vale por pouco tempo.',
@@ -2716,7 +2721,7 @@ const MSG_PT = {
   'auth.pw': 'Senha',
   'auth.pw.ph': 'mínimo 6 caracteres',
   'auth.signIn': 'Entrar',
-  'auth.sendLink': 'Enviar link de redefinição',
+  'auth.sendCode': 'Enviar código',
   'auth.signUp': 'Criar conta',
   'auth.forgotBtn': 'Esqueci minha senha',
   'auth.backToIn': '← Voltar para entrar',
@@ -5464,9 +5469,14 @@ const MSG_EN = {
   'auth.otp.resend': 'Resend the code',
   'auth.otp.already': 'I already confirmed — let me in',
   'auth.otp.other': '← Use another email',
+  'auth.rec.title': 'Enter the code to reset your password',
+  'auth.rec.hint': 'If there is an account for **{email}**, we sent a code there. Type all of its digits here to create a new password. If you cannot find it, check your spam folder. The code is valid for a short time.',
+  'auth.rec.confirm': 'Confirm code',
+  'auth.rec.linkNote': 'If the email brings a link instead of a code, click the link.',
+  'auth.rec.already': 'I remembered the password: let me in',
   'auth.forgot.title': 'Reset your password',
   'auth.title': 'Sign in to QualiLab',
-  'auth.forgot.hint': 'Enter your account’s email. We will send a link for you to create a new password.',
+  'auth.forgot.hint': 'Enter your account’s email. We will send a code for you to create a new password.',
   'auth.hint': 'Sign in so your projects and codings are saved in the cloud, on any device.',
   'auth.created': 'Account created. Check your email to confirm the registration, then sign in.',
   'auth.sent': 'If an account with this email exists, the reset link is already on its way. Check your inbox and your spam folder. The link is short-lived.',
@@ -5479,7 +5489,7 @@ const MSG_EN = {
   'auth.pw': 'Password',
   'auth.pw.ph': 'at least 6 characters',
   'auth.signIn': 'Sign in',
-  'auth.sendLink': 'Send the reset link',
+  'auth.sendCode': 'Send the code',
   'auth.signUp': 'Create an account',
   'auth.forgotBtn': 'I forgot my password',
   'auth.backToIn': '← Back to signing in',
@@ -8194,9 +8204,14 @@ const MSG_ES = {
   'auth.otp.resend': 'Reenviar código',
   'auth.otp.already': 'Ya confirmé: quiero entrar',
   'auth.otp.other': '← Usar otro correo',
+  'auth.rec.title': 'Escribe el código para restablecer la contraseña',
+  'auth.rec.hint': 'Si existe una cuenta con **{email}**, enviamos un código allí. Escribe aquí todos sus números para crear una contraseña nueva. Si no lo encuentras, revisa la carpeta de spam. El código vale por poco tiempo.',
+  'auth.rec.confirm': 'Confirmar código',
+  'auth.rec.linkNote': 'Si el correo trae un enlace en lugar de un código, haz clic en el enlace.',
+  'auth.rec.already': 'Recordé la contraseña: quiero entrar',
   'auth.forgot.title': 'Restablecer la contraseña',
   'auth.title': 'Acceder a QualiLab',
-  'auth.forgot.hint': 'Indica el correo de tu cuenta. Te enviaremos un enlace para crear una contraseña nueva.',
+  'auth.forgot.hint': 'Indica el correo de tu cuenta. Te enviaremos un código para crear una contraseña nueva.',
   'auth.hint': 'Accede a tu cuenta para que tus proyectos y codificaciones queden guardados en la nube, en cualquier dispositivo.',
   'auth.created': 'Cuenta creada. Revisa tu correo para confirmar el registro y después entra.',
   'auth.sent': 'Si existe una cuenta con este correo, el enlace de restablecimiento ya está en camino. Revisa la bandeja de entrada y el spam. El enlace vale por poco tiempo.',
@@ -8209,7 +8224,7 @@ const MSG_ES = {
   'auth.pw': 'Contraseña',
   'auth.pw.ph': 'mínimo 6 caracteres',
   'auth.signIn': 'Entrar',
-  'auth.sendLink': 'Enviar enlace de restablecimiento',
+  'auth.sendCode': 'Enviar código',
   'auth.signUp': 'Crear cuenta',
   'auth.forgotBtn': 'Olvidé mi contraseña',
   'auth.backToIn': '← Volver a entrar',
@@ -18525,6 +18540,22 @@ function SupabaseStore(sb){
       const r = await sb.auth.resetPasswordForEmail(String(email||'').trim(), { redirectTo });
       if(r.error) throw r.error;
     },
+    /* A redefinicao por CODIGO DIGITADO (1.4.106), a mesma razao do verifySignup acima: o
+       antivirus de link da caixa corporativa abria o link de redefinicao antes da pessoa (log de
+       auth do publico, 07/12/2026: o /verify 303 veio de um IP da Azure 61 s depois do /recover, e
+       os dois cliques seguintes deram "One-time token not found"). O codigo e o MESMO token do
+       link, entao o modelo "Reset Password" do painel tem de mandar so o `{{ .Token }}`: com o link
+       junto o scanner gasta o codigo tambem. A sessao que o verifyOtp devolve e a que autoriza o
+       updateUser da tela de senha nova, como a do link fazia. O caminho do link (RECOVERY_INTENT)
+       continua para e-mail antigo e para servidor com o modelo padrao. */
+    async verifyRecovery(email, token){
+      const r = await sb.auth.verifyOtp({ email:String(email||'').trim(), token:String(token||'').replace(/\D/g,''), type:'recovery' });
+      if(r.error) throw r.error;
+      const sess = r.data && r.data.session;
+      if(!sess) throw new Error('Não foi possível confirmar o código. Peça um código novo.');
+      user = sess.user; name = nameOf(user, name); qLoad();   // S03: a fila e DESTA sessao
+      return { id:user.id, name, email:user.email||null, anon:false };
+    },
     async changeDisplayName(newName){ const nn = newName || name; const r = await sb.auth.updateUser({ data:{ name: nn } }); if(r.error) throw r.error; name = nn; if(r.data&&r.data.user) user = r.data.user; }, // #14: so muta o local apos confirmar
     // p_mode PRECISA ir na RPC: sem ele o banco grava 'collective' e o projeto "individual"
     // virava coletivo ao reabrir (bug real — o retorno local mentia o mode)
@@ -22601,6 +22632,7 @@ function App(){
     onSignUp=${async (email,pw,disp)=>{ try{ const r=await store.signUp(email,pw,disp); try{localStorage.setItem('qualilab:name',disp);}catch(e){} setErr(null); if(r.confirmed){ await afterAuth(store, disp); } return r; }catch(e){ setErr(String(e.message||e)); return { error:String(e.message||e) }; } }}
     onGoogle=${async ()=>{ try{ setErr(null); await store.signInWithGoogle(); }catch(e){ setErr(String(e.message||e)); } }}
     onForgot=${store?.resetPassword ? (async (email)=>{ try{ setErr(null); await store.resetPassword(email); return true; }catch(e){ setErr(String(e.message||e)); return false; } }) : undefined}
+    onVerifyRecovery=${store?.verifyRecovery ? (async (email,codigo)=>{ try{ const u=await store.verifyRecovery(email,codigo); setErr(null); setUser(u); setRecoverExpired(false); setPhase('recover'); }catch(e){ setErr(String(e.message||e)); } }) : undefined}
     onVerifySignup=${store?.verifySignup ? (async (email,codigo,disp)=>{ try{ const u=await store.verifySignup(email,codigo,disp); try{localStorage.setItem('qualilab:name',u.name);}catch(e){} setErr(null); await afterAuth(store, u.name); }catch(e){ setErr(String(e.message||e)); } }) : undefined}
     onResendSignup=${store?.resendSignup ? (async (email)=>{ try{ setErr(null); await store.resendSignup(email); return true; }catch(e){ setErr(String(e.message||e)); return false; } }) : undefined}
     onBack=${()=>{ setErr(null); setPhase('welcome'); }}
@@ -23921,7 +23953,7 @@ function ServerConnect({ onConnect, onReset, inAuth, onPublic, openRef }){
   </div>`;
 }
 
-function Auth({ onSignIn, onSignUp, onGoogle, onBack, onServer, onResetServer, onForgot, onVerifySignup, onResendSignup, err }){
+function Auth({ onSignIn, onSignUp, onGoogle, onBack, onServer, onResetServer, onForgot, onVerifyRecovery, onVerifySignup, onResendSignup, err }){
   // acabou de conectar ao servidor do grupo pelo assistente: a conta ainda nao existe la, entao a
   // tela abre em "criar conta" e diz em qual servidor ela mora (justConnectedGet, no assistente)
   // the errand chosen on the "Entrar" card of the welcome screen (one-shot: read once, then gone)
@@ -23955,6 +23987,14 @@ function Auth({ onSignIn, onSignUp, onGoogle, onBack, onServer, onResetServer, o
      fallback pra store sem `verifySignup` (Supabase pessoal de terceiro, cliente antigo em cache).
      Ver `verifySignup` no SupabaseStore pro motivo de nao ser mais um link. */
   const [otpFor,setOtpFor]=useState(null);
+  /* 'signup' | 'recovery'. A REDEFINICAO DE SENHA tambem e por codigo (1.4.106), pelo mesmo motivo
+     do cadastro: o antivirus de link da caixa corporativa abria o link do e-mail antes da pessoa e
+     o gastava (log de auth: o /verify 303 de um IP da Azure um minuto depois do /recover, e os
+     cliques seguintes em "One-time token not found"). A mesma tela, o mesmo campo; muda o texto, o
+     que o "Confirmar" chama e o que "Reenviar" pede de novo. Sem `onVerifyRecovery` (store sem a
+     peca) a aba volta ao aviso de link de antes. */
+  const [otpKind,setOtpKind]=useState('signup');
+  const rec = otpKind==='recovery';
   const [code,setCode]=useState('');
   const [resentMsg,setResentMsg]=useState(false);
   const [cooldown,setCooldown]=useState(0);
@@ -23964,12 +24004,15 @@ function Auth({ onSignIn, onSignUp, onGoogle, onBack, onServer, onResetServer, o
   const submit = async ()=>{
     setBusy(true); setConfirmMsg(false);
     if(tab==='in'){ await onSignIn(email, pw); }
-    else if(tab==='forgot'){ const ok = await onForgot(email); if(ok) setSentMsg(true); }
+    else if(tab==='forgot'){
+      const ok = await onForgot(email);
+      if(ok){ if(onVerifyRecovery){ setOtpKind('recovery'); setCode(''); setResentMsg(false); setCooldown(60); setOtpFor(email.trim()); } else setSentMsg(true); }
+    }
     else {
       const r = await onSignUp(email, pw, name||'pesquisador');
       // confirmed:false = o servidor exige confirmacao e o codigo ja foi enviado
       if(r && r.confirmed===false){
-        if(onVerifySignup){ setCode(''); setResentMsg(false); setCooldown(60); setOtpFor(email.trim()); }
+        if(onVerifySignup){ setOtpKind('signup'); setCode(''); setResentMsg(false); setCooldown(60); setOtpFor(email.trim()); }
         else setConfirmMsg(true);
       }
     }
@@ -23978,18 +24021,20 @@ function Auth({ onSignIn, onSignUp, onGoogle, onBack, onServer, onResetServer, o
   const confirmCode = async ()=>{
     if(busy || !otpReady(code)) return;
     setBusy(true); setResentMsg(false);
-    await onVerifySignup(otpFor, code, name||'pesquisador');   // sucesso desmonta esta tela (afterAuth)
+    // sucesso desmonta esta tela (afterAuth no cadastro; a tela de senha nova na redefinicao)
+    if(rec) await onVerifyRecovery(otpFor, code);
+    else await onVerifySignup(otpFor, code, name||'pesquisador');
     setBusy(false);
   };
   const resend = async ()=>{
     setBusy(true); setResentMsg(false);
-    const ok = await onResendSignup(otpFor);
+    const ok = rec ? await onForgot(otpFor) : await onResendSignup(otpFor);
     if(ok){ setResentMsg(true); setCooldown(60); }   // erro (ex.: 429) chega pelo banner de `err`
     setBusy(false);
   };
   if(otpFor) return html`<div class="modal-bg"><div class="modal">
-    <h2>${t('auth.otp.title')}</h2>
-    <p class="hint" dangerouslySetInnerHTML=${{__html: mdLite(t('auth.otp.hint',{email:otpFor}))}}></p>
+    <h2>${rec ? t('auth.rec.title') : t('auth.otp.title')}</h2>
+    <p class="hint" dangerouslySetInnerHTML=${{__html: mdLite(rec ? t('auth.rec.hint',{email:otpFor}) : t('auth.otp.hint',{email:otpFor}))}}></p>
     ${err && html`<div class="banner err" style="margin:0 0 12px">${humanizeError(err)||err}</div>`}
     ${resentMsg && html`<div class="banner warn" style="margin:0 0 12px" dangerouslySetInnerHTML=${{__html: mdLite(t('auth.otp.resent'))}}></div>`}
     <div class="field"><div class="field-label">${t('auth.otp.label')}</div>
@@ -23999,15 +24044,16 @@ function Auth({ onSignIn, onSignUp, onGoogle, onBack, onServer, onResetServer, o
         onInput=${e=>{ setCode(otpDigits(e.target.value)); setResentMsg(false); }}
         onKeyDown=${e=>{ if(e.key==='Enter') confirmCode(); }} /></div>
     <button class="btn primary" style="width:100%;justify-content:center" disabled=${busy||!otpReady(code)} onClick=${confirmCode}>
-      ${busy?'...':t('auth.otp.confirm')}</button>
+      ${busy?'...':(rec ? t('auth.rec.confirm') : t('auth.otp.confirm'))}</button>
+    ${rec && html`<p class="meta" style="margin:8px 0 0">${t('auth.rec.linkNote')}</p>`}
     <div style="text-align:center;margin-top:9px">
       <button class="btn sm ghost" style="font-size:12px" disabled=${busy||cooldown>0} onClick=${resend}>
         ${cooldown>0?t('auth.otp.resendIn',{n:cooldown}):t('auth.otp.resend')}</button>
     </div>
     <button class="btn ghost" style="width:100%;justify-content:center;margin-top:10px"
-      onClick=${()=>{ setOtpFor(null); setCode(''); setTab('in'); }}>${t('auth.otp.already')}</button>
+      onClick=${()=>{ setOtpFor(null); setCode(''); setTab('in'); }}>${rec ? t('auth.rec.already') : t('auth.otp.already')}</button>
     <div style="text-align:center;margin-top:14px">
-      <button class="btn sm ghost" style="font-size:12px" onClick=${()=>{ setOtpFor(null); setCode(''); setTab('up'); }}>${t('auth.otp.other')}</button>
+      <button class="btn sm ghost" style="font-size:12px" onClick=${()=>{ setOtpFor(null); setCode(''); setTab(rec ? 'forgot' : 'up'); }}>${t('auth.otp.other')}</button>
     </div>
   </div></div>`;
   // na aba "esqueci minha senha" so o e-mail e exigido (nao ha senha a digitar ainda)
@@ -24038,7 +24084,7 @@ function Auth({ onSignIn, onSignUp, onGoogle, onBack, onServer, onResetServer, o
       <input class="txtin" type="password" value=${pw} onInput=${e=>setPw(e.target.value)} placeholder=${t('auth.pw.ph')}
         onKeyDown=${e=>{ if(e.key==='Enter') submit(); }} /></div>`}
     <button class="btn primary" style="width:100%;justify-content:center" disabled=${!canSubmit} onClick=${submit}>
-      ${busy?'...':(tab==='in'?t('auth.signIn'):tab==='forgot'?t('auth.sendLink'):t('auth.signUp'))}</button>
+      ${busy?'...':(tab==='in'?t('auth.signIn'):tab==='forgot'?t('auth.sendCode'):t('auth.signUp'))}</button>
     ${tab==='in' && onForgot && html`<div style="text-align:center;margin-top:9px">
       <button class="btn sm ghost" style="font-size:12px" onClick=${()=>{ setTab('forgot'); setConfirmMsg(false); setSentMsg(false); }}>${t('auth.forgotBtn')}</button>
     </div>`}

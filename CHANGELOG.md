@@ -14,6 +14,20 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.106 (07/12/2026)
+
+### "Esqueci minha senha" passa a ser por código
+
+- Em caixas de e-mail institucionais (Microsoft 365 com verificação de links, a regra na FGV) o link
+  de redefinição de senha não funcionava: o antivírus da caixa abre todo link que chega para conferir
+  se é seguro, e esse acesso gastava o link, que vale uma vez só. Quem clicava depois via "link
+  inválido ou expirado", e pedir de novo não adiantava. O cadastro já tinha esse problema resolvido
+  com um código digitado; a redefinição de senha tinha ficado de fora.
+- Agora **Esqueci minha senha** pede o e-mail e abre a tela do código: digite o código que chegou,
+  clique em **Confirmar código** e crie a senha nova. **Reenviar código** pede outro.
+- Se o e-mail ainda trouxer um link (um e-mail pedido antes desta versão, ou uma nuvem de grupo cujo
+  modelo de e-mail é o padrão do Supabase), o link continua funcionando como antes.
+
 ## 1.4.105 (07/12/2026)
 
 ### O link de convite leva a pessoa ao projeto

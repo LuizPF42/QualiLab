@@ -1724,7 +1724,7 @@ A confirmação do cadastro é por **código digitado**, não por link: o e-mail
 Veja [Problemas comuns na nuvem do grupo](#problemas-comuns-na-nuvem-do-grupo), em 2.4.
 
 **Esqueci minha senha.**
-Na tela de acesso à nuvem, clique em **Esqueci minha senha**, informe o e-mail da conta e envie. Chega um link por e-mail que abre o QualiLab já na tela de **criar uma senha nova**. Feito isso, você entra direto. O link vale por pouco tempo e só pode ser usado uma vez; se der "Link expirado", peça outro na mesma tela. Confira o **spam**. Por segurança, a mensagem na tela é a mesma exista ou não uma conta com aquele e-mail (o app não confirma quem está cadastrado).
+Na tela de acesso à nuvem, clique em **Esqueci minha senha**, informe o e-mail da conta e clique em **Enviar código**. Chega um **código** por e-mail: digite-o na tela que se abre e clique em **Confirmar código**, e o QualiLab segue para **criar uma senha nova**. Feito isso, você entra direto. É código, e não link, porque o antivírus de link de muitas caixas institucionais abre o link antes da pessoa e o gasta. O código vale por pouco tempo e só uma vez; se ele não servir, use **Reenviar código** e digite o do e-mail mais recente. Se o e-mail trouxer um link em vez de um código (uma nuvem de grupo cujo modelo de e-mail é o padrão do Supabase), clique no link: ele abre a mesma tela de senha nova, e se der "Link expirado", peça outro. Confira o **spam**. Por segurança, a mensagem na tela é a mesma exista ou não uma conta com aquele e-mail (o app não confirma quem está cadastrado).
 
 Se aparecer **"O servidor atingiu o limite de e-mails desta hora"**, não é problema com a sua conta:
 o servidor tem uma cota de envio por hora, compartilhada entre confirmações de cadastro e

@@ -1534,7 +1534,7 @@ Escribe **todos los números** del correo en **Confirma tu registro**. El códig
 Consulta [Problemas comunes en la nube del grupo](#problemas-comunes-en-la-nube-del-grupo), en 2.4.
 
 **Olvidé la contraseña.**
-En el acceso a nube, pulsa **Olvidé mi contraseña**, indica correo y envía. El enlace abre la pantalla de **nueva contraseña**; después inicia sesión. Es temporal y de un solo uso: si caducó, solicita otro. Revisa spam. La respuesta en pantalla es igual exista o no esa cuenta.
+En el acceso a nube, pulsa **Olvidé mi contraseña**, indica el correo y pulsa **Enviar código**. Llega un **código** por correo: escríbelo en la pantalla que se abre y pulsa **Confirmar código**, y QualiLab sigue a la pantalla de **nueva contraseña**; después entras directamente. Es un código, y no un enlace, porque el antivirus de enlaces de muchos buzones institucionales abre el enlace antes que la persona y lo gasta. El código es temporal y de un solo uso: si no sirve, usa **Reenviar código** y escribe el del correo más reciente. Si el correo trae un enlace en lugar de un código (una nube de grupo con la plantilla de correo por defecto de Supabase), haz clic en el enlace: abre la misma pantalla de nueva contraseña, y si caducó, solicita otro. Revisa spam. La respuesta en pantalla es igual exista o no esa cuenta.
 
 Si se agotó el **límite horario de correos del servidor**, espera y reintenta; afecta a confirmaciones y recuperaciones, no solo a tu cuenta. Si persiste, informa al administrador, que puede configurar SMTP propio.
 
