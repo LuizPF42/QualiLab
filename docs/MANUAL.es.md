@@ -6,7 +6,7 @@
 
 **Guía completa de uso, desde el primer acceso hasta la publicación de resultados.**
 
-[Português](MANUAL.md) · [English](MANUAL.en.md) · **Español** · [Leer en el navegador](manual.html?lang=es)
+[Português](MANUAL.md) · [English](MANUAL.en.md) · **Español** · [Leer en el navegador](https://qualilab.app/manual-es)
 
 > 🤖 **Traducción hecha con IA.** Este texto se tradujo del portugués con inteligencia artificial. Si algo suena extraño o parece incorrecto, la [versión en portugués](MANUAL.md) es la referencia.
 
