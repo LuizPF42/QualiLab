@@ -397,7 +397,7 @@ Depois de abrir um projeto, o **cabeçalho** tem duas linhas:
 | Aba | Para quê |
 |---|---|
 | **Codificação** | Ler o documento e aplicar códigos/categorias |
-| **Reconciliação** | *(só projeto coletivo; some sob codificação cega e no modo foco)* consolidar o gabarito |
+| **Reconciliação** | *(só projeto coletivo; some sob codificação cega)* consolidar o gabarito |
 | **Leitura** | Ler o documento inteiro, ou todos os trechos de um código |
 | **Memos** | Notas analíticas |
 | **Esquema** | Organizar códigos e categorias em lote *(some no modo foco)* |
@@ -413,7 +413,7 @@ Depois de abrir um projeto, o **cabeçalho** tem duas linhas:
 - A **pílula do projeto**, ex.: `rascunho · Meu Projeto · individual ▾`. O prefixo mostra o modo de armazenamento (`arquivo`/`nuvem`/`nuvem pessoal`/`rascunho`) e a **cor** reforça onde os dados estão: neutra = rascunho (neste navegador), verde = arquivo no seu disco, azul = nuvem (servidor padrão), violeta = nuvem no seu próprio Supabase, âmbar = nuvem sem conexão. Passe o mouse para a explicação (em modo rascunho, inclui o % usado do armazenamento do navegador); clicar abre o **hub de gestão do projeto**. Na nuvem, a pílula traz também o código de acesso.
 - O **selo de IA** do projeto, logo depois da pílula: anel **verde** quando os recursos de IA estão ativados; **barrado em vermelho** quando estão desativados ou restritos aos administradores (passe o mouse para ver qual). Só administradores trocam, com confirmação; para os demais, o clique explica o estado (veja [17.7](#177-desligar-a-ia-neste-projeto)).
 - Seu **nome**, **clicável em todos os modos** (nuvem, rascunho e arquivo) → Minha conta. Em modo offline, é também a porta de entrada para configurar a sua chave/modelo de IA, inclusive o Ollama local (veja a [seção 17](#17-codificar-e-analisar-com-ia)).
-- *(Admin, projeto coletivo)* **admin / ● foco**: o modo foco esconde a Reconciliação, o Esquema e o filtro **Ver:**, para você codificar como qualquer membro (suas permissões não mudam, só a sua tela).
+- *(Admin, projeto coletivo)* **admin / ● foco**: o modo foco esconde o Esquema e o filtro **Ver:**, para você codificar como qualquer membro (suas permissões não mudam, só a sua tela).
 - *(Membro, com distribuição de documentos)* a pílula **N documento(s) seu(s)**.
 - **trocar projeto** / **sair** (modo nuvem).
 - **exportar ▾** (quando há documentos) e **importar ▾** (sempre, exceto para quem tem papel de somente leitura).

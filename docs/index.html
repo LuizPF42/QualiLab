@@ -1091,7 +1091,7 @@ try {
 // motivo pratico: sem build nem cache-busting, o pesquisador que relata um problema nao tem
 // como dizer QUAL build ele esta usando (o navegador pode estar servindo uma copia antiga).
 // A cada release, suba isto E acrescente a entrada no CHANGELOG.md.
-const QUALILAB_VERSION = '1.4.108';
+const QUALILAB_VERSION = '1.4.109';
 // QUALILAB_SCHEMA_VERSION — a versao do BANCO que este app espera. Nao e a do app: muda so quando o
 // app passa a PRECISAR de algo novo no servidor (tabela, coluna, funcao que ele chama). O assistente
 // do servidor compara com o que a qualilab_server_check() do banco responde e, se o servidor estiver
@@ -20750,7 +20750,7 @@ function App(){
   // FR-05: "modo foco" do admin — UI-only, o servidor continua tratando como admin (RLS intacta).
   const focusMode = isAdmin && userMode;   // admin agindo como usuário: esconde abas/controles de admin, fixa "Ver: minhas"
   const adminUI = isAdmin && !userMode;    // mostrar controles de admin no cliente? (não em foco)
-  useEffect(()=>{ if(focusMode){ setViewCoder('mine'); setMainView(v=>(v==='esquema'||v==='reconciliar')?'codificar':v); } }, [focusMode]); // ao entrar em foco: só as minhas codificações e fora das telas de admin
+  useEffect(()=>{ if(focusMode){ setViewCoder('mine'); setMainView(v=>v==='esquema'?'codificar':v); } }, [focusMode]); // ao entrar em foco: só as minhas codificações e fora do Esquema (a Reconciliação o membro vê; ver visibleViews)
   /* DISTRIBUIÇÃO + CEGO — o estado e as ações vivem no hook `useProjFlags` (o `projFlags` cru e
      o `loadDistribution` ficam privados lá). A chamada mora AQUI, e não junto dos outros
      useState lá em cima, porque precisa do `isAdmin`, declarado poucas linhas acima — chamá-la
@@ -26371,7 +26371,10 @@ function LogoutKeyModal({ onDelete, onKeep, onCancel }){
 function visibleViews({ projectMode, focusMode, blindLock, aiLock, readOnly }){
   const groups = [];
   const g1 = [{ id:'codificar', label:t('nav.coding') }];
-  if(projectMode==='collective' && !focusMode && !blindLock) g1.push({ id:'reconciliar', label:t('nav.reconcile') });
+  /* SEM `!focusMode` (dez/2026): o foco e o admin vendo a tela de um MEMBRO, e o membro ve a
+     Reconciliacao (o Concordo/Discordo e dele desde a 1.4.64). Esconde-la so no foco fazia a aba
+     existir para o membro e sumir para o admin que fingia ser membro. Quem tira dela e o cego. */
+  if(projectMode==='collective' && !blindLock) g1.push({ id:'reconciliar', label:t('nav.reconcile') });
   groups.push(g1);
   const g2 = [{ id:'visualizar', label:t('nav.reading') }, { id:'memos', label:t('nav.memos') }];
   if(!focusMode) g2.push({ id:'esquema', label:t('nav.scheme') });

@@ -398,7 +398,7 @@ Con un proyecto abierto, el **encabezado** tiene dos filas:
 | Pestaña | Para qué sirve |
 |---|---|
 | **Codificación** | Leer el documento y aplicar códigos/categorías |
-| **Reconciliación** | *(Solo proyecto colectivo; desaparece con codificación a ciegas y en modo foco)* consolidar la referencia |
+| **Reconciliación** | *(Solo proyecto colectivo; desaparece con codificación a ciegas)* consolidar la referencia |
 | **Lectura** | Leer el documento completo o todos los fragmentos de un código |
 | **Memos** | Notas analíticas |
 | **Esquema** | Organizar códigos y categorías en lote *(desaparece en modo foco)* |
@@ -414,7 +414,7 @@ Con un proyecto abierto, el **encabezado** tiene dos filas:
 - El **indicador del proyecto**, p. ej., `borrador · Mi Proyecto · individual ▾`. El prefijo muestra el almacenamiento (`archivo`/`nube`/`nube personal`/`borrador`) y el **color** lo refuerza: neutro = borrador en este navegador; verde = archivo en disco; azul = nube estándar; violeta = tu Supabase; ámbar = nube sin conexión. Pasa el mouse para ver la explicación (en borrador incluye el porcentaje de almacenamiento usado); haz clic para abrir la **gestión del proyecto**. En nube incluye el código de acceso.
 - El **indicador de IA**: anillo **verde** cuando está activada; **tachado en rojo** cuando está desactivada o restringida a admins (la ayuda emergente distingue los casos). Solo admins lo cambian, con confirmación; para los demás, el clic explica el estado ([17.7](#177-desactivar-la-ia-en-este-proyecto)).
 - Tu **nombre**, **pulsable en todos los modos**, abre Mi cuenta. También permite configurar clave/modelo de IA sin conexión, incluido Ollama local ([sección 17](#17-codificar-y-analizar-con-ia)).
-- *(Admin, colectivo)* **admin / ● foco**: oculta Reconciliación, Esquema y el filtro **Ver:** para codificar como miembro; cambia la pantalla, no los permisos.
+- *(Admin, colectivo)* **admin / ● foco**: oculta Esquema y el filtro **Ver:** para codificar como miembro; cambia la pantalla, no los permisos.
 - *(Miembro con distribución)* el indicador **N documento(s) tuyo(s)**.
 - **cambiar proyecto** / **salir** (nube).
 - **exportar ▾** (si hay documentos) e **importar ▾** (excepto para solo lectura).

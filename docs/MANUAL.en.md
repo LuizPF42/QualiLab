@@ -401,7 +401,7 @@ Once a project is open, the **header** has two lines:
 | Tab | What for |
 |---|---|
 | **Coding** ("Codificação") | Read the document and apply codes/attributes |
-| **Reconciliation** ("Reconciliação") | *(collective project only; hidden under blind coding and in focus mode)* consolidate the reference layer |
+| **Reconciliation** ("Reconciliação") | *(collective project only; hidden under blind coding)* consolidate the reference layer |
 | **Reading** ("Leitura") | Read the whole document, or every passage of one code |
 | **Memos** | Analytic notes |
 | **Scheme** ("Esquema") | Organize codes and attributes in bulk *(hidden in focus mode)* |
@@ -417,7 +417,7 @@ Once a project is open, the **header** has two lines:
 - The **project pill**, e.g. `rascunho · My Project · individual ▾`. The prefix shows the storage mode (`arquivo` = file / `nuvem` = cloud / `nuvem pessoal` = personal cloud / `rascunho` = draft) and the **color** reinforces where the data lives: neutral = draft (this browser), green = file on your disk, blue = cloud (default server), violet = cloud on your own Supabase, amber = cloud with no connection. Hover for the explanation (in draft mode it includes the % of browser storage used); clicking opens the **project management hub**. In the cloud, the pill also carries the access code.
 - The project's **AI badge**, right after the pill: a **green** ring when the AI features are turned on; **barred in red** when they are turned off or restricted to admins (hover to see which). Only admins switch it, with confirmation; for everyone else, clicking explains the state (see [17.7](#177-turning-ai-off-in-this-project)).
 - Your **name**, **clickable in every mode** (cloud, draft and file) → My account. In offline mode, it is also the door to configure your AI key/model, local Ollama included (see [section 17](#17-coding-and-analyzing-with-ai)).
-- *(Admin, collective project)* **admin / ● focus** ("admin / ● foco"): focus mode hides Reconciliation, the Scheme and the **View:** filter, so you code like any member (your permissions do not change, only your screen).
+- *(Admin, collective project)* **admin / ● focus** ("admin / ● foco"): focus mode hides the Scheme and the **View:** filter, so you code like any member (your permissions do not change, only your screen).
 - *(Member, with document assignment)* the **N document(s) of yours** pill ("N documento(s) seu(s)").
 - **switch project** ("trocar projeto") / **sign out** ("sair") (cloud mode).
 - **export ▾** ("exportar ▾") (when there are documents) and **import ▾** ("importar ▾") (always, except for anyone with the read-only role).

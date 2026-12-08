@@ -14,6 +14,17 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.109 (08/12/2026)
+
+### O modo foco não esconde mais a Reconciliação
+
+O botão **admin / ● foco** existe para o administrador ver o projeto como um membro vê. Só que
+ele escondia a aba **Reconciliação**, e um membro comum a enxerga (num projeto coletivo sem
+codificação cega, é lá que ele marca "Concordo" e "Discordo"). O resultado era a aba aparecer
+para os membros e sumir para o administrador justamente quando ele fingia ser um deles. Agora o
+foco a mantém; quem continua tirando a Reconciliação da tela é a codificação cega. O foco segue
+escondendo o Esquema e o filtro **Ver:**, e fixando a tela nas suas próprias codificações.
+
 ## 1.4.108 (08/12/2026)
 
 ### Justificar o "Concordo" e o "Discordo"
