@@ -735,6 +735,13 @@ La codificación crea **conjuntos** de fragmentos. Una conexión registra una af
 
 *Solo en proyectos colectivos y fuera de la codificación a ciegas. En un individual, continúa en la [sección 9](#9-lectura).* Aquí el equipo consolida la **referencia** a partir del trabajo individual. La columna izquierda tiene **Categorías** y **Códigos**; cada sección incluye listas contraíbles de **Documentos** (uno o **Todos los documentos**) y **Categorías/Códigos** (uno en todos los documentos). Empiezan contraídas y muestran la selección junto al título. Elegir un elemento abre su sección.
 
+**Filtros.** Arriba de la columna izquierda, el grupo **Filtros** acota la pantalla de dos maneras, que valen juntas:
+
+- **Codificador**: muestra solo los fragmentos que esa persona codificó y solo las categorías que respondió (una respuesta en blanco no cuenta). Cada tarjeta sigue mostrando a todo el equipo: los demás codificadores del fragmento, el marcador "N de M" y las respuestas de los colegas siguen ahí. La pregunta es "dónde está Ana", no "qué hizo Ana". Por eso no es el filtro [Ver:](#58-filtro-ver-de-quién-es-lo-que-aparece), que ocultaría a los demás y convertiría cada marcador en "1 de 1".
+- **Categorías del documento**: las categorías de lista cerrada y las de Sí/No, como en el filtro de la Lectura. Solo entran los documentos con el valor elegido (vale la referencia; sin referencia, la respuesta de cualquier codificador).
+
+Con un filtro activo, las listas de la columna muestran solo lo que está en él, y cada pantalla dice cuánto quedó fuera ("Filtro activo: 2 de 4 fragmento(s)"), con **limpiar filtros**. Los botones de consolidar en bloque actúan sobre lo que está en pantalla. Un documento abierto antes de un filtro que lo deja fuera sigue abierto, con un aviso. El filtro es del proyecto abierto: cambiar de proyecto no lo lleva consigo.
+
 **Categorías.** Para cada documento y categoría se ve la **Referencia**, definida por el admin, y las respuestas individuales con **✓** (igual), **✗** (diferente) o **·** (sin referencia). Sin referencia, se indica si las respuestas **coinciden** o **divergen**; los campos vacíos no cuentan. **Tu respuesta** permite a cada codificador registrar o cambiar la suya sin modificar la referencia. En Todos los documentos se elige una categoría y se consolida documento por documento.
 
 **Códigos.** Cada **grupo** reúne las codificaciones **superpuestas** del mismo código. **N de M · consenso** indica cuántos codificadores lo marcaron; si todos coinciden, la tarjeta se destaca. **Consolidar en la final →** pasa el grupo a la capa final; si ya está, puedes **quitarlo del final**.

@@ -14,6 +14,32 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.110 (08/12/2026)
+
+### Filtros na Reconciliação: por codificador e por categoria do documento
+
+A Reconciliação não tinha filtro nenhum. Em **(Todos os documentos)**, os trechos de todos os
+documentos vinham misturados, e não havia como ver "só os documentos de gênero feminino" ou "só o
+que o Bruno codificou". Agora o alto da coluna da esquerda tem o grupo **Filtros**, com dois
+recortes que valem juntos:
+
+- **Codificador** mostra só os trechos em que aquela pessoa codificou e só as categorias que ela
+  respondeu. Cada card continua com a equipe inteira: os outros codificadores, o placar "N de M"
+  e as respostas dos colegas seguem lá. Não é o filtro **Ver:** das outras telas, que esconderia
+  os colegas e faria todo placar virar "1 de 1".
+- **Categorias do documento** deixa só os documentos com o valor escolhido, como o filtro da
+  Leitura.
+
+Com um filtro ligado, as listas da coluna mostram só o que está nele, e cada tela diz quanto ficou
+de fora ("Filtro ativo: 2 de 4 trecho(s)"), com **limpar filtros**. Os botões de consolidar em
+massa agem sobre o que está na tela.
+
+### Categoria Sim/Não nos filtros
+
+Nos filtros por categoria da Leitura e dos Gráficos, uma categoria do tipo Sim/Não só oferecia
+"(qualquer)", e filtrar por ela era impossível. Agora ela oferece **Sim** e **Não**. Uma categoria
+de data, que também só oferecia "(qualquer)", saiu do filtro da Leitura.
+
 ## 1.4.109 (08/12/2026)
 
 ### O modo foco não esconde mais a Reconciliação

@@ -1091,7 +1091,7 @@ try {
 // motivo pratico: sem build nem cache-busting, o pesquisador que relata um problema nao tem
 // como dizer QUAL build ele esta usando (o navegador pode estar servindo uma copia antiga).
 // A cada release, suba isto E acrescente a entrada no CHANGELOG.md.
-const QUALILAB_VERSION = '1.4.109';
+const QUALILAB_VERSION = '1.4.110';
 // QUALILAB_SCHEMA_VERSION — a versao do BANCO que este app espera. Nao e a do app: muda so quando o
 // app passa a PRECISAR de algo novo no servidor (tabela, coluna, funcao que ele chama). O assistente
 // do servidor compara com o que a qualilab_server_check() do banco responde e, se o servidor estiver
@@ -2351,6 +2351,16 @@ const MSG_PT = {
   'rec.cat.noDocs': 'Nenhum documento no projeto.',
   'rec.pending': '{n} pendente',
   'rec.pendingN': '{n} pendentes',
+  'rec.filter.title': 'Filtros',
+  'rec.filter.coder': 'Codificador',
+  'rec.filter.coderHint': 'Mostra só os trechos em que a pessoa codificou e as categorias que ela respondeu. Cada cartão continua com toda a equipe.',
+  'rec.filter.cats': 'Categorias do documento',
+  'rec.filter.nCats': '{n} categoria(s)',
+  'rec.filter.empty': 'Nada neste filtro.',
+  'rec.filter.shown.passages': 'Filtro ativo: {n} de {total} trecho(s).',
+  'rec.filter.shown.documents': 'Filtro ativo: {n} de {total} documento(s).',
+  'rec.filter.shown.categories': 'Filtro ativo: {n} de {total} categoria(s).',
+  'rec.filter.docOut': 'Filtro ativo: este documento fica fora do filtro de categorias.',
   'rec.codes.all': 'Códigos: todos os documentos{filter}',
   'rec.codes.all.hint': 'Cada grupo reúne as codificações que se sobrepõem com o mesmo código. Consolide na camada **final** do projeto. **Concordo** registra uma codificação sua no trecho, na camada individual, marcada como concordância.',
   'rec.allMine.tip': 'Consolida no gabarito final todas as suas codificações ainda não consolidadas (respeitando o filtro de código)',
@@ -3925,8 +3935,6 @@ const MSG_PT = {
   'chart.patterns.tip': 'Sobrepõe texturas às barras, para distinguir cores parecidas (útil para daltonismo). Vale para as abas de barras e sai junto no SVG/PNG exportado.',
   'chart.filter.noCats': 'Nenhuma categoria com opções para filtrar. Crie categorias de Texto Fechado, Múltipla Escolha ou Caixa de Seleção.',
   'chart.filter.hint': 'Restringe todos os gráficos aos documentos que atendem às condições selecionadas.',
-  'chart.filter.any': '(qualquer)',
-  'chart.filter.clear': 'limpar filtros',
   'chart.filter.count': '{n} de {total} documento(s) no filtro.',
   'chart.noValue': '(sem valor)',
   'chart.cloud.codes': '✎ Códigos (filtram a nuvem)',
@@ -5133,6 +5141,16 @@ const MSG_EN = {
   'rec.cat.noDocs': 'No document in this project.',
   'rec.pending': '{n} pending',
   'rec.pendingN': '{n} pending',
+  'rec.filter.title': 'Filters',
+  'rec.filter.coder': 'Coder',
+  'rec.filter.coderHint': 'Shows only the passages this person coded and the attributes they answered. Each card still shows the whole team.',
+  'rec.filter.cats': 'Document attributes',
+  'rec.filter.nCats': '{n} attribute(s)',
+  'rec.filter.empty': 'Nothing in this filter.',
+  'rec.filter.shown.passages': 'Filter on: {n} of {total} passage(s).',
+  'rec.filter.shown.documents': 'Filter on: {n} of {total} document(s).',
+  'rec.filter.shown.categories': 'Filter on: {n} of {total} attribute(s).',
+  'rec.filter.docOut': 'Filter on: this document is outside the attribute filter.',
   'rec.codes.all': 'Codes: all documents{filter}',
   'rec.codes.all.hint': 'Each group gathers the codings that overlap with the same code. Consolidate them into the project’s **final** layer. **I agree** records a coding of your own on the passage, on the individual layer, marked as agreement.',
   'rec.allMine.tip': 'Consolidates into the final reference layer all of your codings that are not consolidated yet (honouring the code filter)',
@@ -6707,8 +6725,6 @@ const MSG_EN = {
   'chart.patterns.tip': 'Overlays patterns on the bars so similar colours can be told apart (useful for colour blindness). Applies to the bar tabs and is included in the exported SVG/PNG.',
   'chart.filter.noCats': 'No attribute has options to filter by. Create Closed Text, Multiple Choice or Checkbox attributes.',
   'chart.filter.hint': 'Restricts every chart to the documents that meet the selected conditions.',
-  'chart.filter.any': '(any)',
-  'chart.filter.clear': 'clear filters',
   'chart.filter.count': '{n} of {total} document(s) in the filter.',
   'chart.noValue': '(no value)',
   'chart.cloud.codes': '✎ Codes (they filter the cloud)',
@@ -7882,6 +7898,16 @@ const MSG_ES = {
   'rec.cat.noDocs': 'No hay ningún documento en el proyecto.',
   'rec.pending': '{n} pendiente',
   'rec.pendingN': '{n} pendientes',
+  'rec.filter.title': 'Filtros',
+  'rec.filter.coder': 'Codificador',
+  'rec.filter.coderHint': 'Muestra solo los fragmentos que esta persona codificó y las categorías que respondió. Cada tarjeta sigue mostrando a todo el equipo.',
+  'rec.filter.cats': 'Categorías del documento',
+  'rec.filter.nCats': '{n} categoría(s)',
+  'rec.filter.empty': 'Nada en este filtro.',
+  'rec.filter.shown.passages': 'Filtro activo: {n} de {total} fragmento(s).',
+  'rec.filter.shown.documents': 'Filtro activo: {n} de {total} documento(s).',
+  'rec.filter.shown.categories': 'Filtro activo: {n} de {total} categoría(s).',
+  'rec.filter.docOut': 'Filtro activo: este documento queda fuera del filtro de categorías.',
   'rec.codes.all': 'Códigos: todos los documentos{filter}',
   'rec.codes.all.hint': 'Cada grupo reúne las codificaciones que se superponen con el mismo código. Consolida en la capa **final** del proyecto. **De acuerdo** registra una codificación tuya en el fragmento, en la capa individual, marcada como acuerdo.',
   'rec.allMine.tip': 'Consolida en la referencia final todas tus codificaciones aún no consolidadas (respetando el filtro de código)',
@@ -9456,8 +9482,6 @@ const MSG_ES = {
   'chart.patterns.tip': 'Superpone texturas a las barras, para distinguir colores parecidos (útil para el daltonismo). Vale para las pestañas de barras y sale también en el SVG/PNG exportado.',
   'chart.filter.noCats': 'Ninguna categoría con opciones para filtrar. Crea categorías de Texto Cerrado, Opción Múltiple o Casilla de Verificación.',
   'chart.filter.hint': 'Restringe todos los gráficos a los documentos que cumplen las condiciones seleccionadas.',
-  'chart.filter.any': '(cualquiera)',
-  'chart.filter.clear': 'limpiar filtros',
   'chart.filter.count': '{n} de {total} documento(s) en el filtro.',
   'chart.noValue': '(sin valor)',
   'chart.cloud.codes': '✎ Códigos (filtran la nube)',
@@ -19718,7 +19742,8 @@ function mergeArea(estado, patch){
 /* Os iniciais ficam de fora da App() para servirem tambem de RESET: `mudaX(X_INICIAL)` volta a
    area inteira ao comeco, que e o que "cancelar" quer dizer em quase todas elas. */
 const EDIT_INITIAL = { ativa: false, texto: '', titulo: '' };
-const RECON_INITIAL  = { aba: 'categorias', doc: 'all', cat: '', code: 'all' };
+// `filter`: the filter by attribute and by coder (item RF), { pid, cats, coder }; read through reconFilterFor
+const RECON_INITIAL  = { aba: 'categorias', doc: 'all', cat: '', code: 'all', filter: null };
 const SEARCH_INITIAL  = { aberta: false, query: '', idx: 0, opts: { re: false, cs: false, whole: false } };
 /* PDF-BLOCK. Este e o cluster que a S5 tentou extrair como HOOK (`usePdfBlock`) e RECUSOU por
    medicao: o retorno teria ~20 valores contra ~4 privados. Como AREA de reducer o problema
@@ -23174,7 +23199,7 @@ function App(){
         const codesAllMode = recon.aba==='codigos' && recon.doc==='all';
         const ctx = recon.doc==='all' ? t('recon.allDocs') : (activeDoc?` · ${activeDoc.name}`:'');
         // códigos que têm alguma codificação (conjunto útil para o seletor da aba Códigos)
-        const codedIds = new Set(allCodings.map(c=>c.code_id));
+        const codedIds = new Set(allCodings.map(c=>c.code_id)), rf = reconFilterFor(recon.filter, project.id, cats), clearRf = ()=>mudaRecon({ filter:null });
         const reconCodes = codes.filter(c=>codedIds.has(c.id)), disagree = reconDisagreeActions({ store, projectId:project.id, canDisagree:can('code'), codingMemo, onJustifyAgree:setCodingMemoTarget, onError:e=>setErr(t('err.coding.save',{e:String(e.message||e)})) });
         return html`<div class="split">
       <!-- RECONCILIACAO: barra lateral (Categorias / Códigos + navegação) + detalhe à direita -->
@@ -23182,8 +23207,8 @@ function App(){
         <div class="pane-head"><span class="h" style="margin:0">${t('nav.reconcile')}</span></div>
         <div class="pane-body scroll" style="padding:0">
           <div style="background:var(--surface);min-height:100%;padding-bottom:8px">
-            <${ReconcileNav} recon=${recon} onRecon=${mudaRecon} docs=${docs} cats=${cats} codes=${reconCodes}
-              codePath=${codePath} onPickDoc=${setActiveId} />
+            <${ReconcileNav} recon=${recon} onRecon=${mudaRecon} docs=${docs} cats=${cats} codes=${reconCodes} coders=${coders} allCodings=${allCodings} allValues=${allValues}
+              codePath=${codePath} onPickDoc=${setActiveId} reconFilter=${rf} onReconFilter=${f=>mudaRecon({ filter:{ ...f, pid:project.id } })} />
           </div>
         </div>
       </section>
@@ -23195,16 +23220,16 @@ function App(){
         <div class="pane-body scroll">
           <div style="max-width:900px;margin:0 auto">
             ${catsAllMode
-              ? html`<${ReconcileCatAcrossDocs} docs=${docs} cat=${cats.find(c=>c.id===recon.cat)} allValues=${allValues} isOwner=${isAdmin} userId=${user?.id} onSetFinalDoc=${setFinalValueDoc} onSetOwnDoc=${can('code') ? setValueDoc : null} />`
+              ? html`<${ReconcileCatAcrossDocs} docs=${docs} cat=${cats.find(c=>c.id===recon.cat)} allValues=${allValues} isOwner=${isAdmin} userId=${user?.id} onSetFinalDoc=${setFinalValueDoc} onSetOwnDoc=${can('code') ? setValueDoc : null} reconFilter=${rf} onClearFilter=${clearRf} />`
               : codesAllMode
-              ? html`<${ReconcileCodesAllDocs} docs=${docs} allCodings=${allCodings} coders=${coders}
+              ? html`<${ReconcileCodesAllDocs} docs=${docs} allCodings=${allCodings} coders=${coders} allValues=${allValues} reconFilter=${rf} onClearFilter=${clearRf}
                   codeById=${codeById} codePath=${codePath} isOwner=${isAdmin} userId=${user?.id} selCode=${recon.code} disagree=${disagree} readOnly=${!can('code')}
                   onConsolidateDoc=${async (docId,codeId,start,end,quote,o)=>{ await addFinalCoding(docId,codeId,start,end,quote); if(!o?.batch) loadAll(); }}
                   onReload=${loadAll}
                   onAgreeDoc=${async (docId,codeId,start,end,quote)=>{ await addAgreementCoding(docId,codeId,start,end,quote); loadAll(); }}
                   onConsolidated=${(n)=>logAct({ op:'reconcile', layer:'final', target_kind:'project', target_id:project.id, detail:{ codings:n } })}
                   onDelCoding=${async id=>{ await delCoding(id); loadAll(); }} />`
-              : html`<${Reconcile} activeDoc=${activeDoc} codings=${codings} coders=${coders}
+              : html`<${Reconcile} activeDoc=${activeDoc} codings=${codings} coders=${coders} reconFilter=${rf} onClearFilter=${clearRf}
                   codeById=${codeById} codePath=${codePath} tab=${recon.aba} disagree=${disagree} readOnly=${!can('code')}
                   cats=${cats} values=${values} isOwner=${isAdmin} userId=${user?.id} onSetFinal=${setFinalValue} onSetOwn=${can('code') ? setValue : null}
                   onConsolidate=${(codeId,start,end,quote)=>addFinalCoding(activeId,codeId,start,end,quote)}
@@ -28309,6 +28334,31 @@ function readingAgreeActions({ store, projectId, userId, allCodings, addAgreemen
   };
 }
 
+/* ============ The filter by document category: ONE piece for the Reading, the Charts and the
+   Reconciliation (dec/2026). It was written twice, identical, and the Reconciliation (item RF) would
+   have been the third copy (M5). The values offered are what filterDocIdsByCats compares.
+   A YES/NO category offers Yes and No: it has no `options`, so the old blocks offered only "(any)"
+   and filtering by it was impossible. A category with nothing to choose (a date) is left out,
+   instead of a select with "(any)" alone. The special options (not informed, other) stay out, as
+   before. The label passes through catValueLabel: the stored value stays, the display translates. */
+function catFilterChoices(cat){
+  if(!cat) return [];
+  if(cat.kind==='boolean') return [BOOL_SIM, BOOL_NAO];
+  if(!CAT_CLOSED(cat.kind)) return [];
+  return (cat.options||[]).filter(o=>!isSpecialOpt(o));
+}
+// `onFilter` receives an UPDATER (f => next), as setState does: the three callers are setters
+function CatFilterFields({ cats, filter, onFilter }){
+  return (cats||[]).filter(c=>catFilterChoices(c).length>0).map(cat=>html`<div key=${cat.id} class="field" style="margin-bottom:8px">
+    <div class="field-label" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title=${cat.name}>${cat.name}</div>
+    <select class="opt" style="width:100%" aria-label=${cat.name}
+      value=${(filter||{})[cat.id]||''} onChange=${e=>{ const v=e.target.value; onFilter(f=>{ const n={...f}; if(v) n[cat.id]=v; else delete n[cat.id]; return n; }); }}>
+      <option value="">${t('viz.any')}</option>
+      ${catFilterChoices(cat).map(o=>html`<option value=${o}>${catValueLabel(o)}</option>`)}
+    </select>
+  </div>`);
+}
+
 /* ============ VizNav — painel esquerdo da Leitura ============
    Visual idêntico ao painel de Codificação: mesmas classes CSS, sem fundo colorido. */
 function VizNav({ cats, codes, allCodings, allValues, docs, view, catFilter, selCode,
@@ -28316,7 +28366,7 @@ function VizNav({ cats, codes, allCodings, allValues, docs, view, catFilter, sel
   // COLAPSADA por padrão: são até N selects empurrando a árvore de códigos — que é o assunto do
   // painel — pra baixo da dobra. Quem tem filtro ativo vê a pílula no cabeçalho da seção.
   const [catsOpen, setCatsOpen] = useState(false);
-  const closedCats = cats.filter(c=>CAT_CLOSED(c.kind)||c.kind==='date');
+  const closedCats = cats.filter(c=>catFilterChoices(c).length>0);
   const tops = codes.filter(c=>!c.parent_id);
   const childrenOf = (id)=>codes.filter(c=>c.parent_id===id);
 
@@ -28357,15 +28407,7 @@ function VizNav({ cats, codes, allCodings, allValues, docs, view, catFilter, sel
         ${hasFilter && html`<span class="pill" style="font-size:10px;padding:1px 8px">${t('viz.filterOn')}</span>`}
       </div>
       ${catsOpen && html`<div style="padding:4px 14px 12px">
-        ${closedCats.map(cat=>{ const opts=(cat.options||[]).filter(o=>!isSpecialOpt(o));
-          return html`<div key=${cat.id} class="field" style="margin-bottom:8px">
-            <div class="field-label" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title=${cat.name}>${cat.name}</div>
-            <select class="opt" style="width:100%"
-              value=${catFilter[cat.id]||''} onChange=${e=>{ const v=e.target.value; onCatFilter(f=>{ const n={...f}; if(v) n[cat.id]=v; else delete n[cat.id]; return n; }); }}>
-              <option value="">${t('viz.any')}</option>
-              ${opts.map(o=>html`<option value=${o}>${o}</option>`)}
-            </select>
-          </div>`; })}
+        <${CatFilterFields} cats=${closedCats} filter=${catFilter} onFilter=${onCatFilter} />
         ${hasFilter && html`<button class="btn sm ghost" style="width:100%" onClick=${()=>onCatFilter({})}>${t('viz.clearFilters')}</button>`}
       </div>`}
     </div>`}
@@ -30427,7 +30469,7 @@ function CatAgreeRows({ cat, finalVal, indivVals }){
   </div>`;
 }
 
-function Reconcile({ activeDoc, codings, coders, codeById, codePath, cats, values, isOwner, userId, tab, onSetFinal, onSetOwn, onConsolidate, onConsolidated, onAgree, onDelCoding, disagree, readOnly }){
+function Reconcile({ activeDoc, codings, coders, codeById, codePath, cats, values, isOwner, userId, tab, onSetFinal, onSetOwn, onConsolidate, onConsolidated, onAgree, onDelCoding, disagree, readOnly, reconFilter, onClearFilter }){
   // o hook vem ANTES do return antecipado (hook nao fica atras de condicao)
   const disc = useReconDisagreements(disagree, activeDoc?.id, tab==='codigos' && !!activeDoc);
   const [justDis, setJustDis] = useState(null);   // { row, quote, path } da discordancia sendo justificada
@@ -30437,18 +30479,28 @@ function Reconcile({ activeDoc, codings, coders, codeById, codePath, cats, value
   // coderKey, e NAO c.created_by: em projeto IMPORTADO o created_by e null em toda linha, e esta
   // tela dizia "1 de 1" com cinco codificadores no arquivo. Ver a nota do coderKey.
   const totalCoders = new Set(indiv.map(coderKey)).size || 1;
-  const groups = reconcileGroups(indiv);
+  // THE FILTER (item RF): the coder SELECTS the groups where that person is, and each group stays whole;
+  // the bulk buttons below act on what is shown. A document opened before an attribute filter that
+  // leaves it out stays open (it was chosen by name), and the note says it is outside the filter.
+  const rf = reconFilter || { cats:{}, coder:'' };
+  const allGroups = reconcileGroups(indiv);
+  const groups = allGroups.filter(g=>groupHasCoder(g, rf.coder));
+  const docOut = Object.keys(rf.cats).length>0 && !docMatchesCatFilter(activeDoc.id, rf.cats, catValueIndex(values||[]));
+  const catRows = (cat)=> (values||[]).filter(v=>v.category_id===cat.id && (v.layer||'individual')!=='final');
+  const catsShown = (cats||[]).filter(cat=>answeredBy(catRows(cat), rf.coder));
   const finalFor = (g)=> finals.find(f=>f.code_id===g.codeId && f.span_start < g.end && g.start < f.span_end);
   const nameOf = (id, fallback)=> (coders.find(c=>c.id===id)||{}).name || authorLabel(fallback);
   return html`<div class="section">
     ${tab==='categorias' && html`<div>
     <p class="h">${t('rec.cats.title')}</p>
     <p class="hint" dangerouslySetInnerHTML=${{__html: mdLite(t('rec.cats.hint'))}}></p>
+    <${ReconFilterNote} onClear=${onClearFilter} lines=${[docOut && t('rec.filter.docOut'),
+      rf.coder && t('rec.filter.shown.categories', {n:catsShown.length, total:(cats||[]).length})]} />
     ${(cats||[]).length===0 && html`<div class="card"><span class="meta">${t('rec.noCats')}</span></div>`}
-    ${(cats||[]).map(cat=>{
+    ${catsShown.map(cat=>{
       const finRow = (values||[]).find(v=>v.category_id===cat.id && v.layer==='final');
       const finalVal = finRow ? finRow.value : '';
-      const indivVals = (values||[]).filter(v=>v.category_id===cat.id && (v.layer||'individual')!=='final');
+      const indivVals = catRows(cat);
       return html`<div class="card" key=${cat.id} style="margin-bottom:8px;padding:10px 12px">
         <div style="font-size:12.5px;font-weight:600;margin-bottom:2px">${cat.name}</div>
         ${cat.description && html`<div class="hint" style="margin:0 0 6px;white-space:pre-wrap">${cat.description}</div>`}
@@ -30468,6 +30520,8 @@ function Reconcile({ activeDoc, codings, coders, codeById, codePath, cats, value
     ${tab==='codigos' && html`<div>
     <p class="h">${t('rec.codes.title')}</p>
     <p class="hint" dangerouslySetInnerHTML=${{__html: mdLite(t('rec.codes.hint') + (totalCoders>1?' '+t('rec.nCoders',{n:totalCoders}):''))}}></p>
+    <${ReconFilterNote} onClear=${onClearFilter} lines=${[docOut && t('rec.filter.docOut'),
+      rf.coder && t('rec.filter.shown.passages', {n:groups.length, total:allGroups.length})]} />
     ${isOwner && (()=>{
       const pending = groups.filter(g=>!finalFor(g));
       // created_by CRU aqui e correto e nao e esquecimento: "feito por MIM" e sobre a sessao
@@ -30487,7 +30541,7 @@ function Reconcile({ activeDoc, codings, coders, codeById, codePath, cats, value
       </div>`;
     })()}
     ${disc.err && html`<div class="meta" style="color:var(--danger);margin-bottom:8px">${t('rec.dissent.loadErr')}</div>`}
-    ${groups.length===0 && html`<div class="card"><span class="meta">${t('rec.noCodings')}</span></div>`}
+    ${allGroups.length===0 && html`<div class="card"><span class="meta">${t('rec.noCodings')}</span></div>`}
     ${groups.map(g=>{
       const code = codeById[g.codeId]; const col = code?codeColor(code.hue,code.depth,code.hue_deg,false,code.sat):codeColor(0,0);
       const coderIds = [...new Set(g.items.map(coderKey))];
@@ -30537,7 +30591,19 @@ function Reconcile({ activeDoc, codings, coders, codeById, codePath, cats, value
    reconciliacao daquele documento; uma CATEGORIA (ou um CODIGO) abre ela em TODOS os documentos.
    A selecao so acende na secao ativa: `recon.doc` e um estado so para as duas, e acender o mesmo
    documento nas duas listas diria que as duas estao abertas. */
-function ReconcileNav({ recon, onRecon, docs, cats, codes, codePath, onPickDoc }){
+/* THE FILTER (item RF, dec/2026, reconciliar-filtro.js) narrows every list of this column: the
+   documents by the attributes, and, with a coder, each section to what that person coded (Codes)
+   or answered (Categories). Without it, the column would offer documents where the filtered view
+   is empty. `reconFilter` arrives already resolved for this project (reconFilterFor), as a new
+   object on every render of the App: the memo keys on its content. */
+function ReconcileNav({ recon, onRecon, docs, cats, codes, codePath, onPickDoc, reconFilter, onReconFilter, coders, allCodings, allValues }){
+  const rf = reconFilter || { cats:{}, coder:'' };
+  const rfKey = JSON.stringify(rf);
+  const scope = useMemo(()=> reconFilterScope(rf, docs, allCodings, allValues), [rfKey, docs, allCodings, allValues]);
+  const docsOf = (aba)=>{ const ids = aba==='codigos' ? scope.codingDocIds : scope.valueDocIds; return ids ? docs.filter(d=>ids.has(d.id)) : docs; };
+  const catsVis = scope.catIds ? cats.filter(c=>scope.catIds.has(c.id)) : cats;
+  const codesVis = scope.codeIds ? codes.filter(c=>scope.codeIds.has(c.id)) : codes;
+  const filtered = reconFilterActive(rf);
   const row = (active, label, onClick)=> html`<div class=${'node-row ' + (active ? 'sel' : '')} onClick=${onClick}
     style="cursor:pointer;border-radius:0;padding:7px 40px" title=${label}>
     <span class="node-name" style=${active ? 'font-weight:600' : ''}>${label}</span>
@@ -30549,30 +30615,32 @@ function ReconcileNav({ recon, onRecon, docs, cats, codes, codePath, onPickDoc }
   const nomeDoc = (id)=> (docs.find(d=>d.id===id) || {}).name || '';
   const listaDocs = (aba)=> {
     const ativa = recon.aba === aba;
+    const lista = docsOf(aba);
     return html`<${NavGroup} title=${t('nav.documents')} defaultOpen=${false} indent=${1}
         summary=${ativa ? (recon.doc === 'all' ? t('nav.allDocuments') : nomeDoc(recon.doc)) : ''}>
       ${row(ativa && recon.doc === 'all', t('nav.allDocuments'), ()=>onRecon({ aba, doc:'all' }))}
-      ${docs.length === 0 ? html`<div class="meta" style="padding:2px 40px">${t('nav.noDocument')}</div>`
-        : docs.map(d=>row(ativa && recon.doc === d.id, d.name, ()=>{ onRecon({ aba, doc:d.id }); onPickDoc(d.id); }))}
+      ${lista.length === 0 ? html`<div class="meta" style="padding:2px 40px">${filtered && docs.length ? t('rec.filter.empty') : t('nav.noDocument')}</div>`
+        : lista.map(d=>row(ativa && recon.doc === d.id, d.name, ()=>{ onRecon({ aba, doc:d.id }); onPickDoc(d.id); }))}
     </${NavGroup}>`;
   };
   const emTodosCat = recon.aba === 'categorias' && recon.doc === 'all';
   const emTodosCod = recon.aba === 'codigos' && recon.doc === 'all';
   const nomeCat = (cats.find(c=>c.id === recon.cat) || {}).name || '';
   return html`<div>
+    ${onReconFilter && html`<${ReconFilterPanel} reconFilter=${rf} onReconFilter=${onReconFilter} cats=${cats} coders=${coders} />`}
     ${head(recon.aba === 'categorias', '⍞ ' + t('tab.categories'), ()=>onRecon({ aba:'categorias' }))}
     ${listaDocs('categorias')}
     <${NavGroup} title=${t('tab.categories')} defaultOpen=${false} indent=${1} summary=${emTodosCat ? nomeCat : ''}>
-      ${cats.length === 0 ? html`<div class="meta" style="padding:2px 40px">${t('nav.noCategory')}</div>`
-        : cats.map(c=>row(emTodosCat && recon.cat === c.id, c.name, ()=>onRecon({ aba:'categorias', doc:'all', cat:c.id })))}
+      ${catsVis.length === 0 ? html`<div class="meta" style="padding:2px 40px">${filtered && cats.length ? t('rec.filter.empty') : t('nav.noCategory')}</div>`
+        : catsVis.map(c=>row(emTodosCat && recon.cat === c.id, c.name, ()=>onRecon({ aba:'categorias', doc:'all', cat:c.id })))}
     </${NavGroup}>
     ${head(recon.aba === 'codigos', '✎ ' + t('tab.codes'), ()=>onRecon({ aba:'codigos' }))}
     ${listaDocs('codigos')}
     <${NavGroup} title=${t('tab.codes')} defaultOpen=${false} indent=${1}
         summary=${emTodosCod ? (recon.code === 'all' ? t('nav.allCodes') : codePath(recon.code).join(' ▸ ')) : ''}>
       ${row(emTodosCod && recon.code === 'all', t('nav.allCodes'), ()=>onRecon({ aba:'codigos', doc:'all', code:'all' }))}
-      ${codes.length === 0 ? html`<div class="meta" style="padding:2px 40px">${t('nav.noCodedCode')}</div>`
-        : codes.map(c=>row(emTodosCod && recon.code === c.id, codePath(c.id).join(' ▸ '), ()=>onRecon({ aba:'codigos', doc:'all', code:c.id })))}
+      ${codesVis.length === 0 ? html`<div class="meta" style="padding:2px 40px">${filtered && codes.length ? t('rec.filter.empty') : t('nav.noCodedCode')}</div>`
+        : codesVis.map(c=>row(emTodosCod && recon.code === c.id, codePath(c.id).join(' ▸ '), ()=>onRecon({ aba:'codigos', doc:'all', code:c.id })))}
     </${NavGroup}>
   </div>`;
 }
@@ -30585,7 +30653,7 @@ function ReconcileNav({ recon, onRecon, docs, cats, codes, codePath, onPickDoc }
    um mesmo lote empatam no created_at e o Postgres devolve empate em ordem indefinida (ver
    listDocuments no store-supabase). Sem isto, percorrer 80 documentos a procura de um vira
    caca ao tesouro. Mesma regra do DocsNav, que ja ordena por nome por padrao. */
-function ReconcileCatAcrossDocs({ docs, cat, allValues, isOwner, userId, onSetFinalDoc, onSetOwnDoc }){
+function ReconcileCatAcrossDocs({ docs, cat, allValues, isOwner, userId, onSetFinalDoc, onSetOwnDoc, reconFilter, onClearFilter }){
   // this category's answers grouped by document, once (it filtered every answer of the project once
   // per document on every render). Before the early return: a hook must run on every render.
   const catId = cat?.id;
@@ -30595,13 +30663,21 @@ function ReconcileCatAcrossDocs({ docs, cat, allValues, isOwner, userId, onSetFi
     return m;
   }, [allValues, catId]);
   const lista = useMemo(()=> docsByName(docs), [docs]);
+  // THE FILTER (item RF): the attributes cut documents, and the coder keeps the documents where that
+  // person answered THIS category (a blank answer is not an answer); each card keeps every answer.
+  const rf = reconFilter || { cats:{}, coder:'' };
+  const rfKey = JSON.stringify(rf);
+  const allowed = useMemo(()=> Object.keys(rf.cats).length ? filterDocIdsByCats(docs, allValues, rf.cats) : null, [docs, allValues, rfKey]);
+  const shown = useMemo(()=> lista.filter(d=>(!allowed || allowed.has(d.id)) && answeredBy(rowsByDoc.get(d.id), rf.coder)), [lista, allowed, rowsByDoc, rfKey]);
   if(!cat) return html`<div class="card"><span class="meta">${t('rec.cat.none')}</span></div>`;
   return html`<div class="section">
     <p class="h">${t('rec.cat.title',{name:cat.name})}</p>
     <p class="hint" dangerouslySetInnerHTML=${{__html: mdLite(t('rec.cat.hint'))}}></p>
     ${cat.description && html`<p class="hint" style="margin-top:-4px;white-space:pre-wrap">${cat.description}</p>`}
+    ${reconFilterActive(rf) && html`<${ReconFilterNote} onClear=${onClearFilter}
+      lines=${[t('rec.filter.shown.documents', {n:shown.length, total:lista.length})]} />`}
     ${lista.length===0 && html`<div class="card"><span class="meta">${t('rec.cat.noDocs')}</span></div>`}
-    ${lista.map(d=>{
+    ${shown.map(d=>{
       const rows = rowsByDoc.get(d.id) || [];
       const finRow = rows.find(r=>r.layer==='final');
       const finalVal = finRow ? finRow.value : '';
@@ -30685,27 +30761,39 @@ const RECON_OPEN_MAX_GROUPS = 150;
    ORDEM POR NOME (docsByName) pelo mesmo motivo do ReconcileCatAcrossDocs: esta tela nao
    oferece escolha de ordenacao, e a ordem do store embaralha em projeto IMPORTADO (empate
    de created_at no lote — ver listDocuments no store-supabase). */
-function ReconcileCodesAllDocs({ docs, allCodings, coders, codeById, codePath, isOwner, userId, selCode, onConsolidateDoc, onConsolidated, onAgreeDoc, onDelCoding, onReload, disagree, readOnly }){
+function ReconcileCodesAllDocs({ docs, allCodings, coders, codeById, codePath, isOwner, userId, selCode, onConsolidateDoc, onConsolidated, onAgreeDoc, onDelCoding, onReload, disagree, readOnly, allValues, reconFilter, onClearFilter }){
   // as discordancias do projeto inteiro, lidas uma vez; cada bloco recebe as do seu documento
   const disc = useReconDisagreements(disagree, null, true);
   const [justDis, setJustDis] = useState(null);   // { row, quote, path } da discordancia sendo justificada
   // por documento: grupos individuais + finais, e os pendentes (sem equivalente no gabarito).
   // Memoized and grouped in one pass (dec/2026): it re-filtered every coding of the project once per
   // document on every render, a click on a card included.
-  const perDoc = useMemo(()=>{
+  // THE FILTER (item RF, reconciliar-filtro.js): the attributes cut documents and the coder selects the
+  // groups where that person is, each group whole (its score stays over every coder of the document).
+  // `nTotal` counts the groups before the filter, for the "N of M" and to keep "nothing to reconcile"
+  // from being said about a project whose passages the filter only hid.
+  const rf = reconFilter || { cats:{}, coder:'' };
+  const rfKey = JSON.stringify(rf);
+  const { perDoc, nTotal } = useMemo(()=>{
     const byDoc = new Map();
     for(const c of allCodings){ const a = byDoc.get(c.document_id); if(a) a.push(c); else byDoc.set(c.document_id, [c]); }
-    return docsByName(docs).map(d=>{
+    const allowed = Object.keys(rf.cats).length ? filterDocIdsByCats(docs, allValues, rf.cats) : null;
+    let nTotal = 0;
+    const perDoc = docsByName(docs).map(d=>{
       const dc = byDoc.get(d.id) || [];
       const indiv = dc.filter(c=>c.layer!=='final');
       const finals = dc.filter(c=>c.layer==='final');
       let groups = reconcileGroups(indiv);
       if(selCode && selCode!=='all') groups = groups.filter(g=>g.codeId===selCode);
+      nTotal += groups.length;
+      groups = (allowed && !allowed.has(d.id)) ? [] : groups.filter(g=>groupHasCoder(g, rf.coder));
       const finalFor = (g)=> finals.find(f=>f.code_id===g.codeId && f.span_start < g.end && g.start < f.span_end);
       const totalCoders = new Set(indiv.map(coderKey)).size || 1;   // ver a nota do coderKey: created_by e null em projeto importado
       return { d, groups, finalFor, totalCoders };
     }).filter(x=>x.groups.length>0);
-  }, [docs, allCodings, selCode]);
+    return { perDoc, nTotal };
+  }, [docs, allCodings, selCode, allValues, rfKey]);
+  const nShown = perDoc.reduce((s, x)=> s + x.groups.length, 0);
   const discByDoc = useMemo(()=>{
     const m = new Map();
     for(const x of disc.rows || []){ const a = m.get(x.document_id); if(a) a.push(x); else m.set(x.document_id, [x]); }
@@ -30713,7 +30801,7 @@ function ReconcileCodesAllDocs({ docs, allCodings, coders, codeById, codePath, i
   }, [disc.rows]);
   // a large project opens with the blocks closed: every pending passage of every document as an
   // open card was tens of thousands of DOM nodes on a 500-document corpus
-  const startOpen = perDoc.reduce((s, x)=> s + x.groups.length, 0) <= RECON_OPEN_MAX_GROUPS;
+  const startOpen = nShown <= RECON_OPEN_MAX_GROUPS;
 
   // pendentes (e os "meus") em todo o projeto, para os botões de consolidar em massa
   const allPending = [], allMine = [];
@@ -30734,6 +30822,8 @@ function ReconcileCodesAllDocs({ docs, allCodings, coders, codeById, codePath, i
   return html`<div class="section">
     <p class="h">${t('rec.codes.all',{filter:filtTitle})}</p>
     <p class="hint" dangerouslySetInnerHTML=${{__html: mdLite(t('rec.codes.all.hint'))}}></p>
+    ${reconFilterActive(rf) && html`<${ReconFilterNote} onClear=${onClearFilter}
+      lines=${[t('rec.filter.shown.passages', {n:nShown, total:nTotal})]} />`}
     ${isOwner && allPending.length>0 && html`<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px">
       <button class="btn sm" disabled=${allMine.length===0}
         title=${t('rec.allMine.tip')}
@@ -30745,7 +30835,7 @@ function ReconcileCodesAllDocs({ docs, allCodings, coders, codeById, codePath, i
         ${t('rec.all',{n:allPending.length})}</button>
     </div>`}
     ${disc.err && html`<div class="meta" style="color:var(--danger);margin-bottom:8px">${t('rec.dissent.loadErr')}</div>`}
-    ${perDoc.length===0 && html`<div class="card"><span class="meta">${selCode && selCode!=='all' ? t('rec.noneOfCode') : t('rec.noneAtAll')}</span></div>`}
+    ${nTotal===0 && html`<div class="card"><span class="meta">${selCode && selCode!=='all' ? t('rec.noneOfCode') : t('rec.noneAtAll')}</span></div>`}
     ${perDoc.map(({d, groups, finalFor, totalCoders})=>html`<${ReconcileDocCodes} key=${d.id}
       d=${d} groups=${groups} finalFor=${finalFor} totalCoders=${totalCoders}
       coders=${coders} codeById=${codeById} codePath=${codePath} userId=${userId}
@@ -30756,6 +30846,102 @@ function ReconcileCodesAllDocs({ docs, allCodings, coders, codeById, codePath, i
   </div>`;
 }
 
+/* ============ RECONCILIATION FILTERS: by attribute and by coder (item RF, dec/2026) ============
+   Asked by the InternetLab (04/set/2026): on "(All documents)" of one code the cards of 40 documents
+   came mixed, and the questions were "only the ones where the gender is female?" and "only the ones
+   a given judge coded?". Until then the Reconciliation had no filter at all. Two filters, ONE state
+   (the `filter` field of the `recon` area, so the App() gains no useState):
+   - BY ATTRIBUTE: the closed categories of the document, with the same piece (CatFilterFields) and
+     the same rule as the Reading (filterDocIdsByCats: the answer key wins, else any answer). It CUTS
+     documents.
+   - BY CODER: it SELECTS, it does not cut. A card keeps every coder of that passage and the score
+     "2 of 3" stays over the whole team: the question is "where is Ana", not "what did Ana do". That
+     is why it cannot reuse the "Ver:" (codingsForView), which cuts: "only Ana" would leave one chip
+     per card and turn every score into "1 of 1", and the answer key would empty the screen (the
+     cards are built from the individual layer). On the categories side the same question is "where
+     did Ana answer"; a blank answer is not an answer (the rule of catAgreement).
+   The state carries the project id (the pattern of ui.codeFilter): without it, a filter set in the
+   previous project would cut by ids that do not exist here and the screen would come empty with no
+   error. A deleted category drops out of the filter for the same reason.
+   Every view the filter cuts says so ("N of M", with a button to clear), and the navigation column
+   lists only what is in the filter: a forgotten filter is how this fails, and it reads as "nothing
+   left to reconcile". */
+function reconFilterFor(f, pid, cats){
+  if(!f || f.pid!==pid) return { cats:{}, coder:'' };
+  const known = new Set((cats||[]).map(c=>c.id));
+  const kept = {};
+  for(const [id, v] of Object.entries(f.cats||{})) if(v && known.has(id)) kept[id] = v;
+  return { cats:kept, coder:f.coder || '' };
+}
+function reconFilterActive(f){ return !!f && (!!f.coder || Object.keys(f.cats||{}).length>0); }
+// The author of an attribute answer, with the identity rule of coderKey (the uuid with a live session,
+// the name when imported), read from `set_by`, which is where doc_values keep the author.
+function valueCoderKey(v){
+  if(!v) return null;
+  if(v.set_by) return v.set_by;
+  return v.author_name ? '__nm__' + v.author_name : null;
+}
+function groupHasCoder(group, coder){ return !coder || ((group && group.items) || []).some(i=>coderKey(i)===coder); }
+function answeredBy(rows, coder){
+  return !coder || (rows||[]).some(r=>(r.layer||'individual')!=='final' && valueCoderKey(r)===coder
+    && String(r.value==null ? '' : r.value).trim()!=='');
+}
+/* What the navigation column lists under a filter. `docIds`: the documents the attributes let through.
+   With a coder, the Codes section lists only the documents and codes where that person coded, and the
+   Categories section only the documents and categories that person answered. null = no restriction. */
+function reconFilterScope(f, docs, allCodings, allValues){
+  const docIds = Object.keys(f.cats||{}).length ? filterDocIdsByCats(docs, allValues, f.cats) : null;
+  if(!f.coder) return { docIds, codingDocIds:docIds, valueDocIds:docIds, codeIds:null, catIds:null };
+  const inDocs = (id)=> !docIds || docIds.has(id);
+  const codingDocIds = new Set(), codeIds = new Set(), valueDocIds = new Set(), catIds = new Set();
+  for(const c of allCodings||[]){
+    if(c.layer==='final' || !inDocs(c.document_id) || coderKey(c)!==f.coder) continue;
+    codingDocIds.add(c.document_id); codeIds.add(c.code_id);
+  }
+  for(const v of allValues||[]){
+    if(!inDocs(v.document_id) || !answeredBy([v], f.coder)) continue;
+    valueDocIds.add(v.document_id); catIds.add(v.category_id);
+  }
+  return { docIds, codingDocIds, valueDocIds, codeIds, catIds };
+}
+
+/* The filter controls, at the top of the navigation column. Closed at first, like the other groups
+   of that column; closed with a filter on, the summary says which. */
+function ReconFilterPanel({ reconFilter, onReconFilter, cats, coders }){
+  const rf = reconFilter;
+  const closed = (cats||[]).filter(c=>catFilterChoices(c).length>0);
+  const nCats = Object.keys(rf.cats).length;
+  const coderName = rf.coder ? (((coders||[]).find(c=>c.id===rf.coder) || {}).name || t('rec.filter.coder')) : '';
+  const summary = [coderName, nCats ? t('rec.filter.nCats', {n:nCats}) : ''].filter(Boolean).join(' · ');
+  return html`<${NavGroup} title=${t('rec.filter.title')} defaultOpen=${false} summary=${summary}>
+    <div class="rec-filter" style="padding:2px 14px 6px">
+      <div class="field" style="margin-bottom:8px">
+        <div class="field-label">${t('rec.filter.coder')}</div>
+        <select class="opt" style="width:100%" aria-label=${t('rec.filter.coder')} value=${rf.coder}
+          onChange=${e=>onReconFilter({ ...rf, coder:e.target.value })}>
+          <option value="">${t('viz.any')}</option>
+          ${(coders||[]).map(c=>html`<option key=${c.id} value=${c.id}>${c.name}</option>`)}
+        </select>
+        <div class="meta" style="margin-top:4px;font-size:11px">${t('rec.filter.coderHint')}</div>
+      </div>
+      ${closed.length>0 && html`<div class="meta" style="margin:12px 0 8px;padding-top:10px;border-top:1px solid var(--line-soft);font-weight:600">${t('rec.filter.cats')}</div>
+        <${CatFilterFields} cats=${closed} filter=${rf.cats} onFilter=${up=>onReconFilter({ ...rf, cats:up(rf.cats) })} />`}
+      ${reconFilterActive(rf) && html`<button class="btn sm ghost" style="width:100%"
+        onClick=${()=>onReconFilter({ cats:{}, coder:'' })}>${t('viz.clearFilters')}</button>`}
+    </div>
+  </${NavGroup}>`;
+}
+
+/* What a view says when the filter cut it. `lines` are already composed sentences; the button clears
+   the whole filter, because it is the filter of the screen and not of this view. */
+function ReconFilterNote({ lines, onClear }){
+  const txt = (lines||[]).filter(Boolean);
+  if(!txt.length) return null;
+  return html`<div class="row rec-filter-note" style="gap:8px;align-items:center;margin:0 0 10px;padding:6px 10px;border:1px solid var(--amber);background:var(--amber-soft);border-radius:var(--r-md)">
+    <span class="meta" style="flex:1;color:var(--ink)">${txt.join(' ')}</span>
+    ${onClear && html`<button class="btn sm ghost" onClick=${onClear}>${t('viz.clearFilters')}</button>`}
+  </div>`;
+}
 /* ============ MemoNav — painel esquerdo da aba Memos ============
    Memo do projeto + lista de documentos + árvore de códigos. Visual idêntico
    ao painel de Codificação/Leitura (mesmas classes .node-row etc). */
@@ -31698,16 +31884,8 @@ function ChartsPanel({ docs, cats, codes, codeById, codePath, allCodings, allVal
           ? html`<span class="meta">${t('chart.filter.noCats')}</span>`
           : html`<div>
             <p class="meta" style="margin:0 0 10px;font-size:11px">${t('chart.filter.hint')}</p>
-            ${closedCats.map(cat=>{ const opts=(cat.options||[]).filter(o=>!isSpecialOpt(o));
-              return html`<div key=${cat.id} class="field" style="margin-bottom:9px">
-                <div class="field-label" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title=${cat.name}>${cat.name}</div>
-                <select class="opt" style="width:100%"
-                  value=${catFilter[cat.id]||''} onChange=${e=>{ const v=e.target.value; setCatFilter(f=>{ const n={...f}; if(v) n[cat.id]=v; else delete n[cat.id]; return n; }); }}>
-                  <option value="">${t('chart.filter.any')}</option>
-                  ${opts.map(o=>html`<option value=${o}>${o}</option>`)}
-                </select>
-              </div>`; })}
-            ${hasFilter && html`<button class="btn sm ghost" style="width:100%;margin-top:4px" onClick=${()=>setCatFilter({})}>${t('chart.filter.clear')}</button>`}
+            <${CatFilterFields} cats=${closedCats} filter=${catFilter} onFilter=${setCatFilter} />
+            ${hasFilter && html`<button class="btn sm ghost" style="width:100%;margin-top:4px" onClick=${()=>setCatFilter({})}>${t('viz.clearFilters')}</button>`}
             <p class="meta" style="margin:12px 0 0;font-size:11px">${t('chart.filter.count',{n:matchingDocIds.size, total:docs.length})}</p>
           </div>`}
       </div>

@@ -127,7 +127,7 @@ One line per feature: this is the inventory. The **step by step** for each one i
 | Screen | What for |
 |---|---|
 | **Coding** ("Codificação") | the reader with the highlights, plus the attribute and code panels |
-| **Reconciliation** ("Reconciliação") | *(collective)* groups overlapping codings, shows who agrees and who disagrees, with each one's justification, and consolidates the reference layer |
+| **Reconciliation** ("Reconciliação") | *(collective)* groups overlapping codings, shows who agrees and who disagrees, with each one's justification, filters by coder and by document attribute, and consolidates the reference layer |
 | **Reading** ("Leitura") | re-read the result: the whole document with highlights in context, or every passage of one code |
 | **Charts** ("Gráficos") | frequency, word cloud, co-occurrence, code × attribute, coverage, time, and inter-coder agreement. Clicking a bar opens Reading at that code. Optional **bar textures** (hatching) to tell similar colors apart — useful for color blindness, and exported along in the SVG/PNG |
 | **Memos** | analytic note per project, document, code **or passage**, shared and co-editable |

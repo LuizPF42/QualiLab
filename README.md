@@ -121,7 +121,7 @@ Uma linha por recurso: aqui é o inventário. O **passo a passo** de cada um est
 | Tela | Para quê |
 |---|---|
 | **Codificação** | o leitor com os grifos, mais os painéis de categorias e de códigos |
-| **Reconciliação** | *(coletivo)* agrupa as codificações sobrepostas, mostra quem concorda e quem discorda, com a justificativa de cada um, e consolida o gabarito |
+| **Reconciliação** | *(coletivo)* agrupa as codificações sobrepostas, mostra quem concorda e quem discorda, com a justificativa de cada um, filtra por codificador e por categoria do documento, e consolida o gabarito |
 | **Leitura** | reler o resultado: o documento inteiro com os grifos no contexto, ou todos os trechos de um código |
 | **Gráficos** | frequência, nuvem de palavras, co-ocorrência, código × categoria, cobertura, tempo e concordância entre codificadores. Clicar numa barra abre a Leitura naquele código. Opção de **texturas nas barras** (hachuras) para distinguir cores parecidas — útil para daltonismo, e sai junto no SVG/PNG exportado |
 | **Memos** | nota analítica por projeto, documento, código **ou trecho**, compartilhada e co-editável |
