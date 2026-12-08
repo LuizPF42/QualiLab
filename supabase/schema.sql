@@ -1623,7 +1623,9 @@ create trigger trg_links_gc_categories after delete on public.categories
 -- chegaria a mascarar o texto. Tabela propria, entao, e nenhum leitor antigo a enxerga.
 -- ANCORA NO TRECHO, nao no id da codificacao discordada: e o mesmo trecho do GRUPO que a
 -- concordancia grava (reconcileGroups), sobrevive a import/merge (ids renascem) e a exclusao da
--- codificacao alheia. SEM MOTIVO, por decisao do autor: o concordar tambem nao tem.
+-- codificacao alheia. Nasceu SEM MOTIVO (decisao do autor em set/2026: o concordar tambem nao
+-- tinha); em dez/2026 o autor pediu a justificativa dos dois vereditos, e o motivo de quem discorda
+-- ganhou a coluna `reason` (bloco JUSTIFICATIVA DO VEREDITO, logo abaixo das policies).
 create table if not exists public.coding_disagreements (
   id           uuid primary key default gen_random_uuid(),
   project_id   uuid not null references public.projects(id) on delete cascade,
@@ -1680,6 +1682,41 @@ create policy coding_disagreements_delete on public.coding_disagreements for del
 -- SEG-2 (o projeto de uma linha nao muda) entra no bloco UNICO do project_id_guard, mais abaixo.
 -- NAO entra na publicacao do realtime, de proposito: a Leitura relê as discordancias do documento
 -- aberto ao montar e depois de cada gesto proprio (regra de ouro #11: evento por linha e avalanche).
+
+-- JUSTIFICATIVA DO VEREDITO (dez/2026): o "por que" de quem discorda. Mora NA linha, e nao num memo,
+-- porque a discordancia nao e codificacao (ver acima) e a nota analitica e UMA por codificacao: o
+-- motivo de quem discorda iria parar na nota da pessoa de quem se discorda. A visibilidade e a da
+-- linha, por construcao. O motivo do "Concordo" e a nota analitica da codificacao de concordancia
+-- (memo de escopo 'coding'), sem coluna nenhuma. Spec: to-do/spec-justificativa-do-veredito.md
+alter table public.coding_disagreements add column if not exists reason text;
+
+-- Escrever o motivo DEPOIS do veredito. A policy de UPDATE da tabela e de admin (o remap de edicao
+-- de texto) e assim fica: abri-la ao autor deixaria o membro mudar trecho e codigo da linha. Esta
+-- funcao muda SO o `reason`, e SO o autor muda o proprio (molde do set_memory_active). Linha que a
+-- pessoa nao enxerga responde igual a linha que nao existe. Branco vira NULL.
+create or replace function public.set_disagreement_reason(p_id uuid, p_reason text)
+returns void language plpgsql security definer set search_path = public as $$
+declare v_pid uuid; v_doc uuid; v_owner uuid;
+begin
+  if auth.uid() is null then
+    raise exception using errcode = '42501', message = 'É preciso estar autenticado';
+  end if;
+  select d.project_id, d.document_id, d.created_by into v_pid, v_doc, v_owner
+    from public.coding_disagreements d where d.id = p_id;
+  if v_pid is null or public.can_read_coding(v_pid, v_doc, v_owner) is not true then
+    raise exception using errcode = '42501', message = 'Discordância não encontrada';
+  end if;
+  if v_owner is distinct from auth.uid() then
+    raise exception using errcode = '42501', message = 'Só quem discordou escreve a justificativa';
+  end if;
+  -- `is not true`, e nao `not`: a guarda nao pode depender de o helper continuar total (M15)
+  if public.role_can(v_pid, 'code') is not true or public.can_see_doc(v_pid, v_doc) is not true then
+    raise exception using errcode = '42501', message = 'Este papel não registra veredito';
+  end if;
+  update public.coding_disagreements d set reason = nullif(btrim(p_reason), '') where d.id = p_id;
+end; $$;
+revoke all on function public.set_disagreement_reason(uuid, text) from public, anon;
+grant execute on function public.set_disagreement_reason(uuid, text) to authenticated;
 
 -- ---------- cor personalizada de codigo (somente nivel 0 / familia) ----------
 alter table public.codes add column if not exists hue_deg int;
@@ -2144,7 +2181,7 @@ create trigger trg_assignments_gc after delete on public.members
 create or replace function public.qualilab_server_check()
 returns jsonb language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
-    'schema_version', 4,
+    'schema_version', 5,
     'buckets', jsonb_build_object(
       'pdfs',      exists (select 1 from storage.buckets where id = 'pdfs'),
       'snapshots', exists (select 1 from storage.buckets where id = 'snapshots')),

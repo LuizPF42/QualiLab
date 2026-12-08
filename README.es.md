@@ -130,7 +130,7 @@ Una línea por recurso: esto es el inventario. El **paso a paso** de cada uno es
 | Pantalla | Para qué |
 |---|---|
 | **Codificación** | el lector con los resaltados, más los paneles de categorías y de códigos |
-| **Reconciliación** | *(colectivo)* agrupa las codificaciones superpuestas, muestra quién está de acuerdo y consolida la referencia |
+| **Reconciliación** | *(colectivo)* agrupa las codificaciones superpuestas, muestra quién está de acuerdo y quién discrepa, con la justificación de cada uno, y consolida la referencia |
 | **Lectura** | releer el resultado: el documento entero con los resaltados en contexto, o todos los fragmentos de un código |
 | **Gráficos** | frecuencia, nube de palabras, coocurrencia, código × categoría, cobertura, tiempo y concordancia entre codificadores. Hacer clic en una barra abre la Lectura en ese código. Opción de **texturas en las barras** (tramas) para distinguir colores parecidos — útil para el daltonismo, y sale también en el SVG/PNG exportado |
 | **Memos** | nota analítica por proyecto, documento, código **o fragmento**, compartida y coeditable |

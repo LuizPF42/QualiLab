@@ -14,6 +14,35 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.108 (08/12/2026)
+
+### Justificar o "Concordo" e o "Discordo"
+
+Na revisão entre codificadores dava para dizer **se** um código se aplica a um trecho, mas não **por
+quê**. Agora, depois de dar o veredito, o botão **justificar** (ao lado do **desfazer**) abre a janela
+da nota analítica para você escrever o motivo. Vale na Reconciliação (as duas telas de Códigos) e no
+botão direito da Leitura, e também para os vereditos que você já tinha dado.
+
+- **A justificativa do Concordo é a nota analítica** da codificação que a sua concordância criou: sai
+  no leitor de transparência, no Relatório, na dica do grifo e na tela Explorar com IA, como toda nota
+  de trecho.
+- **A justificativa do Discordo fica na própria discordância.** Ela não vira nota do trecho de outra
+  pessoa, porque cada trecho codificado tem uma nota só, e o seu motivo se misturaria com a análise de
+  quem você contrariou. Viaja no `.qualilab` e chega à tela Explorar com IA; como as discordâncias, não
+  sai no leitor de transparência nem no Relatório.
+- **Os cards da Reconciliação ganham a seção Justificativas**, com o que cada pessoa escreveu sobre
+  aquele trecho: as notas de quem codificou (marcadas **concordou** quando vieram de um Concordo) e os
+  motivos de quem discordou (marcados **discordou**). É onde se decide o gabarito, então é onde o
+  porquê precisa estar.
+- **Desfazer um veredito justificado pergunta antes**, porque o texto é apagado junto.
+- **Correção de carona:** na janela da nota analítica, o que se digitava logo que ela abria podia ser
+  apagado. Não acontece mais.
+
+**Nuvem do seu grupo:** a justificativa do Discordo precisa de uma atualização do banco (versão 5). Quem
+administra a nuvem verá o aviso **Atualizar o servidor** na tela de entrada; até lá, o resto funciona, e
+justificar uma discordância responde com uma frase que manda atualizar. Quem mantém o banco à mão roda
+de novo o `supabase/schema.sql`. A nuvem pública já foi atualizada.
+
 ## 1.4.107 (07/12/2026)
 
 ### Explorar com IA vê o Concordo e o Discordo

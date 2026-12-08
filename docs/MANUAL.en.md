@@ -784,6 +784,11 @@ Coding creates **sets**: "these passages are about X". A link records what the c
   - A coding created this way is **flagged as an agreement**, and is not confused with one you made on your own while reading the document. The distinction matters because agreeing here is deciding **while seeing the others' answers** — which serves to close the reconciliation, but is not the same evidence as two people reaching the same passage independently. It is also what makes **undo** erase only the agreement, never your original work.
   - The same gesture is on the **right-click** over a highlight in [Reading ▸ Documents](#9-reading): agreeing while reading the whole document, without leaving the text. It records exactly the same thing (the group's passage), and this screen recognises the agreement as yours.
 - **I disagree** ("Discordo"): records that the code does **not** apply to the passage, without deleting anyone's coding. It is here next to **I agree** and on the right-click in Reading, and both screens record the same verdict. Once given, the card says **you disagree**, with **undo**. Each group also shows **who disagrees** ("2 disagree:" and the names), and the **consensus** badge does not light up while someone disagrees: "2 of 3" no longer hides whether the third person rejected the code or simply did not look.
+- **Justify** ("Justificar"): once you have given the verdict, the **justify** button next to **undo** opens the same analytic note window for you to write **why** you agree or disagree; a dot **●** on the button says there is already text. Each justification is stored in a different place, and that changes where it shows:
+  - the one for **I agree** is the **analytic note** of the coding your agreement created. It goes wherever every passage note goes: the transparency reader, the Report, the highlight tooltip and the AI assistant;
+  - the one for **I disagree** stays **with the disagreement itself**, and does not become a note on someone else's passage (a passage note is one per coding, and your justification would get mixed with the analysis of the person you disagreed with). It shows here, travels in the `.qualilab` and reaches the AI assistant, but does not go to the transparency reader or the Report, like disagreements.
+
+  Each card shows, in a **Justifications** section, what each person wrote about that passage: the analytic notes of those who coded it (marked **agreed** when the coding came from an I agree) and the justification of those who disagreed (marked **disagreed**). Long text is cut, with **show more**. **Undoing** a verdict that has a justification asks first, because the text is deleted with it. Someone with read-only permission sees the justifications and not the button.
 - **Bulk consolidation** (admin): when there are pending groups, **Consolidate everything I made (N)** and **Consolidate everything (N)** appear, for the open document or, under (All documents), for the whole project (only the code chosen in the **Codes** list, if there is one). It is irreversible; the app confirms first.
 - **Shortcut through the reader**: on the Coding tab, the admin can accept a highlight straight into the reference layer via **right-click → "Accept into the reference layer"** ("Aceitar no gabarito"), without passing through this screen.
 
@@ -842,7 +847,8 @@ offers, for each code at that point:
   travels in the `.qualilab`.
 
 Once you give a verdict, the menu shows **you agree** or **you disagree**, with **undo**; to change
-your mind, undo first. If the passage already has a coding of yours, the menu says **your coding** and
+your mind, undo first. The **justify** button next to it opens the window for you to write why you gave that verdict (the
+same as in [Reconciliation](#8-reconciliation), where everyone's justifications show on the card). If the passage already has a coding of yours, the menu says **your coding** and
 offers nothing. The gestures do not appear in individual projects, under blind coding, or for someone
 who cannot code in this project (the read-only role, or a member without
 "code" in the [role matrix](#what-each-role-can-do-decided-at-creation)).

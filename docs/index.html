@@ -1091,13 +1091,13 @@ try {
 // motivo pratico: sem build nem cache-busting, o pesquisador que relata um problema nao tem
 // como dizer QUAL build ele esta usando (o navegador pode estar servindo uma copia antiga).
 // A cada release, suba isto E acrescente a entrada no CHANGELOG.md.
-const QUALILAB_VERSION = '1.4.107';
+const QUALILAB_VERSION = '1.4.108';
 // QUALILAB_SCHEMA_VERSION — a versao do BANCO que este app espera. Nao e a do app: muda so quando o
 // app passa a PRECISAR de algo novo no servidor (tabela, coluna, funcao que ele chama). O assistente
 // do servidor compara com o que a qualilab_server_check() do banco responde e, se o servidor estiver
 // atras, diz isso em vez de deixar o app quebrar mudo. Sobe junto com o literal da funcao no
 // supabase/schema.sql e na migracao; tests/diagnostico_servidor.test.mjs confere os tres.
-const QUALILAB_SCHEMA_VERSION = 4;
+const QUALILAB_SCHEMA_VERSION = 5;
 // CRIACAO AUTOMATICA DA NUVEM DO GRUPO: onde mora a funcao server-setup e qual aplicativo OAuth do
 // Supabase ela representa. Os dois sao PUBLICOS (o client id viaja na URL de autorizacao; a senha do
 // aplicativo fica so na funcao). A URL vem do servidor EMBUTIDO, porque a funcao mora no projeto que
@@ -1963,6 +1963,7 @@ const MSG_PT = {
   'err.ai.adminOnly': 'O acesso à IA deste projeto é definido pelos administradores, em Projeto → Recursos de IA.',
   'err.ai.needKey': 'Para usar a IA, configure uma chave própria em "Minha conta". Sem ela nada é enviado: o material não sai do seu navegador.',
   'err.ia.layerNoColumn': 'O banco desta nuvem ainda não tem a camada das conversas e memórias de IA. Rode de novo o supabase/schema.sql no SQL Editor do Supabase e tente outra vez.',
+  'err.disagree.reasonNoServer': 'O banco desta nuvem ainda não guarda a justificativa da discordância. Quem administra a nuvem precisa atualizar o servidor (o aviso aparece na tela de entrada) ou rodar de novo o supabase/schema.sql no SQL Editor do Supabase.',
   'err.ia.layerRefused': 'Não foi possível mudar: só o administrador consolida no gabarito, e só o que ele consegue ver.',
   'err.load.memos': 'Não consegui carregar os memos deste projeto ({e}). A lista na tela pode estar incompleta: não edite um memo que pareça vazio antes de recarregar.',
   'err.pdf.missing': 'Este documento não tem PDF original guardado (envie um .pdf para vê-lo aqui).',
@@ -4017,6 +4018,18 @@ const MSG_PT = {
   'rec.disagreed': '✗ você discorda',
   'rec.disagreed.tip': 'Você registrou que este código não se aplica a este trecho.',
   'rec.undoDisagree.tip': 'Remove a sua discordância deste trecho.',
+  'rec.justify': 'justificar',
+  'rec.justify.tip': 'Escreve por que você deu este veredito. Fica junto do veredito e aparece no card da Reconciliação.',
+  'rec.justify.has': 'já há justificativa',
+  'rec.justify.agreeTitle': 'Justificar a concordância',
+  'rec.justify.agreeHint': 'Por que este código se aplica a este trecho? A justificativa é a nota analítica da sua concordância: sai no leitor de transparência e no Relatório, como toda nota de trecho.',
+  'rec.justify.disTitle': 'Justificar a discordância',
+  'rec.justify.disHint': 'Por que este código não se aplica a este trecho? O texto fica com a sua discordância e aparece no card da Reconciliação. Não vira nota do trecho de outra pessoa.',
+  'rec.justify.undoAsk': 'Desfazer este veredito apaga também a justificativa escrita. Continuar?',
+  'rec.vnotes.title': 'Justificativas',
+  'rec.vnotes.agreed': 'concordou',
+  'rec.vnotes.disagreed': 'discordou',
+  'rec.vnotes.more': 'ver mais',
   'rec.dissent.one': '1 discorda:',
   'rec.dissent.many': '{n} discordam:',
   'rec.dissent.tip': 'Quem registrou na Leitura que este código NÃO se aplica a este trecho.',
@@ -4029,6 +4042,7 @@ const MSG_PT = {
   'review.loadErr': 'Não foi possível ler as suas discordâncias deste documento. Recarregue a tela antes de revisar.',
   'q.disagree': 'discordância',
   'q.disagreeDel': 'desfazer discordância',
+  'q.disagreeReason': 'justificativa da discordância',
   'qdpx.loss.disagreements': 'As discordâncias registradas na Leitura ({n}) ficam de fora: o formato só guarda codificação, não o veredito de que um código não se aplica. Elas continuam no .qualilab.',
   'cf.btn': 'código',
   'cf.aria': 'Filtrar grifos por código',
@@ -4730,6 +4744,7 @@ const MSG_EN = {
   'err.ai.adminOnly': 'Access to AI in this project is set by the administrators, under Project → AI features.',
   'err.ai.needKey': 'To use AI, set up your own key in "My account". Without it nothing is sent: the material does not leave your browser.',
   'err.ia.layerNoColumn': 'This cloud’s database does not have the layer of AI conversations and memories yet. Run supabase/schema.sql again in the Supabase SQL Editor and try again.',
+  'err.disagree.reasonNoServer': 'This cloud’s database does not store the disagreement justification yet. Whoever administers the cloud needs to update the server (the notice shows on the start screen) or run supabase/schema.sql again in the Supabase SQL Editor.',
   'err.ia.layerRefused': 'Could not change it: only the administrator consolidates into the reference layer, and only what they can see.',
   'err.load.memos': 'Could not load the memos of this project ({e}). The list on screen may be incomplete: do not edit a memo that looks empty before reloading.',
   'err.pdf.missing': 'This document has no original PDF stored (upload a .pdf to view it here).',
@@ -6785,6 +6800,18 @@ const MSG_EN = {
   'rec.disagreed': '✗ you disagree',
   'rec.disagreed.tip': 'You recorded that this code does not apply to this passage.',
   'rec.undoDisagree.tip': 'Removes your disagreement from this passage.',
+  'rec.justify': 'justify',
+  'rec.justify.tip': 'Write why you gave this verdict. It stays with the verdict and shows on the Reconciliation card.',
+  'rec.justify.has': 'already justified',
+  'rec.justify.agreeTitle': 'Justify the agreement',
+  'rec.justify.agreeHint': 'Why does this code apply to this passage? The justification is the analytic note of your agreement: it goes to the transparency reader and to the Report, like every passage note.',
+  'rec.justify.disTitle': 'Justify the disagreement',
+  'rec.justify.disHint': 'Why does this code not apply to this passage? The text stays with your disagreement and shows on the Reconciliation card. It does not become a note on someone else’s passage.',
+  'rec.justify.undoAsk': 'Undoing this verdict also deletes the justification you wrote. Continue?',
+  'rec.vnotes.title': 'Justifications',
+  'rec.vnotes.agreed': 'agreed',
+  'rec.vnotes.disagreed': 'disagreed',
+  'rec.vnotes.more': 'show more',
   'rec.dissent.one': '1 disagrees:',
   'rec.dissent.many': '{n} disagree:',
   'rec.dissent.tip': 'Who recorded in Reading that this code does NOT apply to this passage.',
@@ -6797,6 +6824,7 @@ const MSG_EN = {
   'review.loadErr': 'Could not read your disagreements for this document. Reload the screen before reviewing.',
   'q.disagree': 'disagreement',
   'q.disagreeDel': 'undo disagreement',
+  'q.disagreeReason': 'disagreement justification',
   'qdpx.loss.disagreements': 'The disagreements recorded in Reading ({n}) are left out: the format only stores codings, not the verdict that a code does not apply. They remain in the .qualilab.',
   'cf.btn': 'code',
   'cf.aria': 'Filter highlights by code',
@@ -7499,6 +7527,7 @@ const MSG_ES = {
   'err.ai.adminOnly': 'El acceso a la IA de este proyecto lo definen los administradores, en Proyecto → Recursos de IA.',
   'err.ai.needKey': 'Para usar la IA, configura una clave propia en "Mi cuenta". Sin ella no se envía nada: el material no sale de tu navegador.',
   'err.ia.layerNoColumn': 'La base de datos de esta nube todavía no tiene la capa de las conversaciones y memorias de IA. Vuelve a ejecutar supabase/schema.sql en el SQL Editor de Supabase e inténtalo de nuevo.',
+  'err.disagree.reasonNoServer': 'La base de datos de esta nube todavía no guarda la justificación de la discrepancia. Quien administra la nube tiene que actualizar el servidor (el aviso aparece en la pantalla de inicio) o volver a ejecutar supabase/schema.sql en el SQL Editor de Supabase.',
   'err.ia.layerRefused': 'No se pudo cambiar: solo el administrador consolida en la referencia, y solo lo que puede ver.',
   'err.load.memos': 'No pude cargar los memos de este proyecto ({e}). La lista en pantalla puede estar incompleta: no edites un memo que parezca vacío antes de recargar.',
   'err.pdf.missing': 'Este documento no tiene un PDF original guardado (sube un .pdf para verlo aquí).',
@@ -9520,6 +9549,18 @@ const MSG_ES = {
   'rec.disagreed': '✗ discrepas',
   'rec.disagreed.tip': 'Registraste que este código no se aplica a este fragmento.',
   'rec.undoDisagree.tip': 'Elimina tu discrepancia de este fragmento.',
+  'rec.justify': 'justificar',
+  'rec.justify.tip': 'Escribe por qué diste este veredicto. Queda junto al veredicto y aparece en la tarjeta de la Reconciliación.',
+  'rec.justify.has': 'ya hay justificación',
+  'rec.justify.agreeTitle': 'Justificar el acuerdo',
+  'rec.justify.agreeHint': '¿Por qué este código se aplica a este fragmento? La justificación es la nota analítica de tu acuerdo: sale en el lector de transparencia y en el Informe, como toda nota de fragmento.',
+  'rec.justify.disTitle': 'Justificar la discrepancia',
+  'rec.justify.disHint': '¿Por qué este código no se aplica a este fragmento? El texto queda con tu discrepancia y aparece en la tarjeta de la Reconciliación. No se convierte en nota del fragmento de otra persona.',
+  'rec.justify.undoAsk': 'Deshacer este veredicto borra también la justificación escrita. ¿Continuar?',
+  'rec.vnotes.title': 'Justificaciones',
+  'rec.vnotes.agreed': 'estuvo de acuerdo',
+  'rec.vnotes.disagreed': 'discrepó',
+  'rec.vnotes.more': 'ver más',
   'rec.dissent.one': '1 discrepa:',
   'rec.dissent.many': '{n} discrepan:',
   'rec.dissent.tip': 'Quienes registraron en Lectura que este código NO se aplica a este fragmento.',
@@ -9532,6 +9573,7 @@ const MSG_ES = {
   'review.loadErr': 'No se pudieron leer tus discrepancias de este documento. Recarga la pantalla antes de revisar.',
   'q.disagree': 'discrepancia',
   'q.disagreeDel': 'deshacer discrepancia',
+  'q.disagreeReason': 'justificación de la discrepancia',
   'qdpx.loss.disagreements': 'Las discrepancias registradas en Lectura ({n}) quedan fuera: el formato solo guarda codificaciones, no el veredicto de que un código no se aplica. Siguen en el .qualilab.',
   'cf.btn': 'código',
   'cf.aria': 'Filtrar resaltados por código',
@@ -14616,7 +14658,8 @@ async function mergeQualilabDb(db, store, projectId, projectMode, onProgress, pd
       for(const d of db.disagreements){
         if(!docMap[d.document_id] || !codeMap[d.code_id]) continue;
         novas.push({ created_by:null, document_id:docMap[d.document_id], code_id:codeMap[d.code_id],
-          span_start:d.span_start, span_end:d.span_end, quote:d.quote||'', author_name:d.author_name||'importado' });
+          span_start:d.span_start, span_end:d.span_end, quote:d.quote||'', author_name:d.author_name||'importado',
+          reason:d.reason??null });
       }
       discordancias = novas.length;
       if(novas.length){
@@ -17783,6 +17826,8 @@ function LocalStore(){
     listDisagreements(pid,docId){ return P((db.disagreements||[]).filter(d=>!docId||d.document_id===docId)); },
     addDisagreement(pid,d){ const r=withSessionAuthor({id:uid(),author_name:name,created_at:new Date().toISOString(),...d}, 'local-user'); (db.disagreements=db.disagreements||[]).push(r); save(); return P(r); },
     updateDisagreement(id,patch){ db.disagreements=(db.disagreements||[]).map(d=>d.id===id?{...d,...patch}:d); save(); return P(); },
+    // the reason of a disagreement (dez/2026). No author check: a draft has one user, and the screen only offers it on my own verdict
+    setDisagreementReason(id,reason){ const r=String(reason??'').trim()||null; db.disagreements=(db.disagreements||[]).map(d=>d.id===id?{...d,reason:r}:d); save(); return P(); },
     deleteDisagreement(id){ db.disagreements=(db.disagreements||[]).filter(d=>d.id!==id); save(); return P(); },
   };
 }
@@ -17989,6 +18034,8 @@ async function createFileStore(fileHandle, isNew){
     async listDisagreements(pid,docId){ return (db.disagreements||[]).filter(d=>!docId||d.document_id===docId); },
     async addDisagreement(pid,d){ const r=withSessionAuthor({id:uid(),author_name:name,created_at:new Date().toISOString(),...d},'file-user'); (db.disagreements=db.disagreements||[]).push(r); await save(); return r; },
     async updateDisagreement(id,patch){ db.disagreements=(db.disagreements||[]).map(d=>d.id===id?{...d,...patch}:d); await save(); },
+    // the reason of a disagreement (dez/2026). No author check: a file has one user, and the screen only offers it on my own verdict
+    async setDisagreementReason(id,reason){ const r=String(reason??'').trim()||null; db.disagreements=(db.disagreements||[]).map(d=>d.id===id?{...d,reason:r}:d); await save(); },
     async deleteDisagreement(id){ db.disagreements=(db.disagreements||[]).filter(d=>d.id!==id); await save(); },
     async listMemos(){ return db.memos.slice(); },
     async setMemo(pid, scope, targetId, content, authorName, label){
@@ -18970,6 +19017,8 @@ function SupabaseStore(sb){
       const hasCB = Object.prototype.hasOwnProperty.call(d,'created_by');
       const row = cleanQuote({ id:uid(), project_id:pid, created_by:user.id, author_name:name, created_at:new Date().toISOString(), ...d });
       if(hasCB && d.created_by===null) row.created_by = null;
+      // the reason (dez/2026) is typed or pasted text: U+0000 from a PDF would be refused (22P05)
+      if(typeof row.reason === 'string') row.reason = cleanTextControls(row.reason);
       return writeQ(
         { pid, label:t('q.disagree'),
           jobs:[{ t:'insert', table:'coding_disagreements', payload:row }],
@@ -18983,6 +19032,7 @@ function SupabaseStore(sb){
         const hasCB = Object.prototype.hasOwnProperty.call(d,'created_by');
         const row = cleanQuote({ project_id:pid, created_by:user.id, author_name:name, ...d });
         if(hasCB && d.created_by===null) row.created_by = null;
+        if(typeof row.reason === 'string') row.reason = cleanTextControls(row.reason);
         return row;
       });
       return bulkWrite('coding_disagreements', rows);
@@ -18995,6 +19045,24 @@ function SupabaseStore(sb){
           jobs:[{ t:'delete', table:'coding_disagreements', eq:{ id } }],
           effs:[{ kind:'disagreement', act:'del', key:['id'], match:{ id } }] },
         async ()=> must(await sb.from('coding_disagreements').delete().eq('id',id)));
+    },
+    /* JUSTIFICAR O VEREDITO (dez/2026): o motivo de quem discordou, escrito DEPOIS do veredito.
+       So pela RPC: a policy de UPDATE e de admin (o remap de edicao de texto) e recusaria o membro,
+       que e justamente quem escreve. Por isso NAO ha fallback de update direto (molde do
+       setMemoryActive, sem a segunda metade). Servidor sem a funcao (schema < 5) responde PGRST202,
+       que nao e SQLSTATE e o queueErrKind leria como queda de rede: vira 42883 (funcao inexistente,
+       recusa definitiva) com a frase que manda atualizar o servidor. */
+    async setDisagreementReason(id, reason){
+      const txt = cleanTextControls(String(reason ?? '').trim()) || null;
+      return writeQ(
+        { pid:null, label:t('q.disagreeReason'),
+          jobs:[{ t:'rpc', fn:'set_disagreement_reason', args:{ p_id:id, p_reason:txt ?? '' } }],
+          effs:[{ kind:'disagreement', act:'patch', key:['id'], match:{ id }, patch:{ reason:txt } }] },
+        async ()=>{
+          const r = await sb.rpc('set_disagreement_reason', { p_id:id, p_reason:txt ?? '' });
+          if(r.error && r.error.code === 'PGRST202'){ const e = new Error(t('err.disagree.reasonNoServer')); e.code = '42883'; throw e; }
+          must(r);
+        });
     },
     // memos: nota unica compartilhada por alvo (projeto/documento/codigo); ultima edicao vale
     /* D02: sem `catch(e){ return [] }`. Falha de leitura tem de CHEGAR a quem chamou -- as
@@ -21169,7 +21237,7 @@ function App(){
     if(!store || !project || !store.listMemos){ setMemos([]); return; }
     try{ setMemos(await store.listMemos(project.id) || []); }catch(e){ setErr(t('err.load.memos',{e:e?.message||e})); }   // does NOT clear: an empty list would claim "no memo at all", and the MemoEditor would open blank over the real one
   }, [store, project]);
-  useEffect(()=>{ if(phase==='work' && (mainView==='memos'||mainView==='ia_analisar'||mainView==='ia_codificar'||mainView==='codificar'||mainView==='relatorio'||mainView==='visualizar'||mainView==='graficos'||mainView==='mcp')) loadMemos(); }, [phase, mainView, loadMemos]);
+  useEffect(()=>{ if(phase==='work' && (mainView==='memos'||mainView==='ia_analisar'||mainView==='ia_codificar'||mainView==='codificar'||mainView==='relatorio'||mainView==='visualizar'||mainView==='graficos'||mainView==='mcp'||mainView==='reconciliar')) loadMemos(); }, [phase, mainView, loadMemos]);
   async function saveMemo(scope, targetId, content, label){
     await store.setMemo(project.id, scope, targetId, content, authorLabel(user?.name), label);
     await loadMemos();
@@ -21920,7 +21988,7 @@ function App(){
     // DISCORDAR (v1.4.62): campo a campo, pela mesma licao; so as dos documentos que viajam no arquivo
     const docsNoArquivo = new Set(documents.map(d=>d.id));
     const disagreements = ((await store.listDisagreements?.(project.id))||[]).filter(d=>docsNoArquivo.has(d.document_id)).map(d=>({ id:d.id, document_id:d.document_id, code_id:d.code_id,
-      span_start:d.span_start, span_end:d.span_end, quote:d.quote||'', created_by:d.created_by??null, author_name:d.author_name||'anonimo', created_at:d.created_at||new Date().toISOString() }));
+      span_start:d.span_start, span_end:d.span_end, quote:d.quote||'', created_by:d.created_by??null, author_name:d.author_name||'anonimo', created_at:d.created_at||new Date().toISOString(), reason:d.reason??null }));
     /* S7: a declaracao viaja no `_meta`, que e de onde o createFileStore le — entao ABRIR este
        arquivo ja honra a chave, sem codigo novo do lado de la. `ai_ever_enabled` vai junto porque
        e trava: um projeto exportado e reaberto nao pode "esquecer" que a IA esteve disponivel. */
@@ -23107,7 +23175,7 @@ function App(){
         const ctx = recon.doc==='all' ? t('recon.allDocs') : (activeDoc?` · ${activeDoc.name}`:'');
         // códigos que têm alguma codificação (conjunto útil para o seletor da aba Códigos)
         const codedIds = new Set(allCodings.map(c=>c.code_id));
-        const reconCodes = codes.filter(c=>codedIds.has(c.id)), disagree = reconDisagreeActions({ store, projectId:project.id, canDisagree:can('code'), onError:e=>setErr(t('err.coding.save',{e:String(e.message||e)})) });
+        const reconCodes = codes.filter(c=>codedIds.has(c.id)), disagree = reconDisagreeActions({ store, projectId:project.id, canDisagree:can('code'), codingMemo, onJustifyAgree:setCodingMemoTarget, onError:e=>setErr(t('err.coding.save',{e:String(e.message||e)})) });
         return html`<div class="split">
       <!-- RECONCILIACAO: barra lateral (Categorias / Códigos + navegação) + detalhe à direita -->
       <section class="pane" style="flex:0 0 var(--pane-side);min-width:0">
@@ -23312,7 +23380,7 @@ function App(){
             memos=${memos} prefs=${readerPrefs} showHl=${vizShowHl} darkMode=${darkMode}
             containerRef=${vizReaderRef} flash=${readerFlash} busca=${busca} onBusca=${mudaBusca}
             agree=${projectMode==='collective' && can('code') && !blindLock ? readingAgreeActions({ store, projectId:project.id, userId:user?.id, allCodings,
-              addAgreementCoding, delCoding, loadAll, onError:e=>setErr(t('err.coding.save',{e:String(e.message||e)})) }) : null}
+              addAgreementCoding, delCoding, loadAll, onJustifyAgree:setCodingMemoTarget, onError:e=>setErr(t('err.coding.save',{e:String(e.message||e)})) }) : null}
             onJump=${(docId, span)=>{ setActiveId(docId); setMainView('codificar', { doc: docId }); if(span && span.start!=null) setPendingJump({ docId, start:span.start, end:span.end }); }} />
         </section>
       </div>`
@@ -28011,7 +28079,9 @@ function DocsNav({ docs, activeId, onPick, health, counts, pageCount, cats, allV
    DISCORDAR (v1.4.62) existe porque, sem ele, a recusa era a AUSENCIA de concordancia — e ausencia
    so e recusa se a pessoa olhou cada grifo. Com ~110 grifos de juiz por conversa, grifo esquecido
    acontece e entraria na conta como recusa. Com o veredito explicito, o grifo sem veredito e "nao
-   visto", e a barra de progresso diz quantos faltam. SEM MOTIVO, por decisao do autor.
+   visto", e a barra de progresso diz quantos faltam. Nasceu SEM MOTIVO (decisao do autor, set/2026);
+   desde dez/2026 o veredito dado se JUSTIFICA pelo "Justificar" do mesmo menu (verdictJustify). Ler
+   as justificativas dos outros e na Reconciliacao, nao aqui (D5 da spec).
    BUSCA NO DOCUMENTO (v1.4.87): o "pesquisar" e o "+" da Codificacao valem aqui tambem. O estado
    e o da App (`busca`, a MESMA area da Codificacao, de proposito): o "+" aberto daqui volta para
    ca no match clicado, e o salto so acerta se este leitor achar a MESMA lista que a busca global
@@ -28020,6 +28090,7 @@ function DocsNav({ docs, activeId, onPick, health, counts, pageCount, cats, allV
 function VizDocReader({ doc, codings, codeById, codePath, memos, prefs, showHl, darkMode, onJump, containerRef, flash, agree, busca, onBusca }){
   const [pick, setPick] = useState(null);   // { start, codings:[...] } do grifo clicado
   const [menu, setMenu] = useState(null);   // { x, y, start, codings } do botao direito
+  const [justDis, setJustDis] = useState(null);   // { row, quote, path } da discordancia sendo justificada
   // as discordancias do documento aberto: estado LOCAL (e nao da App), porque so esta tela as usa
   const [disag, setDisag] = useState({ docId:null, rows:[], err:false });
   // O container e do App quando ele passa um ref (e o mesmo papel do readerRef da Codificacao:
@@ -28195,6 +28266,9 @@ function VizDocReader({ doc, codings, codeById, codePath, memos, prefs, showHl, 
                     (o run e cortado nas bordas de TODO grifo sobreposto e sai no meio da palavra) */''}
               <div style="font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-bottom:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden" title=${quote}>"${quote}"</div>
               <${AgreeButton} state=${agreementState(g, agree.userId, minhasDisc)}
+                ...${verdictJustify({ state:agreementState(g, agree.userId, minhasDisc), rows:minhasDisc, codingMemo, quote, path,
+                  onAgree: agree.onJustifyAgree && (alvo=>{ setMenu(null); agree.onJustifyAgree(alvo); }),
+                  onDis: agree.onSetReason && (alvo=>{ setMenu(null); setJustDis(alvo); }) })}
                 onAgree=${()=>fazer(()=>agree.onAgree(doc.id, g.codeId, g.start, g.end, quote))}
                 onUndo=${id=>fazer(()=>agree.onUndo(id))}
                 onDisagree=${agree.onDisagree && (()=>fazer(async ()=>{
@@ -28207,6 +28281,9 @@ function VizDocReader({ doc, codings, codeById, codePath, memos, prefs, showHl, 
         </div>
       </div>`;
     })()}
+    <${DisagreeReasonModal} alvo=${justDis} onClose=${()=>setJustDis(null)} onSave=${async (txt)=>{
+      const id = justDis.row.id, r = String(txt||'').trim() || null;
+      if(await agree.onSetReason(id, r)) setDisag(s=> ({ ...s, rows:s.rows.map(x=> x.id===id ? { ...x, reason:r } : x) })); }} />
   </div>`;
 }
 
@@ -28214,7 +28291,9 @@ function VizDocReader({ doc, codings, codeById, codePath, memos, prefs, showHl, 
    nao crescer a catraca a cada gesto novo: a App so decide QUANDO o gesto existe (coletivo, `code`,
    fora do cego). Toda acao engole o erro e o entrega ao `onError` (o banner), devolvendo null —
    e por null que o leitor sabe que nao deve mexer na lista local. */
-function readingAgreeActions({ store, projectId, userId, allCodings, addAgreementCoding, delCoding, loadAll, onError }){
+/* `onJustifyAgree` (dez/2026) e o setCodingMemoTarget da App: a justificativa do "Concordo" e a
+   nota analitica da codificacao de concordancia, aberta na janela de sempre. */
+function readingAgreeActions({ store, projectId, userId, allCodings, addAgreementCoding, delCoding, loadAll, onError, onJustifyAgree }){
   const guard = fn=> async (...a)=>{ try{ return await fn(...a); }catch(e){ onError(e); return null; } };
   return { userId, projectId, allCodings,
     onAgree: guard(async (docId, codeId, start, end, quote)=>{ await addAgreementCoding(docId, codeId, start, end, quote); await loadAll(); return true; }),
@@ -28222,6 +28301,8 @@ function readingAgreeActions({ store, projectId, userId, allCodings, addAgreemen
     listDisagreements: (docId)=> store.listDisagreements ? store.listDisagreements(projectId, docId) : Promise.resolve([]),
     onDisagree: guard((docId, codeId, start, end, quote)=> store.addDisagreement(projectId, { document_id:docId, code_id:codeId, span_start:start, span_end:end, quote })),
     onUndoDisagree: guard(async (id)=>{ await store.deleteDisagreement(id); return true; }),
+    onJustifyAgree: onJustifyAgree || null,
+    onSetReason: store.setDisagreementReason ? guard(async (id, text)=>{ await store.setDisagreementReason(id, text); return true; }) : null,
   };
 }
 
@@ -30114,6 +30195,11 @@ function useReconDisagreements(disagree, docId, active){
   const mine = st.key === key;
   return { rows: mine ? st.rows : [], err: mine && st.err,
     undo: disagree && disagree.onUndo ? (async id=>{ if(await disagree.onUndo(id)) setSt(s=> ({ ...s, rows:s.rows.filter(x=>x.id!==id) })); }) : null,
+    // the reason of MY disagreement (dez/2026): the local row is patched only when the store took it
+    setReason: disagree && disagree.setReason ? (async (id, text)=>{
+      const r = String(text||'').trim() || null;
+      if(await disagree.setReason(id, r)) setSt(s=> ({ ...s, rows:s.rows.map(x=> x.id===id ? { ...x, reason:r } : x) }));
+    }) : null,
     // sem a lista lida (erro ou ainda carregando) nao ha como saber se ja discordei: o gesto some
     add: disagree && disagree.onAdd && mine && !st.err ? (async (docId, codeId, start, end, quote)=>{
       const k = docId + '|' + codeId + '|' + start;
@@ -30128,9 +30214,14 @@ function useReconDisagreements(disagree, docId, active){
 
 /* as acoes que a App entrega as telas de reconciliacao; mora aqui pelo mesmo motivo do readingAgreeActions.
    `canDisagree` e o mesmo gate da Leitura (capacidade `code`); sem ele a tela so mostra e desfaz. */
-function reconDisagreeActions({ store, projectId, canDisagree, onError }){
+/* JUSTIFICAR O VEREDITO (dez/2026): `codingMemo` (a App ja o memoiza) e `onJustifyAgree` (o
+   setCodingMemoTarget da App, que abre a janela da nota) viajam AQUI dentro, e nao como props novas
+   das telas: a fiacao da App nao cresce (catraca da S5) e as duas telas os leem do mesmo objeto. */
+function reconDisagreeActions({ store, projectId, canDisagree, onError, codingMemo, onJustifyAgree }){
   if(!store.listDisagreements) return null;
-  return { projectId,
+  return { projectId, codingMemo: codingMemo || {}, onJustifyAgree: canDisagree ? onJustifyAgree : null,
+    setReason: canDisagree && store.setDisagreementReason ? (async (id, text)=>{
+      try{ await store.setDisagreementReason(id, text); return true; }catch(e){ onError(e); return false; } }) : null,
     list: (docId)=> store.listDisagreements(projectId, docId || undefined),
     onAdd: canDisagree && store.addDisagreement ? (async (docId, codeId, start, end, quote)=>{
       try{ return await store.addDisagreement(projectId, { document_id:docId, code_id:codeId, span_start:start, span_end:end, quote }); }
@@ -30192,19 +30283,89 @@ function agreementTargetsAt(docCodings, shownHere, pos){
    desde a 1.4.66 (item DV, pedido do autor), nas duas telas de Codigos; sem eles o botao e so o
    "Concordo". Num estado JULGADO so se oferece desfazer — o gesto oposto
    exige desfazer antes, de proposito: trocar de veredito em um clique esconderia que houve troca. */
-function AgreeButton({ state, onAgree, onUndo, onDisagree, onUndoDisagree, readOnly }){
+/* JUSTIFICAR (dez/2026, decisao do autor: o botao aparece DEPOIS do veredito, e nao dois botoes
+   "com justificativa" no lugar dos dois de hoje). `onJustify(state)` e opcional; sem ele nada muda.
+   Com ele, num estado julgado ('agreed'/'disagreed') aparece "Justificar" ao lado do "Desfazer", com
+   ● quando `hasNote`. E DESFAZER um veredito justificado PEDE CONFIRMACAO: o texto vai junto (a
+   nota de trecho cai com a codificacao de concordancia; o motivo mora na linha da discordancia), e
+   apagar escrita sem dizer e falha que passa por sucesso (M6). */
+function AgreeButton({ state, onAgree, onUndo, onDisagree, onUndoDisagree, readOnly, onJustify, hasNote }){
   if(readOnly) return state.kind==='none' ? null : html`<span class="author">${state.kind==='own'?t('rec.own'):state.kind==='disagreed'?t('rec.disagreed'):t('rec.agreed')}</span>`;
   if(state.kind === 'own') return html`<span class="author" title=${t('rec.own.tip')}>${t('rec.own')}</span>`;
-  if(state.kind === 'disagreed') return html`<span class="row" style="gap:6px">
+  const desfaz = (fn)=> ()=>{ if(hasNote && !confirm(t('rec.justify.undoAsk'))) return; if(fn) fn(state.id); };
+  const justificar = onJustify && html`<button class="btn sm ghost" title=${t('rec.justify.tip')} onClick=${()=>onJustify(state)}>${t('rec.justify')}${hasNote ? html` <span aria-label=${t('rec.justify.has')} title=${t('rec.justify.has')}>●</span>` : ''}</button>`;
+  if(state.kind === 'disagreed') return html`<span class="row" style="gap:6px;flex-wrap:wrap">
     <span class="author" style="background:color-mix(in srgb, var(--danger) 13%, transparent);color:var(--danger)" title=${t('rec.disagreed.tip')}>${t('rec.disagreed')}</span>
-    <button class="btn sm ghost" title=${t('rec.undoDisagree.tip')} onClick=${()=>onUndoDisagree && onUndoDisagree(state.id)}>${t('rec.undo')}</button></span>`;
+    ${justificar}
+    <button class="btn sm ghost" title=${t('rec.undoDisagree.tip')} onClick=${desfaz(onUndoDisagree)}>${t('rec.undo')}</button></span>`;
   if(state.kind === 'none' && onDisagree) return html`<span class="row" style="gap:6px;flex-wrap:wrap">
     <button class="btn sm" title=${t('rec.agree.tip')} onClick=${onAgree}>${t('rec.agree')}</button>
     <button class="btn sm" title=${t('rec.disagree.tip')} onClick=${onDisagree}>${t('rec.disagree')}</button></span>`;
-  if(state.kind === 'agreed') return html`<span class="row" style="gap:6px">
+  if(state.kind === 'agreed') return html`<span class="row" style="gap:6px;flex-wrap:wrap">
     <span class="author" style="background:var(--teal-soft);color:var(--teal-deep)" title=${t('rec.agreed.tip')}>${t('rec.agreed')}</span>
-    <button class="btn sm ghost" title=${t('rec.undo.tip')} onClick=${()=>onUndo(state.id)}>${t('rec.undo')}</button></span>`;
+    ${justificar}
+    <button class="btn sm ghost" title=${t('rec.undo.tip')} onClick=${desfaz(onUndo)}>${t('rec.undo')}</button></span>`;
   return html`<button class="btn sm" title=${t('rec.agree.tip')} onClick=${onAgree}>${t('rec.agree')}</button>`;
+}
+
+/* O "Justificar" de UM card: o que o AgreeButton recebe (`onJustify`, `hasNote`), a partir do estado.
+   UMA regra para os tres lugares que montam o botao (os dois cards da Reconciliacao e o menu da
+   Leitura), pela mesma razao do AgreeButton ser um so.
+   'agreed'    -> a justificativa E a nota analitica da codificacao de concordancia (D2 da spec): abre
+                  a janela da nota pela App (`onAgree`, o setCodingMemoTarget), com titulo proprio.
+   'disagreed' -> o motivo mora na linha da discordancia (D3): abre a janela local (`onDis`) com o
+                  texto da coluna `reason`.
+   Sem a acao correspondente (leitor, store sem o metodo), o botao nao aparece. */
+function verdictJustify({ state, rows, codingMemo, quote, path, onAgree, onDis }){
+  if(state.kind === 'agreed') return onAgree ? {
+    hasNote: !!(codingMemo||{})[state.id],
+    onJustify: ()=> onAgree({ id:state.id, quote, codePath:path, title:t('rec.justify.agreeTitle'), hint:t('rec.justify.agreeHint') }) } : {};
+  if(state.kind === 'disagreed'){
+    const row = (rows||[]).find(x=> x.id === state.id);
+    return onDis && row ? { hasNote: !!(row.reason && String(row.reason).trim()), onJustify: ()=> onDis({ row, quote, path }) } : {};
+  }
+  return {};
+}
+
+/* A janela do motivo de UMA discordancia: a mesma janela da nota analitica (CodingMemoModal), com o
+   texto vindo da coluna `reason` e a dica dizendo onde ele fica guardado. `alvo` = { row, quote, path }. */
+function DisagreeReasonModal({ alvo, onClose, onSave }){
+  if(!alvo) return null;
+  return html`<${CodingMemoModal} target=${{ id:alvo.row.id, quote:alvo.quote, codePath:alvo.path, title:t('rec.justify.disTitle'), hint:t('rec.justify.disHint') }}
+    current=${{ content: alvo.row.reason || '' }} onClose=${onClose} onSave=${onSave} />`;
+}
+
+/* JUSTIFICATIVAS de um card (D5 da spec): o que cada pessoa escreveu sobre AQUELE trecho, onde se
+   decide o gabarito — sem isto a justificativa era texto escrito para a gaveta. Duas fontes:
+   - as notas analiticas das codificacoes INDIVIDUAIS do grupo, de qualquer proveniencia; quando a
+     codificacao e uma concordancia, a marca "concordou";
+   - o motivo das discordancias do grupo (`dissent`, as que o groupDissent casou), com "discordou".
+   Sem texto nenhum, a secao nao aparece. Texto longo: as primeiras VN_CUT letras e "ver mais", que
+   abre o resto no lugar. Componente unico para os dois cards (o precedente e o DissentRow). */
+const VN_CUT = 280;
+function VerdictNotes({ group, codingMemo, dissent, nameOf }){
+  const [abertos, setAbertos] = useState({});
+  const notas = [];
+  for(const i of ((group && group.items) || [])){
+    const txt = (codingMemo||{})[i.id];
+    if(txt && String(txt).trim()) notas.push({ key:'c'+i.id, who:nameOf(i.created_by, i.author_name), txt:String(txt),
+      mark: codingSource(i) === CODING_SOURCES.AGREEMENT ? 'agreed' : null });
+  }
+  for(const d of (dissent || [])){
+    if(d.reason && String(d.reason).trim()) notas.push({ key:'d'+d.id, who:nameOf(d.created_by, d.author_name), txt:String(d.reason), mark:'disagreed' });
+  }
+  if(!notas.length) return null;
+  return html`<div class="verdict-notes" style="margin:0 0 8px;padding:6px 10px;border-left:3px solid var(--line);background:var(--surface);border-radius:6px">
+    <div class="meta" style="font-weight:600;margin-bottom:4px">${t('rec.vnotes.title')}</div>
+    ${notas.map(n=>{
+      const longo = n.txt.length > VN_CUT, aberto = !!abertos[n.key];
+      return html`<div key=${n.key} style="margin:4px 0;font-size:13px;line-height:1.5">
+        <span class="author" style=${n.mark==='disagreed' ? 'background:color-mix(in srgb, var(--danger) 13%, transparent);color:var(--danger)' : n.mark==='agreed' ? 'background:var(--teal-soft);color:var(--teal-deep)' : ''}>${n.who}${n.mark==='agreed' ? ' · ' + t('rec.vnotes.agreed') : n.mark==='disagreed' ? ' · ' + t('rec.vnotes.disagreed') : ''}</span>
+        <span style="white-space:pre-wrap;margin-left:6px">${longo && !aberto ? n.txt.slice(0, VN_CUT).trimEnd() + '…' : n.txt}</span>
+        ${longo && !aberto && html` <button class="btn sm ghost" style="padding:0 6px" onClick=${()=>setAbertos(a=> ({ ...a, [n.key]:true }))}>${t('rec.vnotes.more')}</button>`}
+      </div>`;
+    })}
+  </div>`;
 }
 
 /* Linhas de comparacao de UMA categoria: o selo de acordo ENTRE codificadores + uma linha por
@@ -30266,6 +30427,7 @@ function CatAgreeRows({ cat, finalVal, indivVals }){
 function Reconcile({ activeDoc, codings, coders, codeById, codePath, cats, values, isOwner, userId, tab, onSetFinal, onSetOwn, onConsolidate, onConsolidated, onAgree, onDelCoding, disagree, readOnly }){
   // o hook vem ANTES do return antecipado (hook nao fica atras de condicao)
   const disc = useReconDisagreements(disagree, activeDoc?.id, tab==='codigos' && !!activeDoc);
+  const [justDis, setJustDis] = useState(null);   // { row, quote, path } da discordancia sendo justificada
   if(!activeDoc) return html`<div class="card"><span class="meta">${t('rec.openDoc')}</span></div>`;
   const indiv = codings.filter(c=>c.layer!=='final');
   const finals = codings.filter(c=>c.layer==='final');
@@ -30331,6 +30493,7 @@ function Reconcile({ activeDoc, codings, coders, codeById, codePath, cats, value
       // quem registrou que o codigo nao se aplica desfaz o "consenso" de quem aplicou
       const consensus = coderIds.length>=totalCoders && totalCoders>1 && !dissent.length;
       const quote = activeDoc.content.slice(g.start,g.end);
+      const st = agreementState(g, userId, disc.rows);
       return html`<div class="card" key=${g.codeId+':'+g.start} style=${`margin-bottom:8px;padding:10px 12px;${consensus?'border-color:var(--teal)':''}`}>
         <div class="row" style="gap:7px;margin-bottom:4px">
           <span class="swatch" style=${`background:${col.solid}`}></span>
@@ -30341,11 +30504,14 @@ function Reconcile({ activeDoc, codings, coders, codeById, codePath, cats, value
           ${coderIds.map(id=>html`<span class="author" key=${id}>${nameOf(id, (g.items.find(i=>coderKey(i)===id)||{}).author_name)}</span>`)}
         </div>
         <${DissentRow} dissent=${dissent} nameOf=${nameOf} />
+        <${VerdictNotes} group=${g} codingMemo=${disagree?.codingMemo} dissent=${dissent} nameOf=${nameOf} />
         <div style="font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-bottom:8px">"${quote.slice(0,180)}"</div>
         <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
-          <${AgreeButton} state=${agreementState(g, userId, disc.rows)} readOnly=${readOnly}
+          <${AgreeButton} state=${st} readOnly=${readOnly}
             onAgree=${()=>onAgree(g.codeId, g.start, g.end, quote)} onUndo=${onDelCoding} onUndoDisagree=${disc.undo}
-            onDisagree=${disc.add && (()=>disc.add(activeDoc.id, g.codeId, g.start, g.end, quote))} />
+            onDisagree=${disc.add && (()=>disc.add(activeDoc.id, g.codeId, g.start, g.end, quote))}
+            ...${verdictJustify({ state:st, rows:disc.rows, codingMemo:disagree?.codingMemo, quote, path:codePath(g.codeId).join(' ▸ '),
+              onAgree:disagree?.onJustifyAgree, onDis:disc.setReason && setJustDis })} />
           ${fin
             ? html`<span class="row" style="gap:8px">
                 <span class="author" style="background:var(--teal-soft);color:var(--teal-deep)">${t('rec.inFinal')}</span>
@@ -30355,6 +30521,7 @@ function Reconcile({ activeDoc, codings, coders, codeById, codePath, cats, value
       </div>`;
     })}
     </div>`}
+    <${DisagreeReasonModal} alvo=${justDis} onClose=${()=>setJustDis(null)} onSave=${async (txt)=>{ await disc.setReason(justDis.row.id, txt); }} />
   </div>`;
 }
 
@@ -30454,7 +30621,9 @@ function ReconcileCatAcrossDocs({ docs, cat, allValues, isOwner, userId, onSetFi
 }
 
 /* Bloco colapsável de UM documento na visão "todos os documentos" da aba Códigos. */
-function ReconcileDocCodes({ d, groups, finalFor, totalCoders, coders, codeById, codePath, isOwner, userId, disagreements, onUndoDisagree, onDisagreeDoc, onConsolidateDoc, onConsolidated, onAgreeDoc, onDelCoding, readOnly, startOpen }){
+/* `codingMemo`, `onJustifyAgree` e `onJustifyDis` (dez/2026): o "Justificar" e a secao Justificativas,
+   com a mesma regra do card de um documento (verdictJustify, VerdictNotes, em reconciliar.js). */
+function ReconcileDocCodes({ d, groups, finalFor, totalCoders, coders, codeById, codePath, isOwner, userId, disagreements, onUndoDisagree, onDisagreeDoc, onConsolidateDoc, onConsolidated, onAgreeDoc, onDelCoding, readOnly, startOpen, codingMemo, onJustifyAgree, onJustifyDis }){
   const [open, setOpen] = useState(startOpen !== false);
   const nameOf = (id, fallback)=> (coders.find(c=>c.id===id)||{}).name || authorLabel(fallback);
   const pend = groups.filter(g=>!finalFor(g)).length;
@@ -30473,6 +30642,7 @@ function ReconcileDocCodes({ d, groups, finalFor, totalCoders, coders, codeById,
         const dissent = groupDissent(g, disagreements);
         const consensus = coderIds.length>=totalCoders && totalCoders>1 && !dissent.length;   // ver a nota no Reconcile
         const quote = (d.content||'').slice(g.start,g.end);
+        const st = agreementState(g, userId, disagreements);
         return html`<div class="card" key=${g.codeId+':'+g.start} style=${`margin-bottom:8px;padding:10px 12px;${consensus?'border-color:var(--teal)':''}`}>
           <div class="row" style="gap:7px;margin-bottom:4px">
             <span class="swatch" style=${`background:${col.solid}`}></span>
@@ -30483,11 +30653,14 @@ function ReconcileDocCodes({ d, groups, finalFor, totalCoders, coders, codeById,
             ${coderIds.map(id=>html`<span class="author" key=${id}>${nameOf(id, (g.items.find(i=>coderKey(i)===id)||{}).author_name)}</span>`)}
           </div>
           <${DissentRow} dissent=${dissent} nameOf=${nameOf} />
+          <${VerdictNotes} group=${g} codingMemo=${codingMemo} dissent=${dissent} nameOf=${nameOf} />
           <div style="font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-bottom:8px">"${quote.slice(0,180)}"</div>
           <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
-            <${AgreeButton} state=${agreementState(g, userId, disagreements)} readOnly=${readOnly}
+            <${AgreeButton} state=${st} readOnly=${readOnly}
               onAgree=${()=>onAgreeDoc(d.id, g.codeId, g.start, g.end, quote)} onUndo=${onDelCoding} onUndoDisagree=${onUndoDisagree}
-              onDisagree=${onDisagreeDoc && (()=>onDisagreeDoc(d.id, g.codeId, g.start, g.end, quote))} />
+              onDisagree=${onDisagreeDoc && (()=>onDisagreeDoc(d.id, g.codeId, g.start, g.end, quote))}
+              ...${verdictJustify({ state:st, rows:disagreements, codingMemo, quote, path:codePath(g.codeId).join(' ▸ '),
+                onAgree:onJustifyAgree, onDis:onJustifyDis })} />
             ${fin
               ? html`<span class="row" style="gap:8px">
                   <span class="author" style="background:var(--teal-soft);color:var(--teal-deep)">${t('rec.inFinal')}</span>
@@ -30512,6 +30685,7 @@ const RECON_OPEN_MAX_GROUPS = 150;
 function ReconcileCodesAllDocs({ docs, allCodings, coders, codeById, codePath, isOwner, userId, selCode, onConsolidateDoc, onConsolidated, onAgreeDoc, onDelCoding, onReload, disagree, readOnly }){
   // as discordancias do projeto inteiro, lidas uma vez; cada bloco recebe as do seu documento
   const disc = useReconDisagreements(disagree, null, true);
+  const [justDis, setJustDis] = useState(null);   // { row, quote, path } da discordancia sendo justificada
   // por documento: grupos individuais + finais, e os pendentes (sem equivalente no gabarito).
   // Memoized and grouped in one pass (dec/2026): it re-filtered every coding of the project once per
   // document on every render, a click on a card included.
@@ -30573,7 +30747,9 @@ function ReconcileCodesAllDocs({ docs, allCodings, coders, codeById, codePath, i
       d=${d} groups=${groups} finalFor=${finalFor} totalCoders=${totalCoders}
       coders=${coders} codeById=${codeById} codePath=${codePath} userId=${userId}
       disagreements=${discByDoc.get(d.id) || []} onUndoDisagree=${disc.undo} onDisagreeDoc=${disc.add} startOpen=${startOpen}
+      codingMemo=${disagree?.codingMemo} onJustifyAgree=${disagree?.onJustifyAgree} onJustifyDis=${disc.setReason ? setJustDis : null}
       isOwner=${isOwner} onConsolidateDoc=${onConsolidateDoc} onConsolidated=${onConsolidated} onAgreeDoc=${onAgreeDoc} onDelCoding=${onDelCoding} readOnly=${readOnly} />`)}
+    <${DisagreeReasonModal} alvo=${justDis} onClose=${()=>setJustDis(null)} onSave=${async (txt)=>{ await disc.setReason(justDis.row.id, txt); }} />
   </div>`;
 }
 
@@ -30934,24 +31110,34 @@ function ActivityPanel({ activity, error, onReload }){
 /* ============ CodingMemoModal — nota analítica por TRECHO (scope='coding') ============
    Aberto pelo menu de contexto do leitor sobre um grifo. É a "anotação por trecho" (base da
    transparência ativa): a nota que o export de transparência prefere sobre o memo do código.
-   Nota única por coding, compartilhada entre membros (mesma semântica de setMemo). */
-function CodingMemoModal({ target, memos, onClose, onSave }){
-  const current = (memos||[]).find(m=>m.scope==='coding' && m.target_id===target.id);
+   Nota única por coding, compartilhada entre membros (mesma semântica de setMemo).
+   JUSTIFICAR O VEREDITO (dez/2026) usa a MESMA janela, que é o que o autor pediu ("a tela de Nota
+   Analítica"). Três extras, todos opcionais, e sem eles a janela é a de antes:
+   - `target.title`/`target.hint`: o título e a dica (a justificativa do "Concordo" chega pelo
+     setCodingMemoTarget da App, que só guarda o alvo, então eles viajam DENTRO do alvo);
+   - `current`: o texto quando ele NÃO mora nos memos — a justificativa do "Discordo" é a coluna
+     `reason` da discordância, e não uma nota de trecho (ver a spec da justificativa, D3). */
+function CodingMemoModal({ target, memos, current: dado, onClose, onSave }){
+  const current = dado || (memos||[]).find(m=>m.scope==='coding' && m.target_id===target.id);
   const [text, setText] = useState(current?.content||'');
   const [saving, setSaving] = useState(false);
-  useEffect(()=>{ setText(current?.content||''); }, [target.id]); // eslint-disable-line
+  // repoe o texto so quando o ALVO muda. Rodar tambem na montagem (como era) apagava o que se digitou
+  // logo que a janela apareceu: o efeito roda DEPOIS da pintura, e o useState ja nasce com o texto.
+  // Achado pelo reconciliar.spec (dez/2026), que preenche a janela assim que ela aparece.
+  const alvoRef = useRef(target.id);
+  useEffect(()=>{ if(alvoRef.current === target.id) return; alvoRef.current = target.id; setText(current?.content||''); }, [target.id]); // eslint-disable-line
   const save = async ()=>{ setSaving(true); await onSave(text); setSaving(false); onClose(); };
   // clique fora só fecha direto se o texto não mudou — um clique acidental no backdrop
   // no meio da digitação descartava a nota inteira sem aviso
   const requestClose = ()=>{ if(text===(current?.content||'') || confirm(t('cmemo.discard'))) onClose(); };
   return html`<div class="modal-bg" onClick=${requestClose}>
     <div class="modal" style="max-width:620px" onClick=${e=>e.stopPropagation()}>
-      <h3 style="margin:0 0 2px">${t('cmemo.title')}</h3>
+      <h3 style="margin:0 0 2px">${target.title || t('cmemo.title')}</h3>
       <p class="hint" style="margin:0 0 8px">${target.codePath||''}</p>
       <blockquote style="margin:0 0 10px;padding:8px 12px;background:var(--surface);border-left:3px solid var(--teal);font-family:var(--serif);font-size:14px;max-height:120px;overflow:auto">${target.quote||''}</blockquote>
       <p class="hint" style="margin:0 0 8px">
-        ${t('cmemo.hint')}
-        ${current && html`<span dangerouslySetInnerHTML=${{__html: mdLite(t('cmemo.lastEdit',{who:authorLabel(current.author_name), when:current.updated_at?t('cmemo.at',{date:new Date(current.updated_at).toLocaleString(QL_LOCALE())}):''}))}}></span>`}
+        ${target.hint || t('cmemo.hint')}
+        ${current && !dado && html`<span dangerouslySetInnerHTML=${{__html: mdLite(t('cmemo.lastEdit',{who:authorLabel(current.author_name), when:current.updated_at?t('cmemo.at',{date:new Date(current.updated_at).toLocaleString(QL_LOCALE())}):''}))}}></span>`}
       </p>
       <textarea class="txtin" rows="7" autofocus style="font-family:var(--serif);font-size:15px;line-height:1.6;resize:vertical"
         placeholder=${t('cmemo.ph')} value=${text} onInput=${e=>setText(e.target.value)}></textarea>
@@ -37400,7 +37586,7 @@ Camada: "individual" é o trabalho de cada pesquisador; "final" é o gabarito co
 Categoria (atributo): um campo preenchido por documento (tipo, ano, tribunal). É metadado do documento, não codificação de trecho.
 Memo: texto escrito pelo pesquisador sobre o projeto, um documento, um código ou um trecho. É o raciocínio dele, não dado bruto. O memo de um trecho é a NOTA ANALÍTICA dele: vem no campo memo de cada aplicação em list_codings, e em list_memos com escopo coding.
 Proveniência (source): uma aplicação em list_codings sem o campo source foi feita à mão. "ai" é sugestão de um modelo que o pesquisador revisou e aprovou; "agreement" é um Concordo.
-Concordo e Discordo: num projeto coletivo, cada codificador revisa os trechos dos outros. Concordar grava uma codificação DELE no mesmo trecho, com source "agreement": conta como trabalho dele, mas nasceu de concordar com outra pessoa, não de uma leitura independente. Discordar registra que, para ele, aquele código NÃO se aplica ali; não é codificação, e vem no campo disagreements do trecho, com quem discordou. Trecho alheio sem nenhum dos dois ainda não foi revisado por aquela pessoa: não leia silêncio como recusa.
+Concordo e Discordo: num projeto coletivo, cada codificador revisa os trechos dos outros. Concordar grava uma codificação DELE no mesmo trecho, com source "agreement": conta como trabalho dele, mas nasceu de concordar com outra pessoa, não de uma leitura independente. Discordar registra que, para ele, aquele código NÃO se aplica ali; não é codificação, e vem no campo disagreements do trecho, com quem discordou e, quando ele escreveu, o reason (a justificativa dele). A justificativa de um Concordo é o memo daquela aplicação. Trecho alheio sem nenhum dos dois ainda não foi revisado por aquela pessoa: não leia silêncio como recusa.
 
 Conduta, sem exceção:
 1. Chame get_project antes de qualquer outra coisa.
@@ -37477,7 +37663,7 @@ const QL_TOOLS = [
   },
   {
     name: 'list_codings',
-    description: 'Os trechos codificados, com o texto de cada um. É a evidência: quando você afirma que o corpus diz algo, a citação sai daqui ou de get_document_content. O campo quote é o texto real do documento naquele intervalo — cite verbatim, e nunca atribua a um codificador o que veio de outro, nem trate trabalho individual de uma pessoa como posição da equipe. Um item é UM PEDAÇO DE TEXTO, não uma aplicação de código: quando o mesmo intervalo recebeu o mesmo código de mais de um codificador (ou de um codificador e do gabarito), o item traz coding_count e codings — uma entrada por aplicação, com autor e camada — no lugar dos campos author/layer do topo. Cada aplicação traz memo (a nota analítica sobre o trecho) quando houver, e source quando não foi feita à mão. O item traz disagreements quando alguém registrou Discordo naquele trecho. Para achar a revisão sem ler o corpus inteiro, use review. Trechos de códigos de censura não são listados.',
+    description: 'Os trechos codificados, com o texto de cada um. É a evidência: quando você afirma que o corpus diz algo, a citação sai daqui ou de get_document_content. O campo quote é o texto real do documento naquele intervalo — cite verbatim, e nunca atribua a um codificador o que veio de outro, nem trate trabalho individual de uma pessoa como posição da equipe. Um item é UM PEDAÇO DE TEXTO, não uma aplicação de código: quando o mesmo intervalo recebeu o mesmo código de mais de um codificador (ou de um codificador e do gabarito), o item traz coding_count e codings — uma entrada por aplicação, com autor e camada — no lugar dos campos author/layer do topo. Cada aplicação traz memo (a nota analítica sobre o trecho) quando houver, e source quando não foi feita à mão. O item traz disagreements quando alguém registrou Discordo naquele trecho, com reason (a justificativa de quem discordou) quando houver; a justificativa de um Concordo é o memo daquela aplicação. Para achar a revisão sem ler o corpus inteiro, use review. Trechos de códigos de censura não são listados.',
     parameters: { type:'object', properties:{
       code_id: { type:'string', description:'id como retornado por list_codes' },
       include_descendants: { type:'boolean', description:'inclui a subárvore do código (padrão falso)' },
@@ -37707,7 +37893,8 @@ function makeQlToolRunner(ctx){
       return { layer: x.layer||'individual', author: authorLabel(x.author_name), created_at: x.created_at,
         ...(origem !== CODING_SOURCES.MANUAL ? { source:origem } : {}),
         ...(nota ? { memo:nota.content } : {}) }; };
-    const dis = dissentOf(c).map(d=>({ author:authorLabel(d.author_name), created_at:d.created_at }));
+    // reason (dez/2026): the justification of who disagreed, only when written (like memo: the common case costs no tokens)
+    const dis = dissentOf(c).map(d=>({ author:authorLabel(d.author_name), created_at:d.created_at, ...(d.reason && String(d.reason).trim() ? { reason:String(d.reason) } : {}) }));
     const revisao = dis.length ? { disagreements:dis } : {};
     return g.items.length === 1
       ? { id:c.id, ...base, ...quem(c), ...revisao }

@@ -780,6 +780,11 @@ Codificar cria **conjuntos**: "estes trechos falam de X". A conexão registra o 
   - A codificação criada assim fica **marcada como concordância**, e não se confunde com a que você fez sozinho lendo o documento. A distinção importa porque concordar aqui é decidir **vendo a resposta dos outros** — o que serve para fechar a reconciliação, mas não é a mesma evidência que duas pessoas chegando ao mesmo trecho de forma independente. É também o que faz o **desfazer** apagar só a concordância, nunca o seu trabalho original.
   - O mesmo gesto está no **botão direito** sobre um grifo, na [Leitura ▸ Documentos](#9-leitura): concordar lendo o documento inteiro, sem sair do texto. Grava exatamente o mesmo (o trecho do grupo), e esta tela reconhece a concordância como sua.
 - **Discordo**: registra que o código **não** se aplica ao trecho, sem apagar a codificação de ninguém. Está aqui ao lado do **Concordo** e no botão direito da Leitura, e as duas telas gravam o mesmo veredito. Dado o veredito, o card diz **você discorda**, com **desfazer**. Cada grupo mostra também **quem discorda** ("2 discordam:" e os nomes), e o selo de **consenso** não acende enquanto houver alguém discordando: "2 de 3" deixa de esconder se o terceiro recusou o código ou só não olhou.
+- **Justificar**: depois de dar o veredito, o botão **justificar** ao lado do **desfazer** abre a mesma janela da nota analítica para você escrever **por que** concorda ou discorda; uma bolinha **●** no botão diz que já há texto. Cada justificativa fica guardada num lugar diferente, e isso muda onde ela aparece:
+  - a do **Concordo** é a **nota analítica** da codificação que a sua concordância criou. Vai aonde toda nota de trecho vai: o leitor de transparência, o Relatório, a dica do grifo e o assistente de IA;
+  - a do **Discordo** fica **na própria discordância**, e não vira nota do trecho de outra pessoa (a nota de trecho é uma só por codificação, e a sua justificativa se misturaria com a análise de quem você contrariou). Ela aparece aqui, viaja no `.qualilab` e chega ao assistente de IA, mas não sai no leitor de transparência nem no Relatório, como as discordâncias.
+
+  Cada card mostra, numa seção **Justificativas**, o que cada pessoa escreveu sobre aquele trecho: as notas analíticas de quem codificou (com a marca **concordou** quando a codificação veio de um Concordo) e a justificativa de quem discordou (com a marca **discordou**). Texto longo aparece cortado, com **ver mais**. **Desfazer** um veredito que tem justificativa pergunta antes, porque o texto é apagado junto. Quem só tem permissão de leitura vê as justificativas e não vê o botão.
 - **Consolidar em massa** (admin): havendo grupos pendentes, aparecem **Consolidar tudo feito por mim (N)** e **Consolidar tudo (N)**, do documento aberto ou, em (Todos os documentos), do projeto inteiro (só o código escolhido na lista **Códigos**, se houver um). É irreversível; o app confirma antes.
 - **Atalho pelo leitor**: na aba Codificação, o admin pode aceitar um grifo direto no gabarito pelo **botão direito → "Aceitar no gabarito"**, sem passar por esta tela.
 
@@ -837,7 +842,8 @@ um colega e o menu oferece, para cada código daquele ponto:
   parte, que viaja no `.qualilab`.
 
 Dado um veredito, o menu passa a mostrar **você concorda** ou **você discorda**, com **desfazer**;
-para trocar de ideia, desfaça primeiro. Se o trecho já tem uma codificação sua, o menu diz
+para trocar de ideia, desfaça primeiro. O botão **justificar**, ao lado, abre a janela para você escrever por que deu aquele veredito (o
+mesmo da [Reconciliação](#8-reconciliação), onde as justificativas de todos aparecem no card). Se o trecho já tem uma codificação sua, o menu diz
 **codificação sua** e não oferece nada. Os gestos não aparecem em projeto individual, na codificação
 cega, nem para quem não pode codificar neste projeto (o papel de somente leitura, ou um membro sem
 "codificar" na [matriz de papéis](#o-que-cada-papel-pode-fazer-decidido-na-criação)).
