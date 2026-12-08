@@ -764,6 +764,8 @@ Codificar cria **conjuntos**: "estes trechos falam de X". A conexão registra o 
 
 **Nos arquivos.** No `.qualilab` as conexões vão e voltam inteiras. No `.qdpx` (REFI-QDA) elas saem como `<Link>`, que é a forma do padrão, e o QualiLab também **lê** os `<Link>` de projetos vindos de outras ferramentas. Duas coisas ficam de fora do `.qdpx` e são ditas no aviso da exportação: o trecho marcado como evidência de uma conexão (o padrão não tem onde apontá-lo) e, na importação, conexões **entre trechos**, que o QualiLab ainda não faz.
 
+**Onde mais elas aparecem.** Por enquanto, em nenhum outro lugar do app: as conexões se criam e se leem no Esquema, e as outras telas (Leitura, Gráficos, Relatório), as telas de IA e o assistente externo ainda não as mostram. Para analisá-las, use o `.qualilab` ou o `.qdpx` exportado.
+
 ---
 
 ## 8. Reconciliação

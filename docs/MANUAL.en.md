@@ -768,6 +768,8 @@ Coding creates **sets**: "these passages are about X". A link records what the c
 
 **In the files.** In the `.qualilab` links go out and come back whole. In the `.qdpx` (REFI-QDA) they leave as `<Link>`, which is the standard's own form, and QualiLab also **reads** the `<Link>` elements of projects coming from other tools. Two things stay out of the `.qdpx` and are named in the export warning: the passage marked as evidence for a link (the standard has nowhere to point at it) and, on import, links **between passages**, which QualiLab does not do yet.
 
+**Where else they appear.** Nowhere else in the app, for now: links are created and read in the Scheme, and the other screens (Reading, Charts, Report), the AI screens and the external assistant do not show them yet. To analyze them, use the exported `.qualilab` or `.qdpx`.
+
 ---
 
 ## 8. Reconciliation

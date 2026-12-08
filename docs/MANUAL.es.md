@@ -725,6 +725,8 @@ La codificación crea **conjuntos** de fragmentos. Una conexión registra una af
 
 **Archivos.** `.qualilab` conserva las conexiones completas. `.qdpx` las exporta como `<Link>` de REFI-QDA y también se leen las de otras herramientas. Quedan fuera la evidencia vinculada a una conexión (el estándar no ofrece ese anclaje) y, al importar, las conexiones **entre fragmentos**, aún no implementadas; el aviso lo explica.
 
+**Dónde más aparecen.** Por ahora, en ningún otro lugar de la aplicación: las conexiones se crean y se leen en el Esquema, y las demás pantallas (Lectura, Gráficos, Informe), las pantallas de IA y el asistente externo todavía no las muestran. Para analizarlas, usa el `.qualilab` o el `.qdpx` exportado.
+
 ---
 
 ## 8. Reconciliación
