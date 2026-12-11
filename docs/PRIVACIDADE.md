@@ -1,6 +1,6 @@
 # Política de privacidade do QualiLab
 
-**Última atualização: 2 de dezembro de 2026.**
+**Última atualização: 11 de dezembro de 2026.**
 
 O QualiLab é uma ferramenta de análise qualitativa que roda inteiramente no seu navegador.
 Esta política descreve o que acontece com os seus dados em cada modo de uso, quem mais pode
@@ -80,7 +80,7 @@ nem indexa esse conteúdo para nenhuma finalidade própria.
 - **Nenhum dado é vendido, alugado ou compartilhado para marketing**, em nenhuma circunstância.
 - Não há perfilamento automatizado nem decisão automatizada sobre você.
 
-Dois terceiros veem dados técnicos pelo simples fato de o programa ser servido pela internet,
+Alguns terceiros veem dados técnicos pelo simples fato de o programa ser servido pela internet,
 como em qualquer site:
 
 - **Cloudflare**, que serve o programa no endereço oficial, `qualilab.app`, e **GitHub Pages**,
@@ -91,6 +91,10 @@ como em qualquer site:
   onde o navegador busca bibliotecas quando você usa um recurso que precisa delas — ler PDF,
   reconhecer texto em imagem, abrir planilha, compactar arquivo. Elas veem o endereço IP de
   quem busca. Nenhum dado da sua pesquisa é enviado a elas.
+- **Hugging Face** (`huggingface.co`, que entrega os arquivos por endereços em `hf.co`), de onde
+  o navegador baixa o modelo da busca semântica quando você a usa. Ele vê o endereço IP de quem
+  baixa. O modelo roda depois no seu navegador: nenhum texto da sua pesquisa é enviado ao
+  Hugging Face.
 
 As fontes tipográficas vêm embutidas no próprio arquivo, de propósito, justamente para que o
 modo arquivo não dispare nenhuma requisição externa.
@@ -115,7 +119,9 @@ com a sua própria chave de acesso ao provedor que você escolher.
   o material daquela requisição transita por um servidor do autor. Provedores de catálogo nunca
   usam esse caminho.
 - Busca semântica e reconhecimento de texto em imagem (OCR) rodam **inteiramente no seu
-  navegador**, sem enviar nada a ninguém.
+  navegador**, sem enviar texto da sua pesquisa a ninguém. O que vem de fora é só o programa
+  que faz esse trabalho: o modelo da busca semântica, baixado do Hugging Face, e os dados do
+  OCR, baixados de uma rede de distribuição de conteúdo (seção 3).
 
 Quem coordena um projeto pode **desligar a IA para todo o projeto**, e essa decisão viaja junto
 com o arquivo do projeto.
