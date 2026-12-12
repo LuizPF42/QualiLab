@@ -548,6 +548,7 @@ trecho já selecionado, clicar no código o aplica, então consulte o verbete an
 3. No menu, clique no código desejado; ele é aplicado na hora. O campo **buscar código...** filtra
    pelo caminho inteiro; **↑ ↓** movem e **Enter** aplica. Com o trecho selecionado, clicar no código
    na aba **✎ Codificar** também aplica.
+   - Os códigos aparecem com o nome inteiro, sob o título da família a que pertencem. O título não se clica (família não recebe trechos, veja 5.1); o **＋** ao lado dele cria um código novo dentro da família e o aplica à seleção.
    - Ou clique em **+ Criar novo código**: digite o nome, escolha **(no topo)** ou **dentro de "…"** e clique em **Criar e aplicar**. Criar dentro de um código que já tem trechos o transforma em família (veja 5.1).
    - Com um trecho selecionado, as teclas **1 a 5** aplicam um dos até cinco códigos **recentes**
      da sessão (a lista numerada fica na aba ✎ Codificar, à direita).

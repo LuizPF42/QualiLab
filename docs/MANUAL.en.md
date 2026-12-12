@@ -552,6 +552,7 @@ passage already selected, clicking the code applies it, so check the entry befor
 3. In the menu, click the desired code; it is applied on the spot. The **search code...** field filters
    by the whole path; **↑ ↓** move and **Enter** applies. With the passage selected, clicking the code
    on the **✎ Code** tab also applies it.
+   - Codes appear with their whole name, under the title of the family they belong to. The title is not clickable (a family takes no passages, see 5.1); the **＋** next to it creates a new code inside the family and applies it to the selection.
    - Or click **+ Create new code** ("+ Criar novo código"): type the name, choose **(at the top)** or **inside "…"** and click **Create and apply** ("Criar e aplicar"). Creating inside a code that already has passages turns it into a family (see 5.1).
    - With a passage selected, the **1 to 5** keys apply one of up to five **recent** codes
      from the session (the numbered list is on the ✎ Code tab, on the right).

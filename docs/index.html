@@ -789,10 +789,16 @@
   /* BARRA FLUTUANTE DE SELECAO (leitor da Codificacao): torna o gesto central DESCOBRIVEL —
      aplicar codigo era so botao direito, invisivel para quem chega. O botao direito continua
      valendo; isto e a porta de entrada (e o caminho do trackpad/tablet). */
+  /* 1.4.112: the recent codes show the WHOLE name, wrapping up to three lines (.selbar-name), instead of
+     being cut at 18 characters. The bar is max-content so a bar near the right edge does not shrink and
+     squash the names (its position is clamped by its real width, barra-de-selecao.js). The radii are no
+     longer 99px: 20px and 14px stay a pill on one line and become a rounded box on two or three. */
   .selbar{position:fixed;z-index:59;background:var(--surface);border:1px solid var(--line);
-    border-radius:99px;box-shadow:var(--shadow-pop);display:flex;align-items:center;gap:2px;
-    padding:3px 5px;animation:qlToastIn .12s ease;}
-  .selbar .btn{border:none;background:transparent;font-size:.75rem;padding:5px 9px;border-radius:99px;}
+    border-radius:20px;box-shadow:var(--shadow-pop);display:flex;align-items:center;gap:2px;
+    padding:3px 5px;animation:qlToastIn .12s ease;width:max-content;}
+  .selbar .btn{border:none;background:transparent;font-size:.75rem;padding:5px 9px;border-radius:14px;}
+  .selbar .selbar-name{max-width:160px;white-space:normal;text-align:left;line-height:1.25;overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
   .selbar .btn:hover{background:var(--teal-soft);}
   .selbar .swatch{width:12px;height:12px;}
 
@@ -1091,7 +1097,7 @@ try {
 // motivo pratico: sem build nem cache-busting, o pesquisador que relata um problema nao tem
 // como dizer QUAL build ele esta usando (o navegador pode estar servindo uma copia antiga).
 // A cada release, suba isto E acrescente a entrada no CHANGELOG.md.
-const QUALILAB_VERSION = '1.4.110';
+const QUALILAB_VERSION = '1.4.112';
 // QUALILAB_SCHEMA_VERSION — a versao do BANCO que este app espera. Nao e a do app: muda so quando o
 // app passa a PRECISAR de algo novo no servidor (tabela, coluna, funcao que ele chama). O assistente
 // do servidor compara com o que a qualilab_server_check() do banco responde e, se o servidor estiver
@@ -4214,6 +4220,7 @@ const MSG_PT = {
   // -- menu de contexto do leitor (botao direito) --
   'ctx.editCode.tip': 'Editar "{name}" (nome, cor, censura)',
   'ctx.subcode.tip': 'Criar subcódigo dentro de "{name}" e aplicar à seleção',
+  'ctx.family.tip': 'Família: agrupa códigos e não recebe trechos. Aplique um dos códigos de dentro dela.',
   'ctx.changeCode': 'Alterar código',
   'ctx.acceptFinal': 'Aceitar no gabarito',
   'ctx.rejectCode': 'Rejeitar / remover código',
@@ -7004,6 +7011,7 @@ const MSG_EN = {
   // -- reader context menu (right-click) --
   'ctx.editCode.tip': 'Edit "{name}" (name, colour, redaction)',
   'ctx.subcode.tip': 'Create a subcode inside "{name}" and apply it to the selection',
+  'ctx.family.tip': 'Family: groups codes and takes no passages. Apply one of the codes inside it.',
   'ctx.changeCode': 'Change code',
   'ctx.acceptFinal': 'Accept into the reference layer',
   'ctx.rejectCode': 'Reject / remove code',
@@ -9761,6 +9769,7 @@ const MSG_ES = {
   // -- reader context menu (right button) --
   'ctx.editCode.tip': 'Editar "{name}" (nombre, color, censura)',
   'ctx.subcode.tip': 'Crear un subcódigo dentro de "{name}" y aplicarlo a la selección',
+  'ctx.family.tip': 'Familia: agrupa códigos y no recibe fragmentos. Aplica uno de los códigos de dentro.',
   'ctx.changeCode': 'Cambiar código',
   'ctx.acceptFinal': 'Aceptar en la referencia',
   'ctx.rejectCode': 'Rechazar / quitar código',
@@ -11474,8 +11483,17 @@ function pdfPageNeedsOcr(items, W, H){
   return !pdfBodyIsNative(items, W, H) || pdfPageTextIsBad(items);
 }
 
-function reflowPdfPages(pages){                  // pages: [{items:[{str,x,y,w,h}], w?, h?, page?}] -> {content, removedRunning, index}
-  const perPage = pages.map((pg,i)=> _reflowPageParas(_reflowTagPage(pg, i+1)));
+// keepRunning(pagina, paragrafo) e orderPage(pagina, itens, paragrafos) sao opcionais e so o
+// import de QDPX os passa (extractPdfTextAndGeometry): o primeiro poupa o cabecalho/rodape repetido
+// que uma citacao cobre, o segundo pode trocar a ordem de leitura de uma pagina. Sem eles o texto
+// sai identico ao do extractText e ao do buildPdfIndexFromBytes, que e a premissa do indice
+// reversivel; com eles o indice gravado no import e o unico que casa com aquele texto.
+function reflowPdfPages(pages, keepRunning, orderPage){                 // pages: [{items:[{str,x,y,w,h}], w?, h?, page?}] -> {content, removedRunning, index}
+  const perPage = pages.map((pg,i)=>{
+    const items = _reflowTagPage(pg,i+1);
+    const paras = _reflowPageParas(items);
+    return orderPage ? orderPage(i+1,items,paras) : paras;
+  });
   const n = perPage.length, topC=new Map(), botC=new Map();
   for(const paras of perPage){ if(!paras.length) continue;
     const a=_reflowNormRun(paras[0].text); topC.set(a,(topC.get(a)||0)+1);
@@ -11485,10 +11503,10 @@ function reflowPdfPages(pages){                  // pages: [{items:[{str,x,y,w,h
   for(const [k,c] of topC) if(c>=thr && k.length<=80) killTop.add(k);
   for(const [k,c] of botC) if(c>=thr && k.length<=80) killBot.add(k);
   let removed=0;
-  const cleaned = perPage.map(paras=>{
+  const cleaned = perPage.map((paras,i)=>{
     let p=paras;
-    if(p.length && killTop.has(_reflowNormRun(p[0].text))){ p=p.slice(1); removed++; }
-    if(p.length && killBot.has(_reflowNormRun(p[p.length-1].text))){ p=p.slice(0,-1); removed++; }
+    if(p.length && killTop.has(_reflowNormRun(p[0].text)) && !keepRunning?.(i+1,p[0])){ p=p.slice(1); removed++; }
+    if(p.length && killBot.has(_reflowNormRun(p[p.length-1].text)) && !keepRunning?.(i+1,p[p.length-1])){ p=p.slice(0,-1); removed++; }
     return p;
   });
   const flat=[];                                  // junta paginas: continuacao (sem pontuacao final / hifen) une na virada
@@ -11881,15 +11899,27 @@ async function ocrPdfToText(bytes, opts){
    itens e casando-o no conteudo via findQuoteSpan — casamento INTRA-extracao, sem depender de
    bater a extracao do pdf.js contra a do ATLAS.ti (.txt), que erram diferente no texto defeituoso
    e faziam o match falhar. Se o pdf.js nao conseguir extrair, cai para o .txt do ATLAS.ti (sem
-   geometria). pdf.js ja vem da CDN (getPdfjs), nao engorda o index.html. */
-async function extractPdfTextAndGeometry(bytes){
+   geometria). pdf.js ja vem da CDN (getPdfjs), nao engorda o index.html.
+   `selections` e `quotesByPage` so chegam com as citacoes COM TEXTO (retangulo + gemea no .txt,
+   ver qdpxRepresentationSlice): o cabecalho repetido que um desses retangulos cobre fica no texto,
+   e uma pagina pode trocar de ordem de leitura (qdpxOrderPage). Vazios, o reflow e o de sempre. */
+async function extractPdfTextAndGeometry(bytes, selections=[], quotesByPage=new Map()){
+  const boxesByPage = new Map();
+  for(const sel of selections){
+    const page = Number(sel.getAttribute('page'))+1;
+    const [x,y,X,Y] = ['firstX','firstY','secondX','secondY'].map(k=>parseFloat(sel.getAttribute(k)));
+    if(!boxesByPage.has(page)) boxesByPage.set(page,[]);
+    boxesByPage.get(page).push([Math.min(x,X),Math.min(y,Y),Math.max(x,X),Math.max(y,Y)]);
+  }
+  const keepRunning = (page,para)=>boxesByPage.get(page)?.some(([l,b,r,t])=>
+    para.frags.some(({it})=>it.x<r && it.x+it.w>l && it.y<t && it.y+it.h>b));
   const pdfjs = await getPdfjs();
   const doc = await pdfjs.getDocument({ data: new Uint8Array(bytes) }).promise;
   const pages = {}; const pageList = []; // pages[pageNum 1-indexado] = { items, height } (geometria)
   try{
     for(let p=1; p<=doc.numPages; p++){
       const pg = await pdfPageItems(await doc.getPage(p), p);
-      pages[p] = { items: pg.items, height: pg.h };   // mapa por numero de pagina (OCR de area)
+      pages[p] = { items: pg.items, height: pg.h, width: pg.w };   // mapa por numero de pagina (OCR de area)
       pageList.push(pg);                              // lista ordenada (reflow)
     }
   } finally { try{ doc.destroy(); }catch(e){} }
@@ -11900,7 +11930,7 @@ async function extractPdfTextAndGeometry(bytes){
   // PDF; sem isto ele teria de reextrair o documento inteiro so para reconstruir o que ja estava
   // pronto aqui. `pages` continua sendo a geometria por pagina, que e outra coisa: serve ao
   // reconstructRectText das selecoes retangulares do ATLAS.ti.
-  const r = reflowPdfPages(pageList);
+  const r = reflowPdfPages(pageList, keepRunning, (num,items,paras)=>qdpxOrderPage(items,paras,quotesByPage.get(num)));
   return { content: r.content, index: r.index, pages };
 }
 // reconstroi o texto contido num retangulo a partir dos itens posicionados de uma pagina
@@ -11932,6 +11962,9 @@ function textInRect(items, xL, xR, yB, yT){
 }
 // le o retangulo de uma <PDFSelection> (.qdpx) e devolve o texto reconstruido a partir dos itens
 // ja extraidos (geomPages). Tenta as duas convencoes de origem do eixo Y por seguranca.
+// So o caminho do retangulo SOZINHO usa isto (MAXQDA, ATLAS.ti no macOS): a citacao com texto do
+// ATLAS.ti no Windows e localizada pelo texto dela, e a inversao do eixo nao a alcanca mais (era
+// ela que transformava a selecao "2023" numa marcacao sobre "print", dez/2026).
 function reconstructRectText(geomPages, sel){
   const pageAttr = parseInt(sel.getAttribute('page'),10); // .qdpx: pagina 0-indexada
   const fx=parseFloat(sel.getAttribute('firstX')), fy=parseFloat(sel.getAttribute('firstY'));
@@ -12874,6 +12907,87 @@ function qdpxNameCap(nomes){
   for(const n of nomes){ if((n||'').length === max) no++; }
   return (no >= 10 && no >= total * 0.05) ? max : null;
 }
+/* CITACAO COM TEXTO (dez/2026). Quando o arquivo descreve a citacao DUAS vezes, por retangulo e
+   por texto (mesmo guid; o ATLAS.ti no Windows), o .txt do produtor traz a citacao INTEIRA e o
+   retangulo diz a pagina. Para essas selecoes o trecho e aquele texto, procurado na pagina
+   declarada; as funcoes abaixo servem SO a esse caminho. O retangulo sozinho (MAXQDA, ATLAS.ti no
+   macOS, Magnolia) segue o caminho antigo, intacto, em importSelections. */
+// a citacao que uma PlainTextSelection declara, recortada do .txt do produtor (code points, REFI)
+function qdpxRepresentationSlice(sel, text){
+  let a = parseInt(sel.getAttribute('startPosition'),10), b = parseInt(sel.getAttribute('endPosition'),10);
+  if(!Number.isFinite(a) || !Number.isFinite(b) || b <= a) return null;
+  a = cpToU16(text, a); b = cpToU16(text, b);
+  if(!(b > a) || b > text.length) return null;
+  const t = text.slice(a, b);
+  return t.trim() ? t : null;
+}
+// forma de comparacao: sem espaco nem hifen suave, minuscula, e NFKD caractere a caractere nos DOIS
+// lados (a citacao e a pagina), senao um acento composto de um lado e decomposto do outro nao casa;
+// a ligadura "fi" vira as duas letras
+function qdpxComparable(text){
+  let out = '';
+  for(const ch of String(text||'')) out += ch.normalize('NFKD').toLowerCase();
+  return out.replace(/[\s\u00ad]/gu,'');
+}
+// A publisher's PDF sometimes draws the abstract first, then the sidebar.
+// Keep that reading order only if it recovers more complete declared quotes
+// on this page and still contains every one the default layout could locate.
+function qdpxOrderPage(items,paras,quotes){
+  if(!quotes?.length) return paras;
+  const expected=quotes.map(qdpxComparable);
+  const normal=qdpxComparable(paras.map(p=>p.text).join(' '));
+  if(expected.every(q=>normal.includes(q))) return paras;
+  const runs=[];
+  let group=[], prev=null;
+  for(const it of _reflowDedup(items)){
+    if(prev && (it.y>prev.y+prev.h || (Math.abs(it.y-prev.y)<prev.h/2 && it.x+it.w<prev.x))){
+      runs.push(..._reflowBlockToParas(group));
+      group=[];
+    }
+    group.push(it); prev=it;
+  }
+  if(group.length) runs.push(..._reflowBlockToParas(group));
+  const alt=qdpxComparable(runs.map(p=>p.text).join(' '));
+  return expected.every(q=>!normal.includes(q) || alt.includes(q)) &&
+         expected.some(q=>!normal.includes(q) && alt.includes(q)) ? runs : paras;
+}
+function qdpxPageText(text, offset, ignoreArtifacts=false){
+  let norm = '';
+  const starts = [], ends = [];
+  for(const ch of text){
+    const end = offset + ch.length;
+    const part = ignoreArtifacts && /^[-\u2010\ufffd]$/.test(ch) ? '' : qdpxComparable(ch);
+    norm += part;
+    for(let i=0; i<part.length; i++){ starts.push(offset); ends.push(end); }
+    offset = end;
+  }
+  return { norm, starts, ends };
+}
+
+// cada ocorrencia da citacao na pagina, pontuada pela area que divide com o retangulo; vence a de
+// maior area, e EMPATE devolve null: frase repetida que o retangulo nao separa e recusada, nao sorteada
+function qdpxLocateOnPage(page, q, fragments, box){
+  if(!page) return null;
+  if(!q) return null;
+  let best = null, bestOverlap = -1, tied = false;
+  for(let at=page.norm.indexOf(q); at>=0; at=page.norm.indexOf(q, at+1)){
+    const start = page.starts[at], end = page.ends[at+q.length-1];
+    let overlap = 0;
+    for(const f of fragments){
+      if(!box || f.start>=end || f.end<=start || !(f.w>0 && f.h>0)) continue;
+      const left = f.x + f.w * (Math.max(start,f.start)-f.start)/(f.end-f.start);
+      const right = f.x + f.w * (Math.min(end,f.end)-f.start)/(f.end-f.start);
+      const width = Math.max(0,Math.min(right,box.right)-Math.max(left,box.left));
+      const height = Math.max(0,Math.min(f.y+f.h,box.bottom)-Math.max(f.y,box.top));
+      overlap += width*height;
+    }
+    if(overlap>bestOverlap){ best={start,end}; bestOverlap=overlap; tied=false; }
+    else if(overlap===bestOverlap) tied=true;
+  }
+  return tied ? null : best;
+}
+
+
 async function importQDPX(file, store, projectId, projectMode, onProgress, opts){
   const codLayer = projectMode==='individual' ? 'final' : 'individual';
   const JSZip = await getJSZip();
@@ -13112,7 +13226,7 @@ async function importQDPX(file, store, projectId, projectMode, onProgress, opts)
     const selsGeom = directChildren(parentEl, 'PDFSelection');
     const gid = (sel)=> stripGuid(sel.getAttribute('guid'));
     const guidsTexto = new Set(selsTexto.map(gid).filter(Boolean));
-    const guidsGeom = new Set(selsGeom.map(gid).filter(Boolean));
+    const rectangleByGuid = new Map(selsGeom.filter(s=>gid(s)).map(s=>[gid(s),s]));
     // gemeo = descrito nos DOIS lados. So esses sao candidatos a dedup; selecao sem par (regiao de
     // imagem do ATLAS.ti, .qdpx que so usa um dos elementos) segue o caminho de sempre.
     // O DESCARTE EXIGE AS DUAS CONDICOES, `jaFeito` E `temGemeo`, e a segunda nao e redundante:
@@ -13131,7 +13245,7 @@ async function importQDPX(file, store, projectId, projectMode, onProgress, opts)
     // selecoesDuplicadas). Exposicao medida: ZERO — nenhum guid se repete dentro de um lado em
     // nenhum dos 25 .qdpx reais de 5 produtores em disco, nem nas fixtures do repo. Se um dia
     // aparecer arquivo assim, decida com o caso na mao qual dos dois erros custa menos.
-    const temGemeo = (sel)=>{ const g = gid(sel); return !!g && guidsTexto.has(g) && guidsGeom.has(g); };
+    const temGemeo = (sel)=>{ const g = gid(sel); return !!g && guidsTexto.has(g) && rectangleByGuid.has(g); };
     // CITACAO SEM CODIGO: contada por guid, uma vez, e so quando NENHUM dos lados a codifica.
     for(const sel of [...selsTexto, ...selsGeom]){
       const g = gid(sel); if(!g) continue;
@@ -13142,9 +13256,12 @@ async function importQDPX(file, store, projectId, projectMode, onProgress, opts)
     // inteiro. Sem isso, frase que se repete cai sempre na PRIMEIRA ocorrencia: medido num arquivo
     // real, 17 citacoes de 2658 foram parar em outra pagina — "terrorismo ambiental" ancorou na
     // pagina 1 enquanto o ATLAS.ti a declara na 2, e aquele texto aparece 6x no documento.
+    const pageFragments = new Map(), pageTexts = new Map();
     const faixaPag = {};
     for(const f of (idxPdf||[])){
       if(f.page == null) continue;
+      if(!pageFragments.has(f.page)) pageFragments.set(f.page,[]);
+      pageFragments.get(f.page).push(f);
       const r = faixaPag[f.page];
       if(!r) faixaPag[f.page] = [f.start, f.end];
       else { if(f.start < r[0]) r[0] = f.start; if(f.end > r[1]) r[1] = f.end; }
@@ -13152,6 +13269,29 @@ async function importQDPX(file, store, projectId, projectMode, onProgress, opts)
     // o `page` do .qdpx e 0-indexado; o do indice (pdf.js) e 1-indexado — mesma conversao do
     // reconstructRectText, que faz geomPages[pageAttr + 1].
     const faixaDaSelecao = (sel)=>{ const p = parseInt(sel.getAttribute('page'),10); return Number.isFinite(p) ? faixaPag[p+1] : null; };
+    // CITACAO COM TEXTO: a citacao inteira, procurada SO na pagina que o retangulo declara, com o
+    // retangulo desempatando as ocorrencias da pagina. Citacao de 40+ caracteres ganha uma segunda
+    // tentativa sem hifen e sem caractere de substituicao, que algumas camadas de texto de PDF
+    // acrescentam; o que casa assim sai marcado como aproximado.
+    function matchOnPdfPage(rect, text){
+      const num = parseInt(rect.getAttribute('page'),10)+1;
+      const pg = geomPages[num], range = faixaPag[num];
+      if(!range || !pg) return null;
+      if(!pageTexts.has(num)) pageTexts.set(num,qdpxPageText(content.slice(range[0],range[1]),range[0]));
+      const [x,y,X,Y] = ['firstX','firstY','secondX','secondY'].map(k=>parseFloat(rect.getAttribute(k)));
+      // sem coordenadas legiveis nao ha desempate: so a ocorrencia UNICA na pagina vale
+      const box = [x,y,X,Y].every(Number.isFinite) && pg.width > 0 && pg.height > 0
+        ? {left:Math.min(x,X)/pg.width, right:Math.max(x,X)/pg.width, top:1-Math.max(y,Y)/pg.height, bottom:1-Math.min(y,Y)/pg.height}
+        : null;
+      const q = qdpxComparable(text);
+      const exact = qdpxLocateOnPage(pageTexts.get(num),q,pageFragments.get(num),box);
+      if(exact || q.length<40) return exact;
+      const key = 'layout-'+num;
+      if(!pageTexts.has(key)) pageTexts.set(key,qdpxPageText(content.slice(range[0],range[1]),range[0],true));
+      const span = qdpxLocateOnPage(pageTexts.get(key),q.replace(/[-‐�]/g,''),pageFragments.get(num),box);
+      if(span) span.approx=true;
+      return span;
+    }
     const feitos = new Set();
     const jaFeito = (sel)=>{ const g = gid(sel); return !!g && feitos.has(g); };
     const marcar = (sel, n)=>{ const g = gid(sel); if(n && g) feitos.add(g); };
@@ -13175,12 +13315,27 @@ async function importQDPX(file, store, projectId, projectMode, onProgress, opts)
     const fatiaDaRepresentacao = (sel)=>{
       if(!repText) return null;
       const par = textoPorGuid.get(gid(sel)) || sel;
-      let a = parseInt(par.getAttribute('startPosition'),10), b = parseInt(par.getAttribute('endPosition'),10);
-      if(!Number.isFinite(a) || !Number.isFinite(b) || b <= a) return null;
-      a = cpToU16(repText, a); b = cpToU16(repText, b);
-      if(!(b > a) || b > repText.length) return null;
-      const t = repText.slice(a, b);
-      return t.trim() ? t : null;
+      return qdpxRepresentationSlice(par, repText);
+    };
+    // O CAMINHO DA CITACAO COM TEXTO, decidido POR SELECAO pelo que o arquivo traz: conteudo do
+    // pdf.js, gemea dos dois lados e fatia legivel. Devolve false quando a selecao nao e desse caso
+    // (ela segue o caminho antigo, abaixo, sem mudanca nenhuma) e true quando cuidou dela: gravou,
+    // deixou para a gemea (outroTenta) ou contou como nao localizada.
+    // NAO HA RECURSO ao documento inteiro nem ao `name`: com a citacao inteira em maos, casar em
+    // outra pagina ou por um rotulo de previa e gravar outro trecho com cara de certo. E o caminho
+    // nao e de todos porque, aplicado ao retangulo sozinho, derrubou um .qdpx real do MAXQDA de 4508
+    // para 3764 codificacoes (ver o CLAUDE.md, Interop > QDPX).
+    const viaFatia = (sel, rect, outroTenta)=>{
+      if(!geomPages || !rect || !temGemeo(sel)) return false;
+      const fatia = fatiaDaRepresentacao(sel);
+      if(!fatia) return false;
+      const sp = matchOnPdfPage(rect, fatia);
+      if(!sp){ if(!outroTenta) skipped.codingsNaoLocalizados += countCodings(sel); return true; }
+      const n = pushCodingsFor(sel, docId, sp.start, sp.end, content);
+      marcar(sel, n);
+      addCodingMemo(sel, n);
+      if(sp.approx) approxCount += n;
+      return true;
     };
     // PlainTextSelection: quando o conteudo veio do .txt (sem geomPages), os offsets de caractere
     // sao a fonte mais confiavel. Quando o conteudo veio do pdf.js (geomPages presente), os offsets
@@ -13189,6 +13344,7 @@ async function importQDPX(file, store, projectId, projectMode, onProgress, opts)
     // como trecho perdido (contar viraria um "N nao localizados" que o proprio import desmente).
     const importarTexto = (sel, outroTenta)=>{
       if(jaFeito(sel) && temGemeo(sel)){ descartarGemea(sel); return; }
+      if(viaFatia(sel, rectangleByGuid.get(gid(sel)), outroTenta)) return;
       let start = parseInt(sel.getAttribute('startPosition'),10);
       let end = parseInt(sel.getAttribute('endPosition'),10);
       let approx = false;
@@ -13210,6 +13366,8 @@ async function importQDPX(file, store, projectId, projectMode, onProgress, opts)
         // O `name` FICA como reserva, e isso nao e cerimonia: em 343 de 2242 selecoes daquele
         // arquivo a fatia NAO casa no texto do pdf.js (ordem de leitura, hifenizacao) e o name
         // ainda casa. Preferir a fatia sem a reserva TROCARIA um trecho cortado por trecho nenhum.
+        // (Desde dez/2026 a selecao com gemea geometrica sai antes, pelo viaFatia; aqui chega a
+        // de texto SEM retangulo, que nao tem pagina declarada para escopar a busca.)
         const nm = sel.getAttribute('name');
         const fatia = fatiaDaRepresentacao(sel);
         let sp = fatia ? findQuoteSpan(index(), fatia) : null;
@@ -13226,8 +13384,10 @@ async function importQDPX(file, store, projectId, projectMode, onProgress, opts)
     // PDFSelection: 1) se ha geometria (conteudo do pdf.js), reconstroi o texto do retangulo a
     // partir dos MESMOS itens do conteudo e casa no proprio conteudo (intra-extracao, robusto);
     // 2) senao (ou se falhar), tenta o texto do atributo "name" (cross-extracao, ultimo recurso).
+    // O retangulo com gemea de texto nao chega aqui: sai antes, pelo viaFatia.
     const importarGeom = (sel, outroTenta)=>{
       if(jaFeito(sel) && temGemeo(sel)){ descartarGemea(sel); return; }
+      if(viaFatia(sel, sel, outroTenta)) return;
       const name = sel.getAttribute('name') || '';
       const q = normQuery(name);
       let sp = null;
@@ -13247,17 +13407,7 @@ async function importQDPX(file, store, projectId, projectMode, onProgress, opts)
           if(sp) sp.geom = true;
         }
       }
-      // A FATIA DO .txt VEM ANTES DO `name`, E A ORDEM E POR QUALIDADE DA AGULHA: a reconstrucao
-      // geometrica e intra-extracao (casa por construcao) e fica em primeiro; a fatia e a citacao
-      // INTEIRA que o produtor declara, e so perde para a geometria porque o texto do .txt pode
-      // nao casar no do pdf.js; o `name` e rotulo de previa e e o ultimo recurso — no ATLAS.ti
-      // truncado em 70 chars, no QualCoder deslocado. Sem este degrau, a selecao cuja geometria
-      // falha entrava CORTADA mesmo com a citacao inteira dentro do arquivo.
       let porNome = false;
-      if(!sp){
-        const fatia = fatiaDaRepresentacao(sel);
-        if(fatia) sp = (fx && findQuoteSpanScoped(index(), fatia, fx[0], fx[1])) || findQuoteSpan(index(), fatia);
-      }
       if(!sp && q && !isImageRegionName(q) && !isFilenameName(q)){
         sp = (fx && findQuoteSpanScoped(index(), name, fx[0], fx[1])) || findQuoteSpan(index(), name);
         porNome = !!sp;
@@ -13350,7 +13500,29 @@ async function importQDPX(file, store, projectId, projectMode, onProgress, opts)
         }
         if(pdfBytes && precisaGeometria){
           try{
-            const r = await extractPdfTextAndGeometry(pdfBytes);
+            // CITACAO COM TEXTO (ver qdpxRepresentationSlice): so os retangulos que tem gemea com a
+            // citacao no .txt mexem no reflow. O cabecalho que um deles cobre fica no texto, e a
+            // pagina pode ganhar outra ordem de leitura se ela achar mais citacoes inteiras. Sem
+            // gemea (MAXQDA), nada muda e o texto sai igual ao de uma importacao comum de PDF.
+            const comTexto = [], quotesByPage = new Map();
+            if(rep && repText){
+              const gemeas = new Map();
+              for(const s of directChildren(rep,'PlainTextSelection')){
+                const g = stripGuid(s.getAttribute('guid'));
+                if(g && !gemeas.has(g)) gemeas.set(g, s);
+              }
+              for(const rect of directChildren(src,'PDFSelection')){
+                const s = gemeas.get(stripGuid(rect.getAttribute('guid')));
+                if(!s || !(firstChild(s,'Coding') || firstChild(rect,'Coding'))) continue;
+                const quote = qdpxRepresentationSlice(s, repText);
+                if(!quote) continue;
+                comTexto.push(rect);
+                const page = parseInt(rect.getAttribute('page'),10)+1;
+                if(!quotesByPage.has(page)) quotesByPage.set(page,[]);
+                quotesByPage.get(page).push(quote);
+              }
+            }
+            const r = await extractPdfTextAndGeometry(pdfBytes, comTexto, quotesByPage);
             // o indice reversivel sai da MESMA passada do pdf.js que produziu o conteudo, entao ele
             // casa com o texto gravado por construcao. So vale quando o conteudo veio DAQUI: se
             // ficarmos com o .txt do ATLAS.ti, guardamos os bytes sem indice e o app o reconstroi na
@@ -23456,7 +23628,9 @@ function App(){
       onConfirm=${({childName,keepName,forChild})=>doConvertToFamily({ parent:convertTo.parent, childName, keepName, forChild, sel:convertTo.sel, proprios:convertTo.codings })} />`}
 
   ${ctxMenu && (()=>{
-    const menuW = 280, maxMenuH = Math.round(window.innerHeight*0.6);
+    // 340, the right pane's width: names now wrap instead of being cut (menu-de-codigos.js), and the
+    // width still has to be FIXED (golden rule #6), only no wider than the window
+    const menuW = Math.min(340, window.innerWidth - 16), maxMenuH = Math.round(window.innerHeight*0.6);
     const rightLimit = (ctxMenu.boundRight||window.innerWidth) - 8;
     const left = Math.max(8, Math.min(ctxMenu.x, rightLimit - menuW));
     const top = Math.max(8, Math.min(ctxMenu.y, window.innerHeight - maxMenuH - 8));
@@ -23471,7 +23645,8 @@ function App(){
     // pega de fato — este menu era justamente por onde o "família com trechos" nascia.
     // FAMÍLIA é derivada: quem tem filhos agrupa e não recebe trechos, então some da lista de
     // aplicar. Era por este menu que o "família e trecho ao mesmo tempo" nascia.
-    const aplicaveis = orderedCodes.filter(c=>!orderedCodes.some(k=>k.parent_id===c.id));
+    const temFilhos = new Set(orderedCodes.map(c=>c.parent_id).filter(Boolean));
+    const aplicaveis = orderedCodes.filter(c=>!temFilhos.has(c.id));
     const ctxList = ctxQ ? aplicaveis.filter(c=>foldText(codePath(c.id).join(' ')).includes(ctxQ)) : aplicaveis;
     const ctxIdx = Math.max(0, Math.min(ctxNovo.hi, ctxList.length-1));
     const appliedIds = new Set(removable.map(c=>c.code_id));   // já sobre este trecho -> marca ✓
@@ -23483,45 +23658,36 @@ function App(){
       else if(e.key==='ArrowUp'){ e.preventDefault(); mudaCtxNovo({ hi:Math.max(ctxIdx-1, 0) }); }
       else if(e.key==='Enter'){ e.preventDefault(); const c=ctxList[ctxIdx]; if(c) applyOrChange(c.id); }
     };
-    // uma linha da lista. `flat` (recentes) e a busca mostram o CAMINHO em vez do nome solto —
-    // fora da árvore, "Confidencialidade" sozinho não diz de qual família veio.
-    const ctxCodeRow = (c, flat, hilite)=>{
-      const col = codeColor(c.hue,c.depth,c.hue_deg,false,c.sat);
-      const isCur = ctxMenu.changeCoding?.codeId===c.id;
-      const showActions = ctxMenu.sel && !ctxMenu.changeCoding && can('edit_codes');
-      const full = codePath(c.id).join(' ▸ ');
-      const label = (flat || ctxQ) ? full : c.name;
-      const pad = (flat || ctxQ) ? 12 : 12 + c.depth*14;
-      return html`<div key=${(flat?'r':'l')+c.id} style=${`display:flex;align-items:stretch;width:100%${hilite?';background:var(--teal-soft)':''}`}>
-        <button onClick=${()=>applyOrChange(c.id)} style=${`flex:1;min-width:0;width:auto;padding-left:${pad}px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box${isCur?';font-weight:700':''}`} title=${full}>
-          <span class="swatch" style=${`background:${col.solid};display:inline-block;margin-right:7px;vertical-align:middle;flex-shrink:0`}></span><span style="display:inline-block;width:11px;color:var(--teal);flex-shrink:0">${appliedIds.has(c.id)?'✓':''}</span>${c.is_redaction?'⦸ ':''}${label}${isCur?' ✓':''}
-        </button>
-        ${showActions && html`<button onClick=${e=>{ e.stopPropagation(); openEditCode(c); }} style="flex:none;width:30px;padding:9px 0;text-align:center;color:var(--ink-faint)" title=${t('ctx.editCode.tip',{name:c.name})}>✎</button>`}
-        ${showActions && html`<button onClick=${e=>{ e.stopPropagation(); startSubcodeOf(c); }} style="flex:none;width:30px;padding:9px 0;text-align:center;color:var(--teal);font-weight:700" title=${t('ctx.subcode.tip',{name:c.name})}>＋</button>`}
-      </div>`;
-    };
+    // the rows live in menu-de-codigos.js. `flat` (recents) and the search show the PARENT path above
+    // the name: outside the tree, "Confidencialidade" alone does not say which family it came from.
+    const showActions = ctxMenu.sel && !ctxMenu.changeCoding && can('edit_codes');
+    const ctxCodeRow = (c, flat, hilite)=>html`<${CtxCodeRow} key=${(flat?'r':'l')+c.id} code=${c}
+      solid=${codeColor(c.hue,c.depth,c.hue_deg,false,c.sat).solid} path=${codePath(c.id)} flat=${flat || !!ctxQ}
+      indent=${(flat || ctxQ) ? 12 : 12 + c.depth*14} applied=${appliedIds.has(c.id)}
+      current=${ctxMenu.changeCoding?.codeId===c.id} hilite=${hilite} onApply=${applyOrChange}
+      onEdit=${showActions ? openEditCode : null} onSub=${showActions ? startSubcodeOf : null} />`;
     return html`<div>
     <div onClick=${closeCtxMenu} onContextMenu=${e=>{e.preventDefault();closeCtxMenu();}} style="position:fixed;inset:0;z-index:60"></div>
     <div class="exmenu" style=${`position:fixed;left:${left}px;top:${top}px;z-index:61;max-height:${maxMenuH}px;overflow:auto;width:${menuW}px`}>
       <div style="padding:7px 12px;font-size:11px;color:var(--ink-faint);border-bottom:1px solid var(--line-soft);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">"${quote}"</div>
       ${!ctxMenu.changeCoding && removable.length===1 && (()=>{ const c=removable[0]; return html`<button onClick=${()=>setCtxMenu(m=>({...m, changeCoding:{ id:c.id, codeId:c.code_id }}))} style="display:block;width:100%;box-sizing:border-box;font-weight:600;border-bottom:1px solid var(--line-soft)" title=${t('ctx.changeCode.tip')}>⇄ ${t('ctx.changeCode')}</button>`; })()}
       ${!ctxMenu.changeCoding && removable.length>1 && html`<${CtxSection} title=${t('ctx.changeCode')} count=${removable.length}>
-        ${removable.map(c=>{ const code=codeById[c.code_id]; const path=codePath(c.code_id).join(' ▸ '); const col=code ? codeColor(code.hue,code.depth,code.hue_deg,false,code.sat) : codeColor(0,0); return html`<button key=${'chg'+c.id} onClick=${()=>setCtxMenu(m=>({...m, changeCoding:{ id:c.id, codeId:c.code_id }}))} style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;width:100%;box-sizing:border-box" title=${t('ctx.change.tip',{path})}>
+        ${removable.map(c=>{ const code=codeById[c.code_id]; const path=codePath(c.code_id).join(' ▸ '); const col=code ? codeColor(code.hue,code.depth,code.hue_deg,false,code.sat) : codeColor(0,0); return html`<button key=${'chg'+c.id} onClick=${()=>setCtxMenu(m=>({...m, changeCoding:{ id:c.id, codeId:c.code_id }}))} style="white-space:normal;overflow-wrap:anywhere;display:block;width:100%;box-sizing:border-box" title=${t('ctx.change.tip',{path})}>
           <span class="swatch" style=${`background:${col.solid};display:inline-block;margin-right:7px;vertical-align:middle;flex-shrink:0`}></span>⇄ ${path||t('ctx.someCode')}
         </button>`; })}
       </${CtxSection}>`}
       ${!ctxMenu.changeCoding && (()=>{ const acceptable = (isAdmin && projectMode==='collective') ? removable.filter(c=>c.layer!=='final' && !isFinalAlready(c)) : []; return acceptable.length>0 && html`<${CtxSection} title=${t('ctx.acceptFinal')} count=${acceptable.length}>
-        ${acceptable.map(c=>{ const code=codeById[c.code_id]; const path=codePath(c.code_id).join(' ▸ '); const col=code ? codeColor(code.hue,code.depth,code.hue_deg,false,code.sat) : codeColor(0,0); return html`<button key=${'acc'+c.id} onClick=${()=>acceptCodingToFinal(c)} style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;width:100%;box-sizing:border-box;color:var(--teal);font-weight:600" title=${`Consolidar no final (gabarito): ${path} · ${c.author_name||''}`}>
+        ${acceptable.map(c=>{ const code=codeById[c.code_id]; const path=codePath(c.code_id).join(' ▸ '); const col=code ? codeColor(code.hue,code.depth,code.hue_deg,false,code.sat) : codeColor(0,0); return html`<button key=${'acc'+c.id} onClick=${()=>acceptCodingToFinal(c)} style="white-space:normal;overflow-wrap:anywhere;display:block;width:100%;box-sizing:border-box;color:var(--teal);font-weight:600" title=${`Consolidar no final (gabarito): ${path} · ${c.author_name||''}`}>
           <span class="swatch" style=${`background:${col.solid};display:inline-block;margin-right:7px;vertical-align:middle;flex-shrink:0`}></span>✓ ${path||t('ctx.someCode')}${c.author_name?` · ${c.author_name}`:''}
         </button>`; })}
       </${CtxSection}>`; })()}
       ${!ctxMenu.changeCoding && removable.length>0 && html`<${CtxSection} title=${isAdmin && projectMode==='collective' ? t('ctx.rejectCode') : t('ctx.removeCode')} count=${removable.length}>
-        ${removable.map(c=>{ const code=codeById[c.code_id]; const path=codePath(c.code_id).join(' ▸ '); const col=code ? codeColor(code.hue,code.depth,code.hue_deg,false,code.sat) : codeColor(0,0); const alien=isAdmin&&c.created_by!==user?.id; return html`<button key=${c.id} onClick=${()=>removeCodingFromMenu(c.id)} style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;width:100%;box-sizing:border-box" title=${`${alien?t('ctx.reject.admin'):''}${path} · ${c.author_name||''}`}>
+        ${removable.map(c=>{ const code=codeById[c.code_id]; const path=codePath(c.code_id).join(' ▸ '); const col=code ? codeColor(code.hue,code.depth,code.hue_deg,false,code.sat) : codeColor(0,0); const alien=isAdmin&&c.created_by!==user?.id; return html`<button key=${c.id} onClick=${()=>removeCodingFromMenu(c.id)} style="white-space:normal;overflow-wrap:anywhere;display:block;width:100%;box-sizing:border-box" title=${`${alien?t('ctx.reject.admin'):''}${path} · ${c.author_name||''}`}>
           <span class="swatch" style=${`background:${col.solid};display:inline-block;margin-right:7px;vertical-align:middle;flex-shrink:0`}></span>${code?.is_redaction?'⦸ ':''}${path||t('ctx.deletedCode')}${c.layer==='final'?' · '+t('layer.final'):alien&&c.author_name?` · ${c.author_name}`:''}
         </button>`; })}
       </${CtxSection}>`}
       ${!ctxMenu.changeCoding && annotatable.length>0 && html`<${CtxSection} title=${t('ctx.annotate')} count=${annotatable.length}>
-        ${annotatable.map(c=>{ const code=codeById[c.code_id]; const path=codePath(c.code_id).join(' ▸ '); const col=code ? codeColor(code.hue,code.depth,code.hue_deg,false,code.sat) : codeColor(0,0); const hasNote=memos.some(m=>m.scope==='coding'&&m.target_id===c.id&&m.content); const deOutro=c.created_by!==user?.id&&c.author_name; return html`<button key=${'memo'+c.id} onClick=${()=>{ closeCtxMenu(); setCodingMemoTarget({ id:c.id, quote, codePath:codePath(c.code_id).join(' ▸ ') }); }} style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;width:100%;box-sizing:border-box" title=${t('ctx.note.tip',{path}) + (deOutro?t('ctx.note.shared',{name:c.author_name}):'')}>
+        ${annotatable.map(c=>{ const code=codeById[c.code_id]; const path=codePath(c.code_id).join(' ▸ '); const col=code ? codeColor(code.hue,code.depth,code.hue_deg,false,code.sat) : codeColor(0,0); const hasNote=memos.some(m=>m.scope==='coding'&&m.target_id===c.id&&m.content); const deOutro=c.created_by!==user?.id&&c.author_name; return html`<button key=${'memo'+c.id} onClick=${()=>{ closeCtxMenu(); setCodingMemoTarget({ id:c.id, quote, codePath:codePath(c.code_id).join(' ▸ ') }); }} style="white-space:normal;overflow-wrap:anywhere;display:block;width:100%;box-sizing:border-box" title=${t('ctx.note.tip',{path}) + (deOutro?t('ctx.note.shared',{name:c.author_name}):'')}>
           <span class="swatch" style=${`background:${col.solid};display:inline-block;margin-right:7px;vertical-align:middle;flex-shrink:0`}></span>✎ ${path||t('ctx.someCode')}${c.layer==='final'?' · '+t('layer.final'):deOutro?` · ${c.author_name}`:''}${hasNote?' ●':''}
         </button>`; })}
       </${CtxSection}>`}
@@ -23538,7 +23704,13 @@ function App(){
       </div>`}
       ${(ctxMenu.sel || ctxMenu.changeCoding) && can('code') && (ctxList.length===0 && !ctxNovo.criando
         ? html`<div style="padding:9px 12px;color:var(--ink-faint);font-size:12.5px">${orderedCodes.length===0?t('ctx.noCodeYet'):t('ctx.noCodeMatch')}</div>`
-        : ctxList.map((c,i)=>ctxCodeRow(c, false, !!ctxQ && i===ctxIdx)))}
+        : ctxQ ? ctxList.map((c,i)=>ctxCodeRow(c, false, i===ctxIdx))
+        // the tree: a family is a title over its codes, not a row to apply (menu-de-codigos.js)
+        : orderedCodes.map(c=>temFilhos.has(c.id)
+          ? html`<${CtxFamilyRow} key=${'f'+c.id} code=${c} col=${codeColor(c.hue,c.depth,c.hue_deg,false,c.sat)}
+              path=${codePath(c.id)} indent=${12 + c.depth*14}
+              onEdit=${showActions ? openEditCode : null} onSub=${showActions ? startSubcodeOf : null} />`
+          : ctxCodeRow(c, false, false)))}
       ${ctxMenu.sel && !ctxMenu.changeCoding && can('edit_codes') && html`<div style="border-top:1px solid var(--line-soft)">
         ${!ctxNovo.criando
           ? html`<button onClick=${e=>{e.stopPropagation();mudaCtxNovo({criando:true});}} style="color:var(--teal);font-weight:600">${t('ctx.newCode')}</button>`
@@ -26608,6 +26780,8 @@ function ShortcutsOverlay({ onClose }){
    estado. Rolagem reposiciona (listener com capture, passivo). */
 function SelectionToolbar({ sel, recent, onApply, onMenu, onCancel }){
   const [pos, setPos] = useState(null);
+  const barRef = useRef(null);
+  const measureRef = useRef(null);
   useEffect(()=>{
     if(!sel){ setPos(null); return; }
     const measure = ()=>{
@@ -26617,7 +26791,12 @@ function SelectionToolbar({ sel, recent, onApply, onMenu, onCancel }){
       if(!r || (!r.width && !r.height)){ setPos(null); return; }
       // acima da selecao; perto do topo da janela, cai para baixo dela
       const above = r.top > 64;
-      const n = { x: Math.max(12, Math.min(r.left + r.width/2, window.innerWidth-180)),
+      // Centred on the selection and kept inside the window by the bar's REAL width (1.4.112: whole code
+      // names made it wider than the 360 px this assumed). Before the first paint the bar is not on screen
+      // yet, so 360 stands in, and the layout effect below measures again. The bar is `max-content`
+      // (.selbar), so its width does not depend on where it stands and the two measurements settle.
+      const half = (barRef.current ? barRef.current.offsetWidth : 360)/2 + 12;
+      const n = { x: Math.max(half, Math.min(r.left + r.width/2, window.innerWidth - half)),
                   y: above ? r.top - 10 : r.bottom + 10, above };
       setPos(p=> (p && p.x===n.x && p.y===n.y && p.above===n.above) ? p : n);   // same place, no re-render
     };
@@ -26625,6 +26804,7 @@ function SelectionToolbar({ sel, recent, onApply, onMenu, onCancel }){
     // (capture) forced a layout through getBoundingClientRect and re-rendered the bar
     let raf = 0;
     const upd = ()=>{ if(!raf) raf = requestAnimationFrame(()=>{ raf = 0; measure(); }); };
+    measureRef.current = measure;
     measure();
     window.addEventListener('scroll', upd, { capture:true, passive:true });
     window.addEventListener('resize', upd);
@@ -26632,21 +26812,76 @@ function SelectionToolbar({ sel, recent, onApply, onMenu, onCancel }){
     return ()=>{ window.removeEventListener('scroll', upd, { capture:true });
       window.removeEventListener('resize', upd);
       document.removeEventListener('selectionchange', upd);
+      measureRef.current = null;
       if(raf) cancelAnimationFrame(raf); };
   }, [sel]);
+  // the second measurement, with the bar on screen (see `half` above); it stops by itself because
+  // measure() only sets a position that differs from the current one
+  const recentKey = (recent||[]).slice(0,3).map(c=>c.id).join();
+  useLayoutEffect(()=>{ if(pos && measureRef.current) measureRef.current(); }, [pos && pos.x, pos && pos.y, recentKey]);
   if(!sel || !pos) return null;
   const style = `left:${Math.round(pos.x)}px;top:${Math.round(pos.y)}px;transform:translate(-50%,${pos.above?'-100%':'0'})`;
-  return html`<div class="selbar" style=${style} role="toolbar" aria-label=${t('selbar.aria')}
+  return html`<div class="selbar" ref=${barRef} style=${style} role="toolbar" aria-label=${t('selbar.aria')}
     onMouseDown=${e=>e.preventDefault()}>${/* preventDefault: clicar na barra nao pode desfazer a selecao */''}
     ${(recent||[]).slice(0,3).map(c=>{
       const col = codeColor(c.hue, c.depth, c.hue_deg, false, c.sat);
+      // the WHOLE name, up to three lines (.selbar-name); it was cut at 18 characters
       return html`<button key=${c.id} class="btn" title=${t('selbar.apply',{name:c.name})} onClick=${()=>onApply(c.id)}>
-        <span class="swatch" style=${'background:'+col.solid}></span>${c.name.length>18?c.name.slice(0,17)+'…':c.name}
+        <span class="swatch" style=${'background:'+col.solid}></span><span class="selbar-name">${c.name}</span>
       </button>`;
     })}
     <button class="btn" style="font-weight:600;color:var(--teal)" title=${t('selbar.menu')}
       onClick=${e=>onMenu(e.clientX||pos.x, e.clientY||pos.y)}>${t('selbar.menuBtn')}</button>
     <button class="btn" title=${t('selbar.cancel')} aria-label=${t('selbar.cancel')} onClick=${onCancel}>✕</button>
+  </div>`;
+}
+/* ============ ROWS OF THE APPLY-CODE MENU (right click in the reader, and "aplicar código ▾") ============
+   1.4.112. The code NAME is shown whole, wrapping onto another line, never cut with "…". Before, each row
+   was nowrap + ellipsis in a 280 px menu: with the example corpus 12 of 16 names came out cut, and the
+   whole name only showed on hover. The menu WIDTH stays fixed (golden rule #6: left/top are computed from
+   it); what grows is the HEIGHT, and the menu already has a max height and scrolls.
+   FAMILIES are back, as a TITLE that is not clickable. A family takes no passages, so it stays out of the
+   apply list; but without it the indent of its children pointed at a parent that was not on screen. The
+   title is not a button on purpose: it stays out of the arrow-key navigation (the keyboard index still
+   counts only appliable codes) and out of `getByRole('button')` in the suites. Its ✎ and ＋ ARE buttons,
+   the same ones a code row has (＋ opens "create inside" with the family already chosen).
+   Outside the tree (search and recents) there is no family title, so the PARENT path goes on a small line
+   above the name, where the old row showed the whole path cut at the end.
+   The `title` of the apply button is the full path: suites click the row by it (filtro_concordo #9). */
+
+const CTX_MARK_W = 29;   // swatch 11 + gap 7 + the ✓ column 11: the parent line starts where the name starts
+
+function CtxRowActions({ code, onEdit, onSub }){
+  return html`${onEdit && html`<button onClick=${e=>{ e.stopPropagation(); onEdit(code); }} style="flex:none;width:30px;padding:9px 0;text-align:center;color:var(--ink-faint)" title=${t('ctx.editCode.tip',{name:code.name})}>✎</button>`}${onSub && html`<button onClick=${e=>{ e.stopPropagation(); onSub(code); }} style="flex:none;width:30px;padding:9px 0;text-align:center;color:var(--teal);font-weight:700" title=${t('ctx.subcode.tip',{name:code.name})}>＋</button>`}`;
+}
+
+/* One appliable code. `path` is the list of names from the root (codePath); `flat` = outside the tree. */
+function CtxCodeRow({ code, solid, path, flat, indent, applied, current, hilite, onApply, onEdit, onSub }){
+  const parent = flat ? path.slice(0, -1).join(' ▸ ') : '';
+  return html`<div style=${`display:flex;align-items:stretch;width:100%${hilite?';background:var(--teal-soft)':''}`}>
+    <button onClick=${()=>onApply(code.id)} title=${path.join(' ▸ ')}
+      style=${`flex:1;min-width:0;width:auto;padding-left:${indent}px;white-space:normal;box-sizing:border-box${current?';font-weight:700':''}`}>
+      ${parent && html`<span style=${`display:block;padding-left:${CTX_MARK_W}px;font-size:11px;line-height:1.3;color:var(--ink-faint);overflow-wrap:anywhere`}>${parent} ▸</span>`}
+      <span style="display:flex;align-items:flex-start">
+        <span class="swatch" style=${`background:${solid};margin:3px 7px 0 0`}></span>
+        <span style="flex:none;width:11px;color:var(--teal)">${applied?'✓':''}</span>
+        <span style="min-width:0;overflow-wrap:anywhere;line-height:1.35">${code.is_redaction?'⦸ ':''}${code.name}${current?' ✓':''}</span>
+      </span>
+    </button>
+    <${CtxRowActions} code=${code} onEdit=${onEdit} onSub=${onSub} />
+  </div>`;
+}
+
+/* A family, as the title of the codes under it. Hollow swatch: the same sign the trees use for
+   "holds no passages" (swatchStyle). */
+function CtxFamilyRow({ code, col, path, indent, onEdit, onSub }){
+  return html`<div style="display:flex;align-items:stretch;width:100%">
+    <div title=${`${path.join(' ▸ ')}\n${t('ctx.family.tip')}`}
+      style=${`flex:1;min-width:0;display:flex;align-items:flex-start;padding:9px 12px 5px ${indent}px;font-size:.75rem;font-weight:600;color:var(--ink-soft);cursor:default`}>
+      <span class="swatch" style=${`${swatchStyle(col, true)};margin:2px 7px 0 0`}></span>
+      <span style="min-width:0;overflow-wrap:anywhere;line-height:1.35">${code.is_redaction?'⦸ ':''}${code.name}</span>
+    </div>
+    <${CtxRowActions} code=${code} onEdit=${onEdit} onSub=${onSub} />
   </div>`;
 }
 /* ============ MINIMAPA DO LEITOR ============

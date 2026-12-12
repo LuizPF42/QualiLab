@@ -515,6 +515,7 @@ El **clic derecho sobre un código** abre **✎ Editar código** (nombre, color,
 1. **Selecciona** texto con el mouse.
 2. Al soltar, aparece una **barra flotante** con los códigos **recientes** y **aplicar código ▾**, que abre el menú completo. El **clic derecho** sobre la selección abre el mismo menú.
 3. Haz clic en un código para aplicarlo. **buscar código...** filtra por la ruta completa; **↑ ↓** recorren y **Enter** aplica. También puedes pulsar el código en **✎ Codificar**.
+   - Los códigos aparecen con el nombre completo, bajo el título de la familia a la que pertenecen. El título no se pulsa (una familia no recibe fragmentos, 5.1); el **＋** a su lado crea un código nuevo dentro de la familia y lo aplica a la selección.
    - **+ Crear nuevo código** permite escribir un nombre, elegir **(en la raíz)** o **dentro de «…»** y pulsar **Crear y aplicar**. Crear dentro de un código con fragmentos lo transforma en familia (5.1).
    - Con texto seleccionado, **1 a 5** aplican uno de los cinco códigos **recientes** de la sesión; la lista numerada está en ✎ Codificar.
 

@@ -14,6 +14,53 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.112 (11/12/2026)
+
+### Menu de aplicar código: o nome inteiro de cada código, e as famílias à vista
+
+O menu que abre com o botão direito sobre um trecho selecionado (e pelo **aplicar código ▾** da
+barra flutuante) cortava os nomes com "…": com o corpus de exemplo, 12 dos 16 códigos apareciam
+pela metade, e o nome inteiro só aparecia parando o mouse em cima. As famílias também não
+apareciam, então um código recuado dois níveis ficava sem o pai na tela.
+
+- Cada código aparece com o nome **inteiro**, quebrando linha quando não cabe. O menu ficou um
+  pouco mais largo.
+- As **famílias** voltam a aparecer, como títulos sobre os códigos de dentro delas. O título não
+  se clica, porque família não recebe trechos; o **✎** e o **＋** dele funcionam como nos códigos
+  (o **＋** cria um código novo dentro da família e o aplica à seleção).
+- Na **busca** e nos **recentes**, onde não há os títulos, o caminho da família aparece numa linha
+  pequena acima do nome.
+- Trocar, remover, consolidar e anotar, no mesmo menu, também mostram o caminho do código sem
+  cortar.
+- A **barra flutuante** sobre a seleção mostrava os recentes cortados em 18 letras; agora mostra o
+  nome inteiro, em até três linhas.
+
+## 1.4.111 (11/12/2026)
+
+### Importar QDPX do ATLAS.ti: o trecho importado é a citação que foi marcada
+
+Quando o ATLAS.ti no Windows exporta um PDF codificado, o arquivo descreve cada citação de duas
+formas: por um retângulo na página e pelo texto completo. O app usava o retângulo, e o retângulo
+pega as linhas inteiras que toca: o trecho importado começava e terminava onde as linhas começam e
+terminam, não onde a citação começa e termina. Num projeto público de 56 documentos, o texto
+importado coincidia com a citação marcada em cerca de metade dos casos (169 de 321). Agora
+coincide em 315.
+
+- O app usa o texto completo da citação e o procura na página que o arquivo indica. O retângulo
+  serve para escolher entre repetições da mesma frase naquela página.
+- Uma seleção pequena dentro de uma linha (um ano, um nome) entra só com o que foi marcado, e não
+  mais com a linha inteira ou com uma palavra vizinha.
+- Um cabeçalho de página que foi codificado (o nome da revista, por exemplo) sumia do texto
+  importado, porque o app remove os cabeçalhos que se repetem. Agora ele fica na página em que foi
+  codificado. Pelo mesmo motivo, o texto de alguns documentos pode sair com uma página em outra
+  ordem de leitura, quando é essa ordem que contém as citações inteiras.
+- Quando a citação não está na página indicada, ela não é procurada no resto do documento: entra
+  no resumo da importação como trecho não localizado, em vez de ser gravada em outro lugar com cara
+  de certa. Citação achada com pequenas diferenças de extração (hífen de fim de linha, caractere
+  ilegível) aparece no resumo como localizada de forma aproximada.
+- Arquivos que descrevem a citação só pelo retângulo, como os do MAXQDA e os do ATLAS.ti no Mac,
+  são importados exatamente como antes.
+
 ## 1.4.110 (08/12/2026)
 
 ### Filtros na Reconciliação: por codificador e por categoria do documento
