@@ -14,6 +14,22 @@ número ao relatar um problema**: sem ele não há como saber qual build o seu n
 > Ao publicar uma versão: suba o `QUALILAB_VERSION`, acrescente a seção aqui **antes** de
 > gerar (o `gen-estavel.sh` recusa publicar uma versão sem seção) e regenere.
 
+## 1.4.116 (25/12/2026)
+
+### Correção de segurança: abrir um arquivo `.qualilab`
+
+Um arquivo `.qualilab` montado de propósito podia, ao ser **aberto**, alterar a página do QualiLab.
+Atualize antes de abrir um arquivo que não foi feito por você ou pela sua equipe.
+
+- O QualiLab confere os identificadores de dentro do arquivo e **recusa** o que não for válido, ao abrir
+  e ao importar. A tela avisa, e nada é gravado no arquivo. Os projetos salvos pelo QualiLab não mudam.
+- A mesma conferência vale para o **espelho** guardado dentro do arquivo, na hora de restaurar.
+- Nos **Gráficos**, uma palavra como "constructor" num trecho codificado derrubava a nuvem de palavras.
+  Agora ela aparece como qualquer outra.
+
+Esta versão sai da 1.4.112 e não pede nenhuma mudança no servidor do seu grupo. Os números 1.4.113 a
+1.4.115 foram usados só no desenvolvimento.
+
 ## 1.4.112 (11/12/2026)
 
 ### Menu de aplicar código: o nome inteiro de cada código, e as famílias à vista

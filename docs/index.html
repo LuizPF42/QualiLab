@@ -912,6 +912,12 @@
 // versoes PINADAS de proposito (jul/2026): "preact@10" flutuante resolvia pra ultima
 // minor/patch a cada publish do preact — um minor quebrado derrubava o app pra todos os
 // usuarios sem nenhum deploy nosso. Ao atualizar, troque o pin conscientemente e teste.
+/* NOTHING ADDS A PROPERTY TO THE OBJECT ALL THE OTHERS INHERIT FROM (dec/2026). The screens group rows in plain objects
+   keyed by what the data says; with the wrong key, a write meant for one group would land on Object.prototype and show
+   up in every object of the page. The ids are refused on the way in (badProjectId); this is the second wall, for the
+   door nobody thought of: the write fails there and then. Not Object.freeze: freezing makes the existing names
+   read-only, and a library that gives its own object a `toString` would stop working. */
+Object.preventExtensions(Object.prototype);
 const { h, render } = window.preact;
 const { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback, useReducer } = window.preactHooks;
 const htm = window.htm;
@@ -1097,7 +1103,7 @@ try {
 // motivo pratico: sem build nem cache-busting, o pesquisador que relata um problema nao tem
 // como dizer QUAL build ele esta usando (o navegador pode estar servindo uma copia antiga).
 // A cada release, suba isto E acrescente a entrada no CHANGELOG.md.
-const QUALILAB_VERSION = '1.4.112';
+const QUALILAB_VERSION = '1.4.116';
 // QUALILAB_SCHEMA_VERSION — a versao do BANCO que este app espera. Nao e a do app: muda so quando o
 // app passa a PRECISAR de algo novo no servidor (tabela, coluna, funcao que ele chama). O assistente
 // do servidor compara com o que a qualilab_server_check() do banco responde e, se o servidor estiver
@@ -13768,7 +13774,7 @@ async function importQDPX(file, store, projectId, projectMode, onProgress, opts)
 
   // gera ids novos para evitar colisao com dados ja existentes (ex.: reimportar o mesmo .qdpx),
   // remapeando todas as referencias internas (parent_id, document_id, category_id, code_id)
-  const docMap = {}, catMap = {}, codeMap = {};
+  const docMap = Object.create(null), catMap = Object.create(null), codeMap = Object.create(null);   // keyed by the ids of the file
   newDocs.forEach(d=> docMap[d.id]=uid());
   newCats.forEach(c=> catMap[c.id]=uid());
   newCodes.forEach(c=> codeMap[c.id]=uid());
@@ -13847,7 +13853,7 @@ async function importQDPX(file, store, projectId, projectMode, onProgress, opts)
     // id PRE-GERADO (mesmo padrao do mergeQualilabDb): o memo de trecho precisa do id FINAL da
     // codificacao, e o insert em LOTE nao devolve as linhas na ordem de envio. Antes o id vindo do
     // .qdpx era simplesmente descartado aqui — por isso nao havia onde ancorar a nota.
-    const codingMap = {};   // id do .qdpx (= guid da selection) -> id novo
+    const codingMap = Object.create(null);   // id do .qdpx (= guid da selection) -> id novo
     const codingItems = newCodings.filter(c=>docMap[c.document_id] && codeMap[c.code_id]).map(c=>{
       const id = uid();
       if(c.id) codingMap[c.id] = id;
@@ -14161,14 +14167,33 @@ async function importQDC(file, store, projectId, onProgress){
    arquivos existentes); vira zip só quando há bytes de PDF. A leitura detecta os dois pelo
    magic byte. Validado headless + navegador em spikes/zip-container. */
 function isZipContainer(u8){ return !!u8 && u8.length>=2 && u8[0]===0x50 && u8[1]===0x4B; }
+/* THE IDS OF A FILE ARE TEXT, AND NEVER A NAME EVERY OBJECT HAS (dec/2026). Opening a .qualilab keeps the ids it
+   carries (importing gives new ones), and the screens use them as keys of plain objects: an id such as "constructor"
+   reaches what all the objects of the page share. Refused here, at the one function every door reads through (open,
+   take a newer copy, import), so nothing downstream has to remember it. A list is refused too: used as a key it turns
+   into the text inside it. A number stays accepted: as a key it is only digits. */
+function badProjectId(db){                    // -> the name of the first field with such an id, or null
+  const bad = v=> v!=null && typeof v!=='number' && (typeof v!=='string' || v in Object.prototype);
+  for(const rows of Object.values(db||{})){
+    if(!Array.isArray(rows)) continue;
+    for(const row of rows) for(const k of Object.keys(row||{}))
+      if((k==='id' || k.endsWith('_id') || k.endsWith('_by')) && bad(row[k])) return k;
+  }
+  return null;
+}
+function parseProjectJson(text){
+  const db = JSON.parse(text), field = badProjectId(db);
+  if(field) throw new Error('identificador inválido no campo ' + field);
+  return db;
+}
 async function readQualilabFile(u8){            // Uint8Array -> { db, pdfs:{docId:Uint8Array}, pdfIndex:{docId:string} }
   if(isZipContainer(u8)){
     const JSZip = await getJSZip();
     const zip = await JSZip.loadAsync(u8);
     const proj = zip.file('project.json');
     if(!proj) throw new Error('.qualilab (zip) inválido: sem project.json');
-    const db = JSON.parse(await proj.async('string'));
-    const pdfs = {}, pdfIndex = {}, jobs = [];
+    const db = parseProjectJson(await proj.async('string'));
+    const pdfs = Object.create(null), pdfIndex = Object.create(null), jobs = [];
     zip.forEach((path, entry)=>{
       let m=/^pdfs\/(.+)\.pdf$/.exec(path); if(m && !entry.dir){ jobs.push(entry.async('uint8array').then(b=>{ pdfs[m[1]]=b; })); return; }
       m=/^pdfindex\/(.+)\.json$/.exec(path); if(m && !entry.dir) jobs.push(entry.async('string').then(s=>{ pdfIndex[m[1]]=s; }));   // §4: indice reversivel (string compacta)
@@ -14176,7 +14201,7 @@ async function readQualilabFile(u8){            // Uint8Array -> { db, pdfs:{doc
     await Promise.all(jobs);
     return { db, pdfs, pdfIndex };
   }
-  return { db: JSON.parse(new TextDecoder().decode(u8)), pdfs: {}, pdfIndex: {} };  // formato antigo: JSON cru
+  return { db: parseProjectJson(new TextDecoder().decode(u8)), pdfs: {}, pdfIndex: {} };  // formato antigo: JSON cru
 }
 async function writeQualilabBlob(db, pdfs, pdfIndex){   // -> Blob (JSON cru sem PDF/indice; zip com eles)
   const ids = pdfs ? Object.keys(pdfs) : [];
@@ -14385,7 +14410,7 @@ async function mergeQualilabDb(db, store, projectId, projectMode, onProgress, pd
   const codLayer = projectMode==='individual' ? 'final' : 'individual';
   if(!db || !Array.isArray(db.documents)) throw new Error('Arquivo .qualilab sem o formato esperado');
 
-  const docMap = {}, catMap = {}, codeMap = {};
+  const docMap = Object.create(null), catMap = Object.create(null), codeMap = Object.create(null);   // keyed by the ids of the file
   (db.documents||[]).forEach(d=> docMap[d.id]=uid());
   (db.categories||[]).forEach(c=> catMap[c.id]=uid());
   (db.codes||[]).forEach(c=> codeMap[c.id]=uid());
@@ -14521,7 +14546,7 @@ async function mergeQualilabDb(db, store, projectId, projectMode, onProgress, pd
     // invariante que o RPC set_project_mode garante ao converter collective->individual) —
     // ignora a camada original do arquivo de origem, que pode ter sido exportado de um
     // projeto coletivo com codificações ainda 'individual'.
-    const codingMap = {}; // id antigo -> id novo (p/ remapear memos de trecho)
+    const codingMap = Object.create(null); // id antigo -> id novo (p/ remapear memos de trecho)
     if(projectMode==='individual'){
       // #19 + multi-coder (03/set/2026): a regra de quem sobrevive e pura, em collapseCodingsForIndividual
       // (acima) — toda linha da camada individual fica; o gabarito so entra em grupo sem individual. O codingMap mapeia cada sobrevivente ao proprio id novo e cada id DESCARTADO ao
@@ -17888,7 +17913,7 @@ function LocalStore(){
        e um so por origem, entao o filtro e barato). O clearProject nao os alcanca: nao moram no db. */
     async listSnapshots(pid){ const all = await IDB.allSnaps(); return all.filter(r=>r && r.meta && r.meta.project_id===String(pid)).map(r=>r.meta); },
     async createSnapshot(pid, meta, json){ const m = { ...meta, project_id:String(pid) }; await IDB.putSnap(m.id, { meta:m, json }); return m; },
-    async getSnapshot(pid, id){ const r = await IDB.getSnap(id); if(!r || !r.meta || r.meta.project_id!==String(pid)) return null; return JSON.parse(r.json); },
+    async getSnapshot(pid, id){ const r = await IDB.getSnap(id); if(!r || !r.meta || r.meta.project_id!==String(pid)) return null; return parseProjectJson(r.json); },
     async deleteSnapshot(pid, id){ const r = await IDB.getSnap(id); if(r && r.meta && r.meta.project_id===String(pid)) await IDB.delSnap(id); },
     async changePassword(){ throw new Error('Sem conta no modo local'); },
     async resetPassword(){ throw new Error('Sem conta no modo local'); },
@@ -18319,7 +18344,7 @@ async function createFileStore(fileHandle, isNew){
        deste store zera campo a campo e nao os toca. */
     async listSnapshots(){ return (db.snapshots||[]).map(r=>r.meta); },
     async createSnapshot(pid, meta, json){ if(!db.snapshots) db.snapshots=[]; const m = { ...meta, project_id:String(pid) }; db.snapshots.push({ meta:m, json }); await save(); return m; },
-    async getSnapshot(pid, id){ const r = (db.snapshots||[]).find(x=>x && x.meta && x.meta.id===id); return r ? JSON.parse(r.json) : null; },
+    async getSnapshot(pid, id){ const r = (db.snapshots||[]).find(x=>x && x.meta && x.meta.id===id); return r ? parseProjectJson(r.json) : null; },   // a mirror came inside the file: its ids are checked like the file's
     async deleteSnapshot(pid, id){ db.snapshots = (db.snapshots||[]).filter(x=>!(x && x.meta && x.meta.id===id)); await save(); },
   };
   listenWeakly('visibilitychange', api, 'flushPending', 'hidden');
@@ -19551,7 +19576,7 @@ function SupabaseStore(sb){
       catch(e){ try{ await sb.storage.from('snapshots').remove([path]); }catch(_){} throw e; }
       return row;
     },
-    async getSnapshot(pid, id){ const r = await sb.storage.from('snapshots').download(`${pid}/${id}.json`); if(r.error || !r.data) throw (r.error || new Error('espelho ausente')); return JSON.parse(await r.data.text()); },
+    async getSnapshot(pid, id){ const r = await sb.storage.from('snapshots').download(`${pid}/${id}.json`); if(r.error || !r.data) throw (r.error || new Error('espelho ausente')); return parseProjectJson(await r.data.text()); },
     async deleteSnapshot(pid, id){ must(await sb.from('snapshots').delete().eq('id',id).eq('project_id',pid)); try{ await sb.storage.from('snapshots').remove([`${pid}/${id}.json`]); }catch(e){} },
     // sincronizacao ao vivo: dispara onChange a cada alteracao em codings/doc_values do projeto
     /* `onStatus` (opcional) diz se o canal esta DE PE. Quem usa e o poll de reserva: ele
@@ -31903,8 +31928,8 @@ function ChartsPanel({ docs, cats, codes, codeById, codePath, allCodings, allVal
   // ---- cobertura do corpus (% de caracteres cobertos por cada código, mesclando sobreposições)
   const corpusLen = useMemo(()=> fdocs.reduce((s,d)=>s+((d.content||'').length),0), [fdocs]);
   const coverItems = useMemo(()=>{
-    const byCode={}; // codeId -> {docId -> [[s,e]]}
-    cod.forEach(c=>{ (byCode[c.code_id]=byCode[c.code_id]||{}); (byCode[c.code_id][c.document_id]=byCode[c.code_id][c.document_id]||[]).push([c.span_start,c.span_end]); });
+    const byCode=Object.create(null); // codeId -> {docId -> [[s,e]]}
+    cod.forEach(c=>{ (byCode[c.code_id]=byCode[c.code_id]||Object.create(null)); (byCode[c.code_id][c.document_id]=byCode[c.code_id][c.document_id]||[]).push([c.span_start,c.span_end]); });
     return Object.entries(byCode).map(([id,perDoc])=>{
       let chars=0; Object.values(perDoc).forEach(spans=>{ chars+=mergedLen(spans); });
       return { key:id, label:codeLabelOf(id), chars, value:corpusLen?+(chars/corpusLen*100).toFixed(2):0, color:codeColorOf(id) };
@@ -31946,10 +31971,10 @@ function ChartsPanel({ docs, cats, codes, codeById, codePath, allCodings, allVal
   const wordCloud = useMemo(()=>{
     if(tab!=='nuvem') return [];
     const src = cloudCodeSet ? cod.filter(c=>cloudCodeSet.has(c.code_id)) : cod;
-    const wf={}; // palavra -> { total, codes:{codeId:n} }
+    const wf=Object.create(null); // palavra -> { total, codes:{codeId:n} }
     src.forEach(c=>{
       const txt=(docContentById[c.document_id]||'').slice(c.span_start, c.span_end);
-      tokenizeWords(txt, { stop:stopMatcher, usePt:stopCfg.pt }).forEach(w=>{ const e=wf[w]||(wf[w]={total:0,codes:{}}); e.total++; e.codes[c.code_id]=(e.codes[c.code_id]||0)+1; });
+      tokenizeWords(txt, { stop:stopMatcher, usePt:stopCfg.pt }).forEach(w=>{ const e=wf[w]||(wf[w]={total:0,codes:Object.create(null)}); e.total++; e.codes[c.code_id]=(e.codes[c.code_id]||0)+1; });
     });
     return Object.entries(wf).map(([w,e])=>{
       let best=null,bn=-1; for(const k in e.codes){ if(e.codes[k]>bn){ bn=e.codes[k]; best=k; } }
@@ -31967,7 +31992,7 @@ function ChartsPanel({ docs, cats, codes, codeById, codePath, allCodings, allVal
     const rows = coocY.size ? order(coocY) : rank.slice(0,12); // ids das linhas
     const cols = coocX.size ? order(coocX) : rank.slice(0,12); // ids das colunas
     const rowSet=new Set(rows), colSet=new Set(cols);
-    const m={}; rows.forEach(a=>m[a]={});
+    const m=Object.create(null); rows.forEach(a=>m[a]=Object.create(null));
     // only codings of a row or column code can make a pair: filter first (same counts, far fewer pairs)
     Object.values(codingsByDoc).forEach(all=>{
       const list = all.filter(c=> rowSet.has(c.code_id) || colSet.has(c.code_id));
@@ -32000,7 +32025,7 @@ function ChartsPanel({ docs, cats, codes, codeById, codePath, allCodings, allVal
     const docVals={}; fdocs.forEach(d=>{ docVals[d.id]=splitVals(finalVal(d.id,catId)); });
     const colSet=new Set(); Object.values(docVals).forEach(vs=>vs.forEach(v=>colSet.add(v)));
     const cols=[...colSet];
-    const cells={}; cod.forEach(c=>{ (docVals[c.document_id]||[]).forEach(v=>{ (cells[c.code_id]=cells[c.code_id]||{}); cells[c.code_id][v]=(cells[c.code_id][v]||0)+1; }); });
+    const cells=Object.create(null); cod.forEach(c=>{ (docVals[c.document_id]||[]).forEach(v=>{ (cells[c.code_id]=cells[c.code_id]||Object.create(null)); cells[c.code_id][v]=(cells[c.code_id][v]||0)+1; }); });
     const rows=codes.filter(c=>cells[c.id]).map(c=>({ id:c.id, label:codeLabelOf(c.id), cells:cells[c.id] }))
       .sort((a,b)=>{ const sa=Object.values(a.cells).reduce((x,y)=>x+y,0), sb=Object.values(b.cells).reduce((x,y)=>x+y,0); return sb-sa; });
     let max=1; rows.forEach(r=>cols.forEach(v=>{ max=Math.max(max,r.cells[v]||0); }));
