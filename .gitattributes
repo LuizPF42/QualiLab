@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# O app e um arquivo so, em docs/. Sem isto o GitHub o toma por documentacao e conta apenas o banco.
+docs/index.html -linguist-documentation linguist-language=JavaScript
