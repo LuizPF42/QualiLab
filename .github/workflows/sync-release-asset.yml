@@ -40,10 +40,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Reenviar docs/index.html como asset do release alpha
+      # NUNCA com --clobber: ele apaga o arquivo e zera a contagem de downloads. O da versao que sai
+      # e renomeado (qualilab-1.4.116.html) e continua no release, com a contagem dele.
+      - name: Por o docs/index.html no release alpha, guardando o da versao anterior
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload alpha docs/index.html --clobber --repo "$GITHUB_REPOSITORY"
+        run: bash .github/scripts/sync-release.sh docs/index.html
 
       - name: Mover a tag alpha para o commit do arquivo
         env:
@@ -66,12 +68,12 @@ jobs:
           cat > notas.md <<EOF
           O index.html do QualiLab, para baixar e abrir com duplo clique, sem instalar nada.
 
-          **Versão atual: $VERSAO**, atualizada em $DATA_BR. O arquivo é substituído automaticamente sempre que uma versão nova é publicada no site. A data no topo desta página é a de quando este link foi criado, não a do arquivo. Os pacotes de código-fonte desta página (*Source code*) são do mesmo commit do arquivo: [$SHA_CURTO]($COMMIT_URL).
+          **Versão atual: $VERSAO**, atualizada em $DATA_BR. O index.html é sempre a versão mais nova publicada no site. As versões anteriores continuam nesta página, com o número no nome do arquivo. A data no topo desta página é a de quando este link foi criado, não a do arquivo. Os pacotes de código-fonte desta página (*Source code*) são do mesmo commit do arquivo: [$SHA_CURTO]($COMMIT_URL).
 
           Para citar o QualiLab, use as versões numeradas desta página, arquivadas no Zenodo com DOI: https://doi.org/10.5281/zenodo.21935682
 
           ---
 
-          QualiLab's index.html, to download and open with a double click, with nothing to install. **Current version: $VERSAO**, updated on $DATA_ISO. The file is replaced automatically whenever a new version is published on the site; the date at the top of this page is when this link was created, not the file's date. The source code packages on this page are from the same commit as the file ([$SHA_CURTO]($COMMIT_URL)). To cite QualiLab, use the numbered releases on this page, archived on Zenodo with a DOI.
+          QualiLab's index.html, to download and open with a double click, with nothing to install. **Current version: $VERSAO**, updated on $DATA_ISO. index.html is always the newest version published on the site, and earlier versions stay on this page with their number in the file name; the date at the top of this page is when this link was created, not the file's date. The source code packages on this page are from the same commit as the file ([$SHA_CURTO]($COMMIT_URL)). To cite QualiLab, use the numbered releases on this page, archived on Zenodo with a DOI.
           EOF
           gh release edit alpha --title "QualiLab: arquivo único (sempre a versão atual)" --notes-file notas.md --latest=false --repo "$GITHUB_REPOSITORY"
