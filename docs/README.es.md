@@ -18,7 +18,7 @@
 
 QualiLab QDA es un software **gratuito y de código abierto** de análisis cualitativo de datos (QDA/CAQDAS), una alternativa a opciones de pago como ATLAS.ti, NVivo y MAXQDA. Es amigable para quien está empezando, sin renunciar a funciones avanzadas. Trabaja por tu cuenta, en tu computadora e incluso sin internet, o en equipo, en la nube del propio grupo. Los datos quedan bajo tu control, y la IA es opcional.
 
-Ábrelo en Chrome o Edge, sin instalación ni suscripción, [instálalo gratis desde Microsoft Store](https://apps.microsoft.com/detail/9pd7qqgp75g2) o [descarga el `index.html`](https://github.com/LuizPF42/QualiLab/releases/download/alpha/index.html) para usarlo sin internet.
+Ábrelo en Chrome o Edge, sin instalación ni suscripción, [instálalo gratis desde Microsoft Store](https://apps.microsoft.com/detail/9pd7qqgp75g2) o [descarga el `index.html`](https://github.com/LuizPF42/QualiLab/releases/download/stable/index.html) para usarlo sin internet.
 
 <p align="center">
   <a href="https://qualilab.app"><b>Abrir QualiLab</b></a> &nbsp; · &nbsp; <a href="https://apps.microsoft.com/detail/9pd7qqgp75g2"><b>Microsoft Store</b></a> &nbsp; · &nbsp; <a href="https://qualilab.app/manual-es"><b>Manual de uso</b></a> &nbsp; · &nbsp; <a href="https://github.com/LuizPF42/QualiLab-plugin"><b>Plugin (Claude, ChatGPT, Gemini)</b></a>
@@ -409,7 +409,7 @@ También funciona sin internet: PDF, Word, OCR y hojas de cálculo solo piden re
 
 **Como aplicación:** en Windows, instálala desde [Microsoft Store](https://apps.microsoft.com/detail/9pd7qqgp75g2), donde se llama **QualiLab QDA** (el "QualiLab" sin apellido es otro programa). En los demás sistemas, usa "Instalar QualiLab" en la barra de direcciones. La aplicación se abre sin internet, tiene ventana propia y abre tus `.qualilab` con doble clic.
 
-**En un solo archivo:** [descarga el `index.html`](https://github.com/LuizPF42/QualiLab/releases/download/alpha/index.html) y haz doble clic. Funciona sin servidor. PDF, Word, OCR y hojas de cálculo piden internet la primera vez. Para asegurar que sigan disponibles sin conexión después, prefiere la aplicación instalada (que conserva la caché sin conexión). Si tu navegador bloquea archivos locales, abre la carpeta con un servidor simple, como `python -m http.server 8000`.
+**En un solo archivo:** [descarga el `index.html`](https://github.com/LuizPF42/QualiLab/releases/download/stable/index.html) y haz doble clic. Funciona sin servidor. PDF, Word, OCR y hojas de cálculo piden internet la primera vez. Para asegurar que sigan disponibles sin conexión después, prefiere la aplicación instalada (que conserva la caché sin conexión). Si tu navegador bloquea archivos locales, abre la carpeta con un servidor simple, como `python -m http.server 8000`.
 
 </details>
 

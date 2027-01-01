@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# The `alpha` release keeps ONE address always current (releases/download/alpha/index.html) and NEVER deletes a file:
+# The `stable` release keeps ONE address always current (releases/download/stable/index.html) and NEVER deletes a file:
 # GitHub counts the downloads per file, and `gh release upload --clobber` deletes and sends again, which set the count
 # back to zero on every version. Here the file of the version that leaves is RENAMED (qualilab-1.4.116.html), which keeps
 # its count, and the new one goes in beside it.
 #   usage: GITHUB_REPOSITORY=owner/repo bash .github/scripts/sync-release.sh docs/index.html
 set -euo pipefail
-FILE="$1"; REPO="$GITHUB_REPOSITORY"; TAG="${RELEASE_TAG:-alpha}"
+FILE="$1"; REPO="$GITHUB_REPOSITORY"; TAG="${RELEASE_TAG:-stable}"
 new="sha256:$(sha256sum "$FILE" | cut -d' ' -f1)"
 rel="$(gh api "repos/$REPO/releases/tags/$TAG")"
 id="$(jq -r '[.assets[]|select(.name=="index.html")][0].id // empty' <<<"$rel")"

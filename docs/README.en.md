@@ -18,7 +18,7 @@
 
 QualiLab QDA is **free, open-source** qualitative data analysis software (QDA/CAQDAS), an alternative to paid options such as ATLAS.ti, NVivo and MAXQDA. It is friendly to beginners without giving up advanced features. Work alone, on your own computer and even offline, or as a team, in your group’s own cloud. Your data stays under your control, and AI is optional.
 
-Open it in Chrome or Edge, with no installation or subscription, [install it free from the Microsoft Store](https://apps.microsoft.com/detail/9pd7qqgp75g2), or [download `index.html`](https://github.com/LuizPF42/QualiLab/releases/download/alpha/index.html) to use it offline.
+Open it in Chrome or Edge, with no installation or subscription, [install it free from the Microsoft Store](https://apps.microsoft.com/detail/9pd7qqgp75g2), or [download `index.html`](https://github.com/LuizPF42/QualiLab/releases/download/stable/index.html) to use it offline.
 
 <p align="center">
   <a href="https://qualilab.app"><b>Open QualiLab</b></a> &nbsp; · &nbsp; <a href="https://apps.microsoft.com/detail/9pd7qqgp75g2"><b>Microsoft Store</b></a> &nbsp; · &nbsp; <a href="https://qualilab.app/manual-en"><b>User manual</b></a> &nbsp; · &nbsp; <a href="https://github.com/LuizPF42/QualiLab-plugin"><b>Plugin (Claude, ChatGPT, Gemini)</b></a>
@@ -409,7 +409,7 @@ It also works offline: PDF, Word, OCR and spreadsheets only need a network on fi
 
 **As an app:** on Windows, install it from the [Microsoft Store](https://apps.microsoft.com/detail/9pd7qqgp75g2), where it is called **QualiLab QDA** (plain "QualiLab" is another program). On other systems, use "Install QualiLab" in the address bar. The app opens offline, has its own window and opens your `.qualilab` files with a double click.
 
-**As a single file:** [download `index.html`](https://github.com/LuizPF42/QualiLab/releases/download/alpha/index.html) and double-click it. It works without a server. PDF, Word, OCR and spreadsheets need the internet on first use. To ensure they remain available offline afterwards, prefer the installed app (which keeps an offline cache). If your browser blocks local files, open the folder through a simple server, such as `python -m http.server 8000`.
+**As a single file:** [download `index.html`](https://github.com/LuizPF42/QualiLab/releases/download/stable/index.html) and double-click it. It works without a server. PDF, Word, OCR and spreadsheets need the internet on first use. To ensure they remain available offline afterwards, prefer the installed app (which keeps an offline cache). If your browser blocks local files, open the folder through a simple server, such as `python -m http.server 8000`.
 
 </details>
 

@@ -1,10 +1,10 @@
 name: Sincronizar asset do release
 
-# Mantem o asset "index.html" do release `alpha` sempre igual ao docs/index.html
+# Mantem o asset "index.html" do release `stable` sempre igual ao docs/index.html
 # servido pelo GitHub Pages. Dispara quando o docs/index.html muda no main.
 # Assim o link "Baixe o index.html" do manual (secao 2.1) nunca fica desatualizado.
 #
-# O segundo passo MOVE A TAG `alpha` para o commit cujo docs/index.html acabou de
+# O segundo passo MOVE A TAG `stable` para o commit cujo docs/index.html acabou de
 # subir. Sem ele os pacotes "Source code" do release eram de junho (a tag parou no
 # commit que a criou), enquanto o asset ja era a versao do dia. A tag e ATUALIZADA
 # pela API (PATCH no ref, com force), NUNCA apagada e recriada: quando a tag de um
@@ -19,7 +19,7 @@ name: Sincronizar asset do release
 # A DATA do release (15/07/2026) NAO muda, e isso e de proposito: ela so muda
 # republicando o release (apagar e recriar, ou passar por rascunho), e o Zenodo
 # escuta os eventos de release deste repositorio -- republicar arquivaria uma
-# versao "alpha" com DOI permanente. Editar titulo e texto e um evento que o
+# versao "stable" com DOI permanente. Editar titulo e texto e um evento que o
 # Zenodo ignora. Por isso o texto diz a data do arquivo, e o titulo nao
 # carrega numero de versao (um numero novo ao lado de uma data de julho se
 # leria como contradicao).
@@ -42,17 +42,17 @@ jobs:
 
       # NUNCA com --clobber: ele apaga o arquivo e zera a contagem de downloads. O da versao que sai
       # e renomeado (qualilab-1.4.116.html) e continua no release, com a contagem dele.
-      - name: Por o docs/index.html no release alpha, guardando o da versao anterior
+      - name: Por o docs/index.html no release stable, guardando o da versao anterior
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash .github/scripts/sync-release.sh docs/index.html
 
-      - name: Mover a tag alpha para o commit do arquivo
+      - name: Mover a tag stable para o commit do arquivo
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/alpha" -f sha="$GITHUB_SHA" -F force=true --silent
+        run: gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/stable" -f sha="$GITHUB_SHA" -F force=true --silent
 
-      - name: Atualizar titulo e texto do release alpha com a versao do arquivo
+      - name: Atualizar titulo e texto do release stable com a versao do arquivo
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -76,4 +76,4 @@ jobs:
 
           QualiLab's index.html, to download and open with a double click, with nothing to install. **Current version: $VERSAO**, updated on $DATA_ISO. index.html is always the newest version published on the site, and earlier versions stay on this page with their number in the file name; the date at the top of this page is when this link was created, not the file's date. The source code packages on this page are from the same commit as the file ([$SHA_CURTO]($COMMIT_URL)). To cite QualiLab, use the numbered releases on this page, archived on Zenodo with a DOI.
           EOF
-          gh release edit alpha --title "QualiLab: arquivo único (sempre a versão atual)" --notes-file notas.md --latest=false --repo "$GITHUB_REPOSITORY"
+          gh release edit stable --title "QualiLab: arquivo único (sempre a versão atual)" --notes-file notas.md --latest=false --repo "$GITHUB_REPOSITORY"
