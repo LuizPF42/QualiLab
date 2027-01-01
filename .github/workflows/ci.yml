@@ -29,7 +29,7 @@ jobs:
       # BOM, aspa curva em atributo e </script> literal dentro de template literal.
       # Extrai o modulo com as linhas alinhadas ao docs/index.html.
       - name: Invariantes do docs/index.html
-        run: python scripts/check_index.py --index docs/index.html --emit-module build/_module.mjs
+        run: python .github/scripts/check_index.py --index docs/index.html --emit-module build/_module.mjs
 
       - uses: actions/setup-node@v7
         with:
@@ -42,7 +42,7 @@ jobs:
       # gen-estavel.sh (mesma convencao do check_index.py: estao no SYNC_TEXT de la —
       # nao edite aqui). O autoteste roda offline, com um CDN falso.
       - name: Autoteste do sri.py
-        run: python scripts/sri_selftest.py
+        run: python .github/scripts/sri_selftest.py
 
       # SRI das 7 dependencias de CDN do arquivo PUBLICADO — e este o arquivo que o navegador
       # do pesquisador carrega. O bloco nao se escreve aqui: o docs/index.html e GERADO, entao
@@ -52,7 +52,7 @@ jobs:
       - name: SRI das dependencias de CDN
         run: |
           if grep -q 'SRI:BEGIN' docs/index.html; then
-            python scripts/sri.py --index docs/index.html --check --online
+            python .github/scripts/sri.py --index docs/index.html --check --online
           else
             echo "::warning title=SRI pendente::docs/index.html ainda nao tem o bloco SRI. Gere no ai-lab com 'py -3 scripts/sri.py --update' e regenere com gen-estavel.sh. Ate la as 7 dependencias de CDN carregam sem verificacao de integridade."
           fi
@@ -60,9 +60,9 @@ jobs:
       # As paginas Sobre (docs/sobre.html, about.html, acerca.html) sao GERADAS dos READMEs daqui
       # por scripts/gen-sobre.mjs (copiado do ai-lab pelo gen-estavel.sh, como o check_index.py).
       # README editado aqui sem regerar: vermelho, em vez de o site mostrar o texto antigo. Para
-      # consertar: node scripts/gen-sobre.mjs  na raiz deste repositorio, e commite as tres.
+      # consertar: node .github/scripts/gen-sobre.mjs  na raiz deste repositorio, e commite as tres.
       - name: Paginas Sobre em dia com os READMEs
-        run: node scripts/gen-sobre.mjs --check
+        run: node .github/scripts/gen-sobre.mjs --check
 
       # A regeneracao troca DUAS linhas: url e anon key do projeto publico. Se o arquivo
       # publicado apontar pro Supabase do ai-lab (experimental), os dados dos pesquisadores

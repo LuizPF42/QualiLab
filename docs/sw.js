@@ -13,7 +13,7 @@
    ATUALIZACAO: o registro (no boot.js) detecta um worker novo em espera e mostra o chip
    "nova versao disponivel · recarregar" na barra de status; o clique manda SKIP_WAITING.
    Sem isso, SW e a maquina de mascarar deploy que o resto do repo existe para evitar. */
-const SHELL_CACHE = 'ql-shell-v1';
+const SHELL_CACHE = 'ql-shell-v2';
 // v2: the v1 cache may hold unpinned URLs from before pinnedCdnUrl; `activate` drops it.
 const DEPS_CACHE = 'ql-deps-v2';
 // cdn.sheetjs.com entrou na 1.4.64: o SheetJS passou a vir do fabricante na 1.4.57 (S04) e esta
@@ -38,6 +38,22 @@ function pinnedCdnUrl(u) {
 }
 // SW-PINNED-END
 
+const privateResponse = response => /\b(?:no-store|private)\b/i.test(response?.headers.get('cache-control') || '');
+const cacheable = response => response?.ok && !privateResponse(response);
+/* THE COPY IS A HELP, NEVER A CONDITION (dec/2026). SYMPTOM: from the second visit on the app was the error page of the
+   browser, with the network up, wherever the storage of the browser does not open or does not write (full disk, damaged
+   profile: `caches.open` says "Unexpected internal error", or a `put` never answers). Every branch waited for the storage before
+   giving the answer it already had in hand, and the libraries failed with it. So the network answers, and keeping the copy goes
+   by the side (`keep`); a copy that cannot be read is no copy (`copyOf`). */
+const copyOf = (name, key) => caches.open(name).then(cache => cache.match(key)).catch(() => undefined);
+function keep(e, name, key, fresh) {
+  const drop = privateResponse(fresh), copy = cacheable(fresh) ? fresh.clone() : null;
+  if (copy || drop) e.waitUntil(caches.open(name).then(async cache => copy ? cache.put(key, await semRedirecionamento(copy)) : cache.delete(key)).catch(() => {}));
+}
+const scope = new URL(self.registration.scope);
+const shellPaths = new Set(['', 'index.html', 'manual', 'manual.html'].map(path => new URL(path, scope).pathname));
+const staticPaths = new Set(['manifest.webmanifest', 'robots.txt', 'sitemap.xml'].map(path => new URL(path, scope).pathname));
+
 self.addEventListener('install', (e) => {
   /* O worker novo fica em waiting ate o SKIP_WAITING (toast) — mas o PRE-CACHE do shell roda
      JA AQUI, e ele nao e otimizacao: sem ele a promessa do item 1 era falsa na primeira
@@ -50,7 +66,7 @@ self.addEventListener('install', (e) => {
     try {
       const cache = await caches.open(SHELL_CACHE);
       const fresh = await fetch('index.html', { cache: 'no-cache' });
-      if (fresh && fresh.ok) await cache.put('index.html', await semRedirecionamento(fresh));
+      if (cacheable(fresh)) await cache.put('index.html', await semRedirecionamento(fresh));
     } catch (_) { /* sem rede durante a instalacao: instala mesmo assim */ }
   })());
 });
@@ -72,6 +88,15 @@ self.addEventListener('activate', (e) => {
        site da conta, e apagar tudo comeria o cache de um vizinho futuro em silencio. */
     const keep = new Set([SHELL_CACHE, DEPS_CACHE]);
     for (const k of await caches.keys()) if (k.startsWith('ql-') && !keep.has(k)) await caches.delete(k);
+    // Purga entradas antigas com query string (?join=, ?code=, ?server=) ou .qualilab fora de examples/
+    try {
+      const sh = await caches.open(SHELL_CACHE);
+      for (const r of await sh.keys()) {
+        const u = new URL(r.url);
+        const isEx = /(?:^|\/)examples\/[^/]+\.qualilab$/.test(u.pathname);
+        if (u.search || (u.pathname.endsWith('.qualilab') && !isEx)) await sh.delete(r);
+      }
+    } catch (_) {}
     await self.clients.claim();
   })());
 });
@@ -85,16 +110,21 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // 1. navegacao (o proprio app): network-first, fallback ao cache
-  if (req.mode === 'navigate') {
+  const inScope = url.origin === scope.origin && url.pathname.startsWith(scope.pathname);
+  const relative = inScope ? url.pathname.slice(scope.pathname.length) : '';
+  const example = /^examples\/[^/]+\.qualilab$/.test(relative);
+  if (inScope && /\.qualilab$/i.test(url.pathname) && !example) return;
+
+  // Guarda só o shell conhecido, sem credenciais de convite ou OAuth na chave do cache.
+  if (inScope && req.mode === 'navigate' && shellPaths.has(url.pathname)) {
+    const cacheKey = url.origin + url.pathname;
     e.respondWith((async () => {
-      const cache = await caches.open(SHELL_CACHE);
       try {
         const fresh = await fetch(req);
-        if (fresh && fresh.ok) cache.put(req, fresh.clone());
+        if (!url.search) keep(e, SHELL_CACHE, cacheKey, fresh);
         return fresh;
       } catch (_) {
-        const hit = (await cache.match(req)) || (await cache.match('index.html'));
+        const hit = (await copyOf(SHELL_CACHE, cacheKey)) || (await copyOf(SHELL_CACHE, 'index.html'));
         return hit ? await semRedirecionamento(hit) : Response.error();
       }
     })());
@@ -104,25 +134,44 @@ self.addEventListener('fetch', (e) => {
   // 2. CDN pinada: cache-first (URL com versao exata e imutavel); sem versao, o SW nao toca
   if (pinnedCdnUrl(url)) {
     e.respondWith((async () => {
-      const cache = await caches.open(DEPS_CACHE);
-      const hit = await cache.match(req);
+      const hit = await copyOf(DEPS_CACHE, req);
       if (hit) return hit;
       const fresh = await fetch(req);
-      if (fresh && fresh.ok) cache.put(req, fresh.clone());
+      keep(e, DEPS_CACHE, req, fresh);
       return fresh;
     })());
     return;
   }
 
-  // 3. estatico da mesma origem (manifest, icones, corpus de exemplo): stale-while-revalidate
-  if (url.origin === self.location.origin) {
+  // corpus de exemplo (examples/*.qualilab): network-first, fallback ao cache (evita servir
+  // versao antiga no primeiro clique apos um deploy, mantendo o exemplo funcionando offline).
+  // Restrito a examples/ e sem cachear respostas HTML/no-store/private.
+  if (example && !url.search) {
     e.respondWith((async () => {
-      const cache = await caches.open(SHELL_CACHE);
-      const hit = await cache.match(req);
-      const refresh = fetch(req).then((fresh) => {
-        if (fresh && fresh.ok) cache.put(req, fresh.clone());
+      try {
+        const fresh = await fetch(req, { cache: 'no-cache' });
+        // servidor que RESPONDE com erro (503 de manutencao, 5xx do CDN) nao e rede fora, mas o efeito
+        // para quem abre o exemplo e o mesmo: com copia no cache, ela vence o erro
+        if (!fresh.ok) {
+          const hit = await copyOf(SHELL_CACHE, req);
+          if (hit) return hit;
+        }
+        const ct = (fresh?.headers?.get('content-type') || '').toLowerCase();
+        if (privateResponse(fresh) || !ct.includes('text/html')) keep(e, SHELL_CACHE, req, fresh);
         return fresh;
-      }).catch(() => null);
+      } catch (_) {
+        return (await copyOf(SHELL_CACHE, req)) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  // Só recursos estáticos públicos podem persistir na mesma origem.
+  if (inScope && !url.search && (staticPaths.has(url.pathname) || /^(?:pwa|images)\//.test(relative))) {
+    e.respondWith((async () => {
+      const hit = await copyOf(SHELL_CACHE, req);
+      const refresh = fetch(req).then(fresh => { keep(e, SHELL_CACHE, req, fresh); return fresh; }).catch(() => null);
+      e.waitUntil(refresh);   // the copy in hand answers now, and the new one still has to be kept
       return hit || (await refresh) || Response.error();
     })());
   }

@@ -1,6 +1,6 @@
 # Política de privacidade do QualiLab
 
-**Última atualização: 11 de dezembro de 2026.**
+**Última atualização: 22 de dezembro de 2026.**
 
 O QualiLab é uma ferramenta de análise qualitativa que roda inteiramente no seu navegador.
 Esta política descreve o que acontece com os seus dados em cada modo de uso, quem mais pode
@@ -17,9 +17,10 @@ você escolheu guardá-los, e essa escolha é sua, em cada projeto.
 ### Rascunho (neste computador) e Arquivo `.qualilab`
 
 Os dados ficam na sua máquina — no armazenamento local do navegador ou num arquivo que você
-escolhe onde salvar. **Nada é enviado a lugar nenhum.** Nestes modos o QualiLab não faz nenhuma
-requisição externa ao abrir: nem para contar que foi aberto, nem para buscar fontes ou
-configuração.
+escolhe onde salvar. **Nada do seu projeto é enviado a lugar nenhum.** Nestes modos o QualiLab
+não faz nenhuma requisição externa ao abrir: nem para contar que foi aberto, nem para buscar
+fontes ou configuração. A única exceção automática é a contagem anônima feita ao **criar** um
+projeto em arquivo, que você desliga na própria tela (seção 3).
 
 Exceções, todas iniciadas por você: usar uma tela de inteligência artificial (seção 4) e
 carregar recursos sob demanda de redes de distribuição de conteúdo (seção 3).
@@ -30,16 +31,14 @@ Os dados vão para um servidor Supabase **que o seu grupo cria e controla**, num
 alguém do grupo. Quem administra essa conta vê os dados. O autor do QualiLab **não tem acesso**
 a essa nuvem e não recebe cópia de nada que esteja nela.
 
-### Nuvem pública (modo descontinuado)
+### Antiga nuvem pública (o app não a oferece mais)
 
-Existe uma nuvem mantida pelo autor do QualiLab, oferecida para quem quer experimentar o
-trabalho em grupo sem montar um servidor. **Os dados guardados ali são tecnicamente acessíveis
-ao autor**, que administra aquele banco de dados. Não há criptografia ponta a ponta: o conteúdo
-é guardado de forma legível pelo administrador do servidor.
-
-É por isso que esse caminho está marcado como descontinuado na própria tela, e a recomendação é
-usar a nuvem do seu grupo ou o modo arquivo. **Não use a nuvem pública para material sensível,
-sigiloso ou com dados pessoais de terceiros.**
+Antes da versão 2.0.0, o app oferecia uma nuvem mantida pelo autor do QualiLab, para quem queria
+experimentar o trabalho em grupo sem montar um servidor. **Desde a versão 2.0.0 o app não
+oferece mais esse caminho.** Os dados que alguém já tenha guardado ali continuam naquele banco
+de dados, que o autor administra, e **são tecnicamente acessíveis a ele**: não há criptografia
+ponta a ponta, e o conteúdo fica legível pelo administrador do servidor. Para pedir a exclusão
+desses dados, escreva para o contato no fim desta política.
 
 ---
 
@@ -66,6 +65,11 @@ qualquer serviço do Google.
 - Os espelhos (cópias de segurança do projeto) que forem criados;
 - Os PDFs originais, **se e somente se** você marcar a opção de enviá-los.
 
+**Da sua saída de um projeto**
+- Se você sair de um projeto ou for removido dele: a sua conta, o papel que tinha e a data. O banco
+  usa isso para que um convite antigo não reabra a porta, ninguém consegue ler esse registro pelo
+  app, e ele é apagado junto com o projeto.
+
 O conteúdo da sua pesquisa é o que você mesmo colocou ali. O QualiLab não examina, classifica
 nem indexa esse conteúdo para nenhuma finalidade própria.
 
@@ -73,8 +77,19 @@ nem indexa esse conteúdo para nenhuma finalidade própria.
 
 ## 3. O que o QualiLab não faz
 
-- **Não há telemetria, análise de uso, rastreamento nem métricas de nenhum tipo.** Não existe
-  no código nenhuma chamada a serviços de analytics, e nenhum evento de uso é enviado a lugar
+- **Uma contagem dos projetos em arquivo criados, que você pode desligar.** Ao criar um projeto
+  em arquivo (o botão **Novo arquivo**), o QualiLab avisa um servidor do projeto de que um
+  projeto foi criado, e o servidor soma 1 ao total daquele dia. O aviso não leva o nome do
+  arquivo, conteúdo nenhum, o idioma, a versão nem nenhum identificador seu ou do navegador, e
+  vai sem cookie. A caixa **Contar a criação deste projeto**, marcada de fábrica sob o botão,
+  desliga a contagem neste navegador, e a escolha fica guardada. Abrir ou reabrir um arquivo e o
+  rascunho não são contados. As nuvens de grupo criadas pelo assistente são contadas de outro
+  jeito, pela própria função que as cria (seção 5). Sem internet, nada é enviado. Como em qualquer site, o provedor desse
+  servidor (Supabase) registra o endereço IP do pedido nos registros de acesso dele por alguns
+  dias; a contagem em si guarda só o total. A finalidade é uma só: saber quantos projetos são
+  criados, para mostrar que a ferramenta é usada.
+- **Fora isso, não há telemetria, análise de uso, rastreamento nem métricas.** Não existe no
+  código nenhuma chamada a serviços de analytics, e nenhum outro evento de uso é enviado a lugar
   nenhum.
 - **Não há cookies de terceiros, pixels, anúncios nem perfis de usuário.**
 - **Nenhum dado é vendido, alugado ou compartilhado para marketing**, em nenhuma circunstância.
@@ -84,9 +99,10 @@ Alguns terceiros veem dados técnicos pelo simples fato de o programa ser servid
 como em qualquer site:
 
 - **Cloudflare**, que serve o programa no endereço oficial, `qualilab.app`, e **GitHub Pages**,
-  que o serve no endereço antigo (`luizpf42.github.io/QualiLab`, até 31 de dezembro de 2026),
+  que mantém no endereço antigo (`luizpf42.github.io/QualiLab`) só uma página que leva ao novo,
   registram os acessos conforme as políticas de cada um (inclui endereço IP e identificação do
-  navegador);
+  navegador). Se você ainda tem um rascunho guardado no endereço antigo, essa página o transforma
+  em arquivo no seu próprio navegador: nada é enviado;
 - **Redes de distribuição de conteúdo** (`cdn.jsdelivr.net`, `esm.sh`, `cdn.sheetjs.com`), de
   onde o navegador busca bibliotecas quando você usa um recurso que precisa delas — ler PDF,
   reconhecer texto em imagem, abrir planilha, compactar arquivo. Elas veem o endereço IP de
@@ -114,10 +130,11 @@ com a sua própria chave de acesso ao provedor que você escolher.
 - O que você mandar ao provedor passa a ser regido **pela política de privacidade dele**. Essa
   escolha é sua, e a ferramenta mostra qual provedor e qual modelo estão ativos.
 - **Uma exceção, declarada:** se você configurar um endereço "personalizado" ou Azure que não
-  aceite conexão direta do navegador, a requisição pode passar por uma função intermediária
-  mantida pelo autor, apenas para contornar essa restrição técnica. Nesse caso — e só nesse —
-  o material daquela requisição transita por um servidor do autor. Provedores de catálogo nunca
-  usam esse caminho.
+  aceite conexão direta do navegador, e estiver com uma nuvem de grupo conectada, a requisição
+  pode passar por uma função intermediária dessa nuvem (`ai-ask`), apenas para contornar essa
+  restrição técnica. Nesse caso, e só nesse, a sua chave e o material daquela requisição
+  transitam pelo servidor do seu grupo. Sem nuvem conectada não há segunda tentativa. Provedores
+  de catálogo nunca usam esse caminho.
 - Busca semântica e reconhecimento de texto em imagem (OCR) rodam **inteiramente no seu
   navegador**, sem enviar texto da sua pesquisa a ninguém. O que vem de fora é só o programa
   que faz esse trabalho: o modelo da busca semântica, baixado do Hugging Face, e os dados do
@@ -142,14 +159,22 @@ mantida pelo autor recebe, durante alguns segundos, a autorização necessária 
 projeto **na sua própria conta Supabase**. Essa função:
 
 - executa apenas uma lista fechada de operações, nomeada na tela;
-- **não guarda** a autorização, nem chaves secretas, nem qualquer estado;
+- **não guarda** a autorização nem chaves secretas;
+- **conta** quantas nuvens criou: ao terminar de criar uma, soma 1 ao total daquele dia, sem
+  guardar nome, endereço, organização ou qualquer dado de quem criou. Não há caixa para desligar
+  essa contagem porque a criação passa pela função de qualquer jeito, e a tela de entrada diz
+  isso. Quem cria a nuvem pelo caminho manual não passa pela função e não é contado;
 - nunca recebe o conteúdo da sua pesquisa.
+
+A mesma função, nas mesmas condições, atende **Atualizar o servidor** e **Reativar a nuvem**, quando
+você pede. E, quando a nuvem do grupo não responde, o app faz ao site do Supabase um pedido vazio, só
+para saber se a falta é de internet ou se a nuvem está pausada.
 
 Se você der um **nome curto** à sua nuvem, ficam registrados apenas o endereço dela e a chave
 pública — exatamente os dois dados que já estariam no link que você passa à sua equipe. Nenhum
 dado pessoal e nenhum conteúdo de pesquisa.
 
-Na nuvem pública, o envio de e-mails de confirmação e recuperação de senha é feito por um
+Na antiga nuvem pública, o envio de e-mails de confirmação e recuperação de senha é feito por um
 serviço de entrega de e-mail contratado, que processa o endereço de destino para entregar a
 mensagem.
 

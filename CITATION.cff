@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Se o QualiLab foi usado na sua pesquisa, cite-o como abaixo."
-title: "QualiLab"
+title: "QualiLab QDA"
 abstract: >-
   Ferramenta livre de análise qualitativa de dados (CAQDAS) que roda inteira no
   navegador, a partir de um único arquivo HTML, sem instalação e sem servidor

@@ -1,1816 +1,1236 @@
-<p align="center">
-  <a href="https://luizpf42.github.io/QualiLab"><img src="../images/logo.png" alt="QualiLab" width="160"></a>
-</p>
+# QualiLab manual
 
-# QualiLab Manual
+QualiLab is a free and open-source qualitative research lab (MIT license) that runs in the browser at [qualilab.app](https://qualilab.app), with nothing to install. **Part 1** teaches you to operate each screen of the tool in the order in which you use the app; **Part 2** shows how to turn these features into more rigorous, ethical and transparent qualitative analysis.
 
-**A complete usage guide, from first access to publishing your results.**
+You do not have to read it in order. To get one thing done now, go to [What do you want to do?](#tarefas). If you already use NVivo, ATLAS.ti or MAXQDA, see [how the names change](#de-outros-programas).
 
-[Português](MANUAL.md) · **English** · [Español](MANUAL.es.md) · [Read in the browser](https://qualilab.app/manual-en)
+### Want to try it in 5 minutes? Click here! {#cinco-minutos}
 
-> 🤖 **Translated with AI.** This text was translated from Portuguese using artificial intelligence. If something reads oddly or seems wrong, the [Portuguese version](MANUAL.md) is the reference.
+1. Open [qualilab.app](https://qualilab.app), click **Just try it (draft)** and choose **Continue without AI**.
+2. On the empty screen, click **try it with an example corpus**: the fictional individual study (*IA generativa na advocacia*, "generative AI in legal practice") comes in, already with eleven documents, codes and attributes.
+3. Pick a document and perform the **two gestures** of the main screen: **select** a sentence and apply a code (right click or floating bar); then open the **Attributes** tab in the right panel and answer one of the document's attributes.
+4. In the left menu, open **Reading ▸ ✎ Passages** and **Charts** to see the passages gathered together and the counts.
 
-> 🌐 **A note on language.** Since v1.4.48 the **application interface exists in English**, and it follows your browser; the picker in **My account** overrides that (see [section 14](#14-my-account)). This manual gives the original Portuguese label in quotes wherever it helps — the **screenshots still show the Portuguese interface**, so use the quotes to match the images, and the images for layout rather than for wording.
+The draft lives only in the browser and uses a lean individual corpus so you can try the essentials without distractions. To also test teamwork, Reconciliation and original PDFs, use the collective corpus presented in [Collective projects and the group cloud](#coletivos).
 
-This manual teaches you to *use* QualiLab step by step. For the feature list and the technical side (installation, Supabase, formats), see the [README](../README.en.md). To contribute code, see the [repository on GitHub](https://github.com/LuizPF42/QualiLab).
+## Part 1 — Introducing the tool {#parte-1}
 
-> QualiLab runs entirely in the browser, in a single file. There is no installation, no mandatory login, no server of its own. You can start right now at **[luizpf42.github.io/QualiLab](https://luizpf42.github.io/QualiLab)**. Want to try it before reading? **[Your first 5 minutes](#your-first-5-minutes)** get you coding right away.
+### What do you want to do? {#tarefas}
 
----
+Find the task; the link takes you to the steps.
 
-## Contents
-
-> ⚡ **In a hurry?** [**Your first 5 minutes**](#your-first-5-minutes), right below, get you coding before any reading. Come back later to go deeper.
-
-0. [The idea behind QualiLab](#0-the-idea-behind-qualilab): what it is for, which problems it attacks, how to plan your use
-1. [Core concepts](#1-core-concepts): the mental model before anything else
-2. [Getting started](#2-getting-started): accessing, choosing where to save, creating a project, creating the group cloud
-3. [The interface](#3-the-interface): header, status bar, command palette, panels, keyboard and accessibility
-4. [Documents](#4-documents): uploading, pasting, renaming, editing the text, viewing the original PDF and OCR
-5. [Coding passages](#5-coding-passages): the heart of the tool
-6. [Attributes (per-document fields)](#6-attributes-per-document-fields)
-7. [Scheme](#7-scheme): organizing codes and attributes in bulk, and linking them to each other
-8. [Reconciliation](#8-reconciliation): consolidating the reference layer (collective project)
-9. [Reading](#9-reading): reading the corpus and the coded passages
-10. [Charts](#10-charts)
-11. [Memos](#11-memos): analytic notes
-12. [Report](#12-report): the publication and transparency hub
-13. [Collaboration](#13-collaboration): team, roles, invitations, assignment and blind coding
-14. [My account](#14-my-account)
-15. [Import and export](#15-import-and-export)
-16. [Saving, backup and storage modes](#16-saving-backup-and-storage-modes)
-17. [Coding and Analyzing with AI](#17-coding-and-analyzing-with-ai): Auto-coding, Analyze and Explore with AI: optional (BYOK), opt-in and transparent
-18. [Troubleshooting](#18-troubleshooting)
-19. [Keyboard shortcuts](#19-keyboard-shortcuts)
-20. [Glossary](#20-glossary)
-
----
-
-## Your first 5 minutes
-
-*Want to get a feel for the tool before diving into method? This is the shortest path to your first code — no account, no installation.*
-
-1. Open **[luizpf42.github.io/QualiLab](https://luizpf42.github.io/QualiLab)** and click **Just try it (draft)** ("Só testar (rascunho)"). QualiLab asks whether the project will have **AI features** ("recursos de IA"); to start, **Continue without AI** ("Continuar sem IA") is enough (you can turn it on later). The project opens right away, in this browser only.
-2. On the **Coding** tab ("Codificação"), click **paste text…** ("colar texto…") and paste a passage: an interview quote, a paragraph of a court ruling, a news story (or use **＋ add ▾** ("＋ enviar ▾") for a `.txt`, `.pdf` or `.docx`, or **try it with an example corpus** ("experimentar com um corpus de exemplo") to see ready-made highlights and charts).
-3. **Select** with the mouse a sentence that catches your attention, **right-click** it and choose **+ Create new code** ("+ Criar novo código"). Name the theme (e.g. *access to justice*) and click **Create and apply** ("Criar e aplicar"). Done — your first coded passage.
-4. Code a few more passages: **repeat the same code** where the theme returns, **create others** where new themes appear.
-5. Open the **Reading** tab ("Leitura"), go to **Passages** ("Trechos") and click your code: every passage you marked appears together, side by side. That is your analysis starting to take shape.
-
-> Liked it? Before going far, decide **where to save** your work (the draft is ephemeral — [section 16](#16-saving-backup-and-storage-modes)) and read **[section 0](#0-the-idea-behind-qualilab)** to get the most out of the tool. The rest of the manual goes deeper into each of these steps.
-
----
-
-## 0. The idea behind QualiLab
-
-*If you landed here out of nowhere, start with this section: it explains what QualiLab is for, which problems it attacks and how to put it to good use, so you can plan before you start clicking.*
-
-### In one sentence
-
-QualiLab is your **qualitative research laboratory in a single file**: you open a document, select a passage and you are already coding — and you have a place to **experiment** with the material (read, visualize, cross-reference, test ideas) and to **turn** the result into something other people can read and build on.
-
-### The spirit: a laboratory, not a dead archive
-
-The name is not decoration. A laboratory is where you **experiment**: you raise a hypothesis, mix materials, test an idea, discard what does not hold and turn what remains into something useful. QualiLab is built for that back-and-forth — not to "store" the analysis, but to **work** it.
-
-That is why **Reading**, **Charts** and the **Interactive Report (ATI)** are not accessories bolted on at the end of the process: they are the laboratory's benches. In **Reading** you re-read the whole document with the highlights in context, or gather every passage of one code; in **Charts** you raise and knock down hypotheses looking at frequencies, coverage and co-occurrences; in the **Report** you **turn exploration into a product**: a finished report, an interactive page, a set of annotations. Exploration on one side, product on the other, and the path between the two short enough for you to go back and forth as many times as you need.
-
-### The problems it attacks
-
-Qualitative data analysis (QDA) tends to charge dearly in three currencies. QualiLab was designed against all three:
-
-1. **Cost and barrier to entry.** The reference tools (ATLAS.ti, MAXQDA, NVivo) are expensive, closed, and have a learning curve that consumes hours *before* the first analysis begins. QualiLab is **free, open source (MIT), and opens directly**: no installation, no server of its own, no subscription. Load a document, select, code.
-
-2. **The parallel spreadsheet.** Thematic coding in one tool; structured attributes (year, source, court, interviewee profile) in a separate spreadsheet. QualiLab **integrates the two**: **passage** codes (what the text says) and document **attributes** (what the document is) live in the same environment, with no tool switching.
-
-3. **The evidence left behind.** A strong qualitative argument becomes even stronger when the reader can **see the material that supports it** — but showing that path has always been laborious: locked inside expensive tools or scattered across loose files. QualiLab shortens it: coding, attributes, memos and reconciliation are **explicit and exportable**, and you can publish them in open standards (ATI / W3C Web Annotation), **to the extent and in the format you choose**, with no vendor dependency.
-
-### What it is for
-
-Any **text** corpus you want to interpret systematically: interviews and transcripts, court rulings and legal filings, public policy documents, news, open-ended survey answers, minutes, reports, literature. It works solo or in a team, online or fully offline.
-
-### What good research with QualiLab aims for
-
-Think of these as **goals** that guide your use — not features, but what you are building:
-
-- **Claims with grounding.** Every point supported by concrete passages, which you can show whenever you want to give the argument weight.
-- **Interpretive depth _and_ structured comparability.** Memos and rich coding capture meaning; attributes let you count, cross-reference and compare. Both sides of qualitative research, in the same place.
-- **Explicit authorship and inter-coder agreement.** In a team, each person codes in their own layer and the group consolidates a reference layer in Reconciliation: **disagreement becomes data**, not noise swept under the rug.
-- **Control over your data.** You choose where it lives, and you know what each option implies (see *Sensitive data and responsibility*, below).
-
-### Transparency in service of your argument
-
-A word about transparency, because the term is loaded. Here it does **not** mean accountability, nor a promise of "replicating" an interpretive analysis: that would measure qualitative research with a yardstick that is not its own. The idea is simpler and more in your favor: **showing the evidence next to your reading of it strengthens what you argue.** When the reader can walk through the passages that support a finding, your argument gains credibility — without you giving up a comma of your interpretation.
-
-And always with the precautions qualitative research demands: meaning is situated and constructed, not everything can or should be exposed, and the confidentiality of sources comes before anything else. That is why, in QualiLab, transparency is **optional, gradual and yours**: you decide what to show, to whom and when, and passages marked as **redaction** come out masked in the transparency reports and in what goes to the AI (the working files, such as `.qualilab`, QDPX and CSV, carry the full text). The tool provides the means; the judgment is yours.
-
-### Sensitive data and responsibility
-
-Before loading any material, decide **how much of the tool you can use**, because that depends on the **sensitivity of the data**, and it is not a neutral side choice. The golden rule: **the material only leaves your device if you let it** — when working in the **cloud** (it syncs via Supabase), when using **remote AI** (it goes to the provider you choose) or when **publishing** a report. In **file** and **draft** modes, and with **local AI**, nothing leaves your computer.
-
-> **Practical rule (safe-by-default):** when in doubt, treat the material as more sensitive. **Public or synthetic** data allows everything; **sensitive** data calls for file mode and, if using AI, **your own** key (preferably paid/institutional) with the redaction checked; **restricted** data (an ethics board that forbids it leaving, identifiable health data, sealed court records) stays **offline**, with no cloud and no remote AI. And remember: **redaction masks only what you marked by hand** (it is not automatic anonymization) and the **anonymize** option in exports merely omits authorship. The **full decision matrix** and what redaction does **not** do are in [section 16](#16-saving-backup-and-storage-modes). Read it before choosing where to save.
-
-> **Legal notice.** QualiLab is a **personal** project, distributed under the **MIT license, without any warranty**. It does not represent the position of, nor imply any responsibility of, any institution (including FGV). The author accepts no liability for data loss, leakage or misuse. Use it at your own risk, with the ethical and legal precautions your research requires.
-
-### How to plan your use (a minimal roadmap)
-
-1. **State the goal** of the research in a **project memo** ([section 11](#11-memos)). It guides the coding. To guide the AI, write the **Memo for the AI** (or tick the project memo in ⚙ Configure Prompt).
-2. **Choose where the data lives** ([section 16](#16-saving-backup-and-storage-modes)) according to the sensitivity of the material and whether there is a team (re-read *Sensitive data and responsibility*, above).
-3. **Choose the project type**, individual or collective ([section 2](#2-getting-started)).
-4. **Bring in the documents** and fill in the **attributes** you will want to compare later ([sections 4](#4-documents) and [6](#6-attributes-per-document-fields)).
-5. **Code** — let the codes emerge (inductive) or follow a prior scheme; record decisions in memos ([section 5](#5-coding-passages)).
-6. **Reconcile** (in a team) or review (solo) ([section 8](#8-reconciliation)).
-7. **Experiment and publish** — explore in Reading and Charts and turn it into a product through the Report ([sections 9](#9-reading)–[12](#12-report)).
-
-### How QualiLab was made (and what to expect)
-
-It is worth being honest about the tool's origin. QualiLab was written, **for the most part, with [Claude Code](https://claude.com/claude-code)** (Anthropic's programming AI), **guided by the author** from real problems found in his own research practice and in dialogue with the community and the qualitative methods literature. In part, the project is itself an experiment on a question: **how far can a guided AI be turned into a research tool?**
-
-In practice, QualiLab is under active development: it improves constantly and, like any software at this stage, it may contain errors. Save your work often ([section 16](#16-saving-backup-and-storage-modes)) and, if you find a problem or have an idea, report it at [github.com/LuizPF42/QualiLab](https://github.com/LuizPF42/QualiLab/issues). That feedback is part of how the tool evolves.
-
-### A word about the AI inside QualiLab
-
-Consistent with the above, QualiLab incorporates AI as an **assistant, never as a substitute for the researcher's judgment**, under three non-negotiable rules. **Opt-in:** AI ships off by default; nothing is sent to a model without you asking, analysis by analysis. **Transparency:** you can see the exact prompt, the AI returns **proposals** you approve or reject one by one, and it is required to **cite the source** (passage and document) of every observation. **Control:** passages marked as redaction are masked before any sending, and you use **your own** key and model (or a local model, via Ollama). The AI speeds up reading and organizing; interpretation and decision remain yours. Details in [section 17](#17-coding-and-analyzing-with-ai).
-
----
-
-## 1. Core concepts
-
-Before clicking any button, five ideas are worth understanding. They repeat across every screen.
-
-### Document
-A text to be analyzed: an interview, a court ruling, an article, a transcript. You import it (`.txt`, `.md`, `.docx`, `.pdf`) or paste the text directly. Each row of a spreadsheet (`.csv`/`.xlsx`) can also become a document.
-
-### Code
-A label you apply to **passages** of the text ("this paragraph is about *access to justice*"). Codes are **hierarchical**: a code can hold subcodes, and those can hold their own. The **color** comes from the family (the hue) and the **shade** indicates depth. It is classic QDA thematic coding.
-
-### Code and family: one rule only
-
-> **A code either groups other codes, or receives passages. Never both.**
-
-Whatever has subcodes is a **family**: it organizes, and for that reason does not receive passages directly. Whatever has no subcodes receives passages — whether a **top-level** code ("Hierarquia 0", loose at the top) or a **subcode** inside a family. The tree makes this visible: a family shows a **hollow** color swatch, outline only; whatever receives passages shows a **filled** one. In the Map, the same thing with the bubbles.
-
-**Why this rule exists.** Without it, a code can end up being both things at once — having subcodes *and* passages of its own — and then every count becomes ambiguous: when the family shows "23", is that its own passages, its children's, or the sum? Worse, the same question reaches the analysis: comparing "Risks" with "Adoption", you are comparing sets that are not of the same kind. This is why ATLAS.ti and QualCoder also separate the two, and their argument is **methodological**, not technical.
-
-In QualiLab the family shows the **sum of its subcodes** (the number includes the children; the tooltip says so). It keeps telling you how much that theme weighs in the material, without having passages of its own.
-
-**You do not have to decide any of this up front.** Create codes freely while you read; a new code is born simple and receives passages. The family appears **when you decide to subdivide**: the moment a code gets its first subcode, it becomes a family — and, if it already had passages of its own, QualiLab asks right there where they should go (see [5.1](#51-creating-codes) and [7.2](#72-codes-bulk-reorganization)). Nothing is moved without you seeing it.
-
-> **About depth.** QualiLab allows as many levels as you want (`Adoption ▸ Gains ▸ Acceleration`). The literature recommends parsimony: Bazeley suggests something like 10 to 25 top-level families and **2 to 3 levels** in total. Deeper than that and codes tend to duplicate at the lower levels, which hurts precisely the comparison coding is meant to enable.
-
-### Attribute (per-document field)
-Different from a code: a attribute describes the **whole document**, not a passage. "Year", "Court", "Source type", "Interviewee gender". It is what usually becomes a column in a parallel spreadsheet; here it is integrated. There are seven types (Closed Text, Open Text, Number, Date, Yes/No, Multiple Choice, Checkbox).
-
-> **Code × Attribute, in one sentence:** a *code* marks a **piece** of the text; a *attribute* answers a question about the **whole document**.
-
-> **If you come from another tool, watch the word "attribute".** It is a false friend. Here it means **document attribute**; in two of the most used tools it means the **opposite**: a grouper of codes.
-
-| In QualiLab | MAXQDA | NVivo | QualCoder | ATLAS.ti |
-|---|---|---|---|---|
-| **attribute** (document attribute) | document variable | attribute (in a case classification) | attribute | *does not exist*; becomes a **document group** |
-| **family** (code with subcodes) | code and subcodes | parent node and child nodes | **attribute** | **attribute** |
-
-ATLAS.ti is the only one of the four with no document attribute: its manual recommends using **document groups** instead ("document groups can be regarded as attributes or variables"). That is why, when exporting to it, each attribute value becomes a separate group, and a free-text attribute ends up generating one group per document. It is not an export defect: it is the only representation its model admits.
-
-On the **way back** the path is the same, inverted: when importing a `.qdpx`, each **document group** becomes a value of a *Checkbox* attribute (a document can be in several groups, and all of them show). When the group is named in the `Attribute::Value` format, the original attribute is rebuilt under its own name. A **code group does not become a family**, because here the family is defined by the code's own hierarchy: the import summary lists by name the code groups left out, so you can recreate them as subcodes if you want.
-
-### Layers and authorship
-Every coding and every attribute answer records **who** made it. There are two layers:
-
-- **Individual**: each researcher's work, kept separate.
-- **Final (reference layer)**: the team's consolidated version.
-
-In an **individual project**, everything goes straight to the reference layer. In a **collective project**, each person works in their own individual layer and the team consolidates the reference layer on the **Reconciliation** screen.
-
-### Roles (collective project)
-- **Admin**: defines the attribute scheme, edits the reference layer, manages members, sets family colors and **redaction**, edits document **text**, **imports** material and performs the **structural and destructive** operations: **deleting** documents or codes and **merging** codes (which affect the whole team's work).
-- **Member**: codes in their own layer, fills in their own attribute answers, **adds documents**, **creates and renames** codes, edits their **definition**, writes memos and uses the AI panels (when the project has AI).
-- **Read-only**: reads the whole project — documents, codes, the team's codings, attributes, charts, Reconciliation and Report — and **writes memos**. They do not code, do not answer attributes, do not touch the scheme, do not upload documents and do not import; the AI screens do not appear for them. This is the role for a **supervisor**, a **reviewer**, or the colleague you ask for a second reading: their opinion comes back to the team through the memos, inside the project. **Blind coding** and **assignment** restrictions apply to them exactly as they apply to a member.
-
-> These are the **default** values. In a collective project, whoever creates it decides item by item what members and read-only participants can do, and the study design (such as blind coding): see [What each role can do](#what-each-role-can-do-decided-at-creation).
-
-> **How to assign it:** in **Project ▸ Members & admins** ("Projeto ▸ Membros & administradores"), the admin clicks **make read-only** on that person's row (and **give coding back** to undo it). They join the project with the usual access code. A project is never left without an admin: the button refuses to demote the last one. And the **study's configuration** — the AI instructions, the stance, the saved prompts and the words ignored in the word cloud — is stored as memos but is **not** commentary: it stays with whoever coordinates the project.
-
-> These restrictions are enforced by the **server**, not merely hidden in the interface: a member cannot (not even by calling the API directly) write to the reference layer, delete documents/codes, edit shared text, remove a code's redaction or import. Those actions require the admin role.
-
-> Where the data lives (cloud, browser or a file on disk) is a choice **separate** from the project type. See [section 16](#16-saving-backup-and-storage-modes).
-
----
-
-## 2. Getting started
-
-> **Before loading material, a choice that cannot be undone for free: where your data will live.** In short: **file** and **draft** stay on your device and do not leave it; the **cloud** syncs across people and devices, which makes the content readable by whoever administers the database. The full matrix, by material sensitivity, is in [section 16](#16-saving-backup-and-storage-modes) — and the rule is **when in doubt, treat the material as more sensitive**.
-
-### 2.1. How to access
-
-| Way | How | When to use |
-|---|---|---|
-| **Online** | Open [luizpf42.github.io/QualiLab](https://luizpf42.github.io/QualiLab) | The normal path |
-| **Installed (offline)** | [Install it as an app](#install-as-an-app-and-open-without-internet) — on Windows, **from the Microsoft Store** | Opens without internet, own window, double-click on `.qualilab` files |
-| **Single file** | [Download the `index.html`](https://github.com/LuizPF42/QualiLab/releases/download/alpha/index.html) and double-click it | No internet and nothing to install; sensitive data |
-
-Once the single file is downloaded, it opens straight in the browser (`file://`) with no server needed, and it opens without internet. Only when you use PDF, DOCX, spreadsheets, OCR or semantic search does it download the corresponding library (the browser usually keeps it in cache). (If your browser policy blocks it, serve it with `python -m http.server 8000` in the file's folder.)
-
-> **Chrome or Edge** are recommended: only they support **local File mode** (saving a `.qualilab` visible on disk) and the **automatic folder backup**. Firefox and Safari work in **cloud** or **draft** mode (`localStorage`); only file mode is unavailable in them.
-
-### 2.2. The entry screen
-
-![The QualiLab entry screen on a first visit: the question "Who will you be working with?" and the two doors, On my own, on this computer (New file and Open an existing file) and With my group (Sign in and Create my cloud), with "Just try it (draft)" and "Connect to the public cloud (deprecated)" right below.](manual-img/01-welcome.png)
-
-The first screen asks **Who will you be working with?** ("Com quem você vai trabalhar?") and offers two doors:
-
-1. **On my own, on this computer** ("Sozinho, neste computador"):
-   - **New file** ("Novo arquivo"): creates a project saved as a `.qualilab` file on your disk (Chrome/Edge): portable, offline, no cloud. Ideal for sensitive data. The first time, a tip explains how to use the same file on more than one computer; **Choose where to save** ("Escolher onde salvar") moves on.
-   - **Open an existing file** ("Abrir arquivo existente"): reopens a `.qualilab` from your disk.
-2. **With my group** ("Com meu grupo"):
-   - **Sign in** ("Entrar"): for those who already have an account on the group cloud, or got its short name from colleagues. See **The Sign in panel**, below.
-   - **Create my cloud** ("Criar minha nuvem"): opens a wizard that sets up **a server for your group alone**, on a free Supabase account that belongs to you, for collaborative work synced across devices. After you authorize on supabase.com, the wizard does the setup on its own, and the cloud gets a **short name** that colleagues type to find it. The step-by-step, the manual path and maintenance are in [2.4](#24-create-a-cloud-for-your-group-supabase).
-
-Right below the doors, **Just try it (draft)** ("Só testar (rascunho)") instantly opens a **draft** project in this browser, with nothing to configure. It is ephemeral (it vanishes if you clear the site data), good for experimenting; migrate to file or cloud whenever you want (one click in the project hub).
-
-**Created an account? The next step is a code.** On signup, QualiLab sends a **code by e-mail** and opens the **"Confirm your registration"** screen ("Confirme seu cadastro"): type **all the digits** of the code there and click **Confirm and sign in** ("Confirmar e entrar"). There is no link to click in the e-mail, and that is on purpose — corporate mailbox security filters tend to open links on their own and burn them before you do, which used to produce "invalid or expired link" for people who had never clicked. The code is **valid for one hour**. If it does not arrive, check **spam** and use **Resend the code** ("Reenviar código"); once resent, only the code in the **most recent** e-mail counts (the previous one stops working). If your account was already confirmed, **"I already confirmed — let me in"** ("Já confirmei — quero entrar") goes back to login. On a private cloud this depends on how it was configured: without e-mail confirmation, the account goes straight in, with no code.
-
-When you create a project (draft, file or cloud), QualiLab asks whether it will have **AI features** ("recursos de IA"): **No AI** ("Sem IA"; the default: the AI screens do not appear, and Auto-coding keeps only Repeat Coding, which uses no AI) or **Turn AI on** ("Ativar IA"). You can change it later ([17.7](#177-turning-ai-off-in-this-project)).
-
-When the browser allows installing, the entry screen also shows **Install QualiLab** ("Instalar o QualiLab") (on Windows with Chrome, **Install through Edge** ("Instalar pelo Edge") is highlighted): see [Install as an app](#install-as-an-app-and-open-without-internet).
-
-The interface follows the first supported language in your browser preferences: Portuguese, Spanish or English (also the fallback when none is supported); switch it in **My account ▸ Language** ("Minha conta ▸ Idioma") ([section 14](#interface-language)).
-
-At the bottom of the screen sits **Connect to the public cloud (deprecated)** ("Conectar à nuvem pública (deprecado)"): leads to **login** on QualiLab's public cloud (**Continue with Google**, or e-mail and password; or **Create an account** ("Criar conta") on the same screen: provide a **display name**, e-mail and a password of at least 6 characters). There is **I forgot my password** ("Esqueci minha senha") to reset by e-mail, **Connect to a private cloud** ("Conectar a uma nuvem privada") to reach the wizard, and **← Back** returns to the entry screen. That cloud keeps working, but it is no longer the recommended path: right under the button, the link **Data visible to the developer** ("Dados visíveis para o desenvolvedor") reminds you that there the content is **visible to whoever administers the database**. Read [section 16](#16-saving-backup-and-storage-modes) before uploading sensitive material.
-
-**The Sign in panel.** Clicking **Sign in** swaps the doors for the login form, without opening another window. Pick the **Cloud** ("Nuvem") from the list (the ones this browser has used) or **Another cloud…** ("Outra nuvem…") to type the short name the group gave you; then the e-mail and password of your account there, and **Sign in**. Right below are **First time in this cloud? Create an account** ("Primeira vez nesta nuvem? Criar conta") and **Forgot my password** ("Esqueci a senha"), and the **×** next to a cloud forgets it in this browser. The list keeps only the address, the public key and the short name, never your e-mail or password. Under the form, **No short name? Connect by address and key** ("Sem o nome curto? Conectar pelo endereço e chave") opens the wizard on the **Address and key** step, and **Your group has no cloud yet? Create a cloud for my group** ("O grupo ainda não tem nuvem? Criar a nuvem do meu grupo") opens the creation wizard. **Back** ("Voltar") brings the doors back. The shortest route for a colleague is still the **Link for the team** ("Link para a equipe"): whoever created the cloud copies it on the entry screen and sends it to colleagues, and whoever opens the link confirms the server under **Check and connect** ("Conferir e conectar"). An invitation link (**copy link** ("copiar link"), in [section 13](#13-collaboration)) carries the server with it.
-
-**Carry on where you left off** ("Continuar de onde parou"). Once you use QualiLab in this browser, the entry screen opens with a strip at the top: the file of the last session (**Reopen** ("Reabrir"); the browser asks for permission to open it) and the clouds this browser has used (**Sign in**, which opens the Sign in panel with that cloud chosen). The doors sit right below, under **Or start something new** ("Ou comece algo novo"). On a first visit the strip does not exist, which is why it is not in the image above. Connected to a private cloud, the bottom of the screen shows **Check server** ("Conferir servidor") and **Link for the team**.
-
-> A cloud or file project already opened **reopens next time**; if the browser asks again for permission to the file, the file shows up under **Carry on where you left off**, and one click on **Reopen** ("Reabrir") is enough.
-
-### 2.3. Choose or create a project
-
-After login comes **"My projects"** ("Meus projetos"):
-
-- **Open an existing project**: click it in the list, or click **open** ("abrir").
-- **Create a project** ("Criar projeto"):
-  1. Confirm **your display name**.
-  2. Type the **project name**.
-  3. Choose the type: **Individual Project** (solo use, everything goes straight to the reference layer, no reconciliation) or **Collective Project** (several researchers, with reconciliation).
-  4. Decide the **AI features** ("Recursos de IA"): the project is born with **No AI** (see [17.7](#177-turning-ai-off-in-this-project)).
-  5. *(Collective)* Choose the **study type** (open team, inter-coder reliability, split the corpus, panel of judges) and adjust the **What each role can do** matrix ("O que cada papel pode fazer"). Decide before inviting anyone ([section 13](#what-each-role-can-do-decided-at-creation)).
-  6. Click **Create** ("Criar"). In a collective project, the project hub opens right after, already on the invites.
-- **Join with a code** ("Entrar com código"): to join someone else's collective project, paste the **access code** or **invite** code (10 characters, e.g. `9F2A1C7B40`) and click **Join** ("Entrar").
-- **Local file** (Chrome/Edge): **New file…** ("Novo arquivo…") creates a `.qualilab` on disk; **Open a file…** ("Abrir arquivo…") reopens an existing one. Ideal for sensitive data (no cloud, no network). **On more than one computer:** save the file in the Google Drive or OneDrive folder, with their program installed on both computers. Close the project on one and wait for it to sync before opening it on the other, because with both open one can overwrite the other's work. In that folder the file goes to that service's cloud, so if the material is sensitive, first check that your institution allows it.
-
-> The project type can be changed later (admin). Converting **Collective → Individual is irreversible**: it collapses all codings into a single author and keeps only the attributes' reference layer.
-
-### 2.4. Create a cloud for your group (Supabase)
-
-To work as a team, QualiLab needs a server where projects live and sync. That server belongs **to your group**: a [Supabase](https://supabase.com) project (a database with sign-in) on an account of someone in the group, on the free plan. The database is yours, the keys stay with whoever you authorize, and the material does not go through QualiLab's author. The public cloud, which served everyone, **will be shut down on 31/12/2026** (see [Moving a project from the public cloud to the group's](#moving-a-project-from-the-public-cloud-to-the-groups)).
-
-One person in the group does this **once**, usually whoever coordinates; colleagues only sign in ([Bringing in the team](#bringing-in-the-team)). There are two paths:
-
-- **With the wizard**, the normal path: QualiLab creates the server on your Supabase account after you authorize it on supabase.com. It takes about ten minutes the first time, counting the account creation.
-- **By hand**: you create the project in the Supabase dashboard and the wizard guides you through five steps. It serves those who already have a server, those who prefer not to authorize QualiLab on their own account, and those who run their own copy of the app.
-
-> **A group cloud does not change what holds for sensitive material.** The content is readable by whoever administers the project on Supabase and by the Supabase company, which hosts it; there is no end-to-end encryption ([section 16](#cloud-mode-supabase-what-it-is-and-how-the-data-is-protected-or-not)). For restricted material, file mode is still the answer.
-
-#### Creating it with the wizard
-
-1. On the entry screen, under **With my group** ("Com meu grupo"), click **Create my cloud** ("Criar minha nuvem").
-
-   ![The "Create a cloud for your group" window (in Portuguese, "Criar a nuvem do seu grupo"): the Short name of the cloud field (filled with labdados-exemplo) and the Region (São Paulo), the explanation of the short name, the question "Do you already use Supabase?" with the buttons "No, this is my first time" and "Yes, I already do", the folded sections "What is free, and what is not" and "Who sees what", and at the foot "I already have a server, or I prefer to set it up by hand".](manual-img/20-nuvem-criar.png)
-
-2. Give it a **Short name of the cloud** ("Nome curto da nuvem") and pick the **Region** ("Região"). The short name is what you and your colleagues will type to find the cloud on another computer: 3 to 40 unaccented letters, digits or hyphens (capitals and spaces turn into lower case and hyphens as you type). It also becomes the project's name in the Supabase dashboard. **Use the group's name, not a person's**: names are kept in an open registry, next to each cloud's address and public key. For the region, **São Paulo** is close to users in Brazil and keeps the data hosted in the country, which may matter in an ethics committee review; there are also Virginia (USA) and Frankfurt (Germany).
-3. Answer **Do you already use Supabase?** ("Você já usa o Supabase?"). Supabase only lets you authorize QualiLab on an account that already has an **organization** (the folder where it keeps projects):
-   - **No, this is my first time** ("Não, é a primeira vez"): a four-screen guide shows, with a picture of each, what to do on supabase.com, in **another tab**: create the account (with GitHub, with ChatGPT, or with e-mail and password, confirming through the link Supabase sends) and create the organization (**Create organization**, with **Plan** set to **Free - $0/month**, which asks for no card). When the **Create a new project** screen appears, stop: QualiLab is the one that creates the project. Close the Supabase tabs, go back to QualiLab's and click **Next** ("Próximo").
-   - **Yes, I already do** ("Sim, já uso"): goes straight to the authorization.
-
-   If the short name already belongs to another cloud, you are told here, before going to supabase.com.
-
-   ![The wizard's guide at step 3 of 5, "Create the organization": the text says what to fill in Name, Type and Plan, and the picture of Supabase's "Create a new organization" screen shows the Create organization button outlined in red. Below, the Back and Next buttons.](manual-img/21-nuvem-guia.png)
-
-4. Click **Authorize on supabase.com** ("Autorizar no supabase.com"). Supabase's **Authorize QualiLab** screen opens in the same tab (if asked, sign in with your account there). Check under **ORGANIZATION** the organization where the server will be born, read under **PERMISSIONS** what QualiLab will be able to do in it, and click **Authorize QualiLab**. Seeing **No organizations found**? The account has no organization yet: click **Create an organization**, check the Free plan, and Supabase returns to the authorization on its own.
-
-   ![Step 5 of 5, "Authorize QualiLab": the text explains ORGANIZATION and PERMISSIONS, the picture shows Supabase's "Authorize QualiLab" screen with the authorize button outlined in red, and below sit the "Authorize on supabase.com" button and the folded help for when "No organizations found" shows up.](manual-img/22-nuvem-autorizar.png)
-
-5. Supabase brings you back and QualiLab does the rest, ticking off each stage: it receives the authorization, picks the organization (if the account has more than one, it asks which), creates the project, waits for the server to be ready (about two minutes), sets up the database, configures sign-in, fetches the public key and registers the short name. Keep the tab open.
-6. The final screen says **Your group cloud is ready** ("A nuvem do seu grupo está pronta") and shows the cloud's **short name** and **link**. Keep both: this browser already remembers the cloud, but on another computer they are how you get back to it. **Send to my email** ("Mandar para o meu e-mail") composes the message in your e-mail program; **Download a file with the address** ("Baixar arquivo com o endereço") saves a `.txt` with the name, the link and the **emergency database password**. Supabase requires that password when creating the project: QualiLab created it, shows it only now (under **Emergency database password**, "Senha de emergência do banco") and keeps no copy. The app does not need it; it is for emergencies and for whoever one day administers the database directly. Keep the file somewhere safe. **Technical check** ("Conferência técnica") shows what the app checked on the new server.
-
-   ![The final creation screen: "Your group cloud is ready", the reminder that the account is still to be created, the block "Keep the address of your cloud" with the short name labdados-exemplo and the cloud's link (each with Copy), the buttons "Send to my email" and "Download a file with the address", the main button "Enter and create my account" and, folded, the emergency database password and the technical check.](manual-img/23-nuvem-pronta.png)
-
-7. Click **Enter and create my account** ("Entrar e criar minha conta"). The page reloads already on the new cloud, and the entry screen offers **Create my account** ("Criar minha conta"): the account lives on that server, and the first one is yours, the coordinator's. Then create the project (as in 2.3, above) and call in the team.
-
-**Who sees what.** The authorization gives QualiLab, while the server is being created, the power to create and configure a project in the organization you chose. The calls go through a QualiLab function, which talks to Supabase on your behalf and **keeps nothing**; the new project's secret keys never leave it. Research data **never goes through it**: it goes from the browser straight to the group's server. The function's code is open, in the [repository](https://github.com/LuizPF42/QualiLab/tree/main/supabase/functions/server-setup).
-
-**A consequence worth knowing.** A cloud created by the wizard **does not confirm e-mail at sign-up**: anyone with the cloud's address can create an account at once, with no code. That is on purpose: Supabase's built-in mail server sends about two e-mails per hour, and institutional mailbox filters burn confirmation links before the person clicks. For a closed group this is enough, because **nobody sees any project without the invitation code**. The price is that nobody proves they own the e-mail they typed, so an [invite locked to an e-mail](#role-locked-invite) protects less than it seems. To close the door once the team is in, see [Maintenance and free plan limits](#maintenance-and-free-plan-limits).
-
-**If something goes wrong**, the screen says what happened and offers **Try again** ("Tentar de novo"), which goes back to the start:
-
-- **The authorization was not granted**: nothing was created.
-- **The return from supabase.com arrived in a different tab** (it tends to happen when Supabase's e-mail confirmation opens another tab): nothing was created, and the account and the organization are still there. In QualiLab's tab, try again, answer **Yes, I already do** and authorize.
-- **The free account already has two active projects**, the plan's maximum: pause or delete one in the Supabase dashboard and try again.
-- **The server is taking longer than usual**: wait a few minutes and try again; the project already created shows up in the dashboard.
-- **Creation stopped after the project was created**: the screen says which one. Finish through the manual path, or delete it in the dashboard and start over.
-- **Another cloud registered the short name in the meantime**: the cloud is ready; pick another name, or go on without one.
-
-#### Setting it up by hand
-
-On the wizard's first screen, **I already have a server, or I prefer to set it up by hand** ("Já tenho um servidor, ou prefiro configurar à mão") opens the five steps (and **Back to automatic creation**, "Voltar à criação automática", goes back). Each step has buttons that open the right page of the Supabase dashboard. The dashboard is in English, and this manual quotes the names as they appear there; if a button moves, look for it by name.
-
-![The manual path, on the "4. Sign-in" step (in Portuguese, "4. Login"): at the top, the tabs Create, Address and key, Database, Sign-in and Check; below, the address for the "Site URL" (https://luizpf42.github.io/QualiLab/) and the one for the "Redirect URLs" (the same, ending in **), each with Copy, the buttons that open the dashboard pages, the explanation of e-mail confirmation at sign-up and the "Confirm signup" template with the code, ready to paste.](manual-img/24-nuvem-manual.png)
-
-1. **Create** ("Criar"). Create the Supabase account, an organization on the **Free** plan and a new project (**New project**). Under **Region**, choose **South America (São Paulo)**. Supabase asks for a **Database password**: generate one and keep it with whoever administers the server (QualiLab does not use it). Under **Security**, leave the options as they come: **Enable Data API** must stay on.
-2. **Address and key** ("Endereço e chave"). The address is the **Project URL** (`https://<code>.supabase.co`), shown in the project dashboard right under its name. The key is under **Project Settings → API Keys**: use the **public** key, **anon public** or **publishable**. **Never** the **service_role** or the **secret** one: they override every access rule, and the wizard refuses them. The public key may circulate among the team: it ships in every page that talks to the server, and what protects the data are the accounts and the access rules the database installs.
-3. **Database** ("Banco"). Click **Copy schema.sql** ("Copiar o schema.sql") and **Open the SQL editor** ("Abrir o editor de SQL"); paste everything and click **Run**. Supabase warns **Potential issues detected**, because the script has delete commands: that is expected (they exist so the script can run again without duplicating anything, and a new project has nothing to delete), so click **Run query**. **Success. No rows returned** is the right result.
-4. **Sign-in** ("Login"). Under **Authentication → URL Configuration**, put in **Site URL** and in **Redirect URLs** the two addresses the wizard shows, with **Copy** next to them. That is where the "forgot my password" link and the Google sign-in come back to; without them, Supabase sends the person to `localhost:3000`, which opens nothing. Then decide on **e-mail confirmation at sign-up**:
-   - **Turn it off**, the simplest for a closed group: turn off **Confirm email** under **Authentication → Sign In / Providers → Email**. The account goes straight in, with no code, with the same consequence as a cloud created by the wizard.
-   - **Keep it**: QualiLab asks for a **typed code**, not a link, so the **Confirm signup** e-mail template must carry the code (`{{ .Token }}`; the wizard shows a template ready to paste). To edit the template, Supabase requires **your own mail server (SMTP)**, under **Authentication → Emails → SMTP Settings**. Any service with SMTP will do, and Brevo needs no domain of your own. Without your own SMTP, the whole project sends about two e-mails per hour.
-
-   Google sign-in is optional (**Sign In / Providers → Google**, with a registration on Google Cloud).
-5. **Check** ("Conferir"). **Check now** ("Conferir agora") queries the server with the public key, without signing in to any account, and lists what it found: whether it answers and accepts the key, whether the database is at the version the app expects, whether the file buckets exist (PDFs and mirrors), whether live updates are on, and how sign-in is set. Fix whatever comes with ✗ and check again. When all is well, click **Connect to this server** ("Conectar a este servidor"); the **link for the team** shows right below.
-
-#### Bringing in the team
-
-Each person creates **their own account** on the group cloud (a public-cloud account does not work there) and joins the project through the invitation. A colleague reaches the server in three ways, and none of them carries a password, only the address and the public key:
-
-- **By the short name.** On the entry screen, under **With my group → Sign in**, choose **Another cloud…** ("Outra nuvem…") and type the name. The first time a name leads to a cloud this browser does not know, the app shows the **address** before asking for the password: check it with whoever gave you the name and click **This is it, go on** ("É esta, continuar"). A short name is a shortcut, not a guarantee of whose cloud it is, because anyone can register a free name.
-- **By the cloud's link**, the one on the final screen or under **Link for the team** ("Link para a equipe"), at the bottom of the entry screen: whoever opens it sees which server it points to and confirms under **Check and connect** ("Conferir e conectar"). The link never switches servers on its own, and the app refuses a link that carries the secret key.
-- **By the invitation link** (**copy link**, in [section 13](#role-locked-invite)): it carries the server and the project code together, and after creating the account the person lands right on **Join the project** ("Entrar no projeto").
-
-![The Sign in panel, open on the entry screen: the labdados-exemplo cloud chosen in the list (with its address and the × to forget it), the "Another cloud…" option, the e-mail and password fields, the Sign in button, "First time in this cloud? Create an account" and "Forgot my password"; below, "Connect by address and key", "Create a cloud for my group" and "Connect to the public cloud (deprecated)".](manual-img/25-entrar.png)
-
-After the first time, the cloud stays in the list of the **Sign in** panel and under **Carry on where you left off** ([2.2](#22-the-entry-screen)). The list keeps only the address, the public key and the short name, never the e-mail; the **×** next to a cloud forgets it in this browser.
-
-#### Keeping the server up to date
-
-Some QualiLab versions change the database, and the CHANGELOG says when. On entering a group cloud, the app checks the database version; if the server is behind this version of QualiLab, the entry screen shows a notice and the status bar shows **server out of date** ("servidor desatualizado"). Until it is updated, some features may fail.
-
-![The entry screen connected to a group cloud, with the notice that the server is at database version 2 and the app needs 3, and on top the "Update the group server" window: what the update does, who can do it, the "Update through supabase.com" button and, folded, "I prefer to do it by hand".](manual-img/26-servidor-desatualizado.png)
-
-**Update the server** ("Atualizar o servidor") opens the update window:
-
-- **Update through supabase.com** ("Atualizar pelo supabase.com") asks again for the authorization on Supabase and installs on the server this version's database structure (tables, access rules and functions). Projects and data stay. The update runs whole or not at all: if the database refuses, the server stays as it was. It takes a few seconds. It only works for whoever holds the Supabase account that reaches the project, usually whoever created the cloud; for everyone else, nothing is touched.
-- **I prefer to do it by hand** ("Prefiro fazer à mão"): copy this version's `schema.sql`, run it in the project's SQL editor, as in the **Database** step, and click **Check again** ("Conferir de novo"). Running `schema.sql` again is safe: it adds what is missing without deleting projects or data.
-
-A server **newer** than the app never shows as out of date; in that case, reload the page to get the current version of QualiLab.
-
-#### Maintenance and free plan limits
-
-With your own cloud, maintenance becomes the group's job:
-
-- **Pause for inactivity.** The free plan pauses the project after a week without use. Nothing is lost: whoever holds the account reactivates it with one click (**Restore project**) in the Supabase dashboard. While the project is paused, the app says the server did not answer.
-- **Size.** 500 MB of database and 1 GB of files (the original PDFs, which are uploaded only when the team consents). Usage shows on the organization's page in Supabase. A very large project may call for a paid plan, or for file mode, which has no such ceiling.
-- **Two active projects per free account.** To create a third, pause or delete one, or use another account.
-- **Backups.** Export the project (`.qualilab`) from time to time and use [mirrors](#project-mirrors-restore-point) before big operations. What the Supabase plan includes in backups is at [supabase.com/pricing](https://supabase.com/pricing).
-- **Closing sign-ups.** Once the whole team has an account, you can turn off **Allow new users to sign up** under **Authentication → Sign In / Providers**, and turn it back on when someone new arrives. With sign-ups closed, the server check warns that only people invited from the Supabase dashboard can get in.
-- **Two people in the dashboard.** Under **Organization → Team**, invite someone else from the group to administer Supabase: if the only administering account disappears, the database is left without an owner.
-- **Keep the file from the final screen** (address and emergency password) with the group's other papers.
-
-#### Moving a project from the public cloud to the group's
-
-QualiLab's public cloud will be shut down on **31/12/2026**. Until then it stays available, under **Connect to the public cloud (deprecated)** ("Conectar à nuvem pública (deprecado)"). To move a project out of it:
-
-1. On the public cloud, download the project as `.qualilab` (**export ▾ → .qualilab**).
-2. Create the group cloud (above) or connect to it through **With my group → Sign in**.
-3. Open the `.qualilab` (**Open an existing file**) and use **Send to the cloud** ("Enviar para a nuvem"), in the project hub ([section 13](#send-to-the-cloud)): the new project is created on the connected cloud.
-4. Ask each person on the team to create an account on the new cloud and join through the invitation link.
-
-Document assignment and blind coding do not travel in the `.qualilab`: set both up again in the new project before the team resumes coding. Codings brought from the file keep the name of whoever coded them but, since they came from a file, only the administration can remove them.
-
-#### Common problems with the group cloud
-
-- **"The server did not answer."** Check the address; if it is right, the project may be paused (reactivate it in the Supabase dashboard).
-- **"The server refused the key."** The key you pasted is not this project's public key, or it came incomplete.
-- **The sign-up e-mail brings a link, but QualiLab asks for a code.** The **Confirm signup** template is still Supabase's default: turn confirmation off, or set up SMTP and the template with the code (the **Sign-in** step).
-- **The e-mail does not arrive.** Without your own SMTP, the project sends about two e-mails per hour, counting sign-ups and "forgot my password". Check spam and wait, or set up SMTP.
-- **"Forgot my password" opens `localhost:3000` or an error page.** The Site URL or the Redirect URL is missing (the **Sign-in** step). A cloud created by the wizard already comes with both.
-- **A colleague cannot find the project.** They signed in to another cloud (check the cloud's name in the **Sign in** panel) or with another account.
-
----
-
-## 3. The interface
-
-![The Coding screen with a project open: on the left, the reader with passages highlighted in each code's color; on the right, the Attributes and Codes panels. At the top, the two-line header with the tabs and the project pill.](manual-img/02-codificacao.png)
-
-Once a project is open, the **header** has two lines:
-
-**First line**
-- The **QualiLab** brand and the *interface* **theme** button — it cycles **automatic** (follows the
-  system's light/dark; the default) → **light** → **dark**. Not to be confused with the *reader*
-  theme, which lives in the document bar.
-- The main tabs, **grouped by subject** with thin dividers (code · read and
-  organize · analyze · publish); the active tab is underlined:
-
-| Tab | What for |
+| Moment of the research | Task |
 |---|---|
-| **Coding** ("Codificação") | Read the document and apply codes/attributes |
-| **Reconciliation** ("Reconciliação") | *(collective project only; hidden under blind coding)* consolidate the reference layer |
-| **Reading** ("Leitura") | Read the whole document, or every passage of one code |
-| **Memos** | Analytic notes |
-| **Scheme** ("Esquema") | Organize codes and attributes in bulk *(hidden in focus mode)* |
-| **Charts** ("Gráficos") | Frequencies, word cloud, co-occurrence etc. |
-| **Auto-coding** ("Auto-codificação") | Repeat coding (no AI) and, *(optional, BYOK)*, AI proposing coding/attribute filling/organization and inducing a attribute's definition; you approve |
-| **Analyze with AI** ("Analisar com IA") | *(optional, BYOK)* analytic conversation about material you select |
-| **Explore with AI** ("Explorar com IA") | *(optional, BYOK; **experimental**)* a conversation where the AI **fetches** the material on its own, instead of receiving a pre-cut selection |
-| **Report** ("Relatório") | Export reports and transparency packages |
+| **Building the corpus** | [Upload interviews, PDFs and subtitles](#enviar) · [Import the answers to a form](#importar-planilha) · [Fill in age, position and other attributes from a spreadsheet](#atributos-planilha) · [Bring a project from NVivo, ATLAS.ti or MAXQDA](#importar-projeto) · [Bring articles from Zotero](#importar-zotero) |
+| **Coding** | [Apply a code to a passage](#marcar) · [Use the person's own words as a code (*in vivo*)](#marcar-casos) · [Fix the beginning or the end of a highlight](#marcar-casos) · [Code every occurrence of a word](#codificar-ocorrencias) · [Keep the best quotes](#marcar-casos) |
+| **Tidying the codes** | [Rename](#mover-codigos) · [Move into a family, or out of it](#mover-codigos) · [Merge two codes into one](#juntar-codigos) · [Split a code that grew too big](#dividir-codigo) · [Write the definition](#verbete) |
+| **Reading and comparing** | [Read every passage of a code](#leitura) · [Read what one group said about a theme](#cruzar) · [See which codes appear together](#graficos) · [Draw a hypothesis](#quadro-conexoes) |
+| **Writing** | [Choose the right output for your text](#qual-saida) · [Build a board of quotes](#quadro-evidencias) · [Describe the method](#pecas-prontas) |
+| **Protecting and keeping** | [Hide names](#censurar) · [Make a backup](#salvar) · [Go back](#espelhos) |
+| **Working in a team** | [Invite colleagues](#convites) · [Compare coders](#reconciliacao) · [A team that cannot use the cloud](#equipe-arquivo) |
 
-> The three **AI** screens are **opt-in**: with AI turned off in the project (the default), **Analyze with AI** and **Explore with AI** do not appear, and **Auto-coding** keeps only Repeat Coding, which uses no AI. None of the three appears for anyone with the read-only role. Details in [section 17](#17-coding-and-analyzing-with-ai).
+---
 
-**Second line**
-- The **project pill**, e.g. `rascunho · My Project · individual ▾`. The prefix shows the storage mode (`arquivo` = file / `nuvem` = cloud / `nuvem pessoal` = personal cloud / `rascunho` = draft) and the **color** reinforces where the data lives: neutral = draft (this browser), green = file on your disk, blue = cloud (default server), violet = cloud on your own Supabase, amber = cloud with no connection. Hover for the explanation (in draft mode it includes the % of browser storage used); clicking opens the **project management hub**. In the cloud, the pill also carries the access code.
-- The project's **AI badge**, right after the pill: a **green** ring when the AI features are turned on; **barred in red** when they are turned off or restricted to admins (hover to see which). Only admins switch it, with confirmation; for everyone else, clicking explains the state (see [17.7](#177-turning-ai-off-in-this-project)).
-- Your **name**, **clickable in every mode** (cloud, draft and file) → My account. In offline mode, it is also the door to configure your AI key/model, local Ollama included (see [section 17](#17-coding-and-analyzing-with-ai)).
-- *(Admin, collective project)* **admin / ● focus** ("admin / ● foco"): focus mode hides the Scheme and the **View:** filter, so you code like any member (your permissions do not change, only your screen).
-- *(Member, with document assignment)* the **N document(s) of yours** pill ("N documento(s) seu(s)").
-- **switch project** ("trocar projeto") / **sign out** ("sair") (cloud mode).
-- **export ▾** ("exportar ▾") (when there are documents) and **import ▾** ("importar ▾") (always, except for anyone with the read-only role).
+### Getting started, saving and finding your way around the screen {#comecar}
 
-**Status bar (footer)**
-The system's state lives in a thin footer, always in the same place:
-- **✓ saved HH:MM** (file/draft) or the cloud state: `✓ nuvem em dia` (cloud up to date), `offline`, and —
-  when the cloud fails — **`N alterações aguardando envio`** (N changes waiting to upload), clickable to retry right away
-  (see [section 16](#16-saving-backup-and-storage-modes)). If local saving
-  fails, **✕ not saved · download backup** ("✕ não salvo · baixar backup") appears, also clickable.
-- In draft mode, the **% of storage** used (turns amber near the limit).
-- The **commands** button (the Ctrl+K palette), the **shortcuts** button (the ? key map) and the **manual** link (opens this manual in another tab).
-- On the right corner, the **version** in use (e.g. `v1.0.0`). **Quote this number when reporting a problem:** without it there is no way to know which version your browser loaded, since the app updates itself on reload. What changed in each version is in the [`CHANGELOG.md`](../CHANGELOG.md) *(in Portuguese)*.
-- When a **new version** of the app has already been downloaded, the notice `nova versão
-  disponível · recarregar` (new version available · reload) appears here — one click applies it.
+#### Three words that prevent confusion {#palavras-base}
 
-Right below the header, **notice banners** may appear: in draft mode, the amber one reminding you that the data stays only in this browser (with **Save as a file** ("Salvar como arquivo") and **Connect to the cloud** ("Conectar à nuvem")); errors (red); the import summary; import in progress (with a progress bar); save failure; and changes the cloud rejected (see [section 16](#16-saving-backup-and-storage-modes)).
+- **Document:** a whole source, such as an interview, field note, focus group or regulation.
+- **Code:** a theme applied to one or more **passages** of the text. Each application is a **coding** (or highlight).
+- **Attribute:** a question about the whole document (for example, source type, organization or year). Other programs call it a document attribute or variable: while a code marks passages, an attribute describes the whole case.
 
-**Command palette (Ctrl+K).** On any screen, **Ctrl+K** opens a search box that takes you
-straight to a **document** (type part of its name), to a **screen** or to an **action** (download
-.qualilab, search across all documents). With many documents, it is the fastest path there is.
-The **?** key shows the shortcut map ([section 19](#19-keyboard-shortcuts)).
+The examples in this manual follow the fictional study *IA generativa na advocacia* (eleven documents, from ENT-01 to ENT-08, GF-01, NC-01 and DOC-01), in an individual version already built into the app for a quick test and in a complete collective version in the section on [collective projects](#coletivos).
 
-> **The screen you are on lives in the address.** Switching tabs changes the browser address, and the open document and sub-tab go along. Two useful consequences: the browser's **"back" button works** (it goes to the previous screen, not out of the app), and you can **copy the address and send it to someone** — whoever opens the same project lands on the same screen, on the same document. In collective research it is the shortest way to say "look at this one".
+#### Coming from NVivo, ATLAS.ti or MAXQDA? {#de-outros-programas}
 
-### Resizing the panels
+Almost everything you already do exists here, under another name:
 
-Every screen with a side panel has a **divider** between the panel and the content: **drag** it to
-change the width. **Double-click** returns to the default. By keyboard, the divider takes focus via **Tab** and
-the **← → arrows** adjust it 16 pixels at a time.
-
-The chosen width applies to **every screen with the same panel type** (you adjust once, not
-once per screen) and **survives reloading**, per browser. There are three groups:
-
-| Panel | Where |
+| What you are looking for | Where it is in QualiLab |
 |---|---|
-| Navigation and filters (left) | Reading, Charts, Memos, Reconciliation, Report |
-| Work panel (right) | Coding, Scheme |
-| AI configuration (left) | the Auto-coding tabs and Analyze with AI |
+| Case classifications, attributes, document variables | [**Attributes**](#preencher-categorias), which you can also fill in [from a spreadsheet](#atributos-planilha) |
+| Document groups, folders or sets | The same **Attributes**: [Reading](#leitura) makes a folder for each value, and the document list groups by them |
+| Nodes, codes and code groups | [**Codes** and **families**](#criar-codigos), in a single tree. A family groups and takes no passages |
+| Retrieving coded segments | [**Reading ▸ Passages**](#leitura) |
+| Coding query (one code, in one group, next to another) | [**Reading ▸ Passages** with filters](#cruzar) |
+| Matrix coding query, crosstab | [**Charts ▸ Code × Attribute** and **Co-occurrence**](#graficos): each cell opens the passages |
+| Lexical search with autocoding | [**Repeat Coding ▸ Free text**](#codificar-ocorrencias), without AI |
+| Coding stripes in the margin | The names of the codes beside the text, in [**Reading ▸ Documents**](#leitura) |
+| Networks, concept maps | [**Connection canvas**](#quadro-conexoes), for a hypothesis; [**Map**](#mapa-conexoes), to tidy the scheme |
+| Memos linked to everything | [**Memos**](#memos) of the project, the document and the code, and the [note of a passage](#nota-trecho) |
+| Intercoder agreement test | [**Reconciliation**](#reconciliacao), passage by passage. Kappa is calculated elsewhere, [from the CSV](#concordancia) |
 
-### Keyboard and accessibility
+To bring a finished project, see [Bringing a project from another program](#importar-projeto).
 
-- **Code trees** (the Coding panel, Scheme and Memos): **↑ ↓** walk through, **← →** close
-  and open a node, **Home/End** jump to the ends and **Enter** activates the row (selects the code or, if you
-  have a passage selected, applies the code to it). The focused item gets a blue ring.
-- **Dialog windows**: on opening, focus enters the window; **Tab** and **Shift+Tab** cycle **inside
-  it**, without leaking to the page behind; **Esc** closes; and on closing, focus returns to the button that
-  opened it.
-- **Narrow screens** (phones, below ~720 px): a small-screen notice appears. You can **read
-  and consult**, but not work comfortably: the reader and the panels do not fit side by side. On a
-  tablet, selecting a passage by touch opens the floating code bar. To really work,
-  use a computer.
+Three differences that tend to surprise people: QualiLab **does not code audio, video or loose images** (bring the transcript, the subtitles or the PDF); **you cannot drag the edge of a highlight** to fix it ([here is how](#marcar-casos)); and a code that groups others takes no passages of its own.
 
----
+#### Where the project lives {#onde-mora}
 
-## 4. Documents
+The start screen asks **Who will you be working with?** and offers two doors and a shortcut.
 
-### Uploading files
-On the **Coding** tab, at the top of the reader, click **＋ add ▾ → upload file(s)…** and choose one or more `.txt`, `.md`, `.docx` or `.pdf` files. The text is extracted and displayed for reading.
+![Start screen with the options On my own, on this computer, With my group and Just try it (draft).](manual-img/01-tela-de-entrada.png)
 
-- **PDF**: the text goes through a geometric *reflow* that **detects columns** (two-column articles stop coming out scrambled), **removes repeated headers, footers and page numbers**, reassembles paragraphs and fixes end-of-line hyphenation. Tables are **not** reconstructed, and a **scanned** PDF (image only, no text layer) needs **OCR** (see below).
-- **DOCX**: the structure becomes clean text (headings, paragraphs, lists with nesting by indentation, and tables as rows/columns), without dirtying the content with artificial markers. Rich formatting (bold, color) does not become style in the reader: the focus is the content to be coded.
-
-### Paste text
-Under **＋ add ▾ → paste text…** you create a document from copied text, no file needed (in an empty project, the **paste text…** button appears in the middle of the reader).
-
-### Switch documents, rename, and edit the text
-- The **button with the document's name**, at the top of the reader, opens the project's document list:
-  **filter by name** (ignores accents and case), **sort** by name or by import order and,
-  once you have filled in attributes, **group** by one of them. The **↑ ↓ arrows** walk the list,
-  **Enter** opens the highlighted document and **Esc** closes. The sort/group choice is stored
-  in this browser and carries over to your next projects.
-  > The **import order** tends to look random: in a `.qdpx` it is the order of the entries inside
-  > the package, not alphabetical. That is why the list comes **sorted by name** already.
-- Actions on the open document live in the **⋯** menu (to the right of the search): **OCR**, **edit title and text** and **delete document**.
-- **🗑 delete document** removes the open document and all its codings. There is no Ctrl+Z; but, with the automatic mirror on, QualiLab saves the project before the deletion (see [Project mirrors](#project-mirrors-restore-point)). In a collective cloud project, deleting a document is for the administrator.
-- **✏ edit title and text** opens the open document's edit mode: there you fix the **title** and the **extracted text**, useful when a PDF comes in dirty (a glued-together passage, a leftover footer, a broken line). **Save** writes both; **Cancel** discards.
-- When you save a text edit, **the existing highlights are automatically re-anchored** to the new positions. If some coding falls exactly on the stretch you changed, the app warns before saving (those highlights may need checking).
-- Editing is for **local cleanup**; corruption of the whole document (for example, an old PDF that comes out entirely without spaces) is a case for OCR, not hand fixing.
-- In a **collective cloud** project, editing the text is restricted to the **administrator** (the text is shared, so editing shifts every coder's highlights).
-
-### View the original PDF and OCR (scanned documents)
-When the document came from a **PDF**, the reader gains a **▤ original** button (toggling with **≡ texto**): it shows the **actual PDF page**, with zoom and page navigation. Over the page, your highlights are drawn in the code's color; selecting a passage on the PDF page codes just like the text reader (right-click → code menu).
-
-
-For a **scanned PDF** (image only), use **◎ OCR: read scanned or unreadable pages** (in the **⋯** menu): the app rebuilds the text page by page, reusing native text where it can be read and reading by OCR (offline, in your browser) where it is an image or where the native text is unreadable, with a progress bar and a cancel option. You can also run **OCR on an area**: in original mode, the **▭ area OCR** button lets you drag a rectangle over a piece of the page; the recognized text opens in an **editable** box for you to fix before applying and coding. The first run downloads the OCR model (~15 MB) and the process is slow (a few seconds per page).
-
-
-> **Extraction quality signal.** Documents whose extraction probably went wrong (empty, a PDF with no spaces between words, broken glyphs `�■□`, ligatures declared as another letter, such as `Ɵ` in place of "ti" in PDFs made in Word with Calibri, or low-confidence OCR) get a **⚠︎** before their name in the document list (hover to read the reason) and an amber **⚠︎ extração** pill in the reader. It is a prompt to **check and clean** (via **✏ edit**) or run **OCR**, which redoes from the image the pages whose text is unreadable, before coding that document. Run the OCR **before** coding: it rebuilds the text, and codings that already exist may end up misaligned.
-
-> **Page numbers.** Since QualiLab keeps the passage ↔ PDF page correspondence, the original's page number (**p. N**) accompanies the passage in **Reading**, in the **Report**, in the **CSV/JSON** exports and in the **W3C** annotations, and **▤ original** opens right at the selected passage's page.
-
-### Import many documents at once
-A spreadsheet (`.csv`/`.xlsx`) becomes **one document per row**, and a **Zotero folder** becomes one document per reference with an attached PDF. The step by step for both is in [Import and export](#15-import-and-export).
-
----
-
-## 5. Coding passages
-
-This is the **Coding** screen ("Codificação"): reader on the left and, on the right, a panel with three tabs: **⍞ Attributes**, **✎ Code** (the code tree) and **▤ Memos**.
-
-### 5.1. Creating codes
-On the **✎ Code** tab (right) you create and organize the labels. A new code is born loose at the **top level** ("Hierarquia 0") and receives passages right away. You can create subcodes, rename and delete. You can also create a code **at the moment of applying** it (see below).
-
-**When a code becomes a family.** The moment it gets its first subcode. If it had no passages yet, the change is silent — there is nothing to decide. If it **already had** them, QualiLab opens a notice asking where those passages should go, because a family does not receive them (the rule is in [Concepts](#code-and-family-one-rule-only)). You have two ways out:
-
-- **mark, passage by passage**, the ones that belong to the new subcode;
-- or **mark nothing**: they all go to a pending subcode, named by default `«Name» (geral)` — "(general)".
-
-The second exists so you are not forced to triage 80 passages in the middle of a reading. The `(geral)` subcode **records the pending work** instead of pretending the classification was done — and you can distribute them later, calmly, in [Scheme ▸ Split into subcodes](#72-codes-bulk-reorganization).
-
-**Right-clicking a code** (in the Coding panel) opens a menu with **✎ Edit code** ("Editar código": name,
-color, saturation, redaction) and **＋ Subcode here** ("Subcódigo aqui"). It is the way to work on a code **without leaving the
-coding**: with a passage selected, a left click *applies* the code, so this menu (or
-the ✎ and ＋ buttons next to each code in the apply menu) is the way to reach the editor without undoing the
-selection.
-
-**The code's entry.** When you select a code on the ✎ Code tab, its memo (the definition: what
-counts and what does not) appears right below, read-only; to edit it, use the ▤ Memos tab. With a
-passage already selected, clicking the code applies it, so check the entry before selecting.
-
-> **Research tip.** Let the codes *emerge* from the material (the **inductive** approach, where themes are born from reading) or apply a prior theoretical scheme (the **deductive** approach). Both are valid; what matters is being aware of which one you are using. Avoid creating a code for every sentence: if a label appears only once, ask whether it is really a theme or just a detail. And, when creating a code, note in a **[memo](#11-memos)** what it *includes and excludes*: that is, in practice, your **codebook**, which keeps the coding consistent over time and across people.
-
-### 5.2. Applying a code to a passage
-
-![With a passage selected, right-clicking opens the code menu: click a code to apply it, or "+ Create new code". The blue strip at the top confirms the selected passage.](manual-img/03-codificacao-menu.png)
-
-1. **Select** the passage in the text with the mouse.
-2. On release, a **floating bar** appears glued to the selection: your **recent** codes,
-   one click each, and the **apply code ▾** button ("aplicar código ▾"), which opens the full menu. Or **right-click**
-   the selection — it is the same menu, by either path.
-3. In the menu, click the desired code; it is applied on the spot. The **search code...** field filters
-   by the whole path; **↑ ↓** move and **Enter** applies. With the passage selected, clicking the code
-   on the **✎ Code** tab also applies it.
-   - Codes appear with their whole name, under the title of the family they belong to. The title is not clickable (a family takes no passages, see 5.1); the **＋** next to it creates a new code inside the family and applies it to the selection.
-   - Or click **+ Create new code** ("+ Criar novo código"): type the name, choose **(at the top)** or **inside "…"** and click **Create and apply** ("Criar e aplicar"). Creating inside a code that already has passages turns it into a family (see 5.1).
-   - With a passage selected, the **1 to 5** keys apply one of up to five **recent** codes
-     from the session (the numbered list is on the ✎ Code tab, on the right).
-
-> When applied, the highlight appears in the text in the code's color. **The line under the highlight only appears when more than one code overlaps the same passage.** It is the overlap signal. A passage with a single code is only tinted, no line, to avoid clutter.
-
-> **Minimap.** On the reader's right edge, a thin column shows **where the highlights are** in the
-> whole document (one stroke in each code's color; search hits appear in amber).
-> Click anywhere on it to jump there. In a document dozens of pages long, it is the fastest way
-> to see what has been worked and what has not.
-
-> **Already have the excerpts in a spreadsheet?** If your material is already organized as one row per document and one column per theme, with the quotation in the cell, you can bring it all in at once via **import ▾ → spreadsheet (.csv / .xlsx → code passages)**: each excerpt is located in the document's text and becomes a highlight like the ones made here. See [Coding passages in a spreadsheet](#coding-passages-in-a-spreadsheet-and-bringing-them-into-the-project-step-by-step).
-
-### 5.3. Removing a code from a passage
-You do **not** need to select again:
-1. **Right-click the existing highlight.**
-2. In the menu, under **Remove code** ("Remover código"; admins in a collective project see "Reject / remove code"), click the code you want to take off.
-
-In the same menu, **⇄ Change code** swaps the highlight's code without redoing the selection, and **Annotate passage
-(analytic note)** opens that passage's note. Shortcut: click the highlight and press **Delete**; a notice appears
-with **undo**.
-
-> In a collective cloud project, you only remove **your own** codings (the administrator can reject anyone's). You cannot erase another researcher's highlight. (In an individual project, everything is yours.)
-
-### 5.4. Undo (Ctrl+Z)
-**Ctrl+Z** undoes the **last coding applied**, or the last one removed with **Delete**, in the current session (up to the last 50). It works only on the Coding tab and outside text fields. Deleting a document, attribute or code, merging and splitting have no Ctrl+Z; with the automatic mirror on, QualiLab saves the project before them and you can restore it (see [Project mirrors](#project-mirrors-restore-point)).
-
-### 5.5. Redaction (masking sensitive passages)
-A code can be flagged as **redaction** (in the [Scheme](#7-scheme), by an admin). Passages with that code get a **closed box** in the reader (redaction's color is black, and the border is what distinguishes it from a common highlight) and come out masked as `[trecho censurado]` ("[redacted passage]") in the **transparency outputs** ([Report](#12-report)) and in what goes to the **AI** ([section 17](#17-coding-and-analyzing-with-ai)) — useful for publishing while keeping names/sensitive data hidden.
-
-**Where redaction does NOT apply, and why.** The **work and migration** formats (`.qualilab`, QDPX, QDC, CSV, JSON) come out **complete**, with the redacted passages in the clear. It is not an oversight: those files are how you take **your own** material to ATLAS.ti, MAXQDA or NVivo and bring it back, and masking there would destroy the original text irreversibly, besides making you **lose your own redaction work** in the migration. The **export ▾** menu says so at the moment, in amber, whenever the project uses a redaction code. For material leaving the team, use the **Report** tab.
-
-**And redaction does not reach your screen.** While you work, the reader shows the whole text, unmasked: it is a work screen, and hiding it there would keep you from coding. Worth remembering when the computer is shared, when you project the screen in a meeting and, nowadays, when an AI assistant is given permission to **see your screen** — one authorization, and by that path the material appears as it is. No analysis software can prevent that, and QualiLab is no exception: the mask lives in the **artifacts** ([Report](#12-report)) and in what is **sent** to the AI screens, which is where the material leaves your side.
-
-**Redaction protects what you marked, not the term.** Marking "Banca Exemplo Advogados" in one paragraph does not protect the other five mentions of the same firm. For that there is the **Repeat Coding** tab (in [Auto-coding](#172-auto-coding-five-assistants-in-tabs)): it takes the passages the code already has and shows the other **identical** occurrences in the corpus, for you to approve one by one. It does not find **variants**: "Banca Exemplo" alone, or "the firm", remain a case for [search +](#57-searching-in-the-document-and-across-the-project), where the judgment is yours. Before publishing, see [12.4](#124-before-publishing-work-in-the-lab-publish-from-a-copy).
-
-### 5.6. Reading controls
-The bar at the top of the reader adjusts **reading only** (preference saved in the browser):
-- **A-** / **A+**: decreases/increases the font.
-- **⬌ / ⬍**: toggles between the narrow reading column (~65 characters, the default) and the full column.
-- **◔ / ◗ / ◕**: reader theme: light / sepia / dark (independent of the interface theme).
-
-### 5.7. Searching (in the document and across the project)
-Click **🔍︎ search** ("pesquisar", the magnifying glass). Type the term: occurrences are highlighted on top of the code highlights, with **‹ previous / next ›** navigation (and **Enter** / **Shift+Enter**), wrapping around at the end.
-
-The **+** button glued to the magnifying glass opens **search +** ("pesquisar +"): the same search, but across **every document in the project**. Results come grouped by document, each with the surrounding text so you can recognize the context; **clicking an occurrence opens that document exactly on it**, with the search already active in the reader.
-
-The same two buttons are in [Reading](#9-reading), on the Documents sub-tab. There, clicking an occurrence in **search +** opens the document in Reading itself, without changing the document open in Coding. It is one search for both screens: the term and the options carry over when you move from one to the other.
-
-The two searches share three options (the small buttons next to the field):
-- **Aa**: case-sensitive. Off, `réu` and `RÉU` are the same thing (accents, however, count: `reu` does not find `réu`).
-- **ab⃒**: **whole words** only: searching `reu` ignores `reunião` and `ocorreu`.
-- **`.*`**: treats what you typed as a **regular expression**, for patterns instead of fixed text. E.g. `\d+/\d{4}` finds case numbers like `123/2020`; `réu|ré` finds both forms. With the option off, characters like `.` and `(` are searched literally. An invalid pattern is flagged right away.
-
-> The options apply to both searches at once: if you turn **regex** on in **search +** and click a result, the reader opens with the same pattern and the same options.
-
-#### Similar terms (≈ terms)
-
-In **search +** there is a fourth button, **≈ terms**, which solves the problem of *not knowing which words the material uses for the subject*. You type the idea you are looking for (one or two words are enough) and it shows **the words of your own corpus** that live in the same field of meaning, with how many times each one appears.
-
-Searching for *"fear of losing the job"*, it suggests **dread**, **dismissal**, **insecurity** — words the normal search would never find from what you typed, because they share no letters with your query.
-
-The suggestions include **expressions of up to five words**, not just single words: *"crisis of the State"* brings up **crisis of democracy**, **fiscal crisis**, **Regulatory State**. They are expressions taken from your own material: only the ones that repeat make the list, because a word sequence that appears a single time is usually an accident of writing, not a term of the field.
-
-**Click the suggestions that serve you.** Accepted terms join the search along with what you typed, and every occurrence that came from one of them is tagged `≈ word`, so you never lose sight of why that result is there. Clicking goes to the document, with the word highlighted, like any search.
-
-> **Why suggest words instead of showing passages directly?** Because the program errs, and it is better that it err in plain sight. Rare or very abstract words sometimes produce nonsensical neighbors; seeing "forensics" in the list you simply do not click it, and you lost one second. If the error came baked into a list of passages, you would lose minutes reading material that had nothing to do with it, without knowing why.
-
-**On the first use it needs to read the project's vocabulary**: the button appears as soon as you turn the option on. That downloads a language model (from ~113 MB to ~220 MB, depending on what your browser supports; once only — it is then kept in the browser) and walks through the corpus's words, with a progress bar and an option to interrupt. When you add or edit documents, the program tells you the corpus changed and offers to read it again.
-
-> **Nothing leaves your computer.** Unlike the AI screens, this talks to no server: the model runs inside the browser and the vocabulary stays on your machine. It works offline after the first download and needs no API key.
-
-### 5.8. The "View:" filter (whose work is shown)
-The **View:** ("Ver:") selector controls **whose** highlights and attribute answers are displayed. It appears in collective projects and also when there is more than one coder (e.g. imported data with several authors). In a collective project, the options are:
-- **Individuais (todos)** — everyone's individual work: overlays every researcher's highlights and the reference layer's. You keep working normally here: the highlights you apply are yours, and each attribute field shows and edits **your** answer, with your colleagues' answers and the reference layer right below, read-only.
-- **Minhas** — mine: your work only (in the attributes, the reference layer's value, if any, appears below the field, read-only).
-- **(each researcher's name)**: one colleague's work (read-only).
-- **Final / gabarito** — the reference layer: the consolidated layer (read-only here; it is edited in Reconciliation).
-
-In an individual project with more than one imported author, the selector shows **All coders** and each author's name. Under **blind coding** the selector does not appear (in its place is the **blind coding** pill).
-
-> **Why are some views read-only?** When the screen shows *someone else's* answer — under **(a researcher's name)** or under **Final / gabarito** —, editing there would write under *your* identity: the field would show one value and change another. That is why those two are read-only, and the reference layer is edited in Reconciliation. Under **Individuais (todos)** and **Minhas** the field is always yours, so both are editable.
-
-### 5.9. Code filter (only one code's highlights)
-**View:** chooses *whose* highlights are shown; the code filter chooses *which codes*. On the reader bar, click the **funnel** (next to **View:**), search by name and **tick one or more codes**: the document then shows **only their highlights** — with two ticked, one's *and* the other's, to compare where each appears. The list stays open while you tick; close it with **Done**, **Esc** or a click outside. Ticking a **family** includes all of its subcodes. The number next to each code is how many codings it has **in the open document**.
-
-- With the filter on, the funnel becomes a **chip** with the code's colour and name (or "2 codes", "3 codes"… when there are several). Click it to change the selection; **clear**, at the foot of the list, shows everything again. In Reading the chip also has an **✕** to clear directly; in Coding, where the bar is tighter, it does not.
-- There is **one** filter for Coding and for [Reading ▸ Documents](#9-reading): chosen in one, it applies in the other.
-- It also filters the **minimap** at the edge of the reader (where that code appears in the document) and what the **right-click** menu offers: a highlight hidden by the filter is not offered for changing or removing.
-- **Applying a code outside the filter works normally**, but the new highlight starts out hidden; the app says so ("hidden by the code filter"), with an undo option.
-- The filter does not touch the codes panel, the original PDF view, or the **Passages** sub-tab of Reading, which has its own code selector.
-
----
-
-## 6. Attributes (per-document fields)
-
-In the **Attributes** panel (right, on the Coding tab) you answer the attributes of the **open document**.
-
-### The seven types
-| Type | How you fill it |
-|---|---|
-| **Closed Text** ("Texto Fechado") | Dropdown, pick **one** |
-| **Open Text** ("Texto Aberto") | Free field |
-| **Number** ("Número") | Numeric field (you can type `12,5`; the app stores `12.5`) |
-| **Date** ("Data") | DD / MM / YYYY, with optional parts (you can enter just the year) |
-| **Yes/No** ("Sim/Não") | Two buttons |
-| **Multiple Choice** ("Múltipla Escolha") | Buttons, pick **one** |
-| **Checkbox** ("Caixa de Seleção") | Buttons, pick **several** |
-
-> **Why Number and Yes/No are types, and not text.** What you write in a text field the app cannot sort or sum, and on export it reaches MAXQDA or NVivo as text — unsortable there too. As a Number, the value leaves the `.qdpx` typed (Integer or Float, depending on the values) and comes back typed; as Yes/No, it leaves as Boolean. What is **not** a number is not accepted in the field (it turns red): that is what guarantees the whole column keeps working as numbers.
-
-Each attribute can have a **description/instruction** and enable special options: **"Não informado"** (not informed; all types) and, in the types with a list of values, **"Outros"** (others, with a free value).
-
-Click an attribute's name to **collapse it**: the row keeps showing the value (or "—"). If you have not answered yet and there is a reference layer, the collapsed row shows the reference value **in italics**; the field stays empty on purpose, because it is **your** answer.
-
-> **The description is the coding instruction, and a full entry fits in it.** The field is multiline and line breaks are preserved wherever it appears, so it is worth writing there what actually governs the answers: the definition in one sentence, what counts as each value, the boundaries and tie-breakers, what to ignore. It pays off because it is **a single text for both evaluators**: it is what the human coder reads when answering and what goes into the AI screens' prompt. If you have already answered some documents and do not know how to write that entry, the [Define Attribute](#1723-define-attribute-write-the-instruction-from-what-you-already-answered) tab proposes one from your own answers.
-
-> **Research tip.** Create a attribute only if you will **compare or count** by it later (year, court, interviewee profile). That is what feeds the filters and the [Charts](#10-charts). A attribute that never enters a comparison becomes dead weight. Think of them as the **columns** you would want in a spreadsheet to cross with the themes (which are the codes).
-
-### Who defines them and who fills them in
-- **Defining the scheme** (creating attributes, types, options): admin, under **"Manage attribute scheme"** ("Gerenciar esquema de categorias", inside the Attributes panel) or on the **Scheme → Attributes** tab.
-- **Filling in**: whoever can code (per the project's [rules matrix](#what-each-role-can-do-decided-at-creation)) answers **their own** version; the read-only role does not fill in; the admin sets the **reference layer**.
-- The displayed answer follows the **View:** filter (viewing another researcher's is read-only).
-
----
-
-## 7. Scheme
-
-![The Scheme tab (Codes sub-tab): the code tree with its hierarchy (the "Adoption and motivation" family expanded into subcodes), reorderable by dragging the ⠿ handle. Checking two or more boxes unlocks the "Group" and "Merge" actions.](manual-img/04-esquema.png)
-
-The **Scheme** tab ("Esquema") is a full screen (no open document) for organizing everything at once. It has two sub-tabs.
-
-### 7.1. Attributes
-
-![The Scheme tab (Attributes sub-tab): one card per attribute, with name, type, the multi-line description/instruction, the values and the special options. On the first card the description was changed and not yet saved, so "discard" and a highlighted **Save** button appear; on the second, with nothing pending, the button shows "Saved ✓".](manual-img/04b-esquema-categorias.png)
-
-The same editing as the Attributes panel, but focused on building the scheme: create, edit types and options, and **reorder by dragging** the **⠿** handle (the dragged item turns translucent; a blue line shows where it will land).
-
-**The name and the description only take effect when you click "Save" ("Salvar").** While something is unsaved, the button stays highlighted and a **discard** ("descartar") appears next to it, returning both fields to what is stored; with nothing pending, it shows **"Salvo ✓"** (Saved ✓). This is deliberate: the description is the instruction the team and the AI follow, and a bump against the field should not change the project's scheme. What you wrote is not lost if you switch screens and come back — and, when the "Manage attribute scheme" panel is collapsed, a notice in its title warns there is an unsaved change. The rest of the card (the type, the values, the "Não informado" and "Outros" checkboxes) takes effect immediately, because those are clicks you undo by clicking again.
-
-The description field is **resizable**: drag its bottom-right corner to write the whole entry comfortably.
-
-### 7.2. Codes (bulk reorganization)
-Designed for whoever finished an open coding with **hundreds of loose codes** and wants to organize them. It is a tree with **checkboxes**; the right panel changes with the selection:
-
-- **Single click on one code** (on the row, not the box) → edit the name (and, if you are an admin, the color and redaction of the top-level family) + **Promote to top level** ("Promover a Hierarquia 0", if it is a subcode) + the **Links** section + **⑃ Split into subcodes** ("Dividir em subcódigos", if it has passages).
-- **Check 2 or more** (boxes) → two actions appear:
-  - **Group** ("Agrupar"): the checked ones become **children** of a code (an existing one, chosen from the list, or a new one). They stay separate, they only gain a parent. They adopt the parent's color. If the chosen parent already has passages of its own, it becomes a family and QualiLab first asks where those passages should go.
-  - **Merge** ("Mesclar"): pick a **survivor** (suggestion = the most frequent); the others' codings are **reassigned** to it and the others are deleted. **Administrators only** (it reassigns everyone's codings). There is no Ctrl+Z; the app confirms first and, with the automatic mirror on, mirrors the project beforehand. The merged codes' children are preserved (they pass to the survivor).
-- **Reorder among siblings**: drag by the **⠿** handle (it only reorders within the same parent; to change parents, use **Group**).
-
-#### Splitting a code into subcodes
-
-The inverse of Merge, and the tool for when a code got **too wide**: you open it and distribute its passages among several new subcodes, all at once.
-
-Select the code and click **⑃ Split into subcodes** ("Dividir em subcódigos"). The screen has:
-
-1. **the new subcodes** — as many as you want, one per line;
-2. **a table** with one passage per row and one column per subcode. Check the cells. A passage can go to **more than one** subcode: the first receives the original passage (with its note, if any) and the others receive a copy;
-3. **keys 1 to 9** check the corresponding column on the focused row, and the ↑↓ arrows walk the rows. That is what makes distributing dozens of passages viable;
-4. **Mutually exclusive** ("Mutuamente exclusivo"): each passage can only go to one subcode. Check it if you compute **inter-coder agreement** — the coefficient presupposes that within a single domain;
-5. what you do **not** check goes to the `(geral)` subcode, whose name you can change.
-
-At the end, the split code becomes a family (0 passages of its own) and starts showing the sum of its children. **It is an administrator action**, because it moves every researcher's codings.
-
-> **A note on method.** The split is the moment distinctions become explicit: separating "Productivity gains" into "Research acceleration" and "Task automation", you are recording an argument about the material, not just tidying the tree. It is worth writing in each subcode's **memo** what it includes and excludes, while the criterion is fresh.
-
-### 7.3. Viewing the codes as a Map (spatial whiteboard)
-
-![The code Map (Scheme → Codes → ⊞ Map): each code is a bubble (its size reflects how often it was used; the color is the family's), linked to its children by lines. Drag to organize; the layout is saved with the project.](manual-img/13-mapa.png)
-
-At the top of the codes panel, the **⛼ Tree / ⊞ Map** selector ("Árvore / Mapa") swaps the hierarchical list for a **spatial whiteboard**: each code becomes a **bubble** (its size reflects the number of passages; the color is the family's) and lines link parent and child. It is another way to see and reorganize the same scheme, useful when there are many codes.
-
-- **Drag** the bubbles to position them as you like; the layout **is saved** with the project. **⤢ fit** ("ajustar") frames everything on screen; **↻ reshuffle** ("reembaralhar") recomputes the positions (overwriting the layout); **☑ lines** ("linhas") shows/hides the hierarchy links.
-- **Selecting**: click a bubble; **Ctrl+click** or the **lasso** (the **▚** tool, dragging on empty space) mark several. The **✜** tool pans the view; the **mouse wheel** zooms.
-- **Right-clicking** a bubble opens a menu whose target is the **destination**: create a subcode, **move** the selection into it, **merge** the selection there (the target survives), **promote** to the top, **group** under a new parent, or **delete**. They are the same operations as the Tree, with the same protections.
-
-### 7.4. Colors and redaction (admin)
-When editing a code, the admin can:
-- Pick the **family color** through a **hue** control (0–359) and a **saturation** one, or **black**, propagated to the subcodes.
-- Flag the code as **redaction** (forces the color black). See [5.5](#55-redaction-masking-sensitive-passages).
-
-**Redaction follows the position in the tree.** A subcode created inside a redaction family is born redacted, and **moving or grouping** a code into it also flags it, along with its subcodes. QualiLab warns first, saying how many codes and how many passages become masked; in collective research this counts as a redaction change, so it is an admin action. The reverse path is different on purpose: taking a code out of the family does **not** unflag its redaction, because unflagging must be an explicit decision, made in the code's own **redaction** checkbox. If you **merge** a redaction code into a normal one, its passages stop being masked: QualiLab warns and asks for confirmation, but the decision is yours.
-
-> **Important:** the Codes panel on the **Coding** tab still exists and is independent. Bulk reorganization lives only here in the Scheme, on purpose (fewer habit changes on the coding screen).
-
-### 7.5. Links: saying what one code has to do with another
-Coding creates **sets**: "these passages are about X". A link records what the code alone does not say — the structure **between** the sets: *Judicial activism* **contradicts** *Deference to the legislature*, *Collective moral damage* **is part of** *Civil liability*, *Economic reasoning* **is associated with** the attribute *Ruling outcome*.
-
-**Where it lives.** With a code selected, the **Links** section shows up in the right-hand panel, below the code editor. For an attribute, it sits inside its card, in **Scheme ▸ Attributes**, folded into a "Links" you open (only the administrator, who is the one who edits the attribute scheme, sees attribute links there).
-
-**How to create one.** Click **+ connect** and answer: the **relation** (the type of arrow), the **other side** (a code or an attribute, in the same search box) and, if you want, a **comment** saying why you linked the two. Your name goes with it.
-
-**Evidence (optional).** When the origin is a code that already has passages, the dialog lets you pick **one of them as evidence** for the claim — the passage that backs what you are saying. The list shows the first passages of that code; to point at another one, cite it in the comment. The anchor travels in the `.qualilab`, and the export warning says it does **not** fit in the `.qdpx`.
-
-**How to read the list.** The arrow reads from the code or attribute you are looking at:
-
-| arrow | means |
-|---|---|
-| `→` | from here to there |
-| `←` | from there to here |
-| `↔` | holds both ways |
-| `·` | no defined direction (association) |
-
-**Relations are your study's vocabulary.** The project already comes with six — *is associated with*, *is part of*, *is cause of*, *contradicts*, *is a*, *is property of* —, the same ones other qualitative analysis tools use. You create your own by picking **new relation…** in the selector: give it a name (*depends on*, *precedes*, *justifies*) and say whether it has a direction (from here to there), holds both ways, or has no direction at all. The admin renames or deletes the relations stored in the project under **manage relations…** ("gerenciar relações…"), right below **+ connect**: renaming applies to every link that uses the relation (and refuses a name that already exists), and deleting is only possible when no link uses it. The six built-in ones always appear in the selector, even when they are not on that list, because they only enter it on first use.
-
-> ⚠️ **A link is an annotation, not a measurement.** It records what **you** observe or suppose, under your name. It counts nothing in the corpus and proves no association. What measures association in your data is **Co-occurrence** and **Code × Attribute**, in [Charts](#10-charts). Both readings coexist, and it is good that they do: the link says what you claim, the chart says what the material shows — and the gap between them is often the finding.
-
-**What QualiLab will not let you do, and why.** A code does not connect to itself. The same link does not go in twice (in a relation with no direction, A→B and B→A are the same claim). **A redaction code does not go into a link**: it marks what stays hidden, it is not an analytic category.
-
-**When you change the scheme.** Deleting a code or an attribute takes along the links where it was one of the ends — the warning says how many before you confirm. When you **merge** codes, links move to the surviving code; those that would become duplicates (or a code linked to itself) are dropped, and QualiLab tells you how many.
-
-**Who can.** Reading code links is for any member. Creating and deleting follows the same permission as **creating and editing codes** in the project's rules matrix ([13](#13-collaboration)). Renaming or deleting a **relation** is for the admin, because it changes the whole project's vocabulary.
-
-**In the files.** In the `.qualilab` links go out and come back whole. In the `.qdpx` (REFI-QDA) they leave as `<Link>`, which is the standard's own form, and QualiLab also **reads** the `<Link>` elements of projects coming from other tools. Two things stay out of the `.qdpx` and are named in the export warning: the passage marked as evidence for a link (the standard has nowhere to point at it) and, on import, links **between passages**, which QualiLab does not do yet.
-
-**Where else they appear.** Nowhere else in the app, for now: links are created and read in the Scheme, and the other screens (Reading, Charts, Report), the AI screens and the external assistant do not show them yet. To analyze them, use the exported `.qualilab` or `.qdpx`.
-
----
-
-## 8. Reconciliation
-
-![Reconciliation, Codes tab, document ENT-01: each group gathers the codings that overlap on the same code (the code's path, who coded it and the passage). Here they are all already "in the final layer", with the option to remove them; when they are not yet, "Consolidate into final" appears.](manual-img/14-reconciliacao.png)
-
-*Collective projects only, and it does not appear for anyone under blind coding. If your project is individual, skip to [section 9](#9-reading).* This is where the team consolidates the **reference layer** from each researcher's individual work. The left column always has both sections, **Attributes** and **Codes**, each with two lists that open and close: **Documents** (reconcile everything in one document, or **(All documents)** for the whole project at once) and **Attributes** or **Codes** (reconcile one attribute, or one code, across all documents). The lists start collapsed, and a collapsed list shows next to its title what is selected in it. Clicking an item takes you to its section.
-
-**Filters.** At the top of the left column, the **Filters** group narrows the screen in two ways, which apply together:
-
-- **Coder**: shows only the passages that person coded and only the attributes they answered (a blank answer does not count). Each card still shows the whole team: the other coders of the passage, the "N of M" score and the colleagues' answers stay there. The question is "where is Ana", not "what did Ana do". That is why it is not the [View:](#58-the-view-filter-whose-work-is-shown) filter, which would hide the others and turn every score into "1 of 1".
-- **Document attributes**: the attributes with a closed list and the Yes/No ones, as in the Reading filter. Only the documents with the chosen value come in (the reference answer counts; with no reference, any coder's answer).
-
-With a filter on, the lists of the column show only what is in it, and each screen says how much was left out ("Filter on: 2 of 4 passage(s)"), with **clear filters**. The bulk consolidation buttons act on what is on screen. A document opened before a filter that leaves it out stays open, with a notice. The filter belongs to the open project: switching projects does not carry it over.
-
-**Attributes.** For each document and attribute, you see the **reference answer** (which the admin sets) and, below it, each researcher's answer with **✓** (same as the reference), **✗** (different) or **·** (no reference yet). With no reference, each attribute says whether the coders **agree** or **differ** among themselves (a blank answer does not count). Under **Your answer**, any coder records or changes their own, without touching the reference layer. In (All documents) mode, you pick one attribute and consolidate it document by document.
-
-**Codes.** Each **group** gathers the codings that **overlap** on the same code, with the passage and who coded it. The **"N of M · consensus"** badge shows how many coders marked that passage; when everyone agrees, the card is highlighted. You **consolidate** each group into the final layer (**Consolidar no final →**) or, if it is already there, you can **remove it from final**.
-
-- **I agree** ("Concordo"): records that **you** would also apply that code to that passage. It creates a coding of yours in the **individual layer** and does not touch the reference layer — so it is the gesture of someone who **codes** (any member), while consolidating is the gesture of someone who **consolidates** (the admin). The tally rises immediately ("2 of 3" becomes "3 of 3 · consensus"), and the **undo** button next to it removes the agreement. If the passage already has a coding of yours, the card says **your coding** and offers no button: you are already in the group.
-  - A coding created this way is **flagged as an agreement**, and is not confused with one you made on your own while reading the document. The distinction matters because agreeing here is deciding **while seeing the others' answers** — which serves to close the reconciliation, but is not the same evidence as two people reaching the same passage independently. It is also what makes **undo** erase only the agreement, never your original work.
-  - The same gesture is on the **right-click** over a highlight in [Reading ▸ Documents](#9-reading): agreeing while reading the whole document, without leaving the text. It records exactly the same thing (the group's passage), and this screen recognises the agreement as yours.
-- **I disagree** ("Discordo"): records that the code does **not** apply to the passage, without deleting anyone's coding. It is here next to **I agree** and on the right-click in Reading, and both screens record the same verdict. Once given, the card says **you disagree**, with **undo**. Each group also shows **who disagrees** ("2 disagree:" and the names), and the **consensus** badge does not light up while someone disagrees: "2 of 3" no longer hides whether the third person rejected the code or simply did not look.
-- **Justify** ("Justificar"): once you have given the verdict, the **justify** button next to **undo** opens the same analytic note window for you to write **why** you agree or disagree; a dot **●** on the button says there is already text. Each justification is stored in a different place, and that changes where it shows:
-  - the one for **I agree** is the **analytic note** of the coding your agreement created. It goes wherever every passage note goes: the transparency reader, the Report, the highlight tooltip and the AI assistant;
-  - the one for **I disagree** stays **with the disagreement itself**, and does not become a note on someone else's passage (a passage note is one per coding, and your justification would get mixed with the analysis of the person you disagreed with). It shows here, travels in the `.qualilab` and reaches the AI assistant, but does not go to the transparency reader or the Report, like disagreements.
-
-  Each card shows, in a **Justifications** section, what each person wrote about that passage: the analytic notes of those who coded it (marked **agreed** when the coding came from an I agree) and the justification of those who disagreed (marked **disagreed**). Long text is cut, with **show more**. **Undoing** a verdict that has a justification asks first, because the text is deleted with it. Someone with read-only permission sees the justifications and not the button.
-- **Bulk consolidation** (admin): when there are pending groups, **Consolidate everything I made (N)** and **Consolidate everything (N)** appear, for the open document or, under (All documents), for the whole project (only the code chosen in the **Codes** list, if there is one). It is irreversible; the app confirms first.
-- **Shortcut through the reader**: on the Coding tab, the admin can accept a highlight straight into the reference layer via **right-click → "Accept into the reference layer"** ("Aceitar no gabarito"), without passing through this screen.
-
-The result becomes the **Final** layer, used in reports and charts when you choose the reference layer.
-
----
-
-## 9. Reading
-
-This is the screen for **re-reading what was coded** — in the material or in the scheme — in two modes, under the
-sub-tabs **▤ Documents** ("Documentos") and **✎ Passages** ("Trechos"). On Coding you mark; here you read the result. The
-screen opens in **Documents**; coming from a click in [Charts](#10-charts), it opens straight in the
-**Passages** of the clicked code. The [**View:** filter](#58-the-view-filter-whose-work-is-shown) sits on the
-sub-tab bar and applies to both modes: it filters the document's highlights and the code's passages.
-
-> This tab was called **Visualização** (Visualization) until version 1.4.6. The name changed because "visualization" is what
-> the [Charts](#10-charts) tab does, and because, with the Documents mode, this one truly became a
-> reading screen.
-
-### ▤ Documents: reading the material
-
-![Reading, Documents sub-tab: on the left, the corpus list grouped by attribute, with each document's passage count; on the right, the whole document with the highlights in the text.](manual-img/05b-visualizacao-documentos.png)
-
-Pick a document on the left and read **the whole document**, with the highlights in the context where
-they were made. It is the same reading the [Interactive Report](#12-report) delivers to whoever evaluates the
-research, available while you work — and where you answer "what have I already done here?".
-
-- **Hovering** a highlight shows the code, who applied it and the start of the analytic note, if
-  there is one; **clicking** opens a strip below
-  with the code's path, the layer (individual or reference) and the passage's **analytic note**, plus
-  a shortcut to open that passage in Coding.
-- The **highlights** checkbox ("grifos") turns them all off at once, to read the clean text.
-- **search** ("pesquisar") and **+** are the [search](#57-searching-in-the-document-and-across-the-project)
-  from Coding: the magnifying glass searches the document you are reading, and **+** every document.
-  Clicking a **+** result opens the document right here, on the occurrence. The search keeps working
-  with the **highlights** turned off.
-- The **code** button ("código", the funnel) shows **only the highlights of one or more codes** — the same [code
-  filter](#59-code-filter-only-one-codes-highlights) as in Coding, and it is one filter for both
-  screens. With it on, each document's number in the list on the left counts only the ticked codes,
-  which answers "in which documents do these codes appear?".
-- The list on the left has the same filter/sort/group as the reader, plus each document's
-  **passage count** — which also makes it a map of what has **not** yet been coded. Grouped by
-  a attribute, it works as a first sketch of **folders**.
-- On opening, Reading shows the document that is open in Coding; picking another one in the list does not
-  change Coding. The **code →** button ("codificar →") opens in Coding the document you are reading.
-
-There is no coding here: selecting text applies no code. The exception, in a **collective project**,
-is **giving a verdict** on what someone else coded. Right-click a colleague's highlight and the menu
-offers, for each code at that point:
-
-- **I agree** ("Concordo"): the same gesture as in
-  [Reconciliation](#8-reconciliation). It records a coding of yours, in the individual layer, on the
-  group's passage.
-- **I disagree** ("Discordo"): records that the code does **not** apply to the passage. It deletes
-  nobody's coding and does not enter counts, charts or coding exports: it is a separate record, which
-  travels in the `.qualilab`.
-
-Once you give a verdict, the menu shows **you agree** or **you disagree**, with **undo**; to change
-your mind, undo first. The **justify** button next to it opens the window for you to write why you gave that verdict (the
-same as in [Reconciliation](#8-reconciliation), where everyone's justifications show on the card). If the passage already has a coding of yours, the menu says **your coding** and
-offers nothing. The gestures do not appear in individual projects, under blind coding, or for someone
-who cannot code in this project (the read-only role, or a member without
-"code" in the [role matrix](#what-each-role-can-do-decided-at-creation)).
-
-**To review a whole document**, the bar at the top of the reader counts the highlights by other people
-that still have no verdict of yours ("97 of 113 highlights with your verdict · 16 to go"), and the
-**next pending ↓** button takes you to the next one, with its note already open below. A highlight you
-agreed or disagreed with fades; pending ones keep their full colour. The count follows **View:** and the
-[code filter](#59-code-filter-only-one-codes-highlights): with the filter on, it counts only the
-ticked codes. For anything else, use Coding.
-
-### ✎ Passages: reading the scheme
-
-![Reading, Passages sub-tab: on the left, the collapsed attribute filter section and the code tree with each one's count; on the right, every passage of the selected code, grouped by document and with each coding's authorship and layer.](manual-img/05-visualizacao.png)
-
-Pick a code on the left and read **every passage of it across the whole project**, in reading
-typography, grouped by document. This is where you answer "what did I call X?".
-
-> **Two counts, two questions.** In collective research, the same passage usually carries more than one
-> mark: each coder's and the reference layer's. The header pill counts **passages** (pieces of
-> text, what you see on screen, and the sum of the numbers next to each document); when there is more
-> than one mark on the same piece, the count of **codings** appears next to it — *"2 passages · 6
-> codings"*. The second is what the **code tree** on the left and the **Charts** use, so
-> do not be surprised if the numbers differ: they answer different questions. Passages with different
-> boundaries (one coder marked a sentence, another marked the sentence plus a bit more) count
-> separately, because they are not the same piece.
-
-Features:
-- **Identical passages, a single card**: when **more than one researcher** marks the **same passage with the same code**, it appears **once**, with a **name chip per researcher** below, instead of repeated cards. Each chip carries an **×** to remove that specific marking.
-- **Analytic note (●)**: a chip with **●** signals that the passage has an analytic note; click the **●** to **read the note right there**. (The note is written by right-clicking in the **Coding** reader, under "Annotate passage (analytic note)", or on the Memos tab.)
-- **Open in the document**: click the **passage's text** (or the document's name) to open it in the **Documents** sub-tab, right here, scrolling to the highlight, which flashes so you can find it — and the whole passage gets a **wavy underline** showing where it starts and ends, even when other codes split it from within. The underline fades away together with the flash. To go to Coding, click the highlight and use **open it in Coding →**. With the **highlights** box unchecked, the document opens at the top.
-- **Attribute filter**: restricts to documents matching certain attributes.
-- **Co-occurrence with:** shows only the passages where the selected code overlaps another one (or two more, with **and also…**).
-- **Accept into the reference layer** *(admin, collective project)*: consolidates an individual passage straight into the final layer, without going to Reconciliation.
-
----
-
-## 10. Charts
-
-![The Charts tab, on the Frequency chart: how many times each code was used. On the left, the attribute filters and "Ignore redaction"; at the top, the other tabs (Cloud, Co-occurrence, Coverage, etc.) and the SVG/PNG export.](manual-img/06-graficos.png)
-
-The **Charts** tab ("Gráficos") is an explorer: filters on the left, one chart at a time on the right (chosen in the tabs). All charts are drawn in SVG (no libraries) and can be **exported as SVG or PNG**.
-
-### Available tabs
-| Tab | What it shows |
-|---|---|
-| **Frequency** ("Frequência") | How many times each code was used |
-| **Cloud** ("Nuvem") | Word cloud of the coded passages (colored by the predominant code) |
-| **Co-occurrence** ("Co-ocorrência") | Matrix of code pairs that overlap |
-| **Code × Attribute** ("Código × Categoria") | A code crossed with an attribute (heatmap) |
-| **Coverage** ("Cobertura") | % of the corpus covered by each code |
-| **Time** ("Tempo") | *(if there is a date attribute)* distribution over time |
-| **Coders** ("Codificadores") | *(collective only)* researchers' output and agreement |
-
-### Filters (left column)
-- **By attribute**: restricts **all** charts to the documents that pass ("X of Y documents in the filter").
-- **Ignore redaction** ("Ignorar censura"): **on by default**; removes redaction-code passages from the charts.
-- **Bar textures** ("Texturas nas barras"): overlays hatching on the bars, to tell similar colors apart (useful
-  for color blindness). It applies to the bar tabs and **is exported along in the SVG/PNG**.
-- **Cloud**: a tree with checkboxes selects which codes feed the vocabulary (checking a code checks its subtree); below it, the list of **ignored words** (see further down).
-- **Co-occurrence**: two selectors choose the **X** (columns) and **Y** (rows) axes; empty = the 12 most frequent.
-
-At the top, next to the tabs, are **View:** and **Top:** (10/25/50/All; in the Cloud, **Words:**), which refine the cut.
-
-> **From the chart to the passages.** Click a **bar** (Frequency, Coverage, Agreement) or a **cell** (Co-occurrence, Code × Attribute) to open **Reading** right at that code: the attribute filter and the "Ver:" cut travel along, so the passages shown match the chart's number.
-
-### Ignored words in the cloud
-
-![The Cloud tab: on the right, the word cloud of the coded passages, sized by frequency and colored by the predominant code; on the left, at the end of the panel, the "Ignored words" section with two words in the list (entrevistad\* and escritório), the field to add others, "clear list" and the "Use the default list (Portuguese)" option.](manual-img/06b-graficos-nuvem.png)
-
-The cloud already discards Portuguese function words (*que*, *para*, *com*...), but in an interview what dominates is usually something else: "interviewee", "researcher", "moderator", the speaker's name. The **ignored words** list ("palavras ignoradas"), in the left panel of the **Cloud** tab, solves that:
-
-- **Click a word in the cloud itself** to take it out; it becomes an item in the list, and the **✕** next to it returns the word to the count.
-- **End with `*` to catch the variations**: `entrevistad*` covers *entrevistado*, *entrevistada* and *entrevistados*. (The cloud does no lemmatization — it counts forms, not lemmas.)
-- The list **belongs to the project**: it travels in the `.qualilab` and, in collective research, applies to the team, like the other method decisions.
-- **Use the default list (Portuguese)** ("Usar a lista padrão (português)") can be unchecked: a corpus in another language, or an analysis where the function words are precisely the object.
-
-The list changes **only what the cloud counts and draws** — no coding is altered.
-
----
-
-## 11. Memos
-
-![The Memos tab: on the left, the note targets (project memo, documents, codes, annotated passages and the AI sections); on the right, the project memo being edited, with autosave.](manual-img/07-memos.png)
-
-The **Memos** tab holds **analytic notes** — free text you attach to a project target, shared among members and autosaved. If coding **organizes** the material, the memo is where **interpretation happens**: it is where you record what a code means, a hypothesis that came up, a doubt to resolve. Memoing early and often is one of the habits that most distinguish good qualitative analysis. The left column navigates by target:
-
-- **Project memo**: a general project note (free scratchpad; see the AI note below).
-- **Documents**: one note per document.
-- **Codes**: one note per code (its definition, application rule etc.).
-- **Annotated passages** ("Trechos anotados"): the note anchored to a specific **highlight** (the section appears when there is one). It is written via **right-click on the highlight → "Annotate passage (analytic note)"** ("Anotar trecho"), or here in Memos. In collective research it is **shared**: you can annotate any colleague's highlight you can see (the menu shows whose highlight it is), and the team reads and edits the same note. Under **blind coding** this does not apply, because you do not see others' highlights, nor their notes. *(The annotated highlight gets no mark of its own in the reader, but the note appears when you hover over it and, in Reading ▸ Documents, when you click it; you can also find it again in this section or in the [Interactive Report](#121-interactive-report-ati).)*
-
-In the [Interactive Report (ATI)](#121-interactive-report-ati), the **passage note** is what appears when clicking a highlight, and the **code note** appears in the legend (as a tree): that is how the two feed active transparency.
-
-**AI sections** (below the previous ones). **Memo for the AI** and **Saved prompts** disappear when AI is turned off in the project; **Saved conversations** and **Project memory** always stay, because they are a record of what happened.
-
-- **Memo for the AI** ("Memo para a IA"): the project context written **for the AI**, injected into prompts by default. It is **different** from the ordinary *Project memo*, which is **no longer sent automatically** to the AI (it became a free scratchpad): if you want the AI to take the research goal into account, write it here.
-- **Saved prompts** ("Prompts salvos"): your **prompt library** (the ones you save on the [Analyze with AI](#173-analyze-with-ai-assisted-reading-of-the-material) screen): open, rename or delete each one.
-- **Saved conversations** ("Conversas salvas"): each [Analyze with AI](#173-analyze-with-ai-assisted-reading-of-the-material) conversation you kept, opened in full on click.
-- **Project memory** ("Memória do projeto"), the AI's **insights journal**: short memories (facts/decisions) that enter the context across sessions; you add them by hand or approve the ones the AI suggests, and toggle which ones to use.
-
-> **With blind coding or document distribution** on (see [Collaboration](#13-collaboration)), **Saved conversations** and **Project memory** are **isolated**: each person sees only their own and the **reference layer**’s, and only those memories go into their analyses. The administrator sees them all, to review them, and on each conversation or memory has **Consolidate into the reference layer**: from then on it holds for the team (it shows as *team (reference layer)*) and also goes into the others’ analyses; **Return to individual** undoes it. Only the administrator deletes or switches on/off what is in the reference layer. Even for the administrator, a member’s individual memory goes into analyses only once consolidated. All of this is enforced by the server.
-
-### 11.1. Project history (the audit trail)
-
-The last entry in the column, outside the AI sections, is the **Project history** ("Histórico do projeto"): the **audit trail of the process**. It is a list of sentences, newest first, with what **changed** the project, each with date and author: file imports and merges, code merges and splits, deletions (document, code, attribute, clear content), text edits with highlight re-anchoring, bulk applications (Repeat Coding and the AI screens), Reconciliation consolidations, changes of project type and settings, creating and restoring mirrors, renaming the project, members joining, leaving and changing role (in the cloud) and exports. There is a **filter by operation** and a **text search**: type a code's name to see what has already happened to it. **Export CSV** downloads the whole list (readable sentence + detail as JSON).
-
-What the history does **not** do, written at the top of the screen: it **does not undo** anything (it is a record, not a time machine; Ctrl+Z still undoes only the last coding), it **does not keep the content** of what was deleted (only names and counts: no passage of the corpus travels in it) and it **does not record** reading or navigation. Coding applied one by one does not enter either: it is already recorded in the coding itself, with author and date.
-
-It **travels in the `.qualilab`** and **survives "Clear content"**; re-importing the same file does not duplicate it. In the cloud it is **append-only** (nobody edits or deletes a line through the API, not even the administrator) and it follows the visibility of codings: under [blind coding](#13-collaboration), each researcher sees their own events and the team events, and the administrator sees everything. The history starts at the first event recorded after version 1.4.51; the first line says that what came before was not recorded. Its summary goes into the [Report](#126-process-history).
-
----
-
-## 12. Report
-
-![The Report tab: in the left column, the three outputs (Interactive Report/ATI, Standard Report and Web Annotation/W3C) and the authorship-hiding option; on the right, the live preview of the interactive report.](manual-img/08-relatorio.png)
-
-The **Report** tab ("Relatório") is the **publication hub**. In the left column you choose among three outputs. In a collective project, the Standard Report follows the **View:** cut chosen in the panel; the Interactive Report (ATI) and W3C use the reference layer when it exists and, without one, the individual layers. In all of them, **redacted** passages come out masked. The transparency outputs (ATI and W3C) additionally offer **Hide authorship (blind review)**, which omits the coders' names — useful for publishing without exposing the team. *Careful: that does not anonymize the documents' content. See [Sensitive data and responsibility](#sensitive-data-and-responsibility).*
-
-### 12.1. Interactive Report (ATI)
-A **self-contained HTML page** (no server): each document appears with its highlighted passages clickable. Clicking a **highlight** opens, in a side panel, **that passage's note** (the *per-passage analytic note* of [section 11](#11-memos)); a passage without its own note shows "no note", and the code's definition sits in the legend. **Document titles** and the **legend's codes** open, in the same panel, the document memo and the code memo. The **code legend comes as a tree** (same hierarchy as the [Scheme](#7-scheme)), collapsible and filterable, to scale to large projects; documents come collapsed. It is the equivalent of the QDR's **Annotation for Transparent Inquiry (ATI)** *overlay*, but hostable by you (e.g. GitHub Pages, Dataverse as an attachment).
-
-### 12.2. Standard Report
-A **builder**: check sections in the left column and the text assembles live. Sections: summary, document list, scheme counts and lists, code frequency, distribution by attribute, passages by code, unused codes. Then:
-- **Copy text**: plain text ready to paste into Word/Google Docs.
-- **Print / PDF**: opens the browser's print dialog (forcing dark ink on white, even if the app is in dark theme).
-- An option to **credit QualiLab** in the summary.
-
-### 12.3. Web Annotation (W3C)
-Exports the annotations in the open **[W3C Web Annotation Data Model](https://www.w3.org/TR/annotation-model/)** standard (JSON-LD): each passage becomes an annotation with a position/quote selector + analytic note. It is the common "data language" of ATI, [hypothes.is](https://web.hypothes.is/), Anno-REP and Dataverse, interoperable without marrying any tool.
-
-### 12.4. Before publishing: work in the lab, publish from a copy
-
-This is the recommended workflow, and it solves a problem no tool solves on its own.
-
-**The problem.** Redaction protects **what you marked inside the text**. It does not touch three things that travel in every output, the Interactive Report and W3C included:
-
-- the **document title** (it is what appears as each document's header in the interactive report);
-- the **attribute values** (position, city, firm, agency);
-- the **memos** (it is common to note "the interviewee from Such & Such said that...").
-
-In a real test case, the document body came out with the firm's name masked while the title said, in large letters, *"ENT-01 — Dr. Jane Doe, founding partner (Such, Such & Associates, São Paulo)"*. The mask was perfect — and useless.
-
-**The workflow.** Keep **two projects**:
-
-1. the **laboratory**, where you work with the material as it is (real names in the titles, everything at hand so you can find your way);
-2. the **publication copy**, which is what goes out.
-
-To create the copy: **export ▾ → .qualilab**, then create a new project (in the cloud: **switch project → Create a project**; in file mode: project pill → **Close this file** → **New file**) and **import ▾ → .qualilab** into it. Now clean the copy:
-
-- **rename the documents** to labels without identification (`ENT-01`, `GF-02`): the key linking label to person stays **outside** QualiLab, with you;
-- review the **attribute values**: swap "Such, Such & Associates" for "large firm", or whatever your research design requires;
-- re-read the **memos**, which is where proper names appear without anyone noticing;
-- check the **redaction** in the body (see below why it tends to be incomplete).
-
-Then export from the **Report** tab. The ATI and W3C previews are **live**: what you see there is exactly what goes out, so use them as a final check.
-
-**Why a copy and not a "publication mode" inside the app.** A deliberate decision. Such a mode would store, for every title, value and memo, a real version and a publishable version, and you would export a **transformation you cannot see**. Worse: the mapping between the two versions would itself become the most sensitive data in the project. With the copy, **what is on screen is what goes out**. It is more trustworthy precisely because it is more manual.
-
-> **The cheapest way is prevention.** Naming documents `ENT-01` **from the start** saves all this cleanup, because there is no bulk rename: in the copy, titles are fixed one by one. Nine documents are two minutes; three hundred are not.
-
-**One sentence to take with you:** QualiLab does **not anonymize**. It masks what you marked, in the transparency outputs and in what goes to the AI. The rest is your methodological decision, taken in the publication copy.
-
-### 12.5. AI use statement
-
-In the left panel there is the **"Include information about AI use"** checkbox, **on by default** (it applies to all three outputs). With it checked, the three outputs — Standard Report, Interactive Report and Web Annotation — carry a short block with **what your project records**.
-
-It **reports, it does not promise**, and that is not wordsmithing: a sentence like "this project declares not using AI since such date" presupposes there was use before, which is false in the most common case — the project born without AI. The block says two things, and keeps them separate:
-
-- whether the AI features **were available** in this project (and, when they are restricted now, to whom);
-- **how many AI conversations and memories** are recorded.
-
-Those are different facts. A project that enabled AI and never used it shows as having had the features available, **with no** recorded conversations — not as having used them. And a project that never enabled it says exactly that, with no date and no promise.
-
-The block also carries its own limit: it describes **what went through QualiLab**, and is no technical guarantee that nothing was taken to another tool on the side.
-
-Unchecking the box, the block simply does not go out, and the app does not insist. Worth knowing: if you used AI and do not declare it, that is your choice about how to report your research — the tool offers the honest path as the default and polices no one.
-
-To turn AI off in the project (and not merely declare it), see [17.7](#177-turning-ai-off-in-this-project).
-
-### 12.6. Process history
-
-Next to the AI checkbox there is **"Include the process history"**, also **on by default**. With it checked, the three outputs carry a summary of what the [project history](#111-project-history-the-audit-trail) records: how many operations, since when and of which kind (imports, code merges and splits, deletions, text edits, bulk applications and how many of them by AI, consolidations, settings changes, exports). It is the block a reviewer or a committee reads to learn **how** the project reached the published state.
-
-Like the AI block, it **reports and carries its own limit**: it says that it records operations done through QualiLab, not reading or navigation, and that it does not keep the content of what was deleted. Unchecking the box, the block does not go out.
-
-### 12.7. Study design
-
-When the project declares that **attributes are study-design metadata** (see [blind coding](#13-collaboration)), the three outputs gain a **"Study design"** block saying so: that the attributes' reference values stayed visible to members even under blind coding, that the codings' reference layer stayed hidden, and whether blind coding is on or off at the moment of the report. This block **has no box to turn it off**, on purpose: a study that ran blind with the attributes' reference values in view has to say so, otherwise the methods section claims a cleaner design than the one executed. With the switch off, the block simply does not exist.
-
----
-
-## 13. Collaboration
-
-*(Collective project, cloud mode.)* Your group has no cloud yet? Start with [2.4](#24-create-a-cloud-for-your-group-supabase).
-
-### Inviting people
-Open the **project pill** (header) → there is the **access code**. Share it; whoever receives it joins via **"My projects" → Join with a code** ("Entrar com código"). In cloud mode, the code also shows in the pill itself (`nuvem · Project · CODE · coletivo ▾`). Whoever joins with the access code always joins as a **member**.
-
-#### Role-locked invite
-*(Admin only, cloud mode.)* When the person should join with a different role — a co-supervisor as **admin**, a reviewer as **read-only** — use the **Role-locked invite** card, just below the access code. Pick the role, click **Generate invite** and share the code that appears: whoever joins with it already gets that role, with nothing for you to adjust afterward.
-
-- **Email (optional)**: fill it in and the invite is **locked** to that person — only someone joining with that email address can use the code. Anyone else gets the usual "invalid code" message, which is deliberate: the app never reveals who an invite is meant for.
-- When you pick the role, the card shows what whoever joins with it will be able to do in this project: the same list that goes in the email, generated from the [role matrix](#what-each-role-can-do-decided-at-creation).
-- **QualiLab sends no email at all.** Delivery is yours: copy the code and send it through whatever channel you like, or, if the invite has an email, click **open email** — that only composes the message (with the code and the role already written) and opens **your own** outbox, in your own mail program. Nothing goes through the server. The **copy link** ("copiar link") button gives you a link that already carries the code; on a private cloud it carries the server too, and whoever opens it only checks and confirms. On the public cloud, whoever opens the link sees the card **You were invited to a project** on the welcome screen, with the **Continue to the public cloud** button: there they create the account (or sign in) and land on **Join the project** with the code filled in.
-- Invites are **single-use** by default; tick **reusable** to let the same code serve several people (useful for a whole class joining with the same role).
-- Invites are listed in the card, with the role, the recipient and how many times they have been used. **Revoke** (🗑) invalidates the code for anyone who has not joined yet.
-
-### Managing members and the project
-Still in the project pill, the admin can: see the **member list** and change roles (**admin**, **member** or **read-only**; the project is never left without an admin), **rename**, **clear content**, **delete** the project, change its **type** and adjust the **connection** (Supabase credentials).
-
-### What each role can do (decided at creation)
-*(Collective project in the cloud.)* When creating a collective project, the form asks for the **study type** and shows a two-part **matrix**. **Roles**: what someone joining as **read-only** and as **member** can do (comment, code and answer attributes, add documents, create and edit codes, edit definitions, use the AI panels), ticked = can; admins do everything. **Study design**: the decisions with a name of their own, blind coding, restrictive assignment and attributes as study-design metadata, ticked = on. The four study types (**open team**, **inter-coder reliability**, **split the corpus**, **panel of judges**) only fill the matrix in one go; it stays editable and shows what the type did. What belongs to admins by construction (scheme, reference layer, deletions, imports, team, mirrors) is folded below, so you can see what is **not** at stake.
-
-Why at creation: what someone has already seen cannot be unseen. A project born open that only later turns blind coding on has already contaminated whoever joined before. With the matrix decided up front, the **invite** already carries the rules in force, and the invite e-mail lists what that role will be able to do, generated from the matrix itself. The **server** enforces every line (not the screen): a member without "code" gets a refusal from the database, not just a hidden button. It can be changed later, in the project hub (**Assignment and secrecy → Assign documents… → How this project controls access**); the change enters the project history. Left untouched, behaviour is as always: members do everything, read-only participants read and comment.
-
-Unticking **Edits code definitions** for both roles **locks the definitions**: only the administration edits the codes' definitions (reading stays open), the hub shows the **definitions locked** pill, and turning it on or off enters the history. The **Uses the AI panels** line is disabled when the project's AI is turned off or restricted to the administration.
-
-### Assigning documents and blind coding
-*(Admin only, collective cloud project.)* In the project hub, the **Assignment and secrecy → Assign documents…** card ("Distribuição e sigilo → Distribuir documentos…") opens a **documents × researchers matrix**, where you mark who codes what. A **C** badge shows who has **already coded** each document; the **automatic rotation** button assigns everything at once (1 or more people per document). On its own, the matrix is just a **work plan**: it becomes a rule when you tick, in the **Study design** part of the access matrix at the top of the same dialog, one of the two decisions (**independent** of each other):
-
-- **Restrictive assignment** ("Distribuição restritiva"): each researcher only **sees** the documents assigned to them. It serves to **divide the corpus** (each person minds their share, nobody codes in duplicate). A document assigned to no one stays with the administrators only; switched off, everyone sees the whole corpus.
-- **Blind coding (*true blind*)** ("Codificação cega"): each researcher only **sees their own** codings and answers. For **inter-coder reliability**, assign the **same** document to two people (it becomes double-blind). While it is on, the reference layer is also hidden from members (revealing it midway contaminates); turn it off to reconcile together. Administrators keep seeing everything.
-  - **Redaction marks are the exception**: under blind coding, every member receives the redaction marks of the documents they see, even those made by someone else, so that sensitive text leaves masked in the AI and in the transparency artifacts. They show **where** there is redaction and **who** marked it, and reveal nobody's codings or notes.
-  - **Attributes as study-design metadata** (third line of Study design; only available with blind coding on): turn it on when the attributes of your study describe the material (platform, sampled profile, topic, service line) and are not a coder's answer. With it on, the **attributes' reference values** stay visible to members even under blind coding; without it, a blind coder opens the document with every attribute blank and no way of knowing what material it is. **Only attributes change**: the reference layer of passage codings, and the analytical note of whoever coded, stay hidden under blind coding, always. Think before turning it on (knowing which platform a passage came from can bias the reading) and know that the [Report](#127-study-design) will declare this choice.
-
-> Both rules are enforced by the **server**, not merely hidden on screen: the member cannot reach through the API what is hidden (not the passage's text, not the PDF, not the **analytic note** written on a passage they cannot see). For a member in a blind project, the **"Ver:"** filter and the **Reconciliation** tab disappear. Assignment changes show up on **reload** (not in real time). It is a **collective-cloud-only** feature (it depends on multiple researcher accounts) and does **not** travel in the `.qualilab`.
-
-> **AI conversations and memories** follow the same logic: under either rule, each member sees only their own and the reference layer’s (see [Memos](#11-memos)).
-
-### Send to the cloud
-If the active project is a **draft** or a **file**, the pill shows **"Send to the cloud"** ("Enviar para a nuvem"): it creates a new cloud project and copies everything (documents, attributes, codes, codings, memos) at once, with no manual `.qualilab` export/import. The form asks for the project type and, if it is collective, shows the same role matrix. The **original PDFs** are only uploaded if you tick **Also upload the original PDFs**.
-
-### Real time (and its limits)
-**Codings** and **attribute answers** sync live among collaborators. Changes to the **attribute scheme** or the **code tree**, though, only appear to others on a **page reload**.
-
----
-
-## 14. My account
-
-![My account: the display name, the interface language and the "AI: your key and model" card (BYOK), with the provider choice (OpenRouter among them), the API key field and the model.](manual-img/11-conta.png)
-
-Click **your name** in the header to open **My account** ("Minha conta"; it works **in every mode**: cloud, draft and file):
-- Change your **display name** (used in codings).
-- Change your **password** (accounts with e-mail only; hidden in draft/file modes).
-- See **all your projects** in one place, with direct actions: open, rename (admin), leave or delete (admin).
-- Configure your **AI key/model** (BYOK), including **local Ollama** (see [section 17](#17-coding-and-analyzing-with-ai)).
-- Choose the **interface language**: automatic (from the browser), Portuguese, English or Spanish (see below).
-- **Sign out** (cloud mode only). If an **AI key is stored in this browser**, the app asks whether to **delete it too**: the key lives in the browser, not in the account, and on a shared computer whoever comes next could use it, with the cost on your provider account. Deleting removes only the key; provider and model stay, so next time pasting the key again is enough.
-
-### Interface language
-
-QualiLab exists in **Portuguese, English and Spanish**. It uses the first supported language in
-**your browser** preferences, or English when none is supported. You do not
-have to configure anything: the picker in **My account** is there for choosing otherwise, or going back to automatic.
-Switching **reloads the page**.
-
-Four things worth knowing:
-
-- **The English and Spanish versions were translated with AI.** The interface says so in **My
-  account**, under the picker, and in the footer of the start screen; when in doubt, the Portuguese version is the reference.
-- The choice is **yours and stays in this browser**. It **does not travel with the project**: two
-  researchers on the same team can read the **same** project in different languages.
-- **Numbers and dates follow the language** (in English, `1.234` shows as `1,234`).
-- **What you wrote does not change language**, and that is deliberate: document, code and
-  attribute names, the values you filled in and your memos are research material and come out
-  exactly as you wrote them. The **Yes/No**, **Not informed** and **Other** answers get a
-  translated label on screen **without changing what is stored** — so an answer filled in in
-  Portuguese and one filled in in English remain the **same** answer when coders are compared.
-
-Two exceptions, both deliberate: the **requests QualiLab makes to the AI** stay in Portuguese
-(and so do its answers), and the **redacted-passage marker** stays in Portuguese inside
-**exported files**, so that the same file does not change content depending on the browser of
-whoever generated it. The **transparency appendix**, on the other hand, follows the interface:
-if you work in English, you hand in an English appendix.
-
-> My account is how you reach the AI configuration in **any mode**, offline included, to point at **local Ollama**.
-
-> Forgot your password? You do not need to be logged in: use **Forgot my password** ("Esqueci minha senha") on the access screen (see [section 18](#18-troubleshooting)). The account's **e-mail**, though, cannot be changed in the app.
-
----
-
-## 15. Import and export
-
-The menus sit in the header. **export ▾** ("exportar ▾") appears when there are documents; **import ▾** ("importar ▾") always appears (except for the read-only role), and the two spreadsheet items that work on existing documents only appear when there are already documents.
-
-### Export (the "exportar ▾" menu)
-| Item | What it is |
-|---|---|
-| **.qualilab (full project, native)** | Everything (documents and original PDFs, attributes, values, codes, codings, memos, links, disagreements, AI conversations and memories, and the project history) to reopen in QualiLab. It is the project's complete backup |
-| **JSON (project)** | Documents, attributes and values, codes and codings (with layer, author and page), in a script-readable JSON. It does not carry memos, AI, history or links: for backup, use the `.qualilab` |
-| **CSV (coded passages)** | One passage per row (document, code, layer, author) |
-| **CSV (attributes per document)** | One document per row, with the attribute values. **It has a way back**: fill it in the spreadsheet and re-import, see [below](#filling-attributes-in-a-spreadsheet-and-bringing-them-back-step-by-step) |
-| **QDPX (ATLAS.ti / MAXQDA / NVivo)** | The REFI-QDA standard; when exporting you choose which codings to take (see below) |
-| **QDC (REFI-QDA codebook)** | The codebook only |
-
-> **What happens to attributes in QDPX.** The REFI-QDA standard stores **one value per document per attribute**, with no author and no rich type. In practice: the **reference layer** travels (each researcher's individual answers stay only in the `.qualilab`); **Number**, **Yes/No** and **Date** leave typed (Integer/Float, Boolean, Date) and arrive sortable on the other side — but only when **all** of that attribute's values fit the type: a single "Não informado", or a date missing the day, makes the whole attribute leave as text, because a package with a value outside its type is rejected wholesale by strict importers. The other types leave as **text**, with the real type in a description only QualiLab itself reads back; and a **Checkbox** with several values travels as a single text ("a | b"), because neither MAXQDA nor NVivo has a multi-valued attribute. None of this is lost in the `.qualilab`, which is the only lossless format.
-
-> **Passages with more than one code in QDPX.** When **you** apply two codes to the same passage, the QDPX carries **one quotation with both codes** — which is how the other tools represent it — and not two identical overlapping quotations. The passage's **analytic note** travels along and comes back whole on import. The grouping is conservative on purpose in two cases, and in both the quotation stays repeated: when the passage was coded by **different people** (the other tool reads the coder from the quotation, and merging would swap authorship) and when **two codes on the same passage each have their own note** (only one note fits per quotation). With the **Everything together, no author** option (below) there is no authorship to preserve, and the repetitions merge.
-
-> **Which codings go into the QDPX.** The standard has no layers: there is no way to mark, inside the file, what is the reference layer and what belongs to each person. So when the project has both layers, or codings from more than one person, QualiLab asks at export time. **Reference layer only** takes the team's consensus, and each passage reaches the other tool under the name of **whoever consolidated it**, as if it were that person's coding. **Each person's codings** go under the name of whoever coded them, which is what QualCoder, NVivo and MAXQDA use to **compare coders**; the reference layer stays behind. **Everything together, no author** puts the reference layer and the individual codings into a single layer, one coding per passage and code: it suits ATLAS.ti, which credits everything to whoever imports it and would otherwise show one repeated quotation per person who applied the same code. No passage note is lost: a passage with different notes goes out once per note.
-
-> **Before generating the QDPX**, the same window says how many codings each option takes and how many coded documents would arrive **empty**, which is what "reference layer only" does to a project where Reconciliation has not yet gone through every document. It also lists what does not fit the format, each item only when the project has it (answers from more than one person, Checkbox attributes, the history, the links' evidence passages and the disagreements). The **links** between codes and attributes travel as `<Link>`.
-
-> **All the items above leave complete, with nothing masked**, the passages flagged as **redaction** included. They are work and migration formats: whoever exports is taking their own material to another tool, and masking there would be irreversible loss. The **transparency** outputs (Interactive Report / W3C) live on the **Report** tab, not in this menu — and those do mask. Before sending anything outside the team, see [12.4](#124-before-publishing-work-in-the-lab-publish-from-a-copy).
-
-### Import (the "importar ▾" menu)
-| Item | What it brings |
-|---|---|
-| **.qualilab** | Merges an exported project. Into a **collective** destination, it preserves each source researcher's answers; the reference layer becomes the reference layer. The project history that comes in the file enters without duplicates (re-importing does not repeat it) |
-| **QDPX** | A REFI-QDA project from other tools. The attribute type the source **declares** (number, Yes/No, date) is respected; what it declares only as text is **inferred** (review it in the scheme). Attribute values enter through **both forms** the standard admits (written on the document itself, or in a "case" pointing to it), and if some attribute arrives **with no value at all** the summary says which. Includes hardened import of ATLAS.ti `.qdpx` files with PDFs, and reads the links (`<Link>`) of ATLAS.ti projects |
-| **.sqlite3 (Taguette)** | Taguette's native project: documents, tags (hierarchy by `/` or `.`) and passages. No attributes and no per-passage author |
-| **.qdc (REFI-QDA codebook)** | The codebook only |
-| **spreadsheet (.csv / .xlsx → documents + attributes)** | **Each row becomes a document**, see below |
-| **spreadsheet (.csv / .xlsx → update attributes)** | **Fills in attributes of documents that already exist**, matching by name. Creates no document, see below |
-| **spreadsheet (.csv / .xlsx → code passages)** | **Codes passages in documents that already exist**: each column becomes a code and each cell is the excerpt to locate in the text. Creates no document, see below |
-| **Zotero folder (Zotero RDF)** | **Each reference with a PDF becomes a document**; the metadata become attributes and the reference becomes a memo, see below |
-
-> In a **collective cloud** project, **importing is an administrator action** (an import creates shared data and can write the reference layer). In a draft, a file or an individual project, any user imports.
-
-> When importing a `.qualilab` from a **collective** project into a **draft** or an **individual** project, the two layers merge into one, and the rule is per passage: **each coder of the individual layer remains a coding of their own** (three people marking the same passage are still three, each with their own note), and the reference layer only enters passages that have no individual coding at all. The import summary counts what **was saved** and says how many codings from the file merged under that rule.
-
-> If the `.qualilab` carries **AI memories**, the app shows them and asks whether to import them before writing anything, because they go into the AI analyses as if you had recorded them. **Import without the memories** brings everything else, and the summary says how many stayed out; **Cancel the import** writes nothing. The question does not appear for the example corpus, when restoring a mirror, nor when sending your own project to the cloud.
-
-#### Importing a Zotero collection (step by step)
-1. **In Zotero**: right-click the collection → **Export collection…** → format **Zotero RDF**, with **Export files** checked. It creates a **folder** (an `.rdf` plus a `files/` subfolder).
-2. **In QualiLab**: **import ▾ → Zotero folder** ("pasta do Zotero") and pick **the whole folder** (not the `.rdf` alone: without the files there is no text to code).
-3. The mapping screen shows how many references have a PDF and lets you decide three things:
-   - **which metadata become attributes.** Item type, year, authors, publication and keywords come checked; language, DOI, URL and pages come unchecked. You change each one's type or leave it out, and only fields some reference filled in are shown;
-   - **the document's name**: "Author (year) · title" or just the title. Since the document list is sorted by name, the first form leaves the corpus in bibliography order;
-   - **whether the original PDF is kept** (it is what enables "view original", the page number on passages, and OCR).
-4. Before confirming, open **"What will not come in"** ("O que não vai entrar"): there, by name, are the references without a PDF, the ones whose attachment is a saved web page instead of a PDF, and the ones whose file is not in the folder.
-
-- The text comes out of the PDF the same way as in **＋ add ▾**, so everything that depends on the PDF works the same. **A PDF without a text layer (scanned) enters empty on purpose**: open the document and use **⋯ → OCR: read scanned or unreadable pages** (available if you kept the original PDF).
-- The **full reference, the abstract and the notes you wrote in Zotero** go to the **document's memo** ([Memos](#11-memos) tab), not to a attribute: they are your text *about* the source, and an abstract in a attribute field is unreadable.
-- The **year** becomes a **Date** attribute, so the **Time** tab of the [Charts](#10-charts) starts working. When the reference's date is ambiguous (`11/13/2014` could be November 13 or December 11), QualiLab keeps **only the year** instead of guessing the day.
-- **No codes or coded passages come in**: a reference library has none, and the markings made in Zotero's PDF reader do not leave in its export.
-
-#### Importing a spreadsheet (step by step)
-1. **import ▾ → spreadsheet (.csv / .xlsx → documents + attributes)** and pick the file.
-2. In the **mapping dialog**, choose each column's role: *(ignore)*, **Text (the document's content)**, **Document name**, **Document memo**, or **Attribute · <type>**.
-3. It is mandatory to mark **exactly one** column as **Text**.
-4. For closed attributes, the options are deduced from the observed values. Confirm with **Import**.
-- Rows with no text in the content column are skipped (the summary says how many). The `.csv` detects the separator (`,`/`;`/tab); Excel imports the **first sheet**.
-
-> **Columns that become memos.** The "Notes", "Opinion" or "Case summary" column is neither data nor an attribute: it is what **you** wrote about that row, and long text in a attribute field is unreadable. Mark it as **Document memo** and it goes to the [Memos](#11-memos) tab. You can mark **several**: the memo is then **stitched**, one block per column, in the order they appear in the spreadsheet. Each block is identified by the **column's header** (in a spreadsheet, the header is the only thing that says what that text is) — you can turn that off with a checkbox, and the dialog shows a **preview** of the result before importing. An empty cell does not become an empty block, and a row with none of those columns filled gets no memo.
-
-#### Filling attributes in a spreadsheet and bringing them back (step by step)
-
-Answering the same attribute across 200 documents is where the screen works against you: in a
-spreadsheet, it is dragging a column. This path is the **way back** for the attributes CSV — the
-outbound file is the same as the inbound one, there is no new format.
-
-1. **export ▾ → CSV (attributes per document)**. You get one row per document, one column
-   per attribute.
-2. Open it in Excel (or LibreOffice) and **fill in the cells**. Do not touch the `documento` column: it is
-   how each row finds its document again.
-3. **import ▾ → spreadsheet (.csv / .xlsx → update attributes)** and pick the file.
-4. The screen shows **what will change before writing**: how many answers will be filled in, how many
-   changed (with the current value next to the new one), how many are already the same, and which rows
-   matched no document. Confirm with **Apply** ("Aplicar").
-
-What it does and does not do:
-
-- **No document is created, renamed or deleted.** To create documents from a
-  spreadsheet, use the other menu item.
-- **Each row matches the document of the same name** (accents, case and extra spaces do not get in the way).
-  A name that does not exist in the project, or that matches **two** documents, is skipped and listed:
-  QualiLab does not choose for you. If you renamed documents after exporting, export again.
-- **A blank cell erases nothing**, because the exported file already comes blank wherever nothing was
-  filled. To empty answers on purpose, check **"A blank cell erases the answer"** ("Célula em branco apaga a resposta").
-- **A value that does not yet exist in a closed attribute is added to its options**, and the screen says
-  which ones before applying — that is where you catch a typo about to become a new option.
-- **A column matching no attribute is born ignored** (the case of `n_trechos`, which is
-  computed). Any column can become a **new attribute**, by choosing its type.
-- **Dates**: `04/07/2013`, `2013-07-04`, `07/2013` and `2013` (year only) are all valid. What cannot be
-  understood is refused and reported, never guessed.
-- In a **collective** project, you choose whether you are filling the **team's reference layer** (administrator)
-  or **your own answer**.
-
-#### Coding passages in a spreadsheet and bringing them into the project (step by step)
-
-A lot of research starts in a wide spreadsheet: **one row per document** (a law, a ruling, an
-interview) and **one column per theme**, with the excerpt copied into the cell. That spreadsheet is already a
-coding — just outside QualiLab. This path brings it in **without you having to
-dismantle it** into a "one row per passage" list.
-
-1. **import ▾ → spreadsheet (.csv / .xlsx → code passages)** and pick the file.
-2. The **Import passages from a spreadsheet** screen shows one row per column, with content samples.
-   For each one, choose the role:
-   - **Document name (match)** — the column that says which document the row belongs to. QualiLab
-     guesses the one that matches the most existing names;
-   - **Code · *name*** — the column is a theme, and each of its cells is an excerpt from that document;
-   - **Create a new code (uses the column's header)** — for a theme that does not yet exist in the project;
-   - **(ignore)** — how every column is born, except the document-name one.
-3. The preview answers **what will happen before writing**: how many rows matched a document,
-   how many **passages will be coded**, which codes will be created, which passages were **not
-   found** and which rows have **no matching document**. The list shows, passage by
-   passage, the document, the code and the quotation that will be marked.
-4. Confirm with **Import**.
-
-What it does and does not do:
-
-- **No document is created.** Each row must point to a document that **already exists**, matched
-  by name (accents, case and extra spaces do not get in the way). A name that does not exist, or that matches
-  **two** documents, is skipped and listed with the reason. To create documents from a
-  spreadsheet, use the first menu item.
-- **The passage is searched for inside the document's text**, and the coding is anchored at the right
-  spot — it is not a loose quotation stored on the side. It is the same mechanism that brings the passages of
-  a `.qdpx` and what the AI suggests.
-- **What does not match the text stays out, and is said.** A summary you wrote instead of the
-  literal quotation, or an OCR error in the document, is not shoehorned into an approximate spot: it shows on the
-  not-found list, with the row and the column, and the rest of the spreadsheet enters normally. When the
-  location was **approximate** (common in OCR'd PDFs), the passage comes marked with **≈** in the preview
-  — worth checking those before trusting them.
-- **An empty cell does nothing**, and a passage under three characters is refused.
-- **Re-importing the same spreadsheet does not duplicate.** What is compared is the **pair** document + code +
-  place in the text: if that passage is already coded with that code there, it is skipped. So you
-  can add rows to the spreadsheet and import again. This also holds **within the same
-  import**, if two columns point to the same excerpt and the same code.
-- **A passage can receive more than one code** (two columns with the same excerpt and different
-  codes), and a document receives as many passages as the spreadsheet holds: unlike a attribute, which
-  is one answer per document, coding **accumulates**.
-- **Redaction codes are not offered in the column list**: redaction is marked in the reader, looking at the
-  text.
-- In a **collective** project, you choose whether you are writing to the **team's reference layer** (administrator)
-  or to **your own layer**.
-
-> **Why the spreadsheet does not need to change shape.** A "one law per row, one column
-> per theme" spreadsheet already contains the same information QualiLab stores as a document and passages; all that is
-> missing is saying which column is which. Doing that in the mapping avoids the manual work of
-> transforming the spreadsheet before importing, which is where excerpts tend to get lost or
-> misaligned from the document they belong to.
-
-> After importing from another tool, it is worth reviewing the attribute scheme (the types may have been inferred).
-
----
-
-## 16. Saving, backup and storage modes
-
-![The project hub, opened from the header pill and scrolled to the bottom: management (rename, clear content, delete project) and the storage options: automatic folder backup, save as a .qualilab file, send to the cloud and the connection (Supabase). Further up are the project type, the AI features and the mirrors.](manual-img/12-projeto.png)
-
-QualiLab **saves by itself** on every action. *Where* it saves depends on the mode:
-
-| Mode | Where it lives | Indicator | When to use |
+| Where it lives | How to start | When to use it | Watch out |
 |---|---|---|---|
-| **Local file** | A `.qualilab` on disk | `arquivo ·` | Sensitive data, offline, no network |
-| **Draft** | The browser's `localStorage` | `rascunho ·` | Quick trials only (ephemeral) |
-| **Cloud** | Supabase | `nuvem ·` | Teams, several devices |
+| **`.qualilab` file** on your disk | **On my own, on this computer ▸ New file** or **Open an existing file** | Individual work, sensitive or restricted material, use without internet | Only Chrome and Edge write directly to the file; the browser may ask for read and write permission |
+| **Group cloud** (the team's own Supabase) | **With my group ▸ Sign in** or **Create my cloud** | Teams, several computers, roles and blind coding ([dedicated section](#coletivos)) | Whoever administers the server on Supabase can reach the data stored there |
+| **Draft** in the browser | **Just try it (draft)** | Trying out the tool | Starts as individual; the limit is the browser’s (~5 MB). On reaching it, **Save as a file** takes the project further |
 
-### Install as an app (and open without internet)
+When you choose **New file** or **Just try it (draft)**, the window only asks about **AI features**: the project is created individual, with **No AI** selected (turning it on sends no data, it only enables the AI screens; see [AI in the project](#ia-projeto)). The old public cloud no longer exists: to work as a group, use [your group’s cloud](#coletivos).
 
-> **On Windows, the simplest path is the [Microsoft Store](https://apps.microsoft.com/detail/9pd7qqgp75g2)**,
-> where the app is listed as **QualiLab QDA** (the store has another app called just "QualiLab",
-> unrelated to this one). It is the same QualiLab as in this manual, and `.qualilab` files get
-> their own type name and icon. On other systems, or without the store, install it from the
-> browser, as explained just below.
+**Install it as an app (optional).** On Windows, use the **Microsoft Store** button on the start screen; on other systems, the install icon in the address bar of Chrome or Edge. QualiLab gets its own window, opens without internet after the first visit, and double-clicking a `.qualilab` opens it here.
 
-**What this is.** QualiLab can be **installed as an application**. From the browser, this needs
-no store, no installer and nothing to download beyond what the browser already has: the browser
-itself keeps the site as a program (the technology is called **PWA**, *Progressive Web App*).
-The Microsoft Store version is this same application, packaged for Windows.
-It is exactly the same QualiLab at the same address, with the same data; what changes is how the **computer**
-treats it: it gets its own window (no address bar or tabs), an icon in the start menu/dock, and
-shows in the taskbar like any other program — instead of living as a tab lost
-among thirty.
+#### Saving, backing up and continuing later {#salvar}
 
-**Why installing is worth it:**
+**What saves by itself.** What you do with **one click** (applying a code, choosing an option, ticking a box, agreeing) is saved right away. What you **type** (a memo, a note, a written answer, a name, an instruction) waits for the **Save** button right below the field; `Ctrl+S` saves everything pending at once. Changing screens does not lose the text: it waits where you left it, and the status bar says how many are still to be saved.
 
-- **It opens without internet.** Installed, QualiLab opens even offline — including if you never
-  visited the address again (the copy is stored at install time). With internet, it always fetches the current
-  version. The PDF, Word, spreadsheet and OCR libraries are also kept after each one's first
-  use.
-- **Double-clicking a `.qualilab` opens it in QualiLab**: the file manager starts
-  offering it as the program for the format, like a `.docx` opens in Word.
-- **Local data becomes better protected.** For local projects with content, the app asks the
-  browser for **persistent storage** — without it, the browser may clear the draft and the stored
-  PDFs under disk pressure, without asking.
-- **You do not freeze on an old version.** The installed app keeps updating itself; when
-  there is a new version, the status bar says so (`nova versão disponível · recarregar`) and one click
-  updates, losing nothing saved.
-- **Uninstalling is one click** (in the app window's ⋯ menu), and it does not delete your
-  `.qualilab` files.
+**Continuing later.** On your next visit, **Carry on where you left off ▸ Reopen** resumes the project; the draft appears in the same list (**Continue**). To open another project, click the **project pill** and **Go to the start screen**.
 
-**How to install.** On Windows, open the app's page in the
-[Microsoft Store](https://apps.microsoft.com/detail/9pd7qqgp75g2) (or search for **QualiLab QDA** in the store app)
-and click **Get**. To uninstall it, do as with any Windows program.
+**Three protections, for three dangers:**
 
-**From the browser — and, on Windows, prefer Edge.** The shortest path is the
-**"Instalar o QualiLab"** (Install QualiLab) banner on the entry screen: one click on it opens the
-browser's install dialog. (It only appears when installing is actually possible — it is absent in
-Firefox and Safari, which do not install, and it goes away after you install.) The usual path still
-works: open the QualiLab address and look for
-**"Install QualiLab"** in the address bar (the install icon, at the right of the URL; in Edge,
-also under ⋯ → **Apps** → **Install this site as an app**). The reason for Edge is concrete:
-it registers QualiLab with the system as a complete application, and the `.qualilab` file gets
-**its own type name and icon** in Explorer. Installing through Chrome everything works, but the
-`.qualilab` keeps the **generic blank-sheet icon** (a limitation of Chrome on Windows, not of
-QualiLab). On macOS this icon problem should not occur.
-If you use Chrome day to day: just open the same address in Edge once, install from
-there, and keep using Chrome for everything else — the installed app is independent of the browser
-you browse with.
+| Against what | What to use |
+|---|---|
+| A slip of yours, just now | `Ctrl+Z`, for codes applied or removed; **undo** in the [Audit trail](#trilha-auditoria), for the rest |
+| A big change that went wrong (merging, deleting, importing) | A [mirror](#espelhos): a snapshot of the project, to go back to that point |
+| A lost computer, a damaged file, a cleared browser | A copy outside it: **export ▾ ▸ .qualilab**, kept somewhere else. In a draft on Chrome or Edge, project pill ▸ **Where the data lives ▸ Automatic backup to a folder ▸ Choose folder…** keeps a `backup-automatico.qualilab` always up to date; if the permission expires, choose the folder again |
 
-Installing **does not change where the data lives**: the modes in the table above still apply, and file
-mode stays 100% on your disk. It is also **not mandatory** — everything in this manual works
-the same in a browser tab.
+**On two computers.** With a file kept in Google Drive or OneDrive, close the project on one machine, wait for the sync to finish and only then open it on the other; never work on both at the same time. If the file changes from outside while it is open, QualiLab does not write over it: it shows the new version and says whether your last change has to be redone.
 
-### Data sensitivity: what is safe to enable
-Before choosing the mode, decide **how much of the tool you can use** according to the **material's sensitivity**. It is not a neutral choice. First, where the material goes on each path:
+**What leaves your computer.** With a file, nothing of the project. The only thing sent is an anonymous count, made when the file is created, which the box **Count the creation of this project** turns off.
 
-- **File / Draft:** it stays **on your device** and **does not leave it**.
-- **Cloud:** it goes to a **third-party server** (Supabase) to sync across people and devices. It leaves your direct control and becomes subject to the provider's terms.
-- **Cloud AI:** the passages you analyze go to the **AI provider** you use, except what is flagged as **redaction**, masked before sending ([section 17](#17-coding-and-analyzing-with-ai)).
-- **Publication:** what you publish (ATI report / W3C annotations) becomes **public**. Redaction is masked by default, but check before.
+#### Finding your way around the screen, the project pill and My account {#a-tela}
 
-Use the matrix to decide (the **safe-by-default** rule: when in doubt, treat it as more sensitive):
+![Coding screen with side menu, header, central reader, minimap, right panel and status bar.](manual-img/19-codificacao.png)
 
-| Level | Example | Cloud (Supabase) | Remote AI (provider) | Local AI | Publish (ATI/W3C) |
-|---|---|---|---|---|---|
-| **Public / synthetic** | Public rulings, already-open data, synthetic examples | OK | OK (any provider) | OK | OK |
-| **Sensitive but transferable** | Interviews without a formal restriction; data you would rather protect | OK, knowingly | Prefer **your own** key (paid/institutional) and check what goes out and the redaction | Preferable | Case by case, with the redaction checked |
-| **Restricted** | An ethics board that forbids it leaving, identifiable health data, sealed court records | **No** | **No** — turn AI off for that analysis | Only if **truly local** (offline + model on the machine) | **No** |
+The interface keeps five fixed areas:
 
-> There is an honest limit: **total privacy and the full feature set do not coexist** in a tool that runs in the browser. Restricted data pushes you into the **offline/file** corner, and that same corner is where **local AI** lives (Ollama on your machine). It is a real constraint, not a footnote.
+- **Left menu**, in five groups that mirror the research flow: **Code** (*Coding*, *Auto-coding*), **Read and organize** (*Reading*, *Memos*, *Scheme*), **Analyze** (*Charts*, *Analyze with AI*, *Explore with AI*), **Publish** (*Ready pieces*, *Evidence board*, *Report*) and **Keep track** (*Audit trail*). Only what applies to the project appears (in [collective projects](#coletivos), *Reconciliation* and the role controls also show up); in a narrow window the menu becomes a drawer.
+- **Header:** brand and theme toggle (light or dark), **project pill** (shows the mode: draft, file, cloud or offline), **AI badge**, the **search all documents…** box (in Coding and Reading; in Memos, **search all memos…**), **export ▾**, **import ▾** and **My account** (your initials).
+- **Central area:** in Coding, the reader has a document selector, previous/next navigation, **add ▾**, search, the **⋯** menu, the code funnel, the **Aa** options (font, width and reader theme) and a **minimap** on the right edge marking where there are highlights and search results.
+- **Right panel:** changes with the screen. It opens and closes with the button bearing its name; the divider can be dragged (double click restores the default width).
+- **Status bar (footer):** shows **saved HH:MM** or the cloud status, the **texts not saved** (click to see which ones, and save or discard them from there), failure warnings, **new version available**, shortcuts (`?`), the manual link and the app **version**.
 
-**What redaction and anonymization do _not_ do.** QualiLab **does not detect or mask personal data in the content** of documents (names, ID numbers, health data). Two things look like "anonymization" but are **not**: **redaction** masks only the passages **you** marked (it does not sweep the text for what is sensitive); the **anonymize** option of the transparency exports merely **omits authorship**. In other words, trusting redaction is trusting that **you** marked, by hand, every identifiable detail **before every send** — and perfect discipline is not a security control. Anonymizing, obtaining consent and choosing the appropriate mode is **your responsibility**. Two concrete helps: the **Repeat Coding** tab ([5.5](#55-redaction-masking-sensitive-passages)) finds the other identical occurrences of a term you already redacted, and the **publication project** workflow ([12.4](#124-before-publishing-work-in-the-lab-publish-from-a-copy)) takes care of titles, attribute values and memos, which redaction does not reach.
+Click the **project pill** to open the management window: **General** (name and type), **Team** (cloud only: who is in the project, invites and assignment), **Where the data lives** (who can reach it, in text ready for an ethics committee, and how to save to a file, send to the cloud or keep a backup), **Mirrors** and **Clear or delete** (administration only).
 
-### File mode (Chrome/Edge)
-The project is a `.qualilab` file **visible in the file system** (any folder, external drive, encrypted volume). Zero network, zero `localStorage`, 100% offline. Start on the entry screen, under **New file** or **Open an existing file** (or, signed in to the cloud, under **My projects → New file… / Open a file…**). The app reopens the last file on the next session (with the browser's permission).
+Click the **AI badge** to open the **Artificial intelligence** window: at the top, whether AI is available in this project; below, **your** key and your model ([how to set it up](#chave-modelos)).
 
-### Cloud mode (Supabase): what it is, and how the data is protected (or not)
-The **cloud** keeps your project in an online database so it **syncs** across people and devices. That database runs on **Supabase**, a third-party infrastructure service (database + login) widely used by applications. QualiLab has no server of its own; it merely talks to a Supabase project.
+Click your initials in the top right corner to open **My account** (it works in every mode): set your **Name** (it is what gets recorded on your marks, answers and notes; check it before you start), the **Language** (*automatic*, Português, English or Español, also selectable via `?lang=pt|en|es` without changing the project's texts) and, in the cloud, your password and the **My projects** list. On a shared computer, use **Sign out and remove the key**.
 
-The question that matters most is **whose Supabase it is**:
-
-- **QualiLab's public cloud**, the *default server* (what you use when clicking **Connect to the public cloud (deprecated)**), which **will be shut down on 31/12/2026** ([how to move a project out of it](#moving-a-project-from-the-public-cloud-to-the-groups)): the data goes to the **author's Supabase**. He keeps the service running and, owning the database, **can technically** access the content. It is convenient, but it means trusting your data to a personal project, with no institutional guarantee (re-read the *Legal notice* in [section 0](#0-the-idea-behind-qualilab)). The author does **not want** to be in that position with sensitive data — hence the recommendation at the end of this section.
-- **A private cloud, your own Supabase** (the project pill turns **violet**, "nuvem pessoal"): you point the app at a Supabase project **of yours** (creating one is free). The database becomes yours; only you and whoever you authorize hold the keys. It is still hosted by the Supabase company, but the data's owner is you. Create one on the entry screen, under **Create my cloud** (step by step in [2.4](#24-create-a-cloud-for-your-group-supabase)), or connect to an existing one under **With my group → Sign in → Connect by address and key** (on the public cloud's login, **Connect to a private cloud**); outside cloud mode, also in the project hub, under **Connection (Supabase)**.
-
-**What protects your data in the cloud:**
-- **Login** (e-mail and password, or a Google account, via Supabase Auth): only account holders get in.
-- **Isolation between users** (the so-called *Row Level Security*): the database rules guarantee each person only sees the **projects they are a member of**. A colleague does not see your other projects, and whoever was not invited sees nothing.
-- **Encrypted transit** (HTTPS) and **encryption at rest** on Supabase's disk — the standard of any serious cloud service.
-
-**What the cloud does NOT do:**
-- **It is not end-to-end encryption.** The data stays **readable** by whoever administers the database: on the default server, that includes the **author**; on your Supabase, it includes **you**; and, in both cases, the **Supabase** company as host. The isolation above protects you from *other users*, not from the *database's owner*.
-- **Deleting the project is final** (download a `.qualilab` first). Before deleting a document, code or attribute, or clearing the content, QualiLab keeps an automatic [mirror](#project-mirrors-restore-point), if the switch is on.
-- **It does not replace offline mode.** Since v1.4.7, what you **write** without a connection is stored and uploads by itself (see the box below), but **reading** still requires a network: with no connection, opening a not-yet-loaded document or switching projects does not work. To truly work without internet, use **file mode**.
-
-> **If the cloud fails, you do not lose what you were doing.** When the server does not respond for a transient reason (connection dropped, server down), the change **stays stored in this browser and remains on screen**; it uploads by itself as soon as the cloud responds. The **status bar, in the footer**, shows **how many are waiting**: click there to retry right away. You can keep working, and **closing the tab does not lose the queue**: it comes back when you reopen the project **with the same account** (on a shared computer, each account has its own). This covers day-to-day work (codings, attribute answers, disagreements, notes, saved AI conversations, memories and the history). **Structural** changes — creating/deleting documents, changing the code scheme, project management and imports — fail loudly right away, on purpose: in collective research, replaying them minutes later would produce a state nobody asked for. And if the cloud **definitively rejects** a change (your role in the project changed, or someone deleted the target), a notice shows what was rejected, with a shortcut to download a `.qualilab` before redoing it.
-
-The same logic of trust as [section 17.5](#175-where-your-data-goes-providers-and-configuration) applies, then: the cloud is great for collaborating and syncing, but using it means **trusting the content to whoever administers the database**. For **sensitive** data, prefer **your own Supabase**, **file mode** or the **local draft**, where the content does not pass through someone else's server — and that holds **also when you use AI**, because with **your** key the browser talks straight to the provider, no middleman — with one exception that is yours to choose, **OpenRouter**, which is itself a middleman ([17.1](#171-how-the-ai-works-here)). What AI changes is the other end: the **provider you choose** sees the material sent ([17.5](#175-where-your-data-goes-providers-and-configuration)).
-
-> **Original PDFs in the cloud.** Storing the original PDF's *bytes* in the cloud (for "view original"/OCR on another device) is **optional** and asks for **explicit consent** on upload, because then whoever administers the database becomes able to open the **whole PDF**, not just the text you coded. Unchecked, only the text and the coding go up. For sensitive data, keep the PDF in **file mode**.
-
-### Project mirrors (restore point)
-A **mirror** is the whole project at one instant (documents, attributes, codes, codings, memos, links, disagreements, AI conversations and memories), kept next to the project to **restore** later. It lives in **project pill → Project mirrors**.
-
-- **Mirror now** (with an optional label) creates a manual mirror; manual ones stay until you delete them.
-- **Automatic**: before clearing the content, deleting a document, code or attribute, merging or splitting a code (in the Schema or through the AI) and editing a document's text, QualiLab mirrors on its own, at most once every 10 minutes. Before **restoring**, it always mirrors, even with the automatic mirror turned off. The 5 most recent automatic mirrors are kept.
-- **The automatic mirror has a switch** in the same card, on by default: each mirror is a copy of the text and the analysis (without the PDFs) and, with the 5 automatic ones, the project can take about 1.5× the size; in file mode it is the `.qualilab` itself that grows. Turning it off is a project decision (administrator) and goes to the history; manual mirrors remain available.
-- **Restore** swaps the whole project for the snapshot. The current state is mirrored first (you can undo the restoration itself), and the [project history](#111-project-history-the-audit-trail) records the restoration: **it is never restored**, it is the record that the restoration happened. Restoring is an administrator's act.
-- **What a mirror does not keep**: the original PDFs (the PDF of a deleted document does not come back; the text and the analysis do) and the history. The AI use declaration, the team and the document distribution do not change on restore.
-- **Where it lives**: in the draft, in the browser's storage (outside the `localStorage` limit); in file mode, **inside the `.qualilab` itself**, so the file grows with each mirror; in the cloud, in a table and a bucket of their own, and only administrators create, restore and delete.
-- **Not an external backup**: lose the project's place and you lose both. For a copy outside, keep exporting the `.qualilab` (below).
-
-### Automatic folder backup (draft mode, Chrome/Edge)
-Keeps a `backup-automatico.qualilab` always up to date in a folder of yours, as a mirror of the `localStorage`. Enable it under **project pill → Automatic folder backup → Choose folder…** ("Backup automático em pasta → Escolher pasta…").
-
-### Saving/downloading manually
-**export ▾ → .qualilab (full project, native)** downloads the whole project at any time, in any mode. Good for versions and manual backups. (The same file is offered by the error banner's shortcut, when autosave fails.)
-
-### When saving fails
-If the browser cannot write (`localStorage` full, folder permission revoked, disk removed), a **persistent red banner** appears warning that the latest changes were **not** saved, with a shortcut to **download a .qualilab** right away. It only disappears when saving works again. **Do not ignore this warning**: download the backup before continuing.
-
-### Cloud mode offline
-The project pill turns amber when the connection drops, and the **status bar, in the footer**, shows `offline` or, when there are pending changes, **how many changes are waiting to upload** (click to retry right away). **You can keep coding**: what you write is stored in this browser and uploads by itself when the cloud responds again (it is the queue described in the box above, and it survives closing the tab).
-
-What does **not** work without a network is **reading** what was not yet loaded: opening a document you did not open this session, or switching projects. That is why cloud mode **does not replace file mode** for truly offline work — and, if you are going to spend a long time without a connection, download a `.qualilab` first, as insurance.
+The four shortcuts used most day to day are `Ctrl+K` (**commands**: go to a screen, to a document, to the passages of a code or to an action), **right click** on the selection or on the highlight, `Ctrl+Z` (undo a mark) and `?` (see every shortcut in the app; see also the [complete shortcut map](#atalhos)). The browser address follows the screen, the sub-tab and the open document: copy the link to return to the same spot. **Each screen comes back as you left it** while the project is open: filters, open folders and families, ticked codes and the point of the list.
 
 ---
 
-## 17. Coding and Analyzing with AI
+### Coding and categorizing {#codificar}
 
-> The AI screens are **opt-in** and sit in the header. The principles of [section 0](#0-the-idea-behind-qualilab) apply here as **rules**: opt-in, transparency, and the AI never decides for you. Nothing is sent to an AI provider without you configuring a key and asking for the analysis.
+The **Coding** screen is QualiLab's main workbench. Here you bring in your documents and perform the **two gestures** on each of them: **code passages** (mark parts of the text with codes) and **categorize the document** (answer attributes of the whole case in the **Attributes** tab of the right panel). Both gestures can be done right here, including creating codes while you read.
 
-QualiLab's AI does not "code by itself" and does not write to your project without permission. It appears on three screens: *Auto-coding* (assistants that **propose** changes to your project, which you review item by item), *Analyze with AI* (reading and interpretation of material you select) and *Explore with AI* (the AI fetches the material on its own; see [17.6](#176-explore-with-ai-the-ai-asks-for-the-material-instead-of-receiving-it)). In all of them, the result is a **proposal** or a **text** you review. Applying any change is always an act of yours.
+> **Already have a codebook or defined attributes?** They can be created and organized beforehand in **[Scheme](#esquema)** (next chapter) before you start marking. If you prefer to discover themes while reading, carry on straight in this screen and organize everything later in the Scheme.
 
-It is the longest chapter of the manual, so here is the map:
+#### Uploading or pasting documents {#enviar}
 
-| | |
+In the reader bar of **Coding**, click **add ▾** (or drag files straight onto the screen):
+
+- **upload file(s)…** accepts `.txt`, `.md`, `.pdf`, `.docx` and subtitles (`.srt`, `.vtt`), including several at once.
+- **paste text…** asks for a title and content and adds the document with **Add**.
+
+| Your material | What to do |
 |---|---|
-| [17.1](#171-how-the-ai-works-here) | **how it works here** — where the call goes, whose key it is, the visible prompt, the size limits and the cost |
-| [17.2](#172-auto-coding-five-assistants-in-tabs) | **Auto-coding** — the five assistants, one per subsection (17.2.1 to 17.2.5) |
-| [17.3](#173-analyze-with-ai-assisted-reading-of-the-material) | **Analyze with AI** — the conversation about material you select |
-| [17.4](#174-setting-up-your-key-optional) | **setting up your key** |
-| [17.5](#175-where-your-data-goes-providers-and-configuration) | **where your data goes** — the providers, and what to trust in each |
-| [17.6](#176-explore-with-ai-the-ai-asks-for-the-material-instead-of-receiving-it) | **Explore with AI** — the AI asks for the material instead of receiving it |
-| [17.7](#177-turning-ai-off-in-this-project) | **turning AI off** in this project |
+| A recorded interview or focus group | QualiLab does not transcribe or code audio and video. Transcribe it first and upload the text or the subtitles (`.srt`, `.vtt`) |
+| Text in `.docx` or `.txt` | Upload it directly: paragraphs and lists are kept, and accents from old Windows and Mac programs are recognised |
+| A PDF with text | Upload it directly: the app reorders columns, removes repeated headers and keeps the original with the document |
+| A scanned PDF, one with the **`⚠︎ extraction`** warning, or one annotated by hand | Upload it and sort out the [OCR or the coding by area](#pdf-ocr) **before** you start marking |
+| A photo or a loose image | Put it in a PDF and use [coding by area](#pdf-ocr) |
+| Form answers, a spreadsheet, Zotero, a project from another program | They come in through [**import ▾**](#importar) |
 
-> **If you will not use AI**, the only part that matters is [17.7](#177-turning-ai-off-in-this-project), which turns the panels off and makes the Report state that. The rest of the manual does not depend on this chapter.
+What is not text stays out, and so do empty files and those already in the project with the same name and the same text; a notice names each one.
 
-### 17.1 How the AI works here
+> Give generic titles from the start (*ENT-04 · Estagiária · Escritório B*, "Intern · Office B"). The title appears in every output and redaction does not reach it. To rename a document, use **⋯ ▸ edit title and text** or the pencil next to its name, in **Memos**. Before importing real data, check how sensitive the material is in [Classify the material before importing it](#classificar).
 
-- **Where the call goes.** With **your** key (the normal case, see the next item), the **browser talks straight to the provider** you chose: the material **passes through no QualiLab server**. Three exceptions: **local Ollama** goes straight to **your machine** (nothing leaves it); a **Custom**/**Azure** endpoint that does not allow browser calls (the CORS rule belongs to whoever serves the API) makes the call be **redone** by a function on this project's server (the Supabase Edge Function `ai-ask`) — which then sees the material of that one send, and that path requires being signed in (with no account, the error tells you to allow this site on the endpoint); and **OpenRouter**, which also passes through no QualiLab server but is itself a **broker**, so the material crosses their server before reaching whoever runs the model. The AI card in **My account** says, for **your** configuration, which path it takes. For where **each provider** sends the data, and what that implies for sensitive material, see [17.5](#175-where-your-data-goes-providers-and-configuration).
-- **Whose key it is (BYOK).** The default is **you bringing your own key** and model, configured in **My account** (see 17.4). They live **only in this browser**: the key accompanies only the request to the provider, and is stored on no server. (An instance hosting its own copy can, optionally, configure a **server key**; its calls then go through the `ai-ask` function, which is what holds that key. The public version has none.)
-- **Seeing and configuring the prompt (⚙).** The *Auto-coding* tabs (except Repeat Coding, which uses no AI) and *Analyze with AI* have, at the top, the **⚙ Configure Prompt** button ("Configurar Prompt"). It opens the **exact preview** of what will be sent, section by section (role, memos, memory, material, rules, task), with the active model, the counts, the **token and cost estimate (≈ R$, Brazilian reais)** and a **copy prompt** button. In the same panel you adjust what the AI receives: on the *Auto-coding* screens, the **AI-specific instructions**, the **injected memos** and the **project memory**; in *Analyze*, all that **plus** the methodological **stance** (see [17.3](#173-analyze-with-ai-assisted-reading-of-the-material)). **Nothing leaves these screens without passing through here.** It is the concrete face of the transparency rule. In *Explore with AI* there is no preview: what goes out are the reading calls, which the screen lists one by one (see [17.6](#176-explore-with-ai-the-ai-asks-for-the-material-instead-of-receiving-it)).
-- **Supported providers** (with your own key): **Gemini**, **OpenAI**, **Anthropic**, **Azure OpenAI**, **Custom** ("Personalizado": any API compatible with the OpenAI `/chat/completions` format — DeepSeek, Mistral, hosted Qwen, or your own Ollama/vLLM server exposed at a public URL), **OpenRouter** (a **broker**: one key reaches hundreds of models from many companies, and the material passes through their server on the way, see [17.5](#175-where-your-data-goes-providers-and-configuration)) and **local Ollama** (a model on your own machine, called **directly by the browser**, no server in between, see [17.5](#175-where-your-data-goes-providers-and-configuration)).
-- **Redaction always before sending.** Passages of codes flagged as **redaction** ([5.5](#55-redaction-masking-sensitive-passages)) are replaced by `[trecho censurado]` ("[redacted passage]") (in *Explore with AI*, by `█` blocks of the same length, so positions stay valid) **before** the material leaves the browser. In *Analyze with AI*, you can opt to include a specific redaction code in that one analysis (explicit opt-in, per code).
-- **Response tuning.** The AI comes calibrated for focused, consistent answers (not "creative" ones), suited to analysis. You do not need to configure anything.
-- **Size limits (and the notice when material is cut).** There is a cap per send: about **400,000 characters (~133 pages) per document** and **600,000 in total (~200 pages)**. A generous selection fits (several interviews, a whole ruling, all the passages of one code), but not the whole corpus at once. What goes beyond is **cut to fit**, and the cut comes in two kinds, with very different effects:
-  - **the whole selection went over the total**: the **last items on the list are left out entirely** (in a coding assistant, the documents left out get no suggestion at all). In *Organize Codes* the cut is different: the **code list always goes whole** and what shrinks is the passage sample;
-  - **one document went over the per-document cap**: it goes in, but **only through its first ~133 pages**. The rest of the text does not reach the AI. Here the way out is not selecting less: it is **splitting the document** into smaller ones.
+#### Marking, swapping and undoing codes {#marcar}
 
-  **Whenever something is cut, a yellow banner appears on screen**, in the configuration column, saying how many documents were left out and how many entered only partially. The **⚙ Configure Prompt** preview shows the size in pages and marks in the text the exact point of the cut. Trust the notice, not the silence: without it, a result built on half the material looks like a complete result.
-- **Cost estimate.** With **your own** paid key, **⚙ Configure Prompt** shows, **before sending**, the approximate cost of the send (**≈ R$**, next to the token estimate), so you know the estimated price *before* running. And, in *Analyze with AI*, **every response** carries its **estimated cost** (in R$, with the conversation's running total). Both are **ceiling estimates** (they do not discount caching); the pre-send one also **assumes a response size** (actual output varies). **When a screen fires several calls** — the blind evaluation of *Suggest Attributes* and *Define Attribute*, which reads one document at a time —, the estimate sums **all** of them, and a note next to the number says how many; the material bar keeps measuring the **largest** call, which is the one that can be cut. In *Define Attribute*, the **test on the held-out documents** is another click and has its own estimate, next to the button. The exchange rate and, for providers without a price table, your own rate are adjusted in **My account**. With **local Ollama** the cost is zero.
+1. **Select** the passage in the reader. The **floating bar** appears with the recent codes and **apply code ▾** (the right click opens the same menu; with an active selection, clicking a code in the tree on the right also applies it).
+2. In the menu, **search for a code…** searches by name or by full path (*riscos*, "risks", finds **Riscos e barreiras ▸ Alucinação e erro factual**, "Risks and barriers ▸ Hallucination and factual error"); `↑ ↓` and `Enter` apply.
+3. If the code does not exist yet, type its name in the search of the menu and press `Enter` twice; or choose **+ Create new code**, enter the name and position and click **Create and apply** (or use **＋ code (top level)** and **＋ subcode** in the right panel).
 
-> ⚠️ **The AI can err and make things up.** Treat every output as a hypothesis to check against the cited passage. That is exactly why the rule is "the AI proposes, you decide".
+![The apply-code menu open over a selected sentence, with a search for sigilo and the code Confidencialidade e sigilo highlighted.](manual-img/21-aplicar.png)
 
-### 17.2 Auto-coding: five assistants in tabs
+The same passage can receive several codes. A **line under the highlight** signals two or more overlapping marks; on the same passage, the colour is the one of the last code applied.
 
-![Auto-coding, on the Suggest Coding tab: the assistants in tabs, at the top. On the left, the document and code selection; at the top, the "Configure Prompt" button with the send's token and cost estimate (≈ R$).](manual-img/09-ia-codificar.png)
+- **Right click on a highlight:** lists each mark in that place with **⇄** (swap the code, keeping passage and note), **✎** (open the note; **✎●** when there already is one) and **✕** (remove that one only). In collective projects, admins also see **✓**, which takes the mark to the reference.
+- **Click the highlight + `Delete` / `Backspace`:** removes the focused mark with an **undo** notice.
+- **`Ctrl+Z` (`⌘Z`):** undoes the codes applied and removed in the session, most recent first. Other actions (answers, notes, names) are taken back in the [audit trail](#trilha-auditoria).
 
-The **Auto-coding** screen ("Auto-codificação") gathers **five assistants** in tabs, at the top: **Repeat Coding** ("Repetir Codificação", which opens by default), **Suggest Coding** ("Sugerir Codificação"), **Suggest Attributes** ("Sugerir Categorização"), **Define Attribute** ("Definir Categoria") and **Organize Codes** ("Organizar Códigos"). All follow the same pattern: the assistant **proposes**, you **approve or reject item by item**, and **nothing is written without your confirmation**.
+![Context menu of a highlight showing the swap code, note and remove actions for each mark.](manual-img/22-grifo-menu.png)
 
-> **One of the five uses no AI.** **Repeat Coding** ([17.2.5](#1725-repeat-coding-no-ai)) is mechanical: it needs no key, sends nothing out, works offline and stays available with AI turned off in the project (the screen then keeps only it). That is why the screen is called "Auto-coding" and not "Code with AI". (Until v1.4.37 it was called "Codificar Automaticamente".) The other four are the ones that talk to the provider, and what follows below (prompt, cost, redaction) applies to them. The **Memo for the AI** and the project memory enter as context ([section 11](#11-memos)), redaction is masked, and the **⚙ Configure Prompt** button shows the whole prompt and lets you adjust the *AI-specific instructions*, the *injected memos* and the *project memory* (see [17.1](#171-how-the-ai-works-here)). If the response is too long and comes truncated, QualiLab keeps the complete items and discards only the last (incomplete) one.
+The numbers next to the codes, in the Coding tree, count only the open document (that is what **this doc.** says). The totals of the project are in the Scheme and in the Charts.
 
-The **⚙ Configure Prompt** button (at the top of each assistant) opens the window below. On top are the **controls**: **AI-specific instructions** ("Instruções próprias à IA", guidance that enters every prompt, shared with Analyze with AI), **Injected memos** ("Memos injetados", by default the *Memo for the AI*; you can include others) and the **Project memory** ("Memória do projeto", toggling which insights enter the context). Below, the **exact preview of what will be sent**: the active model, the material count (in **pages**), **how many redaction codes were masked**, the **token and cost estimate (≈ R$)** and the prompt **section by section** (role and principles, memos, project memory, material), with the cut point marked in the text when the material did not fit. A **copy prompt** button takes it all to the clipboard. **Nothing leaves the browser without passing through here**: it is the concrete face of the transparency rule.
+#### Common situations when marking {#marcar-casos}
 
-![Configure Prompt, opened in Auto-coding: on top, the controls (AI-specific instructions, injected memos and the project memory, now inside the modal); below, the preview of what will be sent (model, material in pages, masked redaction and the token and cost estimate (≈ R$)) and the prompt section by section, with "Role and principles" showing the AI's inviolable rules (the AI proposes, does not invent, cites the source).](manual-img/15-ia-configurar-prompt.png)
+- **The highlight came out too short or too long.** You cannot drag its edge. Select the passage with the right limits, apply the same code and remove the old highlight with right click ▸ **✕**. If it had a note, copy its text first.
+- **Two codes on the same sentence, or a code just for one word inside a passage already marked.** Select over the highlight as if it were not there. The marks live together, and the right click shows each one separately.
+- **An *in vivo* code: the person's words become the name of the code.** Select the expression, copy it (`Ctrl+C`), open the menu with the right click, paste into the search (`Ctrl+V`) and press `Enter` twice: the code is born with those words, already applied. In the example study, *Trabalho invisível de verificação* ("invisible work of checking") came about this way, from something said in ENT-02.
+- **Keeping the strongest quotes.** Create a code for that (in the example, *Citação emblemática*, "emblematic quote") and apply it on top of the thematic code. When you write, **Reading ▸ Passages** gathers them all; crossed with a theme, in **Co-occurrence with**, what is left is the best of that theme.
+- **Reading with fewer highlights on the screen.** In Coding, the [funnel](#buscar) shows only the codes you choose. For the clean text, open the document in [Reading](#leitura) and untick **highlights**.
+- **I changed my mind about the code, not about the passage.** Right click ▸ **⇄** swaps the code and keeps the passage and the note.
 
-#### 17.2.1 Suggest Coding: the second coder
+#### Filling in the document's attributes {#preencher-categorias}
 
-*(The tab that opens by default.)* The AI acts as a **second coder**: it reads the documents and points out **passages that fit existing codes but escaped** your first reading. It **does not create new codes**. Select the **documents** and the **codes** it may use.
+While a code marks passages, an **attribute** answers a question about the whole document (source type, organization, date, overall position) and feeds filters, Reading folders and the **Code × Attribute** cross-tabulation.
 
-For each proposed passage, the AI **copies the passage from the text**, and QualiLab **locates it in the document** (it becomes a real highlight). Each item shows the passage, the code and a **"new"** badge (or **"≈ approximate location"** when the match is not exact). Passages already coded with that code are **not** re-proposed (the AI sees the existing coding); passages that could not be located in the text are discarded and counted. Redaction is never coded. On approving and applying, each passage becomes a **coding** in your layer. Check it in the Coding tab's reader.
+On the **Coding** screen, open the **Attributes** tab of the right panel and fill in the fields of the open document. At the top, **This document’s attributes** explains the panel: it comes open the first time and, once you collapse it, it stays collapsed in this browser. The bar just below shows how many attributes you have already answered, and **pending only** hides the ones filled in.
 
-#### 17.2.2 Suggest Attributes: fill in existing attributes
+The definition of each attribute (the filling instruction) comes collapsed, so the list fits on the screen: click the name, next to the arrow, to read it, and again to collapse it. The answer field always stays in view. Choosing from a list, ticking a box or clicking **Yes** or **No** already saves; text, numbers and dates wait for **Save** (or `Enter`). An attribute you have not answered yet shows **no answer** next to its name. In collective projects, your colleagues' answers and the **Reference** appear below the field, which stays empty: it holds **your** answer.
 
-The AI **does not create attributes**: it helps **fill in the value** of the attributes you already defined (in the Scheme), document by document. Select on the left which **attributes** and which **documents** enter; the AI reads the text and, for closed-option types, suggests **exactly one** of the valid options.
+![Attributes tab of ENT-04 with two answers given, the instruction of Posição na hierarquia open and, below each field, the colleagues' answers and the reference.](manual-img/10-categorias-ent04.png)
 
-Attributes come **before** documents because their choice feeds the **"no value (N)"** filter ("sem valor"), next to "all" and "clear": one click selects only the documents where at least one of the checked attributes is still empty — which tends to be the work that remains. Each document on the list shows how many attributes are missing there, or **"complete"** when none is.
+To create attributes, change values or write instructions, click **Manage the attribute scheme** at the end of the tab (or open [Scheme ▸ Attributes](#esquema-categorias)). If the data is already in Excel, [import it](#atributos-planilha) instead of typing.
 
-The important detail: the AI receives what is **already filled in** and only returns **differences** or **empty fields**: if it agrees with the current value, it proposes nothing. Each suggestion shows a badge: **"already applied"** (with the current value → the suggested one) or **"empty"** (a new fill). Approve the ones you want and apply: the values enter your answer layer (or the reference layer, in an individual project), as if you had typed them on the Coding tab.
+#### Passage note {#nota-trecho}
 
-**The "Blind evaluation" checkbox changes what this tab is.** In the use described above the AI **sees** what you already filled in: great as a cheap checker, and useless as a measure, because whoever sees the answer key before answering is not being evaluated. Checking the box, the AI answers **all** the selected attributes **without seeing any answer of yours**, and the comparison with your reference is done **here, afterwards** — not by it. It is **one call per document** (so that a document landing at the end of a long list does not answer in a different context than one landing at the start), which is why the progress bar counts documents.
+Click a highlight to open its note in the **Memos** tab of the right panel (with overlaps, use the **✎** of the mark you want in the highlight menu). Write it and click **Save**. The note appears on mouse-over, follows the passage in Reading and goes out with the quotation in the **ATI** and the **W3C**. Use the note to explain *this* passage; the document memo for the case; the project memo for what holds for the whole study.
 
-The result is an **agreement scoreboard**, attribute by attribute, with four columns kept separate on purpose: **agrees**, **diverges**, **the AI did not answer** and **no reference**. Only the first two enter the count. "The AI did not answer" is a network failure, a malformed response or a value that did not fit the type/options — counting that as error would lower the number for the wrong reason; **"no reference"** is a document you have not answered yet, where there is nothing to compare against (those answers appear right below as fill-in suggestions, as in the normal mode).
+#### Searching, similar terms and filter {#buscar}
 
-How to read the number — and this is also said on screen: it measures **agreement with that reference**, not correctness — where the two diverge, what may be incomplete is the **attribute's definition**, but your answer may be too; and, with few cases, it does not tell 27 from 28. Read it as an order of magnitude, not a grade. In blind mode **there is no follow-up conversation**, on purpose: you do not refine a measurement by chatting with the one being measured. What you refine is the attribute's **definition** — and that is what the next tab is for. Switching modes **clears the conversation**, because the two answer different questions.
+- **find**, in the reader bar: searches the open document, from where you are reading on (`Enter` / `Shift+Enter` move forward and back).
+- **search all documents…**, in the header of Coding and Reading: opens the project search, grouping matches with context by document; clicking takes you to the exact spot, and the window reopens at the match where you stopped. It supports match case, whole word and regular expression.
+- **`≈ similar terms`**, next to that box (just the `≈` in a smaller window) and also inside the project search: it suggests words **from the corpus itself** with a close meaning (for example, searching *medo*, "fear", suggests *receio*, *susto*, *risco*, *pânico* and *preocupação*: apprehension, fright, risk, panic and worry). You click the terms that fit, and the passages they bring in appear marked with `≈ term` in the list. It runs 100% in the browser (it downloads a light model the first time), without sending data anywhere.
+- **Funnel (code filter):** shows only the highlights of the selected codes; choosing a family includes its children. If you apply a code outside the active filter, the mark is saved normally, but it only appears when you clear or adjust the filter.
 
-One last difference, visible in **⚙ Configure Prompt**: in blind mode the prompt does **not** carry the *Memo for the AI* nor the *project memory*. They are free-text fields where an answer of yours may be written, and a memory entry may even have been proposed by the AI in a round where it saw the filled-in values — that alone would make the scoreboard measure the memory of the leak instead of the definition. The two sections appear in the preview **declared as omitted**, instead of vanishing without explanation.
+The search shows where the word is. To **code** what it found, see below.
 
-#### 17.2.3 Define Attribute: write the instruction from what you already answered
+![Search across all documents with ≈ similar terms active for medo, the suggestions receio and preocupação selected and results marked with ≈ receio.](manual-img/26-termos-parecidos.png)
 
-*The answers you already gave **contain** the rule you applied; what is missing is writing it down.* This tab reads a sample of the documents you already answered in one attribute and proposes its **definition** — the same **description/instruction** field of the [Scheme](#7-scheme) that the human coder reads and that enters the AI screens' prompt. It mainly serves the **cold start**: with no definition written there is nothing to refine, and that is where a "check and adjust" loop does not help.
+#### Coding every occurrence of a word {#codificar-ocorrencias}
 
-How it works, in order:
+This is the lexical search with autocoding of other programs: you give the words, the app finds the occurrences in the whole corpus, and you approve them. It uses no AI and works offline, with the project's AI turned off.
 
-1. **Pick the attribute.** Next to it the tab says how many documents have been answered. With fewer than **six** it refuses to run, and explains why: with so few cases any text would come out as conjecture dressed as criterion.
-2. **Set the sample:** how many **training** cases and how many **held out**. The held-out ones are separated **before any call** and **do not enter the prompt** — they are where the rule can be tested later, because memorizing a case the AI has already seen shows up as a hit. The sample is **balanced by value** (with 90 "No" and 10 "Yes", a random sample would teach "almost always No"), and a card shows the split that actually came out, value by value.
-3. **Propose a definition.** It runs in two stages: first a **location pass** — one short call per training case, which **decides nothing**, only copies from the document the literal passage that supports the answer **you** already gave (it is what makes a long corpus fit an induction) — and then the call that writes the entry.
-4. **Edit and apply.** The text comes in an editable field; **Apply to the attribute** ("Aplicar à categoria") writes it. Since the definition is part of the scheme, writing it requires **administrator** permission.
+1. Open **Code ▸ Auto-coding ▸ Repeat Coding** and click **Free text**, at the top.
+2. Write one term per line (*intern*, *trainee*, *junior*). Whole word comes on; you can match case and use regular expressions, such as `intern.*`.
+3. In **Code to apply**, on the right, choose the destination and click **Find matches**.
+4. Read each occurrence in context, reject the ones that do not fit and click **Apply N coding(s)**.
 
-Along with the definition come three lists, and the first is what pays for the feature:
+With **Free text** off, the same screen starts from the codes ticked on the right: it looks, in the rest of the corpus, for text identical to what you have already coded with them. That is how you [close the redaction of a name](#repetir-censura).
 
-- **Cases the rule does not explain.** The AI is required to apply its own rule to every case received and to list the ones where it would give an answer **different from yours** — without bending the rule to explain them all. Either your coding is inconsistent at those points, or there is a criterion you apply without having noticed: in both cases, that is where the work is. **An empty list is grounds for suspicion, not praise**: a rule that explains 100 out of 100 has almost always memorized the examples.
-- **Points the examples do not settle.** Where the cases do not suffice, the AI is forbidden from filling in with what sounds reasonable; the point is declared open, and writing the choice is yours.
-- **Cases with nothing in the text supporting the answer.** This falls out of the location pass for free, which judges nothing. It may be an answer that came from outside the document, a filling mistake, or bad text extraction.
+> The mark is as long as the term, not as the sentence around it. That suits names, acronyms and fixed expressions. For a theme, use the occurrences as a **reading lead**: open each one, read around it and mark the passage that makes sense.
 
-**The test on the held-out cases, and the loop.** With the definition in the field, the **Test the definition** button ("Testar a definição") answers the held-out documents **blind** and compares them with what you answered. It is the **same engine and the same scoreboard** as the previous tab's blind evaluation, on purpose: the two numbers measure the same thing and can be compared. It tests the **field's text** (the draft), not what is stored — the whole point is knowing before applying — and it warns if you edit the text after the test. Where the definition erred, each case appears with your answer next to the AI's, and a button **redoes the induction including those cases**: they enter the next round's training, and the new held-out cases come only from documents that **never entered any prompt**.
+#### When the document is a difficult PDF: original view, OCR and area {#pdf-ocr}
 
-Three limits worth knowing before trusting the number:
+For most texts (native `.txt`, `.md`, `.docx` and `.pdf`), you upload and start coding straight away. When a PDF came in scanned, badly extracted or containing visual annotations, the reader offers four tailored features (if you want to try them without uploading your own PDF, the [collective example corpus](#coletivos) includes two ready PDFs; on uploading original PDFs to the group cloud, see [Keeping the server up to date](#servidor-dia)):
 
-- **This tab requires your own key** (My account). The output is tool-structured and talks straight to the provider, without passing through the server function.
-- **After several rounds the number tends to become optimistic**: the held-out set is new each round, but your choices came to depend on what you saw. For a clean measure, set aside documents you will not use in any round — that is method, not a button.
-- **The "who already entered a prompt" bookkeeping lasts the session**: switching attributes or leaving the screen restarts the count.
+- **original / text:** in the reader bar, switches between the real PDF page (with zoom and the highlights drawn on it) and the codable text, at the same point of the reading. On the page, you select, code, click the highlights and use **find** as in the text; `PageDown`, the space bar and the mouse wheel go down and, at the end, turn the page, and **Pages** opens the thumbnails and the contents of the PDF. Headers, footers and page numbers that repeat show on the page and are not in the text, so they take no code. Each passage keeps the number of its source page (**p. N**).
+- **`⚠︎ extraction` warning:** flags suspicious text (empty document, almost no spaces, corrupted characters such as `Ɵ` or replacement characters, or low-confidence OCR). Hover over it to read the reason.
+- **OCR in the browser:** open **⋯ ▸ ◎ OCR: read scanned or unreadable pages**. Recognition runs locally on your computer, page by page, keeping readable native pages (it downloads the model only the first time and needs the network for that step). After it, the words it read can be selected over the image of the page itself. Run OCR **before** coding: replacing the text can shift marks, and the app warns how many would be affected.
+- **Code by area:** useful for margin notes, stamps, boxes or tables that did not become running text. In the **original** view, click **Code by area**, drag a rectangle over the region, correct the recognized text in **Review area text** and click **Apply and code** (`Ctrl+Enter`). The text enters the document linked to the page and to the code; the rectangle stays clickable on the page.
 
-The **five induction rules** (write an instruction, not a description; the rule must hold for case 101; only write criteria the cases support; declare what could not be explained; the anatomy of the entry) are fixed and go in every prompt. They appear in full in **⚙ Configure Prompt** and can be edited there: they are the floor, not a shackle — a rule that does not serve your study gets edited. The edit lasts **the session** and is not stored in the project.
+![Scanned field note in the original view, with the extraction warning in the bar and Code by area active over a margin note.](manual-img/08-nc01-area.png)
 
-#### 17.2.4 Organize Codes: tidy the codebook
+#### Editing the title, cleaning the text and deleting a document {#editar}
 
-Helps whoever finished an open coding with **dozens or hundreds of loose codes** to tidy the scheme, in the spirit of *grounded theory* (theory built from the data itself). The AI reads the **complete code list** (with hierarchy and passage counts) and, optionally, a **sample of up to 3 passages per code**, and proposes **operations**, each with its justification:
-
-| Operation | What it does |
-|---|---|
-| **Merge** | Fuses redundant codes into one |
-| **Group** | Gathers codes under a family (existing or new) |
-| **Move** (reparent) | Changes a code's parent |
-| **Rename** | Suggests a better name |
-| **Promote** | Raises a subcode to the top level |
-
-The operations appear **inside the AI's response** (in the chat), each with approve/reject; apply the approved ones to change the scheme. Refine by asking for adjustments in a follow-up. **Redaction** codes stay out of this reorganization (they are not an analytic attribute).
-
-#### 17.2.5 Repeat Coding (no AI)
-
-![The Repeat Coding tab: on the left, the project's codes with how many terms each one has, the comparison buttons (with "whole word" on) and the Find occurrences button; on the right, three identical occurrences of the redacted term, each with the document, the surrounding text and the approve/reject buttons, and in the footer "Apply 3 coding(s)" with the notice that nothing is written without that click.](manual-img/17-ia-repetir.png)
-
-This tab **uses no AI**: it needs no key, sends nothing out, works offline and its result is always the same. It takes the passages a code **already has** and shows the other **identical** occurrences of them across the whole project, for you to approve one by one.
-
-How to use it: select one or more **codes** on the left and click **Find occurrences** ("Procurar ocorrências"). Each result shows the document and the passage **with its surrounding text**, which is what lets you decide whether that occurrence deserves the code. Approve or reject item by item and click **Apply** ("Aplicar"). Occurrences you already applied stay marked and leave the count, so clicking again duplicates nothing.
-
-Details that matter:
-
-- **"Whole word" comes on by default.** Without it, a short term matches inside another word ("Tal" inside "Total"). The three buttons (`Aa` case-sensitive, `ab⃒` whole word, `.*` regular expression) are the same as the search's.
-- **Occurrences that already carry that code are ignored** and appear only in the count ("N already coded with this code"). If a different code already covers the passage, the proposal still stands: two codes on the same passage is legitimate.
-- **It finds identical text, not variants.** If you marked "Banca Exemplo Advogados", this tab does **not** find "Banca Exemplo" or "the firm". For those, use [search +](#57-searching-in-the-document-and-across-the-project) and decide case by case: only you know whether "the firm" is the same office.
-- It serves **any code**, not just redaction. It is especially useful with recurring terms (a party's name, an agency, a boilerplate phrase). With codes whose passages are long sentences, finding nothing is normal — a long sentence rarely repeats verbatim.
-
-**Why it exists.** Redaction protects **what you marked**, and it is easy to mark a name on one page and let the other five mentions slip. The alternative would be QualiLab warning "there are N unprotected occurrences", and that was **discarded on purpose**: such a warning, when it finds nothing, reads as "all clear", which the tool has no way to guarantee (identification also happens by combining clues, not just by name). A list of proposals for you to approve promises none of that, because the one deciding is you.
-
-### 17.3 Analyze with AI: assisted reading of the material
-
-![Analyze with AI: at the top, the Material selector and the "Configure Prompt" button; on the left, the material selection; on the right, the Task (free text, with the prompt library) and the conversation.](manual-img/10-ia-analisar.png)
-
-Helps **interpret** the material, always **citing sources**, in an iterative **conversation**. You choose the **scope** (what material enters) and describe a **task** (the question or the analysis request). Useful conversations can be **saved**: they then appear on the **Memos** tab, under "Saved conversations".
-
-The screen is a **chat**. In the **top bar** are the **⚙ Configure Prompt** button (left, see below) and the **Material** selector (the scope). On the **left** you select the material (documents in a list, or a **code tree** with colors and counts) and check/uncheck the redaction. On the **right** are the **Task** (in the header, collapsible), the **conversation** and the **message box fixed at the bottom**. Responses come formatted (headings, lists) and, while the AI thinks, an animated indicator shows. *(On first use, a notice invites you to open "Configure Prompt" before analyzing.)*
-
-**The Task (what you want the AI to do).** The task field is **free text**, and this is where the essence lives: **the best results come from the task _you_ write**, in your words and with your research question. There is no pre-made "right" task: the analysis is yours, and the AI answers what you ask.
-
-To avoid starting from zero (or for inspiration), the **prompt library ▾** button ("biblioteca de prompts ▾") offers two things: QualiLab's **example prompts** and the **prompts you yourself saved**. Any item **inserts** into the field as an **editable starting point**: adjust it before sending. When you put together a request that works well, click **✦ save** ("salvar") to keep it (it then appears here and on the **Memos → "Saved prompts"** tab, where you can rename or delete it): that is how you build **your own library**, which is the goal. The **example prompts** (a starting point, not a closed menu) vary with the scope:
-
-- **Documents** (the full text of the chosen documents): *Candidate themes* · *Latent layer* · *Analytic synthesis* · *The unexpected* · *Differences between cases* · *Variation by attribute*.
-- **Passages + Code** (each code's passages, treated as an analytic attribute): *What is in the code* · *Coherence and saturation* · *Code vs. definition* · *Differences between cases* · *Analytic memo*.
-- **Documents + Passages + Code** (the coding read in context, a "second reading"): *Which codes would complement the analysis* · *Which codes challenge the analysis* · *Validation in context* · *Passage in context* · *Contextualised synthesis* · *Variation by attribute*.
-
-**Configuring the prompt (⚙).** The **⚙ Configure Prompt** button (at the top) opens the panel where you adjust the AI's **voice** and check **exactly** what will be sent:
-
-![Configure Prompt on the Analyze with AI screen: at the top, the Stance (Role and principles) with the Default, Inductive, Deductive, Abductive and Custom buttons; below, the AI-specific instructions, the injected memos, the project memory and the attributes toggle, and the section-by-section preview of what will be sent.](manual-img/16-ia-analisar-prompt.png)
-
-- **Stance** ("Postura", Role and principles): the analysis's **methodological lens**, in a single click. *Default* (privileging no approach), *Inductive* (builds attributes from the material itself), *Deductive* (evaluates the material in light of the existing code scheme), *Abductive* (seeks the explanation that best accounts for the data, the unexpected included) or *Custom* (opens a field for you to describe the stance in your own words). Each stance's text appears right below the buttons, and enters the prompt as part of the AI's role.
-- **AI-specific instructions**: guidance that enters **every** prompt (e.g. "prioritize the interviewees' language"). *(Shared with Auto-coding.)*
-- **Injected memos**: which memos the AI receives. By default, the **Memo for the AI** ([section 11](#11-memos)); you can include others (project, document, code or passage).
-- **Project memory**: toggles which entries of the **insights journal** ([section 11](#11-memos)) enter this analysis's context.
-- **Attributes as metadata**: optionally, attaches each document's filled-in attributes (the case's attributes), so the AI can situate each voice. Off by default.
-- **Preview and provenance**: below the controls, the prompt appears **section by section**, with the active **model**, the counts (material in **pages**) and the **token and cost estimate (≈ R$)**, and a **copy prompt** button. If the material does not fit, the cut is announced on screen and marked in the preview's text (see [17.1](#171-how-the-ai-works-here)).
-
-**Step by step:**
-1. Open the **Analyze with AI** tab.
-2. At the top, choose the **scope** and, on the left, **select the material** (there is a collapsible attribute filter, to check many documents at once; codes come as a tree).
-3. Write the **Task** (right), from scratch or starting from a **prompt library** suggestion. If you want, open **⚙ Configure Prompt** to set the stance and check the preview.
-4. Click **Start Analysis** ("Iniciar Análise"); then **refine by follow-up** as many times as you like, through the message box at the bottom. "Analyze again" restarts with the current selection; "Clear conversation" resets it.
-5. **Save** the conversations worth keeping (the *Save Conversation (Memos)* button). They then appear under **Memos → Saved conversations**, opening in full.
-
-The AI receives, along, each code's **memo** and (if you flip the *Attributes as metadata* toggle in Configure Prompt) each document's **filled-in attributes**, to anchor every observation in its **source** (document, author, layer) — consistent with the idea, back in [section 0](#0-the-idea-behind-qualilab), of keeping the evidence next to the interpretation.
-
-> **The "Suggest memories" button.** At the end of a conversation, it asks the AI to propose short entries for the **Project memory** ([section 11](#11-memos)): facts or decisions worth remembering across sessions. You approve, edit or reject each one before it is written.
-
-### 17.4 Setting up your key (optional)
-
-Under **My account → AI: your key and model**:
-1. Choose the **provider**.
-2. For *Azure*, *Custom* or *local Ollama*, provide the **base URL** (Ollama's comes pre-filled with `http://localhost:11434/v1`).
-3. Paste **your API key** (required for the catalog providers and Azure; with *Custom*, only if the server asks for one; local Ollama needs none). When **switching providers**, the fields come cleared: key, model and base URL belong to one provider. Returning to the saved provider **restores** its configuration, and the card warns if a pasted key looks like another provider's.
-4. Choose the **model** (or the *deployment* name, on Azure; on Ollama, type the name of the downloaded model, e.g. `qwen2.5:14b`). In general, bigger models are more capable, but slower and pricier.
-5. **save** ("salvar"), or **clear** ("limpar") to remove your key.
-
-The same card also holds, folded under **Estimated cost (calculator)**, the **US$→R$ exchange rate** and, for providers without a price table (*Custom*/*Azure*), **your own rate** per million tokens, used in the cost estimate ([17.1](#171-how-the-ai-works-here)).
-
-> Your key stays **only in this browser** (it is stored on no server); it only accompanies the request the browser itself makes to the provider.
-
-### 17.5 Where your data goes: providers and configuration
-
-With your own key, the browser sends the material **straight** to the **provider you chose** (Gemini, OpenAI, Anthropic, Azure, OpenRouter or Custom), passing through no QualiLab server. All follow the **same logic**: QualiLab sends the material, the provider processes and returns — and it is **at the provider** that the trust decision lives. Two exceptions: **local Ollama**, where the browser talks to the model on your own machine and **nothing** goes to the internet; and a **Custom**/**Azure** endpoint that refuses browser calls, in which case the call is redone by a function on this project's server (Supabase `ai-ask`), which then sees that send's material (the key is still not stored there).
-
-**OpenRouter is a broker, and that changes the trust arithmetic.** The other providers on the list are the ones running the model: you send to OpenAI and OpenAI answers. OpenRouter is a broker — one key reaches hundreds of models from dozens of companies, picked by name in the form `company/model` (type part of the name in the model field, such as `claude`, and it suggests the matching ones). Two consequences, one good and one to weigh. The good one: each model's price comes from their API, so the cost estimate **does not go stale** for this provider (for the others it is a table someone maintains by hand). The one to weigh: it is one more company in the path, the material crosses OpenRouter's server before reaching whoever answers, and there are now **two** retention policies to trust instead of one. For sensitive data that counts against it; for comparing models without opening accounts at five companies, it counts in favour. It is on the record: what was used appears as `OpenRouter: model` in saved conversations and in the Report's AI declaration, so whoever reads your work knows a broker was in the path.
-
-> **One practical detail about OpenRouter:** not every model on the list accepts **tools**. The ones that do not are fine for **Analyse with AI** and for **Auto-coding**, but they fail in **Define Category** and **Explore with AI**, which rely on them. The AI card in My account warns you when the model you picked is one of those.
-
-**Retention and training: trust the provider, not the clause.** You have no way to audit what a provider does with your material; it comes down to believing its policy, which changes over time and lives on technicalities ("we don't train, but we retain for safety"). So the most honest rule is not memorizing who trains:
-
-> **Rule of thumb:** *if you would not submit this data in a chat with ChatGPT / Gemini / Claude, even with "use my data" turned off, do not submit it through the API.* Going through the API changes the policy's details, not the fact that the data leaves for a third party you have to **trust**.
-
-When the answer is "I don't trust them", do not swap one promise for another. Swap it for something that **does not depend on trust**: **contractual zero retention** (institutional, with real legal recourse) or **local** (Ollama, where the data does not leave the machine).
-
-For the record, what the policies *say* today (and it can change): **free and consumer** tiers (the **free Google AI Studio key** included) tend to **train** on your content, and Google itself warns "do not send sensitive information"; the **OpenAI and Anthropic APIs** say they do **not** train by default, but **retain** for days. This serves to choose among low-risk options, not to trust sensitive data to a promise.
-
-**Local Ollama, in practice.** Since the browser calls `localhost` directly (bypassing any server), two browser security rules come into play: you must **authorize the app's origin** when starting Ollama (with `OLLAMA_ORIGINS`) and, if the app is on **HTTPS**, some browsers block the call to `http://localhost`. The most reliable path is **running the app locally** (the downloaded `index.html`, or `python -m http.server 8000`). Then there is no conflict. The technical details are in the [README](../README.en.md).
-
-> **For restricted data**, the only combination that keeps everything on your machine is **local Ollama with the app running locally**, offline. Small local models are less accurate, but for the tasks that require a strict format QualiLab already enables a mode that forces the correct output.
-
-### 17.6 Explore with AI: the AI asks for the material, instead of receiving it
-
-> Until v1.4.37 this screen was called **MCP/RAG** (the mechanism's technical name). What it does has not changed.
-
-![The Explore with AI screen answering "what appears in place of the names?": at the top, the amber "experimental" pill and the document and tool counts. Between turns, each call the AI made (get_project, list_documents, get_document_content) appears with its arguments and what each returned; in the answer, the passage read comes with the names as black blocks, because redaction is applied before the text goes out to the model.](manual-img/19-mcp-rag.png)
-
-> **This screen is experimental**, and the app says so on it. It works and alters nothing, but it is QualiLab's newest surface: the response format and the tool set may still change between versions. Do not use it as the only record of an analysis — whatever you want to keep, keep in a memo or in the report.
-
-On the other AI screens **you assemble the selection** before asking: you choose documents, codes, scope, and the AI receives it ready. Here it is the opposite: you ask, and **the AI fetches the material on its own**, requesting what it needs through a set of reading tools — read a document, search a term, list a code's passages, see the memos. **Every request appears on screen**, with the tool, the arguments and a summary of what came back.
-
-That changes the kind of question that fits. On the other screens you ask about material you have already delimited; here you can ask about the **whole** corpus without knowing in advance where the answer is:
-
-- *"Which documents talk about deadlines, and how does the theme appear in each?"*
-- *"Compare how the coders used the Risks family."*
-- *"Where did the coders disagree, and who agreed or disagreed with each excerpt?"* (the AI sees the **I agree**, the **I disagree** and the analytic notes on excerpts)
-- *"Find passages that contradict the note I wrote on the project."*
-
-**What it can and cannot do.** All the tools are **read-only**: none creates, changes or deletes anything in your project. Redaction applies here as it applies everywhere — flagged passages arrive masked, and the mask preserves the text's length, so positions stay correct. And the screen shows **what was actually requested**, not what the AI says it requested: if the answer claims something no reading supports, the call list gives it away.
-
-**It requires your key** (see [17.4](#174-setting-up-your-key-optional)), and it consumes more than the other screens: each question becomes several trips to the provider, because the AI reads, thinks and reads again. There are automatic ceilings — on reading steps and on the amount of material — and, when one is hit, the screen says so instead of stopping without explanation.
-
-**When to prefer the other screens.** If you already know which material you want to analyze, *Analyze with AI* is more direct and cheaper. This screen wins when the question is one of **search**: when finding the material is part of the problem.
-
-#### Without paying per token: the same tools inside the assistant you already subscribe to
-
-This screen charges **your API key**, per token. If you already pay for a **Claude** (Pro/Max) or **ChatGPT** subscription, there is a path that **costs nothing beyond it**: instead of QualiLab talking to the model, the **assistant you already use** reads your corpus.
-
-The reason this exists is a limitation that is not ours: **a subscription is not an API credential**. Paying for Claude or ChatGPT does not give you a key another program can use — they are separate charges. So, for subscribers, the cheap path is the inverse: not bringing the model to QualiLab, but **taking the corpus to the assistant**.
-
-That is done by an add-on you install into your assistant, distributed at **[LuizPF42/QualiLab-plugin](https://github.com/LuizPF42/QualiLab-plugin)** — its own repository, with each client's installation instructions. It is **not part of QualiLab**: it is a separate program that reads the `.qualilab` files you export ([section 15](#15-import-and-export)). You point it at a **folder**, and the assistant lists the projects inside it.
-
-It offers **the same tools as this screen** — literally the same code — with the same vocabulary and the same rules: **read-only**, nothing is changed in your file, and redaction arrives masked just the same.
-
-> **One honest caveat, and it differs by client.** In the Claude **chat**, the mask is a real boundary: the add-on is the only path to your corpus. In an **agentic** client (one that runs tasks and touches files), the assistant has file tools of its own, and the `.qualilab` stores the text **raw** — if it opens the file from outside, redaction does not reach it. There the mask is a respected convention, not a lock.
-
-### 17.7 Turning AI off in this project
-
-Not every research project wants AI around, and there are two quite different reasons for that: the research that needs to **declare** it did not use it (to the ethics board, to the reviewer, to the article's reader), and the coordination that fears **model coding entering as human judgment** — which contaminates inter-coder agreement, saturation, everything. QualiLab serves both with a single switch, changing its **scope**.
-
-![The question every new project asks: the "New draft" window, with the "AI features" block, the two buttons (No AI, which comes pre-selected, and Enable AI) and, in the footer, "Continue without AI" next to "Continue".](manual-img/18-ativar-ia.png)
-
-**The question comes at creation.** Every new project — in the cloud, in a file or a draft — asks whether the AI features should be available. The option that **comes pre-selected is "No AI"** ("Sem IA"): enabling requires changing the choice, and leaving the window without answering **keeps it off**. In the header, **between the project pill and your name**, an **AI** badge always shows this project's AI state: a green ring when it is on; a red ring with a bar when it is off or restricted to administrators. Administrators click it to switch, with confirmation. You can also change it under **Project → AI features** ("Recursos de IA", clicking the project pill):
-
-| choice | who keeps the AI screens |
-|---|---|
-| **Enabled** ("Ativados") | everyone |
-| **Admins only** ("Só para administradores") | the coordination; the other researchers do not |
-| **Disabled** ("Desativados") | nobody, you included |
-
-*Disabled* includes you on purpose: it is what lets you tell the team "nobody here uses it, me included", and it is what keeps the door from being reopened in the rush of a deadline.
-
-Beyond this switch, the [role matrix](#what-each-role-can-do-decided-at-creation) (*Uses the AI panels*) can take the AI screens away from members even with AI on, with the same cut (Auto-coding stays, with only Repeat Coding). For someone with the **read-only** role none of the three appears, Repeat Coding included, because that role does not code.
-
-**What disappears, and what stays.** **Analyze with AI** and **Explore with AI** leave the header, along with the configuration that only serves the AI screens (the **Memo for the AI** and the **Saved prompts**, on the Memos screen). **Auto-coding** stays, with only the [Repeat Coding](#1725-repeat-coding-no-ai) tab, which uses no AI at all and is the tool [section 5.5](#55-redaction-masking-sensitive-passages) recommends for closing the redaction (finding the other identical occurrences of an already-redacted term); a line at the top of the tab explains why the others do not appear. (Until v1.4.64 the screen left whole, and Repeat Coding with it.) What also **stays** is the record of what already happened: the **saved conversations** and the **project memory** remain where they were. Hiding the record would be the opposite of the transparency the statement promises — and it is what the report counts.
-
-**The decision travels with the project.** It rides inside the `.qualilab`: saving as a file, reopening later or sending to the cloud preserves what you chose. Importing material from a no-AI project into a project with AI on does **not** change your configuration (the decision belongs to the receiving project, not to the arriving file), but the import summary notes that the material came from such a project. And AI conversations stored in a file **do not enter** a project that disabled AI — the summary says how many were left out, and why.
-
-**The report starts saying so.** See [12.5](#125-ai-use-statement).
-
-> **This is not a technical barrier, and it is important that you read it that way.** Anyone can copy a passage and paste it into another tool, and no software prevents that. What the switch does is take **bulk** work out of the application — and it is volume that shifts an analysis, not a one-off query: three passages copied by hand do not move inter-coder agreement; two hundred suggestions accepted in one sweep replace an entire coder's judgment. **Whoever turns AI off should not read "100% manual" as proof of anything.** It is also the trade to make with open eyes: with the screens open you **see** how much AI came in; with them closed much less comes in, and what comes in from outside arrives indistinguishable from manual work.
+For one-off corrections to the imported text (OCR errors, stray line breaks or leftover footers), open **⋯ ▸ edit title and text**. When you click **Save**, QualiLab automatically **re-anchors** the existing highlights, asks beforehand when the edge of a mark fell inside what you rewrote, or when its whole text was erased (the mark leaves with it), and records the edit in the [Audit trail](#trilha-auditoria) (**Cancel** discards it). You can open another document in the middle of the edit and come back: the text is still there. Do not use text editing to anonymize: that is the job of [redaction codes](#censurar). **delete document** removes the document with its marks, answers and notes. Before editing or deleting material that is already coded, create a [mirror](#espelhos).
 
 ---
 
-## 18. Troubleshooting
+### Scheme: codes, attributes and code definitions {#esquema}
 
-**The app does not load / blank screen when opening the downloaded file.**
-The app opens without internet; only the heavy features (reading PDF, DOCX or spreadsheets, OCR, semantic search) and the cloud need a network on first use. A blank screen is usually the browser blocking `file://`: serve it from a local server, with `python -m http.server 8000` in the `index.html` folder.
+In **Read and organize ▸ Scheme**, you prepare and review the whole research instrument: the tree of **Codes** (with definitions, colours, map and connections) and the set of document **Attributes**.
 
-**With the app installed, switching screens opens a browser window.**
-Uninstall and reinstall the app, or, in Edge, under `edge://apps` → QualiLab → Details, turn off *link handling*.
+#### Creating codes and families {#criar-codigos}
 
-**Importing an `.xlsx` spreadsheet says it could not load.**
-The spreadsheet library is downloaded from its maker's site on first use (after that, in the installed app, it is kept); without internet on that first use, try again later, or save the spreadsheet as `.csv`, which does not depend on it.
+In **Scheme ▸ Codes**, organize the whole tree (the right click on any node opens **Edit code** and **Subcode here**). You can also create codes straight from the **Code** tab (**＋ code (top level)** and **＋ subcode**) or while marking a passage (**+ Create new code**).
 
-**A whole-project screen (Reading, Charts, Report) is slow or times out in a large project.**
-Try again; if it persists, the limit is the project's size for that screen, not something you did.
+**The family rule:** a code either **groups** subcodes or **takes passages**, never both at the same time. A code with children is a **family** (hollow square, it adds up the codings of its descendants); a code without children takes highlights (filled square). A loose code at the top is at **level 0**.
 
-**I do not see "New file…" or the folder backup.**
-Those features use the File System Access API, which only exists in **Chrome/Edge**. On Firefox/Safari, use cloud or draft mode.
+![Scheme tree in Scheme ▸ Codes showing hollow families, filled codes and counts.](manual-img/14-arvore.png)
 
-**Red banner "the latest changes were NOT saved."**
-Storage filled up or became unavailable. Click **download .qualilab** immediately; then free up space (the draft is capped at ~5 MB) or migrate to **file**/**cloud** mode.
+When a code **that already has passages** gets its first subcode, the **“name” is about to become a family** window asks you to indicate which passages go to the new child; the rest go to **«name» (general)**, a visible pending item for later sorting. Click **Convert** to confirm.
 
-**A colleague does not see my new codes / attributes.**
-The attribute scheme and the code tree do not sync live — ask them to **reload the page**. (Codings and attribute answers do sync.)
+#### Code definition {#verbete}
 
-**I imported a `.qdpx` and the attributes came with the wrong type.**
-Types are inferred when the file comes from another tool. Adjust them under **Scheme → Attributes** (or "Manage scheme").
+The **code definition** is the code's memo: definition, what it includes, what it excludes and a tie-breaking rule. Write it in **Scheme ▸ Codes**, in **Memos ▸ Codes** or, without leaving the text, in the **Memos** tab of the right panel (**Code memo**). In the **Code** tab, clicking a code with no text selected shows the definition card below the tree for quick reference.
 
-**I imported a `.qdpx` and all the attribute answers are under my name.**
-A REFI-QDA format limitation: it stores no attribute authorship (only passage authorship). To preserve per-researcher authorship, use the native `.qualilab`.
+![Definition of the code Uso na sombra ("shadow use") on the Memos screen.](manual-img/16-verbete.png)
 
-**I deleted a code/attribute/document by accident.**
-Open **project pill → Project mirrors**: if the automatic mirror was on, there is a snapshot from before the deletion, and **Restore** brings the project back to that instant (the original PDFs do not come back). Without a mirror, recover from an exported `.qualilab`. Ctrl+Z only undoes the last *passage coding*.
+#### Creating and configuring attributes {#esquema-categorias}
 
-**I created the account and cannot sign in / the code is not accepted.**
-Signup confirmation is by **typed code**, not by link: the e-mail brings a number, and you type it on the **"Confirm your registration"** screen ("Confirme seu cadastro"). Type **all** its digits. If refused, the most common reason is that it **expired** (it lasts one hour) or that you are reading an old e-mail after asking to **Resend the code** — in that case only the **most recent** e-mail's code counts. Check **spam**. If the account is already confirmed, use **"I already confirmed — let me in"** and log in normally.
+Open **Scheme ▸ Attributes** (or **Manage the attribute scheme** at the end of the **Attributes** tab in Coding). Each card has a name, type, values, **Allow “Not informed”** and, for lists, **Allow “Other”**; the **⠿** handle reorders the cards. Drag the values of a list to change their order, which is the one of every list and chart (with the keyboard, `←` and `→`); click **✎** (or double-click the value) to rename an option and carry along every answer already filled in with it (in the cloud, this requires an updated server). The **description / instruction** guides the filling in and goes along with what is sent to the AI. Name and description only take effect when you click **Save** (to avoid changing the rule by accident); type and values take effect immediately, and the app asks first if some document already has an answer that would no longer fit (it is kept, marked as **not in the list**). Deleting an attribute deletes every answer already filled in.
 
-**Problems with the group cloud** (the server does not answer, the key is refused, the sign-up e-mail brings a link instead of a code, a colleague cannot find the project).
-See [Common problems with the group cloud](#common-problems-with-the-group-cloud), in 2.4.
-
-**I forgot my password.**
-On the cloud access screen, click **Forgot my password** ("Esqueci minha senha"), provide the account's e-mail and click **Send the code** ("Enviar código"). A **code** arrives by e-mail: type it on the screen that opens and click **Confirm code** ("Confirmar código"), and QualiLab goes on to **create a new password**. Done, you are in. It is a code, not a link, because the link scanner of many institutional mailboxes opens the link before the person does and uses it up. The code lasts a short time and works once; if it does not work, use **Resend code** ("Reenviar código") and type the one in the most recent e-mail. If the e-mail brings a link instead of a code (a group cloud whose e-mail template is Supabase's default), click the link: it opens the same new-password screen, and if you get "Link expired", ask for another. Check **spam**. For safety, the on-screen message is the same whether or not an account exists with that e-mail (the app does not confirm who is registered).
-
-If you see **"The server hit this hour's e-mail limit"**, it is not a problem with your account:
-the server has an hourly sending quota, shared between signup confirmations and password
-recoveries, and it ran out. Wait a few minutes and try again; if it persists, tell
-whoever administers the server (the quota goes up by configuring their own SMTP).
-
-**The AI did not mention some documents I selected (or stopped midway through one).**
-The selection went past what fits in one send and was cut. Go back to the configuration column and look for the **yellow banner**: it says how many documents were left **out** (those get no suggestion at all) and how many entered **only through their first ~133 pages**. For the ones left out, select fewer documents and run again; for a document too long, split it into smaller ones. The limits and what each cut means are in [17.1](#171-how-the-ai-works-here).
-
-**The PDF imported with scrambled text.**
-Very visual PDFs (columns, tables, scans) can extract poorly. Tables are not reconstructed. When possible, prefer `.docx`/`.txt`, or paste the clean text.
-
----
-
-## 19. Keyboard shortcuts
-
-| Shortcut | Where | Action |
+| Type | How it is filled in | Typical use |
 |---|---|---|
-| **Right-click** on a selection | Coding | Menu to apply/create a code (the floating bar over the selection opens the same menu) |
-| **Right-click** on a highlight | Coding | Remove / change code, annotate passage |
-| **Right-click** on a colleague's highlight | Reading ▸ Documents (collective project) | *I agree* / *I disagree* (or undo) |
-| **↑ ↓** / **Enter** | Right-click menu | Choose / apply the code |
-| **Ctrl+K** | Any screen | Command palette: go to a document, screen or action |
-| **?** | Any screen (outside a text field) | Shortcut map |
-| **1 … 5** | Coding, with a passage selected | Apply one of the session's 5 recent codes (the numbered list in the panel) |
-| **Ctrl+Z** | Coding | Undo the last coding (applied or removed) |
-| **Enter** / **Shift+Enter** | Search (**search**) | Next / previous occurrence |
-| **Enter** / **Esc** | Renaming a document | Confirm / cancel |
-| **Delete** / **Backspace** | Coding | Delete the focused highlight (click a highlight to focus it) |
-| **↑ ↓** | Code tree | Walk through the codes |
-| **← →** | Code tree | Close / open the node |
-| **Home** / **End** | Code tree | First / last visible code |
-| **Enter** / **Space** | Code tree | Select the code (or apply it, if a passage is selected) |
-| **Tab** / **Shift+Tab** | Dialog window | Cycle through the controls, without leaving the window |
-| **Esc** | Any screen | Close whatever is on top: menu, search, palette, filter, dialog (in a dialog, focus returns to the button that opened it) |
-| **← →** | Screen bar | Go to the previous / next screen |
-| **← →** | Panel divider | Adjust the width (16 px per press) |
-| **Double-click** | Panel divider | Return to the default width |
+| **Closed Text** | Drop-down list, one value | Source type, organization, position |
+| **Multiple Choice** | Visible buttons, one value | Short classifications or judgments |
+| **Checkbox** | Buttons, several values | Several simultaneous attributes |
+| **Number** | Numbers only (accepts decimals such as `12,5`) | Age, size, duration |
+| **Date** | `DD / MM / AAAA`, optional parts (`//2026`), or **Not informed** | Date of collection or regulation (enables the **Time** chart) |
+| **Yes/No** | Two buttons | Binary criterion |
+| **Open Text** | Free field; does not enter cross-tabulations | Descriptive summary and observations |
+
+![Attribute scheme as editable cards, with the field type, the instruction and the options of each one.](manual-img/11-esquema-categorias.png)
+
+#### Tree colours {#cores}
+
+The colour comes from the top-level family and gets lighter at each level of the tree. In **Edit code**, adjust **Family colour**, **Saturation**, **grey** (neutral, useful for a code such as "disregard": only the colour changes, the passages still count) or **unused** (a colour far from the ones the other families use); the change spreads to the subcodes. The same editing window also holds the **⦸ Redaction code** option, explained in the next chapter ([Redacting the corpus](#censurar)).
+
+#### Tidying the tree: which gesture to use {#reorganizar}
+
+It all happens in **Scheme ▸ Codes**. Clicking the name of a code opens its **Details** panel, on the right; the **checkboxes** at the left of the names are for acting on several at once.
+
+| I want to… | I do |
+|---|---|
+| Change the name | Click the code, write in the field at the top of **Details** and click **Save** |
+| Put a code inside a family | **Details ▸ Move into family…** |
+| Put several at once | Tick the boxes and use **group or merge › ▸ Group** |
+| Take a code out of a family | **Details ▸ Promote to level 0**: it goes back to the first level |
+| Change the order | Drag by the **⠿** handle (only between siblings, inside the same family) |
+| Make two codes one | [Merge](#juntar-codigos) |
+| Make one code several | [Split into subcodes](#dividir-codigo) |
+| Delete | **✕**, on the row of the code: it also deletes its subcodes and **all its marks** |
+
+#### Renaming and moving codes {#mover-codigos}
+
+**Renaming** touches no passage: they all start showing the new name. You can also do it in Coding, with a right click on the code ▸ **Edit code**.
+
+**Move into family…** asks for the **Parent code**: an existing family, any other code or **＋ create a new one**. Passages, notes and the definition go along. If the destination already had passages of its own, it becomes a family, and the app tells you that those passages go to a **(general)** subcode inside it.
+
+![Details panel of the code Citação emblemática with Move into family open and the family Trabalho e hierarquia chosen.](manual-img/14a-mover-familia.png)
+
+**Taking a code out of a family** is **Promote to level 0** (the first level of the tree). A family that loses all its subcodes goes back to being an ordinary code, which can take passages.
+
+In the [Map](#mapa-conexoes), the same is done with a right click on the bubble ▸ **move inside another one…**.
+
+#### Merging two codes into one {#juntar-codigos}
+
+Use it when two codes say the same thing. In collective projects, only admins merge.
+
+1. Read both. The book icon, in the panel, opens the passages of each code; when you come back, the selection is still there.
+2. **Copy the definition** of the code that will disappear, if it says something the other does not: the text **does not pass** to the code that stays.
+3. Tick both boxes, click **group or merge ›** and choose **Merge**.
+4. Choose the code that **stays** (the most used comes ticked) and click **Merge**.
+
+![Details panel in Merge, with two codes ticked in the tree and the choice of which one stays.](manual-img/17-mesclar.png)
+
+Passages, notes, subcodes and connections of the others pass to it, and so do their boxes in the [canvases](#quadro-conexoes); the others are deleted. A connection that would be repeated, or that would link the code to itself, goes away, and the app says how many. A family cannot be merged into one of its own subcodes.
+
+#### Splitting a code into subcodes {#dividir-codigo}
+
+Use it when a code has grown too big and gathers different things. In the example, *Uso na sombra* ("shadow use") mixes people who use a personal account and people who hide the use from their bosses.
+
+1. Click the code and **⑃ Split into subcodes**.
+2. Name each new subcode. Each one gets a column and a number.
+3. Go through the passages with `↑ ↓` and press the number of the destination. A passage can go to more than one; **Mutually exclusive** limits it to one, which the comparison between coders usually requires.
+4. Click **Split the code**. What was left without a destination goes to **(general)**, inside the family, and waits for you to decide.
+
+![Split screen with the passages of Uso na sombra in rows, two columns of new subcodes and the bar showing how many already have a destination.](manual-img/17a-dividir.png)
+
+> Merging, splitting and deleting **have no Ctrl+Z**. The app keeps a mirror first (one every 10 minutes at most). Before a big tidy-up, make your own: a [manual mirror](#espelhos), with a name.
+
+#### Code map and connections {#mapa-conexoes}
+
+At the top of **Scheme ▸ Codes**, switch between **Tree** and **Map**. In the map, each bubble represents a code (size proportional to the codings, family colour) and its position is saved. Drag bubbles, use **fit** to frame them, **arrange** to recompute the layout and **links** to show the hierarchy. The mouse wheel controls the zoom (from far, only the names of the families show), the **✥** icon (or `Space` + drag) moves the frame, `Ctrl+click` or a lasso selects several nodes and the **right click** on a bubble lets you move, merge, create a subcode and delete.
+
+![Map view of the scheme with Proibição informal ("informal ban") selected and its connections in the Details panel.](manual-img/18-mapa-conexoes.png)
+
+A **connection** records an interpretive relation between two codes (or between a code and an attribute). In the **Details** panel of a code (or an attribute card), open **Connections ▸ + connect** and choose the **Relation** (*is associated with*, *is part of*, *is cause of*, *contradicts*, *is a*, *is property of*, or create one with **new relation…**), the **Arrow** (with an arrow, no arrow, or on both ends) and the target; a **Comment** and a passage as **Evidence** are optional. The sentence at the top of the window shows the whole connection, with the arrow drawn, starting from the code or attribute whose panel is open; in a relation with an arrow, **reverse** swaps the two sides, and the app warns when the connection in the opposite direction already exists. In the panel's list, an incoming connection is written with the other side as the subject (*Pressure from the boss is cause of this code*).
+
+The pencil next to a connection opens the same window to **edit** it: the relation, the arrow, the sides, the comment and the evidence. The arrow belongs to the relation, not to a single connection: changing it changes every connection that uses that relation, and the window says how many before you save. In a [collective project](#coletivos), only whoever created a connection, or an admin, can edit or delete it (one that came from an import, or from somebody who has left the project, belongs to nobody: only an admin changes it); and only an admin can change the arrow of a relation that already exists and open **manage relations…**, where they also rename relations and delete the ones nothing uses.
+
+A connection is a claim of yours, with authorship, not a count (for overlap in the text, use the Co-occurrence chart). Connections travel in `.qualilab` and `QDPX`. To put together the drawing of a hypothesis, with only the codes that matter to it, use the [Connections canvas](#quadro-conexoes): the button **draw boxes and arrows, on the Canvas**, in the same panel, takes you there.
 
 ---
 
-## 20. Glossary
+### Redacting the corpus {#censurar}
 
-- **Code**: a label applied to a passage; hierarchical (family → subcodes).
-- **Attribute / attribute**: a property of the whole document (seven field types).
-- **Coding**: one application of one code to one specific passage (with author and layer).
-- **Layer**: *individual* (each researcher's) or *final* (the consolidated reference).
-- **Reference layer** ("gabarito"): the team's consolidated final layer.
-- **Reconciliation**: the screen where the team consolidates the reference layer (collective project).
-- **Memo**: an analytic note per project/document/code/passage.
-- **Redaction** ("censura"): a code that masks sensitive passages in the transparency outputs and in what goes to the AI. The work formats (`.qualilab`, QDPX, QDC, CSV, JSON) leave complete — see [5.5](#55-redaction-masking-sensitive-passages).
-- **Project history** ("Histórico do projeto"): the audit trail of the process, in the Memos tab: the list of operations that changed the project (imports, merges, deletions, bulk applications, consolidations, exports), with date and author. It undoes nothing and keeps no deleted content — see [11.1](#111-project-history-the-audit-trail).
-- **Co-occurrence**: two codes applied to the same passage (or overlapping).
-- **Link**: a named relation between two codes, or between a code and an attribute, such as *contradicts* or *is part of*; it is an annotation, not a measurement, see [7.5](#75-links-saying-what-one-code-has-to-do-with-another).
-- **Disagreement**: the *I disagree* verdict on a colleague's code, in Reading or Reconciliation; it deletes nothing and does not enter counts, see [9](#9-reading).
-- **Mirror**: a snapshot of the whole project at one instant, to restore later, see [16](#project-mirrors-restore-point).
-- **Mode (storage)**: where the data lives (file, draft or cloud).
-- **Project type**: individual (no reconciliation) or collective.
-- **Role**: administrator (scheme, reference layer, members, mirrors), member (codes) or read-only (reads and comments in memos). What each role can do is adjusted item by item in the project's matrix, see [13](#what-each-role-can-do-decided-at-creation).
-- **REFI-QDA / QDPX / QDC**: the open interchange standard between QDA tools.
-- **ATI**: *Annotation for Transparent Inquiry*, the QDR's transparency method.
-- **W3C Web Annotation**: the open annotation data standard (the base of ATI, hypothes.is etc.).
-- **Opt-in**: a feature off by default that only acts when you trigger it (the AI rule in QualiLab).
-- **BYO-key** (*bring your own key*): using your own API key from an AI provider (the default in QualiLab; stored only in your browser).
-- **Explore with AI** (until v1.4.37, "MCP/RAG"): the (experimental) screen where the AI **asks for** the material it needs, instead of receiving a selection you assembled beforehand; each of its requests stays visible. See [17.6](#176-explore-with-ai-the-ai-asks-for-the-material-instead-of-receiving-it).
-- **Provider / LLM**: the language-model service the AI calls (Gemini, OpenAI, Anthropic, Azure, an OpenAI-compatible one, or **local Ollama** on your own machine).
-- **Local Ollama**: a language model running on your machine (via [Ollama](https://ollama.com/)), called **directly by the browser**, no server in between — the option where the material **does not leave your computer**.
+#### Marking redaction codes and applying them to the text {#codigo-censura}
+
+Create a redaction family in the **Scheme** (for example, **Censura**, "Redaction", with **Pessoa**, **Organização** and **Lugar ou caso identificável**: "Person", "Organization" and "Identifiable place or case"), open **Edit code** and turn on **⦸ Redaction code**.
+
+The mark applies to the whole family: any subcode created in it or moved into it is born redacted (the app warns how many passages become masked). Taking a code out of the family does **not** turn redaction off; unmarking requires an explicit action on the code itself. If an imported or older file brings a subcode inside a redaction family **without** the mark, QualiLab treats it as redaction all the same in everything that leaves the app (reports, ready pieces, AI and assistants). Redaction codes stay out of connections and out of AI reorganization.
+
+When you apply a redaction code to identifiers in the text, the passage gets a **hatched box** in the reader and stays readable so you can work (be careful when projecting or sharing your screen).
+
+![Redacted passage with a hatched highlight in the reader, still readable while you work.](manual-img/27-censura.png)
+
+#### Closing every occurrence of a name {#repetir-censura}
+
+Redaction protects only the marked **passage**, not the word across the corpus. To find the other occurrences without relying on AI, use **Code ▸ Auto-coding ▸ Repeat Coding**, in two passes:
+
+1. **What is already marked.** Tick the redaction code in the panel on the right and click **Find matches**: the app looks, in every document, for the same texts you have already redacted.
+2. **The variants.** Click **Free text**, write one term per line (*a Castilho*, *Dr. Sérgio*, acronyms), choose the redaction code in **Code to apply** and search again ([steps](#codificar-ocorrencias)).
+
+In both, review each occurrence in context, reject the ones that do not fit and click **Apply N coding(s)**. The app does not identify synonyms or indirect clues: human review is still indispensable.
+
+![Repeat Coding listing identical occurrences of a name not yet redacted, for approval one by one.](manual-img/28-repetir.png)
+
+#### What redaction masks and what it does not {#censura-saidas}
+
+| Where it appears | How the redacted passage comes out |
+|---|---|
+| Reader (Coding and Reading) | Whole, in the clear, with a hatched box |
+| Card previews (`Reading ▸ Documents`) | Masked |
+| Standard Report, ATI and W3C | `[trecho censurado]` ("redacted passage"); redaction codes disappear |
+| Ready pieces, Evidence board and *Copy as quote* | `[censurado]` ("redacted") in place of the redacted part; redaction codes disappear |
+| Analyze with AI and Auto-coding | `[trecho censurado]` (unless explicitly included in Analyze) |
+| Explore with AI and *Use in my assistant* | A `█` bar of the same length; redaction codes disappear |
+| Charts (*Ignore redaction*) | Out of the counts and masked in the Word cloud |
+| **`export ▾`** (`.qualilab`, JSON, CSV, QDPX) | **Whole, in the clear** (on purpose, for lossless interchange) |
+
+One exception protects what the mask hides: the **analytic note** of a passage that touches a redacted stretch stays out of the ATI, the W3C, the Evidence board and everything that goes to an AI model, because next to the `[censurado]` it could give the name away; the screen tells you how many notes were left out. Apart from that, redaction does **not** reach document titles, attribute values, memos or the other passage notes. To turn this technical protection into anonymization that is safe to publish, see [Anonymization and the publication copy](#etica).
 
 ---
 
-<p align="center"><sub>QualiLab, your own lab for qualitative research. Developed by <a href="https://orcid.org/0000-0002-5165-6232">Luiz Pimenta Filho</a> (LabDados / FGV Direito SP). MIT License.</sub></p>
+### Reading, memos, charts and history {#ler-contar}
+
+#### Reading by documents and by passages {#leitura}
+
+In **Read and organize ▸ Reading**, you read the corpus with no risk of creating highlights by mistake, in two ways: a whole document, with the codes in the margin, or every passage of a code, from every document. In [collective projects](#coletivos), the **`View:`** selector at the top chooses the layer shown.
+
+**▤ Documents** opens in folders: **All**, **No attributes yet** and one folder per attribute. Each card shows pages, the number of passages and a preview with redaction already masked.
+
+![Reading ▸ Documents organized in the folders All, No attributes yet and folders by attribute.](manual-img/36-leitura-documentos.png)
+
+Inside the document, the margin on the right carries the **name of each code**, at the height of its passage and with a bracket in its colour:
+
+- **Click the name, or the highlight,** to read the analytic note right there and see who marked it. An icon tells which codes have a note; a click elsewhere closes it. **open it in Coding →** takes you to the passage, to edit.
+- **Above the sheet,** **Folders** goes back to the folders and **Code** opens the document in Coding; the arrows **‹ ›**, beside the title, move to the previous and the next one.
+- **The highlights box** turns the colours and the names on or off: without it, what is left is the clean text.
+- **Right click on a highlight:** **Copy as quote** copies the passage with redaction applied and the reference of the source, ready to paste into Word; **Use in a board** takes the passage to the [Evidence board](#quadro-evidencias), already ticked. With text selected, the right click is still the browser's menu, except in a collective project, where the same menu brings **I agree** and **I disagree**.
+
+![Document open in Reading, with the names of the codes in the margin and the analytic note of a passage open beside it.](manual-img/36a-leitura-margem.png)
+
+In a narrow window there is no margin, and a click on the highlight shows the same below the text.
+
+**✎ Passages** opens one folder per first-level code and lists all the excerpts of a code, grouped by document. Clicking the text opens the document at the exact spot. In the corner of each card, **add a note** opens the analytic note and, where there is one already, an icon shows what was written and by whom. In collective projects, the same stretch marked by several people appears only once, with a balloon per author and the **✓ reference** badge; admins can consolidate right there, with **Accept into the reference →**.
+
+![Reading ▸ Passages with Uso na sombra showing 13 passages and 22 codings, authors and notes.](manual-img/37-leitura-trechos.png)
+
+> **Two units:** a **passage** is a distinct piece of text; a **coding** is each application of a code. In collective projects, *13 passage(s) · 22 codings* means 13 pieces marked 22 times in total across the layers. The tree and the Charts count **codings**.
+
+#### Reading what one group said about a theme {#cruzar}
+
+This is the most common query of a comparative analysis: *what do the partners say about hallucination? And the interns?* There are two ways, depending on where you start.
+
+**You already know what you are looking for.** In **Reading ▸ Passages**, open the code and narrow it down:
+
+- **Filter by attributes**, on the right, chooses the documents (*Posição na hierarquia: Sócio(a)*, "Position in the hierarchy: Partner"). The filters add up.
+- **Co-occurrence with:** keeps only the passages that overlap another code. The menu is the same one that applies codes, it takes a whole family, and **and also…** adds a third.
+
+**You want to see where the difference is.** In **Charts ▸ Code × Attribute**, choose the attribute and read the whole table. **Clicking a cell** opens, in Passages, what was coded with that code, in that group.
+
+![Code × Attribute chart crossing the codes with the position on the use of AI; each cell opens the corresponding passages.](manual-img/39-graficos-codigo-categoria.png)
+
+An empty cell also tells you something: it may be the group's silence, or coding still to be done. Read its documents before concluding.
+
+#### Memos {#memos}
+
+**Read and organize ▸ Memos** gathers in the side index (with search by title and content): **Project memo**, **Documents**, **Annotated passages**, **Codes** (code definitions) and, in the AI part, **Saved conversations**, **Memo for the AI**, **Saved prompts** and **Project memory**. Annotated passages come by document, in the order of the text, and **see in the document** opens each one in Reading; the browser's **Back** button brings you back to the note. What you write in a memo is stored when you click **Save** (or `Ctrl+S`); until then you can open other memos and come back. The **Project memo** does not go to the AI automatically: only the **Memo for the AI** (and whatever you tick in **Configure Prompt**) goes into what is sent.
+
+#### Audit trail {#trilha-auditoria}
+
+**Keep track ▸ Audit trail**, the last entry of the menu, is the history of the project, by day, with time and author: the **operations** (imports, consolidations, merges, splits, text edits, batches, mirrors, exports and configuration changes) and **each individual action** (creating, renaming or moving a code, creating or changing an attribute, applying and removing a code, answering an attribute, writing a note).
+
+![Audit trail screen, with the bars per day at the top, the timeline in the centre and the filters on the right.](manual-img/40-trilha-de-auditoria.png)
+
+- **Undo:** your last ten individual actions have the **undo** button, in the same browser and as long as nothing has changed over them. It covers applying and removing a code, answers, notes, codes or attributes created or changed, and document names. Moving a code, marking it as redaction and the operations do not have the button. Undoing becomes one more row of the trail.
+- **Bars at the top:** how many actions there were each day (or week, month, year, depending on how long the project has run). Click a bar to see only that period; click it again to go back.
+- **Search:** type the name of a code or document to see everything that has happened to it.
+- **Filters panel:** **Operations only** hides the actions one by one; and there are filters by type, by person and by the documents and codes most often named. Filters add up, and **Clear filters** undoes them all.
+- **Summarised rows:** three or more equal actions in a row, by the same person on the same day, become one row that opens with **see one by one**. The automatic mirror appears as the mark *mirror saved before* on the operation that caused it.
+- **Export CSV:** takes the whole trail, even with a filter on.
+
+The trail does not keep the text of passages, notes and free-text answers, nor deleted content, and does not record reading or navigation. To take an operation back, use the [mirrors](#espelhos). In the Report it appears as the **process history**.
+
+#### Charts that lead back to the text {#graficos}
+
+In **Analyze ▸ Charts**, one figure appears at a time, with a number, a title and a declarative **baseline** (*Base · documents · codings · layer · filters*) ready to copy into the caption. **SVG** and **PNG** download the figure. When you come back to Charts, they reopen on the chart you were looking at, and the browser's **Back** button goes from one chart to the previous one.
+
+| Tab | What it shows | Important detail |
+|---|---|---|
+| **Frequency** | Applications per code (`Top: 10 / 25 / 50 / All`) | Counts codings |
+| **Word cloud** | Most frequent words in the coded passages | Click a word to send it to **⦸ Ignored words** (accepts wildcards such as `entrevistad*`) |
+| **Co-occurrence** | Matrix of pairs of overlapping codes | Configurable X and Y axes |
+| **Code × Attribute** | Distribution of codes across the values of an attribute | With no reference yet, it counts the answer of each person. The `(no value)` column points to documents with no answer |
+| **Connections** | The [connections](#mapa-conexoes) of the project. It opens on the **[Canvas](#quadro-conexoes)**, which you put together; **Network**, **Matrix** and **Table** show all of them | With more than 24 connections, the **Network** opens on the **neighbourhood** of the code with the most connections (change the centre in the bar, or choose **see the whole network**); the **Matrix** goes up to 15 nodes; beyond that, use the **Table** or filter by relation type |
+| **Coverage** | % of the corpus characters covered by each code | Overlap of the same code is counted only once |
+| **Time** | Codings per year | Appears when there is an attribute of type **Date** |
+| **Coders** | **Output:** how many codings each person made. **Agreement:** how many people used each code (in [collective projects](#coletivos)) | It is not a percentage of agreement, nor kappa: two coders can use the same code on different passages. Agreement passage by passage is in [Reconciliation](#reconciliacao) |
+
+![Co-occurrence matrix in Charts showing the baseline just below the title.](manual-img/38-graficos-coocorrencia.png)
+
+**Clicking a bar or cell opens the corresponding passages** in **Reading ▸ Passages**, keeping the same filters. The charts come out as images; to have the numbers in a spreadsheet, use **export ▾ ▸ CSV (coded passages)**. In the right panel, **Filter by attributes** narrows the documents, **Ignore redaction** (on by default) excludes redaction codes and masks the text in the Word cloud, and **Patterns on the bars** makes the chart easier to read when printed in black and white.
+
+#### Connections canvas {#quadro-conexoes}
+
+In **Analyze ▸ Charts ▸ Connections**, the **Canvas** is a blank sheet for putting together a hypothesis with only the codes and attributes that matter to it. There are three gestures:
+
+1. **Bring:** drag a code or an attribute from the list on the right to the sheet, or click its name to place it in the middle. If the project already has connections, the button **bring the N that already have connections** sets up the first drawing at once.
+2. **Connect:** rest the mouse on a box and pull one of the dots on its edge to the other one (or `Alt` + drag). While the canvas has no arrow yet, the dots stay in sight. The **New connection** window opens with both sides chosen: pick the **Relation** and the **Arrow**, and click **Connect**.
+3. **Arrange:** drag a box to move it and the background to pan; the mouse wheel zooms. The **arrange** button brings connected boxes closer; right after it, **undo** appears, which goes back to the previous layout.
+
+![Canvas with five codes of the study connected by arrows, the card of one connection open in the corner and the list of codes on the right.](manual-img/38a-quadro-conexoes.png)
+
+The arrows are the project's [connections](#mapa-conexoes), not a separate drawing: one you create here appears in the **Scheme**, the **Network**, the **Matrix** and the **Table**, and one created in the Scheme appears here when both ends are on the canvas. That is why there are two different gestures: **take off the canvas** (or the `Delete` key, with the box selected) only takes the box out of this drawing, and the code stays in the project; **delete connection**, on the arrow's card (or `Delete`, with the arrow selected), deletes the connection from the whole project, and the app asks first.
+
+Click a box or an arrow to open its card: the comment and the evidence of the connection, the passages of the code and the neighbours left off the canvas (one click brings each of them). A double click on the arrow, or **edit** on its card, opens the window to change the relation, the arrow or the sides. A project can have several canvases, one per hypothesis: **＋ new canvas** creates another, and the pencil next to the name renames it. Redaction codes do not go in. **SVG** and **PNG** download the whole canvas, including what is outside the screen.
+
+In [collective projects](#coletivos), whoever can edit codes arranges the canvases and connects the boxes; renaming or deleting a canvas, and editing or deleting a connection, is up to whoever created it, or an admin. In a group cloud created before 2.0, the **Canvas** only works after **Update the server**. Canvases travel in the `.qualilab` and come out in the `QDPX` (QualiLab does not read the diagrams of a `QDPX` back yet).
+
+---
+
+### Auto-coding, AI and assistants (optional) {#ia}
+
+If you prefer to work without AI, you can skip this whole chapter (the **Repeat Coding** feature, which does not use AI, is in the [redaction chapter](#repetir-censura)).
+
+#### AI in the project {#ia-projeto}
+
+Click the **AI badge** in the header: under **In this project**, you set whether AI is available (in a collective project, only the administration can change this choice):
+
+| Choice | Who sees the AI screens |
+|---|---|
+| **On** | Everyone (in a team, except the read-only role) |
+| **Admins only** | Only the coordination (in collective projects) |
+| **Off** | Nobody, administration included |
+
+With AI turned off, **Analyze with AI**, **Explore with AI**, **Use in my assistant** and the four AI assistants of Auto-coding disappear. What stays: **Repeat Coding** (local, without AI) and the conversations and memories already recorded.
+
+#### Key, official models, prices and OpenRouter {#chave-modelos}
+
+Click **set up key** in the header (or the **AI badge**): it is the **Your key and model** part of the window. The key serves all your projects in this browser.
+
+![Artificial intelligence window, with the provider chosen, the key filled in and the Budget, Balanced and Most capable models, with prices.](manual-img/48-minha-conta.png)
+
+1. **Provider:** choose **Google Gemini**, **OpenAI**, **Anthropic**, **OpenRouter**, **Azure OpenAI**, **Custom** (OpenAI-compatible API) or **Ollama (local)** (`http://localhost:11434/v1`, no API cost). A line just below tells you the route of the call.
+2. **Key and address:** paste your API key (not needed for Ollama). Azure, Custom and Ollama also ask for the **base URL**.
+3. **Models and prices:** on the hosted routes, click **Look up available models and price** to load the **official list** available to your key along with **OpenRouter reference prices** (US$ per million tokens, with the date of the lookup). The three quick-choice buttons then automatically show the **Budget**, **Balanced** and **Most capable** tiers among the most recent models of your key, and the selector offers *Suggested* and *Other available*. If you prefer, type any ID by hand.
+4. **Save.** The **Remove the key** button takes it out of the browser.
+
+**There is no default model.** The list always comes from the provider itself, with your key: with no model chosen, QualiLab sends nothing. The **AI** badge in the header shows the state: **amber** while the key or the model is missing, with the **set up key** notice (or **choose a model**) beside it, and **green** once it is set up, with the model in use beside it (with OpenRouter, Ollama or a server of your own, the name of the service too). Clicking the badge, that notice or the model opens this window.
+
+**On OpenRouter:** click **Look up list and prices** to load suggestions as you type `company/model`, and use **Save as favorite** to pin your frequent models at the top under **Favorites** (with price and an indication of tool support; **Remove favorite** undoes it). Models marked **no tools** work in *Analyze with AI* and in *Suggest Coding / Attributes / Organize Codes*, but fail in **Define Attribute** and **Explore with AI**.
+
+> **Key privacy and route:** the key stays **in this browser only**, which talks directly to the chosen provider. Exceptions: **Ollama** processes on your machine (allow the app's address in its `OLLAMA_ORIGINS` variable and, if the browser blocks `localhost`, open the app served locally); **OpenRouter** acts as an intermediary before whoever runs the model; **Azure** and **Custom**, when the model's server does not accept calls made straight from the browser, may go through the connected cloud's `ai-ask` function, which then sees the material; with no cloud connected, there is no second attempt.
+
+**Estimated cost and limits:** each screen shows tokens and an estimate (**≈ R$**) before sending; with no price looked up, **Cost unavailable** appears along with the tokens only. In **Estimated cost (calculator)**, adjust the exchange rate and manual rates for Azure/Custom (the values are an order of magnitude and may not reflect caching or the final bill). Each request accepts about **400 thousand characters per document** (≈133 pages) and **600 thousand in total** (≈200 pages): above that, a warning band tells you exactly what was cut or left out. **Explore with AI** has a limit of its own, 250 thousand characters per conversation, because the AI reads little by little; the counter is at the bottom of the screen.
+
+#### Auto-coding: overview and the five cards {#auto-codificacao}
+
+**Code ▸ Auto-coding** opens on an overview with five cards (with AI turned off, it opens straight on **Repeat Coding**). In all of them, nothing is recorded until you check and click **Apply**. Use the back button in the header to return to the cards, or switch through the tabs at the top.
+
+![Auto-coding overview with the local Repeat Coding card (includes Free text) and the four AI assistants.](manual-img/47-hub-autocodificacao.png)
+
+| Card | AI? | What it does | Main caution |
+|---|---|---|---|
+| **Repeat Coding** | **No (local)** | Finds, in the whole corpus, text identical to what is already coded, or words you type ([step by step](#codificar-ocorrencias)) | Works offline and without a key; applies as a manual mark |
+| **01 · Suggest Coding** | Yes | Proposes passages for existing codes (does not create codes) | Pay special attention to **≈ approximate location**; to change boundaries, refuse and mark by hand |
+| **02 · Suggest Attributes** | Yes | **Normal:** suggests empty fields (filter **no value**) or diverging ones. **Blind evaluation:** 1 call per document without showing the reference layer, the Memo for the AI or the Memory | In blind mode, the **Score** separates *agrees / differs / the AI did not answer / no reference* |
+| **03 · Define Attribute** | Yes (*tools*) | With at least 6 human answers, separates **training** and **held out**, induces the operational definition and tests the draft blind on the held-out cases | Read **Cases the rule does not explain**, **Points the examples do not settle** and **Cases with nothing in the text supporting the answer** |
+| **04 · Organize Codes** | Yes | Analyzes the scheme (with or without samples of passages) and proposes merging, grouping, moving, renaming and promoting | Redaction codes stay out; make a [mirror](#espelhos) before applying |
+
+**How to use each one:**
+
+- **Suggest Coding.** Tick documents and codes in the **Material** panel and ask for the suggestions. Read each one with its reason, open **see in the document** when in doubt, and accept or refuse. It works better with a few codes at a time, and with [definitions](#verbete) written: they are what the model decides by.
+- **Suggest Attributes.** In the normal mode, choose attributes and documents (the **no value** filter picks only the empty ones) and approve value by value. **Evaluate blind** is for something else: testing whether the attribute's instruction is clear. Where the AI differs from you, read the instruction again before blaming the AI or yourself; if it is ambiguous, rewrite it and evaluate again.
+- **Define Attribute.** For when you classify well but cannot say what the rule is. Choose an attribute already answered, click **Propose a definition**, read the **Cases the rule does not explain** (that is where the criterion you use without noticing lives), edit the text, click **Test the definition** on the documents set aside, and only then **Apply to the attribute**.
+- **Organize Codes.** Ask for the analysis and treat each proposal as a question: *are these two really the same thing?* Apply one at a time, starting with those that touch no passages (renaming, moving), and leave the merges for last, after reading the passages of both codes.
+
+The first time you enter any AI tool (*Analyze with AI* or one of the four AI cards of *Auto-coding*), the app reminds you to open **⚙ Configure Prompt** to check instructions, memos, memory and the exact preview of what will be sent. In the **Material** panel on the right, choose documents, codes, attributes and whether text that came from **OCR** goes in or stays out. Every coding accepted from AI suggestions goes into your layer, identified as originating from AI. So does an accepted attribute answer: in **Attributes** and in **Reconciliation** it appears as **AI, accepted by** and the name of whoever accepted it, until somebody changes it by hand. Those accepted before version 2.0 do not carry this mark.
+
+**You can leave the screen in the middle of the work.** While the project is open, the conversation, the suggestions under review and what you picked in **Material** stay as they were, and an answer on its way arrives even with another screen open. **see in the document** opens the excerpt of a suggestion; when you come back, it follows any text you corrected and does not override what you coded or answered by hand. None of this is stored in the project: closing the page, switching projects or signing out discards what was neither saved nor applied, and QualiLab asks first.
+
+#### Analyze with AI {#analisar-ia}
+
+1. **Scope and material:** choose **Documents** (full text), **Passages + Code** (quotations with code definitions, authorship and reference layer) or **Documents + Passages + Code**, and tick the items in the **Material** panel (with a filter by attribute when useful). Redaction codes stay out and redacted passages go out as `[trecho censurado]`.
+2. **Task:** write the question at the top or choose a starting point in the **prompt library** (and click **Save** to keep your own).
+3. **⚙ Configure Prompt:** choose the **stance** (*Default*, *Inductive*, *Deductive*, *Abductive* or *Custom*), adjust **Your own instructions to the AI** (shared with Auto-coding), **Injected memos**, **Project memory** and **The documents’ attributes**. What you write in the instructions or in the custom stance already goes into the analysis you start; **Save** keeps it in the project, for the next ones and for the team. Inspect the preview section by section, the cut warnings and the cost estimate (or use **Copy prompt**).
+4. **Start Analysis:** carry on the conversation with follow-up questions (the initial material stays fixed). **Analyze again** starts another conversation with the current selection; **Save conversation (Memos)** keeps the answers and the configuration; **Suggest memories** proposes short sentences for you to approve before they go into the **Project memory**.
+
+![Configure Prompt with two documents chosen: on the left, the stance; on the right, the preview of what will be sent, with the text already redacted.](manual-img/41-analisar-ia.png)
+
+#### Checking the quotes in the answer {#conferir-citacoes}
+
+An AI model can put between quotation marks a sentence nobody said. So, under each answer of **Analyze with AI** and **Explore with AI**, the app checks the quotes: it compares every text between quotation marks, of 5 words or more, with the material the AI received, and lists the ones that are not there. They may be a rewrite, a translation or an invention.
+
+![Answer of Analyze with AI with three quotes; the box below warns that one of them does not appear in the material the AI received.](manual-img/41a-analisar-resposta.png)
+
+- **The wrong document.** When the answer says which document a quote is from, the app checks that too and, if it is in another one, says which. This works with the name, a piece of it (*Interview 3*), the position in the list (*the second document*) or an attribute that only one document has (*the interview with the judge*). The warning says how it read it.
+- **In Auto-coding,** the reason of each suggestion goes through the same check, and the card only gets a warning when something does not match. The memories the AI suggests are checked too, before you approve them.
+- **In saved conversations,** the result goes with the text, in **Memos**. Those saved before this version are checked against the project as it is **now**: a document edited later can make a correct quote show as missing.
+
+The check says whether the sentence exists, not whether it supports the argument. Only reading around it answers that.
+
+#### Explore with AI {#explorar-ia}
+
+In **Analyze ▸ Explore with AI**, you ask an open question and the model itself consults the corpus using **read-only tools** (project overview, documents, searches, codes, passages, memos and cross-tabulations).
+
+![Explore with AI showing the question, the trail of tool calls and the answer.](manual-img/42-explorar-ia.png)
+
+The screen opens with **Instructions the AI receives**: the fixed text, word for word, that goes before your question. Right below are the tools, as the AI reads them. After the first question, both stay at the top of the conversation, collapsed. The AI replies in the language of the interface, unless you ask for another, and quotations stay in the language of the material.
+
+Each lookup the AI makes appears as a numbered card (**Lookup 1**, **Lookup 2**…), which you open to see what it asked for and what it received. That is how you know how much of the corpus it read before answering. Guarantees: no tool changes the project, and every redaction arrives masked in `█` blocks of the same length. It requires a model that supports tools, uses more tokens because it makes several calls and does not save on its own: **Save conversation (Memos)** keeps the questions, the answers, the consultations made for each answer and the quote check, in **Memos ▸ Saved conversations**.
+
+#### Use in my assistant (Claude, Codex and others) {#assistente}
+
+If you already subscribe to an AI assistant (**Claude**, **Codex**, **Antigravity (Gemini)**, **Claude Code** or **Gemini CLI**) and prefer to analyze the project there (with no extra subscription and no pay-per-use API key), QualiLab prepares a reduced, masked copy for that assistant to read through the official plugin (MCP). Open **Analyze ▸ Explore with AI** and click **Use in my assistant** (available when the project's AI is on):
+
+1. **Install the plugin (first time only):** choose your assistant in the selector and open **See installation steps ↗** to follow the step by step. There are three main paths, equivalent to each other: **Claude** (app), through the `.mcpb` extension, installed in **Settings ▸ Desktop app ▸ Extensions ▸ Advanced settings ▸ Install extension** (double-clicking the file works on few computers); **ChatGPT** (app), through the plugin marketplace (for Codex in the terminal, install Node.js first); and **Gemini**, in Google Antigravity, by asking the agent to install the plugin from the repository address. In ChatGPT, use a conversation with local execution: the ones that run in OpenAI's cloud do not reach your folder, and the **Sol 6.2 Instant** mode did not call the tools in QualiLab's tests (prefer a mode with reasoning).
+2. **Prepare and download the copy:** click **Preview copy** to inspect the content, then **Download analysis copy** (`QualiLab-MCP.qualilab`) and save the file in the **Documents/QualiLab** folder.
+
+![Use in my assistant window after Preview copy, with the content in view and the Download analysis copy button.](manual-img/42a-assistente.png)
+3. **Start the conversation:** click **Copy prompt** and paste it into the assistant so it finds the project in the folder and starts answering about the corpus. Before analyzing, it usually confirms the language of the conversation and tells you that you can read the instructions it received.
+
+**What goes (and what stays out):** to reduce data exposure, the copy masks redacted passages with `█`, replaces titles with `D1, D2…` and authors with `P1, P2…`, and leaves out original PDFs, attributes, notes and history. Even so, the rest of the text goes in full and may be received by the assistant's provider; keep the original project separate.
+
+**Bringing suggestions back (optional):** if you ask the assistant for coding suggestions, it can return them in a package of proposals (`propose_codings`). In the same QualiLab window, open **Review coding proposals**, paste the content or choose the `.json` file, click **Check proposals** and decide passage by passage (**Accept and code** or **Dismiss**). Nothing is recorded without your confirmation, and each accepted passage is recorded as coming from AI in the History; if the project changed after the export, download a new copy before accepting proposals.
+
+---
+
+### Report and publication {#relatorio}
+
+The **Publish** group, in the left menu, has three screens: **Ready pieces**, which every project already has without configuring anything; **Evidence board**, to show the evidence for an argument; and **Report**, with the transparency outputs. The shortcut **export ▾ ▸ Publish · redaction masked** opens one of the Report outputs directly.
+
+**If a warning says that quotes hold a text that is no longer in the document.** Each passage keeps a copy of its text and its position. The two stop matching when the document changes under the highlights, usually because OCR was run after coding. The warning, at the top of these screens, lists the quotes; in each one, **open in Reading** shows the current text, for you to code the right passage again.
+
+Until then, it helps to know what each output publishes: the ready pieces, the Evidence board, the Standard Report, **Copy as quote**, the CSV and the JSON carry the **stored copy**; the interactive reader (ATI), W3C and QDPX, **what is at that position today**, redaction marks included. The warning appears in none of them.
+
+#### Which output to choose when writing {#qual-saida}
+
+| I need… | I use |
+|---|---|
+| One quote, already with its source, to paste into the text | **Right click on the highlight ▸ Copy as quote**, in [Reading](#leitura), or **Ready pieces ▸ Quotes** |
+| A board with the quotes that support an argument | [**Evidence board**](#quadro-evidencias) |
+| All the quotes, grouped by code, to reread or print | [**Standard Report**](#saidas), with the **Passages by code** section |
+| All the passages in a spreadsheet, to filter in Excel or R | [**export ▾ ▸ CSV (coded passages)**](#exportar): document, code, passage, page, author and layer (without redaction) |
+| The table of participants, the codebook, the frequency table or a draft of the methods section | [**Ready pieces**](#pecas-prontas) |
+| A figure | [**Charts**](#graficos) or the [**Connection canvas**](#quadro-conexoes), as SVG or PNG |
+| Supplementary material, for the reader to check the analysis | [**Interactive Report (ATI)**](#saidas) |
+| To go on working in another program | [**export ▾ ▸ QDPX**](#exportar) |
+
+#### Ready pieces for your text {#pecas-prontas}
+
+These are what almost every study takes into the dissertation or the article, already assembled from the project. Each piece has **Copy for Word**, and the tables also come out as **CSV**:
+
+- **Participants table:** one document per row, with the attributes you choose as columns. Where there is no consolidated answer and people answered differently, the answers appear separated by a slash: the table shows the divergence, it does not resolve it.
+- **Codebook:** the codes in scheme order, with the definition taken from each code's [definition](#verbete) and the number of passages; families in bold. The **include one example of each code** option adds one passage of each code.
+- **Quotes:** choose a code and copy any of its passages with **Copy quote**, already with the source reference. In **Source in quotes:**, choose **document name**, **name and attributes** or **attributes only**; with the last one, the document name never appears, and a document with no answer in the chosen attributes comes out as *no attribute*.
+- **Code frequency:** passages and documents per code.
+- **Charts:** **Open Charts** takes you to the [charts](#graficos), which export as SVG or PNG.
+- **Methods text:** a draft with the size of the corpus and the scheme, how many people coded, redaction, the statement on AI use and, when applicable, the one on study design, for you to revise in Word.
+
+The button copies a real table: Word pastes it as an editable table, with a caption, a header that repeats when the table runs onto a new page and rows that do not break; along with it goes the same content as tab-separated text, for programs that do not read tables. Number the caption in Word itself. All the pieces follow the same rule: the reference layer when it exists and, without it, the individual codings; a passage marked by more than one person counts **once**, and a family adds up the passages of its subcodes. The table columns and the reference format are kept per project, in this browser.
+
+> **Clipboard.** What you copy goes to the clipboard like any Ctrl+C. If your system keeps a clipboard history or syncs it with other devices (on Windows, Win+V and cloud sync), the passage goes there too. With confidential material, check this setting.
+
+![The Report's ready-made pieces: participants table, codebook, quotes, frequency and methods text, each with Copy for Word.](manual-img/43a-relatorio-pecas.png)
+
+#### Evidence board {#quadro-evidencias}
+
+To show the evidence for an argument, open **Evidence board** (in the menu, under **Publish**, or in **Build a board**, just below the pieces). There are three steps: **Choose a code** (the list shows each code with its number of passages), **Tick the passages** that go in (the coverage line says how many you ticked, out of how many exist and from how many sources) and **Copy for Word**.
+
+The title is optional: without it, the board is called *Evidence: code name*. By default the board has two columns, **Source** and **Excerpt**. If a passage **contradicts** the argument, tick **contrary** on that row: the board gets the **Role** column, with ● supports and ○ contrary. The board's note states the coverage (for example, *4 of 5 cited*), so readers know from which set the passages were chosen. In **More options**, include the analytic note of each passage (the note of a passage with redacted content stays out, and the screen tells you how many) and change the reference format. The board uses the reference layer when it exists; a passage that exists only in individual coding does not appear there, and, if Reconciliation is not finished yet, a band says how many groups are missing. Besides copying to Word, you can download it as **CSV**.
+
+You can also start from [Reading](#leitura): right click on a highlight ▸ **Use in a board** opens the board on that code, with the passage already ticked. The board in progress is kept while QualiLab is open.
+
+![An evidence board built from one code, with the passages ticked and a preview of how it will come out.](manual-img/43b-relatorio-quadro.png)
+
+#### The three Report outputs {#saidas}
+
+In **Report**, choose in **Options ▸ Output type**:
+
+| Output | For whom | What it delivers | Action |
+|---|---|---|---|
+| **Interactive Report (ATI)** | Readers, reviewers and supplementary material | A single HTML page that opens without internet, with highlighted documents, clickable notes and code definitions | **export HTML** |
+| **Standard Report** | Results section and synthesis | Text in configurable sections (summary, documents, scheme, frequencies, distribution, passages); does not include passage notes | **copy text** or **print / PDF** |
+| **Web Annotation (W3C)** | Open repositories and interoperability | A JSON-LD file with each passage as an annotation (position, quotation and note) | **export JSON** |
+
+In the Standard Report, **Passages by code** brings the quotes of **all** the codes. To take only some, build an [Evidence board](#quadro-evidencias) for each one, or filter the passages CSV.
+
+![Preview of the Interactive Report (ATI) with a highlighted document and a redacted passage replaced.](manual-img/43-relatorio-ati.png)
+
+In [collective projects](#coletivos), **ATI** and **W3C** use the **reference layer** when there is one (if there is no reference layer yet, they use the individual marks), while the **Standard Report** follows the **View:** selector chosen. In large projects, click **Build the preview** on demand (exporting does not depend on the preview). **Full screen** shows the output filling the window; close it, or press **Esc**, to return with the selection and the open annotation preserved. In the ATI and the W3C, **Hide authorship** removes the names of the coders for blind review, but does not anonymize the content of the text. In the ATI and the W3C, the analytic note of a passage that touches redacted content stays out, and the **Before publishing** box tells you how many notes were left out. Check the exact reach of the masking in [What redaction masks](#censura-saidas).
+
+**Printing another screen:** `Ctrl+P` prints, whole, what is on the screen: the document with its highlights, a chart, the list of codes. It is a working copy, in which redacted passages can be read (the page itself says so); to show it to other people, use the **Report**.
+
+#### Statements and "Before publishing" {#declaracoes}
+
+In the **Options** panel, check the **Before publishing** box (summary of the active mask, the limits of redaction, statements and authorship) and choose the statements:
+
+- **Include information about AI use:** separates **availability** in the project from **usage records** (conversations, memories, and the codings and attribute answers accepted from the AI), including those from before AI was turned off, if it was. When there are saved conversations with quotes, it also says how many appeared in the material the AI received and how many did not or were attributed to the wrong document (see [Analyze with AI](#analisar-ia)).
+- **Include the process history:** summarizes the number of operations recorded, the start date and the kinds of action.
+- **Study design:** appears automatically (with no option to turn it off) in collective cloud projects that turned on *Attributes as study-design metadata* under [blind coding](#convites).
+
+![Options panel of the Report with the Before publishing box and the statements on AI and history.](manual-img/44-relatorio-declaracoes.png)
+
+Before sending a report outside the team, go through the ["Before publishing" checklist](#lista-conferencia) and prepare a [publication copy](#laboratorio-copia).
+
+#### How to cite QualiLab {#citar}
+
+To cite the software in articles and reports, note the **version** shown in the status bar and use QualiLab's concept DOI: `10.5281/zenodo.21935682`.
+
+---
+
+### Mirrors, backup and interchange {#guardar-trocar}
+
+#### Mirrors (restore points) {#espelhos}
+
+A **mirror** records a snapshot of the whole project at one instant, kept with the project so you can restore it later. Open the project pill ▸ **Mirrors**, write an optional label and click **Mirror now**.
+
+![Mirrors panel showing a labelled manual mirror and the option to restore.](manual-img/45-espelhos.png)
+
+- **Automatic** (on by default): they fire before deleting a document/code/attribute, merging, splitting, editing text and importing into a project that already has content (at most one every 10 minutes; the 5 most recent are kept) and, always, before clearing the content or converting a cloud project to individual.
+- **Restore:** replaces the current state with the chosen snapshot (the project type, individual or collective, too), first creating a mirror of the state being replaced (so the restoration itself can be undone). While it runs, the screens give way to a notice, **import** and **export** wait, and everything comes back with the restored project. If it stops halfway (the network going down, for instance), the app says that the project may be incomplete: restore the same mirror again, which is still whole. In the cloud, it only starts after sending the changes that are still waiting for the network.
+- **Limits:** mirrors do not keep **original PDFs**, do not roll back the **Audit trail** and do not change the team or the AI decision. Because they live in the same place as the project, **they do not replace an external copy** made in **export ▾ ▸ .qualilab**.
+- **In the cloud, with the server up to date,** the mirror is made on the server itself, without downloading the project to your computer: in a big project, the difference is minutes. If mirroring takes long, [update the server](#servidor-dia).
+- **In a cloud project:** the [assignment of documents](#convites) stays as it is now: each document comes back to whoever already had it, and the app counts the assignments that did not come back (the one of a document that is not in the mirror, for instance). Passages, disagreements, connections and canvases come back in the account of whoever made them; those of somebody who has left the project, with the name only. Of the **answers to attributes** and the **AI conversations and memories**, only those of whoever restores go back to that person's account: nobody records an answer in a colleague's place, not even an admin. Everybody else's come back with the name of whoever gave them and, next to it, **mirror restored by** and the name of whoever restored. Under blind coding, a person stops seeing their own answers that came back this way (and, with assigned documents too, the conversations and memories); admins still see them all. If the person answers again, the old answer stays next to the new one, and both count in the comparison between coders.
+
+#### Exporting for work, data and scheme {#exportar}
+
+The **export ▾** menu in the header groups the formats by purpose (remember that work and data exports come out **in the clear**, without masking redaction):
+
+- **Work · lossless:** **`.qualilab`** (complete copy of the project, including PDFs and records; if an original PDF cannot be read, the app says so) and **JSON** (for scripts).
+- **Data and scheme:** **CSV (coded passages)**, **CSV (attributes per document)** (comes back via `import ▸ update attributes`), **QDPX** (REFI-QDA, letting you choose to take only the reference layer, marks per person or everything) and **QDC** (codebook only, with each code's definition).
+- **Publish · redaction masked:** opens the three [Report](#saidas) outputs directly.
+
+#### Importing: what each entry does {#importar}
+
+In the header, the **import ▾** menu offers two families of input:
+
+| Input | What it does |
+|---|---|
+| **Documents** | The same as [**add ▾**](#enviar) in Coding |
+| **Spreadsheet → documents + attributes** | Each row becomes a document ([form answers](#importar-planilha)) |
+| **Spreadsheet → update attributes** | Fills in attributes of documents that already exist ([step by step](#atributos-planilha)) |
+| **Spreadsheet → code passages** | Applies codes to passages that are already in a spreadsheet ([layouts](#trechos-planilha)) |
+| **Zotero folder** | Each reference with a PDF becomes a document ([how to export](#importar-zotero)) |
+| **`.qualilab`** | **Adds** the content of another project to this one. Documents and codes come in as new ones, even if they already exist here: it does not [put a team's copies together](#equipe-arquivo). To continue a project, use **Open an existing file** |
+| **QDPX**, **`.sqlite3`** (Taguette), **`.qdc`** | Projects and codebooks [from other programs](#importar-projeto) |
+
+Spreadsheets can be `.xlsx` or `.csv`. Every window shows what will come in before saving, and the **import summary**, at the end, lists what came in, what was ignored and what was not found: always read it. In a project that already has content, the app keeps a [mirror](#espelhos) first.
+
+#### Bringing the answers to a form {#importar-planilha}
+
+This is for Google Forms, Microsoft Forms and any spreadsheet in which **each row is a person** (or a case) and one of the columns is a text to be coded.
+
+1. Download the form's spreadsheet. The first row has to be the titles of the columns.
+2. In **import ▾ ▸ spreadsheet (→ documents + attributes)**, choose the file.
+3. Check the role of each column. The app suggests one from the content, and you change what you want: one column is the **Text**; another can be the **Document name**; the rest become an **Attribute**, the **Document memo** or **(ignore)**.
+4. Click **Import**.
+
+![Import a spreadsheet window with six columns of a form and the role of each: date, name, number, list, checkbox and text.](manual-img/12a-planilha.png)
+
+"Select all that apply" questions become a **Checkbox** attribute, and a column with the name of an attribute of the project answers that attribute. More answers arrived? Import the whole new spreadsheet: only the new rows come in.
+
+> **Several open questions?** Only one column can be the **Text**. Join the answers in a single column, in Excel, before importing, or import once per question. And use a pseudonym as the document name, never the person's name.
+
+#### Filling in attributes from a spreadsheet {#atributos-planilha}
+
+For participant data you already have in Excel (age, position, city) and documents that are already in the project. The safest way is to start from QualiLab's own spreadsheet, which already has the exact name of each document:
+
+1. **export ▾ ▸ CSV (attributes per document)**.
+2. Open it in Excel (**Data ▸ From Text/CSV**, if everything shows in a single column), fill in or add columns, and **do not change the names of the documents**. Save as `.xlsx`.
+3. **import ▾ ▸ spreadsheet (→ update attributes)**. A new column becomes an attribute: choose **Create attribute** and its type.
+4. Read **What will change** and click **Apply**.
+
+![Update attributes from a spreadsheet window creating the attribute Anos de profissão and listing, document by document, the value that will be filled in.](manual-img/12b-atualizar-categorias.png)
+
+A blank cell erases nothing, unless you tick **A blank cell clears the answer**. A value that does not exist in a list is added to its options: check that it is not a typo. In a collective project, **Save to** chooses between the reference and your own answer.
+
+#### Applying codes from a spreadsheet {#trechos-planilha}
+
+**import ▾ ▸ spreadsheet (→ code passages)** finds each excerpt in the document of the same name and applies the code. Two layouts work, and the app recognizes the columns: **one row per passage** (the document, the passage and the name of the code, as in the passages CSV it exports) or **one column per code**, with the excerpt in the cell. The name of the code can be its path (`Family > Code`), and several in one cell are separated with `;`. A code that does not exist is created. The excerpt has to be literal: a summary is not found, and the window says which ones stayed out.
+
+#### Bringing a Zotero collection {#importar-zotero}
+
+In Zotero, right-click the collection ▸ **Export Collection**, format **Zotero RDF**, with **Export Files** ticked. In QualiLab, **import ▾ ▸ Zotero folder** and choose the whole folder. Each reference with a PDF becomes a document; type, year, authors and tags become attributes; the reference, the abstract and the notes go to the document memo.
+
+#### Bringing a project from another program {#importar-projeto}
+
+NVivo, ATLAS.ti, MAXQDA and QualCoder exchange projects through the open **REFI-QDA** format (`.qdpx`). In the program you come from, look for the **REFI-QDA** (or *QDPX*) project export; in QualiLab, **import ▾ ▸ QDPX**, preferably into an empty project.
+
+| Comes in | Comes in differently | Does not come in |
+|---|---|---|
+| Texts and PDFs, with the original | Attributes of cases and documents become **attributes** of the document | Audio, video and loose images |
+| Codes, with hierarchy and colour | Document groups become a **Checkbox** attribute | Code groups (here a family comes from the hierarchy) |
+| Coded passages of text | Free notes go to the project memo | Marks made on a region of the page, without text |
+| Memos and comments of documents, codes and passages | | Quotations without any code, networks and charts |
+
+**Check right after:** the import summary; the types inferred in **Scheme ▸ Attributes**; and two or three documents in **Reading**, comparing the highlights with those of the program you came from.
+
+**And back:** **export ▾ ▸ QDPX** takes the project to those programs. The window says what is lost: separate layers, disagreements, history and AI conversations only travel in the `.qualilab`. [Connection canvases](#quadro-conexoes) go out but do not come back. The redaction mark comes back when the file is imported here again.
+
+**Taguette:** import the project's `.sqlite3`, with documents, tags and passages. **`.qdc`** brings the codebook only.
+
+---
+
+### Collective projects and the group cloud {#coletivos}
+
+If you work alone, you can skip this section. Everything involving a team, your own cloud on Supabase, separate layers, roles, blind coding and Reconciliation is gathered here. If you received an invitation, go straight to [For those who were invited](#entrar); if you are going to set up the server and the project, continue with [For those who coordinate](#criar-nuvem).
+
+> **Collective example corpus (to test without creating a cloud):** the individual corpus built into the app's draft button leaves out team layers so as not to confuse people working alone. To try separate layers, Reconciliation with pending divergences and the two PDFs of the fictional study (Marina, Rafael and Júlia coding; Beatriz coordinating), download [`QualiLab_synthetic_realistic_legal_ai_7.qualilab`](https://qualilab.app/examples/QualiLab_synthetic_realistic_legal_ai_7.qualilab) and open it with **Open an existing file** in Chrome or Edge.
+
+#### How a collective project works: layers, `View:` and focus {#camadas-coletivo}
+
+The **storage mode** (file, draft or cloud) is independent of the **project type** (individual or collective). A `.qualilab` file can hold a collective project, like the corpus above, and lets you read and reconcile what came from the cloud. But accounts, roles, blind coding and the separation between people only exist in the **group cloud** ([what you can do without it](#equipe-arquivo)).
+
+In a **collective project**, the work is split into two **layers**:
+
+- **Individual layer:** holds each person's codings and attribute answers, without overwriting anyone's work. In the cloud, each participant removes only their own marks.
+- **Final layer (the reference layer):** holds what the coordination consolidated in Reconciliation (or sent straight to the reference layer with the **✓** button in the highlight menu). In an individual project, every mark goes straight to the reference layer.
+
+Three extra controls appear in the interface in collective projects:
+
+- **`View:` selector** (in Coding and in Reading): chooses whose highlights are shown (all the individual ones, yours, a colleague's or the reference layer). You always code in your own layer, even while viewing another. Under blind coding, the selector disappears.
+- **`admin` button** (in the header, for the administration only): click it, and it becomes **`● focus`**. You start coding with a member's clean view, without changing your permissions (the Scheme screen is hidden meanwhile); another click goes back.
+- **Attributes, memos and Charts in a team:** in the **Attributes** tab, each person answers in their own layer, and the colleagues' answers and the reference appear below the field; in **Memos**, all texts are shared with the team (even someone with a read-only role can comment), and, if a colleague saves the same memo while you are writing, the field says so: **see what is stored** shows their text before you decide; in **Charts**, the **Coders** tab always counts the individual layer ([what it measures](#graficos)), and **Code × Attribute** uses the attribute's reference value or, in a document that does not have one yet, each person's answers.
+
+#### A team that cannot use the cloud {#equipe-arquivo}
+
+When the ethics committee or the institution rules out any server, the team can work with a `.qualilab` file, with a limit you had better know **before** designing the study: **in a file, QualiLab counts everybody as one single person.**
+
+- Each person's name (set it in **My account** before starting) is recorded on every mark, answer and note. But Reconciliation and the Coders chart do not tell apart who marked what, and a second person who applies the same code to the same passage adds nothing.
+- **Two copies do not come together.** Importing a colleague's `.qualilab` adds their documents and codes as new ones: you end up with everything twice.
+
+**What works:** a single file, in a folder controlled by the institution, with **one person at a time** (close it before passing it on). Divide the corpus by documents, talk about the difficult cases and record the decisions in the memos.
+
+**If the method requires independent coding,** to compare people, use the [group cloud](#criar-nuvem). It is worth telling the committee what it is: a server created in the team's own account, with the data in São Paulo if the team wants, which QualiLab's author cannot reach. The **Where the data lives** panel has that text ready.
+
+#### For those who were invited: joining the cloud and the project {#entrar}
+
+In **With my group ▸ Sign in**, choose a remembered cloud or click **Another cloud…** and type the short name given by the coordination. The first time a short name points to a new server (or when you open a link received from the team), the app shows the address for confirmation (**Check and connect**) before asking for the password: check it with whoever sent the invitation.
+
+Each participant creates their own account (**First time in this cloud? Create an account**); the password can be changed later in **My account**. When the cloud requires a code by email on sign-up or in **Forgot my password**, type all the digits from the most recent email (the code is valid for one hour). If the code does not arrive, see [When someone forgets their password](#senha-esquecida). Once you are in, **My projects** shows your list and the **Join with a code** button to accept the project invitation. Inside the project, you code and answer attributes normally in your own layer.
+
+#### For those who coordinate: creating the cloud and the project {#criar-nuvem}
+
+One person (usually whoever coordinates) creates the cloud a single time; colleagues just join. The cloud is a free Supabase project in that person's account: the database belongs to the group and the material travels straight from the browser to that server, without passing through QualiLab's author.
+
+1. On the start screen, click **With my group ▸ Create my cloud**. Choose a **Short name of the cloud** (3 to 40 unaccented letters, numbers or hyphens; prefer the group's name, not a person's) and the **Region**, which is where the data is stored and cannot be changed later (**São Paulo** keeps it in Brazil; there are also Virginia, Frankfurt, Singapore and Sydney). The app already suggests the closest one, from the computer's time zone; if your research requires another, change it here.
+2. Answer **Do you already have a Supabase account?**. With **Yes, I do**, you go straight to step 3. With **No, this is my first time**, the guide shows what to do in the other tab: create the account (with a real email address, because Supabase blocks accounts made with a temporary one) and the organization, on the **Free** plan, which asks for no card. When you reach *Create a new project*, stop and come back: QualiLab is the one that creates the project.
+3. Click **Authorize on supabase.com**, check the organization and confirm **Authorize QualiLab**.
+4. QualiLab creates the cloud, sets up the database and configures sign-in (about two minutes). Leave the tab open until it finishes.
+5. In **Your group cloud is ready**, check the region where the data is kept (if the screen warns that it is not the one you asked for, and that matters for your research, do not start using it: delete the project on the Supabase dashboard and create another one). Keep the **short name** and the **link** (**Send to my email** opens a ready message in your email program). Click **Download a file with the address** to also save the **Emergency database password**, which comes collapsed on the screen and the app does not store. Then click **Enter and create my account**.
+
+![Create your group's cloud wizard with short name, region and the manual setup option.](manual-img/46a-nuvem-criar.png)
+
+![Final screen of cloud creation, with the short name, the link to share and the emergency password collapsed.](manual-img/46d-nuvem-pronta.png)
+
+**Already have a server or prefer to set it up by hand?** Choose **I already have a server, or I prefer to set it up by hand** to follow five steps (*Create*, *Address and key*, *Database*, *Sign-in* and *Check*). Enter only the **public** key (`anon` or `publishable`), never the *service_role* or *secret* one.
+
+> The cloud created by the wizard does not require email confirmation on sign-up (institutional filters often invalidate confirmation links). Nobody sees a project without the invitation code, but an invitation locked to an email protects less than it seems.
+
+**Creating the project in the cloud:** in **My projects ▸ Create a project**, set the name, **Individual project** or **Collective project**, **AI features** and, if collective, **What each role can do** ([Roles and access rules](#papeis)). Click **Create**. The project type can be changed later in the project pill ▸ **General**: going from individual to collective loses nothing; going from **collective to individual** gathers the codings under one person and, of the attributes, keeps only the reference layer (answers nobody disagrees about go into it; the others are deleted). The app keeps a [mirror](#espelhos) first, and restoring it brings back the project type too.
+
+![Create a project form with individual or collective type, AI features and access rules.](manual-img/03-criar-projeto.png)
+
+#### Roles, access rules and study types {#papeis}
+
+In the **group cloud**, the server enforces permissions directly in the database.
+
+| Role | What it does by default |
+|---|---|
+| **Admin** | Everything; the administration always has exclusive control of the attribute scheme, Reconciliation and the reference layer, deletions, editing the base text, importing other people’s codings, code merges/splits, redaction codes, AI availability, saving AI-generated definitions, invitations, assignment, rules and mirrors |
+| **Member** | Codes in their own layer, answers attributes, adds documents, creates and edits codes (without deleting), edits code definitions, comments and uses AI |
+| **Read-only** | Reads the project and comments through memos and passage notes (ideal for supervisors and reviewers); does not code and does not see Auto-coding, AI or *Use in my assistant* |
+
+When you create a collective project in the cloud, **What each role can do** adjusts the permissions row by row and includes the **Study design** block (**Blind coding**, **Restrictive assignment** and **Attributes as study-design metadata**). Unticking **Edits code definitions** locks the definitions for the other roles: only the coordination changes definitions, and the project window shows **definitions locked**. Four **Study types** fill everything in at once (and can be adjusted later):
+
+| Study type | What it configures |
+|---|---|
+| **Open team** | Everyone sees everything (default) |
+| **Inter-coder reliability** | Turns on **Blind coding** until Reconciliation |
+| **Split the corpus** | Turns on **Restrictive assignment** (each person sees only the documents assigned to them) |
+| **Panel of judges** | Blind + **Attributes as study-design metadata** + frozen instrument (members do not create codes, edit definitions or upload documents) |
+
+![What each role can do block with the four study types and rules by role and design.](manual-img/04-regras-de-acesso.png)
+
+To change it later, open the project pill ▸ **Team ▸ Assignment and secrecy ▸ Access rules…**. Each box takes effect as soon as it is clicked.
+
+#### Invitations, assignment and blind coding {#convites}
+
+In the project pill ▸ **Team**:
+
+- **Who is in the project** lists the members; the administration changes each one's role there.
+- **Invite** (administration): choose the **Role**, optionally an **Email** (only that person can join with the invite), tick **Reusable** if it is for several people and click **Generate invite**. QualiLab sends no email: you send the link or the code. The invite is valid for 7 days for an administrator and for 30 days for the other roles, and the list shows until when.
+- **Project code** (10 characters, seen only by the administration): one for everybody, it grants entry as a **Member** through **My projects ▸ Join with a code**. **Change the code** (administration) creates another one in its place; whoever is already in the team does not have to do anything.
+
+![Team panel, with the invite by role, the optional email lock and the sharing options.](manual-img/05-convite.png)
+
+QualiLab **does not send email**: share with **Copy link** (it already carries the group cloud's address), **Copy code** or **Open email**. The bin icon revokes unused invitations. In **Who is in the project**, change roles or remove participants (the project is never left without an administrator).
+
+**Who leaves and who comes back.** Someone who was **removed** only comes back with a new invite: the project code and the earlier invites stop working for that account. Whoever knows the code (because they came in with it, or have been an administrator) could return with another account, so the app offers to change it right after the removal; also check the list for an open **Reusable** invite. Someone who **left on their own** comes back with the project code, with the role they had and at most as a member. When someone stops being an administrator, the invites that person created stop working.
+
+In **Assign documents…**, tick the document × researcher grid (the **C** badge shows who has already coded; type part of the name to find a document) or use the **automatic round-robin** (it sets how many people per document and replaces the previous plan). Without **Restrictive assignment** (in **Access rules**, in the same window), the grid is only a plan. To compare coders, assign the same document to two or more people and turn on **Blind coding** before the first highlight. While blinding is on, the reference layer, the `View:` selector, Reconciliation and *Use in my assistant* are hidden from members; if **Attributes as study-design metadata** is on, the consolidated attributes remain visible and the Report records this choice automatically.
+
+![Assignment and secrecy window, with the grid of documents per researcher.](manual-img/13-distribuir.png)
+
+#### Reconciliation by folders, I agree and I disagree {#reconciliacao}
+
+Open **Code ▸ Reconciliation** (it only exists in a collective project and is hidden from members under blind coding). Individual marks are never deleted; the coordination builds the **final** layer (the reference layer). A **group** gathers overlapping marks of the same code in the same document, and the bar at the top tracks progress.
+
+![Reconciliation entry screen with progress bar, four folders by decision and folders by document.](manual-img/31-reconciliacao.png)
+
+| Folder | What it gathers | Expected gesture |
+|---|---|---|
+| **Diverge** | Different cuts, a rival code on the same passage, someone read and did not mark, or there is an **I disagree** | Read, discuss, justify and decide |
+| **Everyone agrees** | Same cut and same code by everyone who read the document | Check and use **Consolidate everything** in batch (it only exists here) |
+| **Only one person marked** | One person marked and the others who read did not | Decide whether the passage goes into the reference layer |
+| **In the reference** | Groups already consolidated | Consult or **remove from the final layer** |
+
+Below appear folders **By document** (the most divergent first) and **By code**. Use **Filters** to narrow by coder and attribute, **all folders** to go back to the entry screen and **previous pending / next pending** to move through the current folder.
+
+In the **Diverge** cards, names in dotted outline show who read the document and did not mark that code, the **character ruler** shows where each cut starts and ends, and a band warns when there is a **rival code** in the same place:
+
+- **I agree:** creates a mark of yours on the passage.
+- **I disagree:** records that the code does not apply there, without deleting anyone's mark.
+- **justify:** records the argument in the card's **Justifications** section.
+- **Consolidate into the final** (administration): takes the decision to the reference layer (**remove from the final layer** undoes it).
+- **see in the document:** opens the passage in Reading, with what is around it. The browser's **Back** brings you to the same card.
+
+![Card in Diverge showing the boundary ruler and the participants who did or did not mark.](manual-img/32-divergem.png)
+
+![I disagree verdict with a justification recorded in the divergence card.](manual-img/33-discordo.png)
+
+**Attributes tab:** at the top of Reconciliation, it lists each attribute by number of divergences. Click to compare individual answers (`✓` same as the reference layer, `✗` different, `·` no reference layer) and build the reference layer (coordination): **consolidate**, beside an answer, puts that answer in it; the **Reference** field takes another one. **consolidate where everyone agrees** does it at once for the answers that two or more people gave alike, in the open attribute or, at the entry of the tab, in the whole project. In **Your answer**, each person changes their own. A blank answer does not count as a divergence.
+
+![Attributes tab of Reconciliation with the folder for Posição sobre o uso de IA ("position on AI use") open: each person's answers and the final value, document by document.](manual-img/34-categorias.png)
+
+**Reviewing in the Reading context:** in **Reading ▸ Documents**, the right click on a colleague's highlight also offers **I agree**, **I disagree** and **justify**, and **next pending ↓** takes you to the next highlight without a verdict.
+
+#### When someone forgets their password {#senha-esquecida}
+
+**Forgot my password** sends a code by email. If the cloud does not have its own email service (which is the case for clouds created by the assistant), Supabase only delivers messages to people in the account that created it, so the code never reaches the other colleagues. The **Send password recovery** button in the Supabase dashboard uses the same route and does not help either. In that case, whoever created the cloud sets a temporary password:
+
+1. In the Supabase dashboard, open the cloud’s project and go to **SQL Editor**.
+2. Paste the command below, change the password and the email, and click **Run**.
+
+```sql
+update auth.users
+   set encrypted_password = extensions.crypt('temporary-password', extensions.gen_salt('bf'))
+ where email = lower('person@example.com')
+returning email;
+```
+
+3. If the email appears in the result, the password has changed. If nothing appears, there is no account with that email.
+4. Give the password to the person, who signs in with it and changes it in **My account**.
+
+For the codes to reach everyone, set up an email service in Supabase, under **Authentication ▸ Emails ▸ SMTP Settings**.
+
+#### Keeping the server up to date, PDFs in the cloud and offline work {#servidor-dia}
+
+Some versions of QualiLab update the structure of the database. If the server is behind the app, the status bar shows **server out of date**. Whoever administers the Supabase account clicks **Update the server ▸ Update through supabase.com** to apply the update without touching the data (it runs completely or not at all). The manual alternative (**I prefer to do it by hand**) is to run `schema.sql` in the Supabase SQL editor, an operation that is safe to repeat. Do it soon: without it, renaming an attribute option and opening the [Connection canvas](#quadro-conexoes) may not work, and the [mirrors](#espelhos) of big projects take longer.
+
+**Paused cloud.** On the free plan, Supabase pauses a cloud that goes about seven days with almost no use. The data is still kept, but nobody gets in until it is brought back. QualiLab warns that **the cloud is not answering and seems to be paused**: whoever created it clicks **Bring the cloud back ▸ Bring it back through supabase.com**, authorizes and waits a few minutes; the others in the group only have to tell whoever created it. By hand, the button is **Resume project**, on the Supabase dashboard. A cloud can be brought back for up to a year after the pause; before a long break, download a `.qualilab`.
+
+- **Original PDFs in the cloud:** when you upload a PDF, QualiLab asks whether the **original file** also goes up to the server. It contains the whole document (which the database administrator and the team will be able to open); if you do not upload it, the **original** view and OCR on another device are not available.
+- **Scheme synchronization:** passage marks and attribute answers show up live for colleagues. New or changed documents, codes and attributes arrive in a few seconds (or in about a minute, if somebody is using an earlier version of the app), and a code that was just created arrives with the first passage marked with it. Connections and canvases require reloading the page (`F5`).
+- **Offline work:** if the internet drops while you use the cloud, the project pill warns of the disconnection and day-to-day actions (codings, attributes, verdicts and notes) go into a local queue in this browser; the **N changes waiting to be sent · try now** notice lets you resend when the network is back. Structural changes (documents, code tree, connections, canvases, imports) require a connection and warn immediately if they fail; on the [Canvas](#quadro-conexoes), what could not be saved goes back to what it was. To work offline for a long time, export a `.qualilab` beforehand.
+
+---
+
+## Part 2 — Making the most of QualiLab {#parte-2}
+
+### Before you start: ethics, sensitivity and design {#antes-de-comecar}
+
+#### Classify the material before importing it {#classificar}
+
+| Level | Example | Group cloud | Remote AI | Publication |
+|---|---|---|---|---|
+| **Public or synthetic** | Public decisions, open data, fictional study | Yes | Yes | Yes |
+| **Sensitive** | Interviews without a formal restriction on leaving | Yes, knowing who administers the server (São Paulo region) | With your own key and redaction checked, or a local model | Case by case, via the publication copy |
+| **Restricted or confidential** | A committee that forbids the data leaving, identifiable clinical data, sealed court proceedings | **No** (use only a local `.qualilab` file) | **Off**, or **local Ollama** with the app running locally | **No** |
+
+When in doubt, treat the material at the most restrictive level. The group cloud protects the material from third parties and controls roles, but whoever administers the server on Supabase can reach the database. The **Where the data lives** panel, in the project pill, summarizes, in language ready for an ethics committee, where the material is stored and who can access it.
+
+#### Decide early what is expensive to change {#decisoes-caras}
+
+Rigorous qualitative research is not the one that piles up the most codes, but the one that can explain every decision. Four choices are cheap before the first document and expensive afterwards:
+
+- **Question and refutation criterion.** Formulate a question that says what you want to understand, in what situation and with which sources. Instead of *"how is AI used?"*, *"who checks AI answers, in which tasks and with what consequences for deadlines?"* guides concrete searches and makes clear what evidence would contradict the initial hypothesis.
+- **Alone or in a team, and what for.** If independent comparison between people is part of the method (reliability or a panel of judges), the project is created collective, in the **group cloud** (in a file it [is not possible](#equipe-arquivo)), and **blind coding** is turned on before the invitations. What someone has already seen cannot be unseen.
+- **Sensitivity of the material.** It defines where the project lives and whether remote AI can come in (table above and [Anonymization and the publication copy](#etica)).
+- **Unit of coding.** Agree on how much text a passage takes. A practical rule works better than a rigid size: *the smallest portion that, read on its own, supports the code; include the previous sentence when it says who is speaking or what a pronoun refers to*.
+
+#### The project memo as a methods diary {#diario-metodo}
+
+Start the study by opening the **Project memo**: write down the question, the criteria for including documents in the corpus (what went in and what was left out), the unit of coding and the team's position. At every turn, add a dated line saying what changed, why and which earlier documents need to be revisited.
+
+In the example study, the memo records the turning point of the analysis: *"a hipótese inicial apostava em divisão etária. Dois casos negativos (ENT-05, 57 anos; ENT-06, 52 anos) e o debate no GF-01 deslocaram a explicação para a posição na hierarquia."* ("the initial hypothesis bet on an age divide. Two negative cases (ENT-05, 57; ENT-06, 52) and the debate in GF-01 shifted the explanation to position in the hierarchy.") A note written in the heat of reading is worth more in the methods section than a page reconstructed from memory months later.
+
+> **Rule of thumb:** every reading that changed what you think becomes a line in a memo. Rigour is not freezing early; it is making each revision intentional and traceable.
+
+---
+
+### The instrument: attributes and a living codebook {#livro-codigos}
+
+#### Attributes are the axis of comparison {#categorias-comparacao}
+
+Because attributes live in the same project as the codes, you get rid of the parallel spreadsheet and feed the Reading folders, the Reconciliation filters and the **Code × Attribute** chart directly. Make the most of this with discipline:
+
+- **Create an attribute only if you are going to filter, compare or count by it.** Each extra column is work repeated in every document.
+- **Choose the type for the analysis to come.** Number lets you sort and export as a number; Date accepts partial dates (`//2026`) without inventing days; Open Text is for reading, not for percentages.
+- **Separate observable fact from interpretive judgment.** *Tipo de fonte* ("source type") is study-design metadata (remember that a focus group, a written policy and a field note have different conditions of production, even when they sit side by side in Reading). *Posição sobre o uso de IA* ("position on AI use"), on the other hand, is a judgment: it needs a tie-breaking instruction and reconciliation of the reference layer like any code.
+- **The description is the instruction.** In the study, *Posição sobre o uso de IA* ends like this: *"julgue pelo que a pessoa faz ou autoriza, não apenas pelo tom emocional. Fontes institucionais e notas de campo recebem Não se aplica."* ("judge by what the person does or authorizes, not only by the emotional tone. Institutional sources and field notes get Não se aplica", "not applicable".) Changing the description in the middle of a round changes the rule of the work; that is why QualiLab only saves when you click **Save**. Record any revision in the project memo and use **Allow “Not informed”** to separate missing data from a negative answer.
+
+#### Inductive, deductive and abductive {#inducao-deducao}
+
+Choosing between starting to mark directly on the [Coding](#codificar) screen or building the [Scheme](#esquema) first is a choice of method. Know where each part of the scheme comes from and make it explicit in the memo:
+
+- **Deductive:** build families, attributes and code definitions in the **Scheme** before reading, and lock the definitions for the round.
+- **Inductive:** read openly, creating codes on the spot (**+ Create new code**), including [in the speaker's own words](#marcar-casos), and organize them later in the Tree or the Map.
+- **Abductive (mixed):** start from a few theoretical axes, add empirical subcodes and record each version of the codebook.
+
+Whatever the approach, avoid one code per sentence (a label that appears once is usually a detail of the case, not a theme) and keep the tree shallow, at two or three levels.
+
+#### A code definition that decides hard cases {#verbete-decide}
+
+The codebook is the set of code definitions, and it is what makes the tenth interview get coded with the same criterion as the first. A four-line structure settles most doubts:
+
+> **Definition:** use of AI at work outside the approved channels or hidden from superiors.  
+> **Includes:** a personal account on the phone, quickly switching tabs when the partner walks by.  
+> **Excludes:** open testing led by someone with decision-making authority (→ *Experimentação de quem autoriza*, "experimentation by those who authorize").  
+> **Tie-breaker:** if there is concealment from the hierarchy, it is *Uso na sombra* ("shadow use"), regardless of the device used.
+
+The line that does the most work is **Excludes**, because it names the neighbouring code with which the boundary tends to blur. Families also have a definition, used to guide the choice among their child subcodes.
+
+#### Pilot, adjustment, mirror and freezing {#piloto}
+
+1. **Pilot (2 or 3 contrasting documents):** the same people apply the same definitions and compare in Reconciliation.
+2. **Read what the pilot says about the instrument:** different cuts call for a delimitation rule; competing codes on the same passage call for an *Excludes* clause; a code that is never used or used for everything calls for merging or splitting.
+3. **Adjust, record and mirror:** correct the definitions, note in the project memo the date, the reason and which documents will be reviewed, and save a **labelled mirror** (*End of pilot*).
+4. **Freeze for the round:** in the cloud, untick **Edits code definitions** for the other roles (**definitions locked**); in a local file, record the freezing date in the memo. New ideas during the round go into a separate memo and only come in at the next phase.
+
+---
+
+### From coding to interpretation {#interpretacao}
+
+#### Frequency shows where to look, it does not prove {#caso-negativo}
+
+A number in the Charts is the start of a question, not the conclusion. Twelve codings in one long interview tell a different story from twelve spread across ten participants, and the counts vary with the layer chosen in **`View:`**. Practise the cycle **count → read → contrast → revise**:
+
+1. Look at the pattern in the **Charts** (note that the `(no value)` column in **Code × Attribute** reveals attributes nobody answered; click it to see the passages).
+2. **Click the bar or cell** to read the real passages in **Reading ▸ Passages**.
+3. **Look for the negative case:** search for where a code *should* have appeared and did not (use the project search and **`≈ similar terms`** too). Explaining the exceptions (like ENT-05 and ENT-06 in the example) strengthens the argument far more than piling up confirming quotations.
+
+#### Reorganizing is formulating an argument {#reorganizar-argumentar}
+
+[Merging](#juntar-codigos) claims that two codes express the same phenomenon; [splitting](#dividir-codigo) claims that the material supports an analytic distinction. Before any structural change, read all the code's passages in a row in **Reading ▸ Passages**, create a mirror and update the code definition while the criterion is fresh. The **(general)** subcode keeps the pending sorting instead of hiding decisions not yet taken.
+
+#### Chain of memos and theoretical connections {#memos-analiticos}
+
+| Where to write | Role in the analysis |
+|---|---|
+| **Passage note** | Explains why *this* passage got *this* code (goes to the ATI and the W3C) |
+| **Document memo** | Summarizes the case, its conditions of production and which other cases it speaks to |
+| **Code definition** | Defines the boundaries and rules for applying the code |
+| **Project memo** | Records the question, the design, revisions of the instrument and theoretical syntheses |
+| **Connection** | Asserts a theoretical relation between codes or attributes (*is cause of*, *contradicts*), anchored in evidence |
+| **Project memory (AI)** | Facts and already refuted hypotheses that the AI must respect in the next rounds |
+
+In the study, the memo of ENT-07 records that *"considero que o uso em contas pessoais acabou"* ("I consider that use on personal accounts has ended") is contradicted by ENT-02 and by GF-01: a contradiction that only shows up when the cases are read together. In the same way, comparing a **Connection** (what you argue) with the **Co-occurrence** (what actually overlaps in the text) often reveals gaps or discoveries. To see a whole hypothesis at once, put together a [Connections canvas](#quadro-conexoes) with only its codes.
+
+---
+
+### Rigour in a team: blinding and reconciliation {#cegueira}
+
+#### Independence before the conversation {#por-que-cegar}
+
+Someone who saw a colleague's marks before marking is not being compared: they are being influenced. **Blind coding** guarantees independent readings at the source because the server prevents members from seeing other people's work before Reconciliation ([how to configure it in Part 1](#convites)). Choose the design that fits your goal: **Inter-coder reliability** (the same documents for two or more people, blind), **Split the corpus** (assignment without overlap when the focus is coverage) or **Panel of judges** (blind with a frozen instrument).
+
+If you turn on **Attributes as study-design metadata**, consider first whether knowing the document's consolidated attribute might bias the reading; when it is on under blinding, the Report states this configuration with no option to hide it.
+
+#### Divergence is data, not an error to erase {#divergencia-dado}
+
+Consolidating the **reference layer** never deletes the **individual layers**. You keep both records: what each person saw independently *before* the conversation and what the team stood by *after* deliberating. Before opening reconciliation, save a mirror of the state after the individual reading and go through the folders methodically:
+
+1. **Diverge** first and calmly: identify whether the disagreement came from the boundary of the cut, the border between rival codes, the reading of context or an ambiguous code definition.
+2. **Only one person marked:** ask whether the others missed it or one reader had a legitimate perception.
+3. **Everyone agrees** last: check a sample before using **Consolidate everything** in batch (the batch only exists here so as not to run over disagreements).
+4. **In the reference:** keep it as an auditable record, reopening cases if a rule changes.
+
+**Justify by the evidence, not by seniority.** Use **justify** in the hard cases, citing the code definition and the passage (in the study, Beatriz disagreed with *Uso na sombra* on ENT-04: *"O trecho fala da falta de formação, não de uso escondido."*, "The passage is about the lack of training, not about hidden use."). Include the coders in the deliberation and record divergences that remain when there is no basis for a single synthesis: the reference layer should reflect an explicit decision, not the mark of whoever speaks loudest.
+
+#### Reading and reporting agreement honestly {#concordancia}
+
+- **State the layer:** with `View:` on all layers, frequency grows with the size of the team. For the study's results, analyze the reference layer; to study agreement, analyze the individual layers.
+- **Double coding is not divergence:** if everyone applied two codes to the same passage, both groups end up in *Everyone agrees*.
+- **The Coders chart does not measure agreement:** it counts how many codings each person made and how many people used each code. If the journal asks for kappa or alpha, start from the **CSV (coded passages)**, which has the author, the layer and the position of each passage, define the unit and the overlap rule and describe the calculation.
+- **AI in the individual round changes what is measured:** agree beforehand whether AI suggestions go into the individual layers during a reliability round.
+
+---
+
+### Anonymization and the publication copy {#etica}
+
+#### Structural redaction protects passages; anonymization protects people {#censura-limites}
+
+QualiLab's redaction is structural because the marking follows the passage into every output made for third parties (reports, AI prompts and *Use in my assistant*), while working files go out in the clear for lossless interchange ([full matrix](#censura-saidas)). But QualiLab **does not anonymize on its own**. Think in five layers of protection:
+
+| Layer | What to check |
+|---|---|
+| **Collection and consent** | Does the participant know where the data is kept, who has access and whether there will be AI or publication? |
+| **Storage** | Do the local file, group cloud, synced folders, mirrors and `.qualilab` copies respect the access and disposal protocol? |
+| **Body of the text** | Have direct identifiers (names, contacts, places) been redacted and closed with **Repeat Coding** (including **Free text** for acronyms and variants)? |
+| **Indirect identification** | Does a combination of rare job title, date, organization size and sequence of events make it possible to recognize someone even without a proper name? |
+| **Metadata and screen** | Are document titles, attributes, memos and notes (which redaction does **not** mask) clean? In meetings, remember that redacted passages remain readable in the reader. |
+
+Practise **minimization** (take only the attributes you need) and do an **adversarial reading** of the report preview, asking whether someone from the community studied could recognize the participants. If a passage remains sensitive even when masked, leave it out of the public version and state the access restriction.
+
+#### The lab, the publication copy and the external key {#laboratorio-copia}
+
+Keep three pieces physically separate:
+
+1. **The lab (full `.qualilab`):** where the team works with the data as collected, kept under controlled access for the period set by the ethics committee (remember that mirrors and internal backups also fall under the retention and disposal policy).
+2. **The publication copy:** created with **export ▾ ▸ .qualilab** and imported into a new project. In it, replace titles with neutral labels (`ENT-01`), generalize or suppress rare attributes, reread all memos and notes and close the redaction in the body of the text. Generate the ATI, W3C and Standard Report only from this copy.
+3. **The identification key** (`ENT-01 = real name`): kept **outside** QualiLab and outside the working files.
+
+---
+
+### Critical and responsible use of AI {#ia-critica}
+
+#### Decide first, declare afterwards {#decidir-declarar}
+
+There are two legitimate reasons to restrict AI: a study that needs to **declare** that it did not use it, and a coordination that does not want model suggestions mixed with human judgment in a reliability round. **Off** blocks even the coordination, to support the claim *"nobody here uses it, me included"*. It is not a technical block against copying text by hand: what the lock prevents is bulk automation, while the Report's statement separates **availability** from **recorded use**.
+
+#### Minimum protocol: the AI proposes, you decide {#ia-propoe}
+
+No screen records anything on its own, but the bigger risk is **automation bias** (approving batches out of fatigue). Six steps preserve your authorship:
+
+1. **Authorization:** check consent, sensitivity and the provider route before turning AI on.
+2. **Purpose:** define the task and treat AI as a **second reading**, never as the first interpretation. *Suggest Coding* answers *"what did I miss?"*; *Organize Codes* helps you see redundancies, but does not know the theoretical distinctions of your argument.
+3. **Material and prompt:** treat **Configure Prompt** as part of the method. Choose the minimum needed, review redaction, OCR, stance, memos and cuts, and save the record of the selection.
+4. **Model and cost:** check the official list, verify tool support when needed and record provider, model and date.
+5. **Validation at the source:** every output is a hypothesis. Start from what the app already shows: the [check of the quotes](#conferir-citacoes), under the answer, and the lookup cards, in **Explore with AI**, which say how much of the corpus the model actually read. Then open in **Reading** each quote you intend to use and read around it, more carefully for those with **≈ approximate location**. A fluent answer is not an answer supported by the material.
+6. **Record:** save relevant conversations, approve memories with judgment and describe in the text exactly at which stage AI came in and how each finding was verified (including uses through an external assistant via MCP, which do not enter the app's internal statement on their own).
+
+#### Memory against repeated errors, and blind evaluation as a yardstick {#ia-regua}
+
+Use the **Project memory** to record explanations already knocked down by the material. In the study, Beatriz recorded: *"Idade não explica a adoção neste corpus: ENT-05 e ENT-06 são casos negativos. Não use faixa etária como explicação sem citar os dois."* ("Age does not explain adoption in this corpus: ENT-05 and ENT-06 are negative cases. Do not use age group as an explanation without citing both.") This way, the following rounds stop insisting on a hypothesis already refuted. Under blinding or assignment, each person sees only their own memories and those of the reference layer.
+
+Two Auto-coding features serve to **test the clarity of your instrument** as someone from outside the room would:
+
+- **Blind evaluation (Suggest Attributes):** answers without seeing the reference layer, the Memo for the AI or the memory. High divergence proves neither an AI error nor a human success: it signals that the instruction may be ambiguous or that the reference layer deserves review. Do not confuse a missing answer with conceptual divergence.
+- **Define Attribute (training + held out):** makes explicit the rule that would explain your answers and tests it on reserved documents. Focus on the **Cases the rule does not explain**: 100% accuracy in training is a sign of overfitting, and repeating cycles over the same set makes the measure optimistic (reserve fresh cases for a clean test). Use both as a yardstick for the instrument, never as an automatic reference layer.
+
+#### Choosing a provider honestly {#provedor}
+
+> **Rule of thumb:** if you would not paste this data into a commercial chat (ChatGPT, Gemini or Claude), do not send it through an API in the cloud. The API changes policy clauses, not the fact that the data goes out to a third party.
+
+Free tiers usually train on the content; paid APIs usually do not train, but keep data for a few days, and policies change: trust the provider institution, not just the clause. **OpenRouter** makes it easy to compare models and prices, but adds an intermediary to the route (a point against it for sensitive data). The **Use in my assistant** feature uses your personal subscription on a reduced, masked copy (`QualiLab-MCP.qualilab`), subject to the policies of the chosen assistant. For **restricted** material, use only **Ollama** running on your machine with the local app, or keep AI **Off** (*Repeat Coding* and `≈ similar terms` keep working offline).
+
+---
+
+### Analytic transparency, ATI and final check {#transparencia}
+
+#### Verifiable evidence alongside the interpretation {#evidencia}
+
+Transparency in qualitative research is not a promise of mechanical replication: it is letting readers and reviewers examine the path from source to interpretation, within the ethical limits of the study. It is gradual and it is yours: you choose what to open, to whom and when.
+
+Work backwards from each claim in the article: locate the passage that supports it, check the analytic note, verify the layer and look for the case that puts it under strain. The **Interactive Report (ATI)** (inspired by *Annotation for Transparent Inquiry*, from the Qualitative Data Repository) delivers an offline page with masked documents, clickable highlights, passage notes and code definitions, ready to attach as supplementary material (Zenodo, OSF, an institutional repository or GitHub Pages). The **W3C** output delivers the same in an open annotation standard. **Finish Reconciliation before exporting:** ATI and W3C take the reference layer, and documents still under review would come out incomplete. In double-blind review, tick **Hide authorship** (knowing that this hides coders, not participants).
+
+#### Every number with its base {#numero-base}
+
+When you take `SVG` or `PNG` figures into the manuscript:
+
+1. **Copy the baseline into the caption:** number of documents, codings, layer and filters applied.
+2. **State the unit:** coding (application by a person) or passage (a distinct piece of text).
+3. **Click the bar or cell before citing:** no number goes into the text without being checked against the real passages. Turn on **Patterns on the bars** when the publication may be printed in black and white.
+
+#### Combining the trail, the memos and the mirrors {#trilha}
+
+The **Audit trail** tells *what* was done and *when*; the **memo** explains *why*; the **labelled mirror** (and the archived `.qualilab`) fixes *which state* of the project produced the result. Link the three by date or by round: a line in the memo such as *"Rodada 2, após revisar o verbete de Uso na sombra, reavaliamos oito documentos e mantivemos três casos limítrofes"* ("Round 2: after revising the definition of Uso na sombra, 'shadow use', we re-assessed eight documents and kept three borderline cases") gives methodological meaning to the batch listed in the trail. For the methods section, put this trio together with the **Report statements** (AI, history and design), the **trail CSV**, the QualiLab **version** and the software DOI.
+
+#### "Before publishing" checklist {#lista-conferencia}
+
+- [ ] The **Project memo** records the question, the sample, the delimitation rule and every revision of the instrument, with dates.
+- [ ] Each code used in the analysis has a **code definition** with definition, includes, excludes and a tie-breaking rule.
+- [ ] In a team: there was a pilot, the codebook was frozen before the round and **blind coding** was on before the first highlight.
+- [ ] The **Diverge** folder is empty, or whatever remained in it has a recorded justification.
+- [ ] Every chart number has a unit (passage or coding), a layer and a baseline in the caption, and was checked against the passages.
+- [ ] Negative cases were searched for and recorded in a memo.
+- [ ] Every claim coming from AI was verified at the source; the project's AI configuration matches what you declare.
+- [ ] The public outputs were generated from the **publication copy**; titles, attributes, memos and notes were reread; redaction was closed with **Repeat Coding** (passages and free text) and search, and went through an adversarial reading.
+- [ ] The **Before publishing** box was reviewed and the statements on AI, history and design are consistent with the methods text.
+- [ ] The lab `.qualilab` is in a controlled archive, the label × person key is outside it, and the QualiLab **version** and DOI are noted for citation.
+
+---
+
+### Troubleshooting, shortcuts and glossary {#problemas}
+
+#### Troubleshooting {#sintomas}
+
+**Files, saving and recovery**
+
+| Symptom | What to check and do |
+|---|---|
+| I do not see **New file** or folder backup | Local file features require **Chrome** or **Edge**; in Firefox or Safari, use the draft or the cloud |
+| Downloaded app (`index.html`) opens blank | Open it at [qualilab.app](https://qualilab.app), install it as an app or serve the folder (`python -m http.server 8000` and go to `http://localhost:8000`) |
+| The project opened empty | Check the app address, the browser, the account and the chosen cloud; in a file, reopen the correct `.qualilab` |
+| Red band **"were NOT saved"** | Download the `.qualilab` immediately with the backup button; free up space in the browser or move to a file or the cloud |
+| Double-clicking the `.qualilab` opens another program | [Install the app](#onde-mora) and associate the `.qualilab` extension with **QualiLab QDA** in *Open with* |
+| I imported a colleague's `.qualilab` and everything is there twice | The app adds, it does not put together ([why](#equipe-arquivo)). Open project pill ▸ **Mirrors** and restore the mirror kept before the import |
+| I merged two codes by mistake | Restore the mirror kept before it, in project pill ▸ **Mirrors**. The definition of the absorbed code only comes back this way |
+| I deleted a document, code or attribute by mistake | `Ctrl+Z` only undoes passage marks. Open project pill ▸ **Mirrors ▸ Restore** or import an external `.qualilab` copy (a deleted PDF does not come back through the mirror) |
+
+**Documents, screens and import**
+
+| Symptom | What to check and do |
+|---|---|
+| The PDF came in empty, scrambled or with corrupted characters | Check the **original** view, run **⋯ ▸ ◎ OCR** before coding, use **Code by area** or prefer `.docx`/`.txt` |
+| `.xlsx` does not load, or a QDPX attribute came with the wrong type | `.xlsx` needs internet the first time (or save it as `.csv`). Adjust inferred types in **Scheme ▸ Attributes** |
+| I cannot apply a code: it does not take the passage | It is a family (hollow square). Open it and apply one of its subcodes, or create one |
+| The number next to the code does not match the one in the Charts | In Coding, the tree counts only the open document; in the Scheme and in the Charts, the whole project. And the count is of [codings, not passages](#leitura) |
+| The spreadsheet opened in Excel with everything in a single column | Use **Data ▸ From Text/CSV** to open it, or see [Filling in attributes from a spreadsheet](#atributos-planilha) |
+| A screen or panel disappeared | In a narrow window, open the drawer in the top left corner; reopen the panel with its button in the bar. Reconciliation only exists in collective projects outside blinding; Scheme disappears in **● focus**; AI depends on the project and the role |
+| The Report or an aggregate screen is slow | Reduce filters or the selection; in large projects, use **Build the preview** on demand |
+
+**AI, models and limits**
+
+| Symptom | What to check and do |
+|---|---|
+| Amber AI badge, or the AI screens disappeared | Click the **AI badge** in the header: the window shows whether AI is on in the project and whether the key or the model is missing |
+| The AI left out documents or stopped halfway | Look for the limit warning band (≈400 thousand chars/doc or ≈600 thousand in total) and select fewer documents |
+| *Define Attribute* or *Explore with AI* fails on OpenRouter | Choose a model without the **no tools** mark and look up the official list again |
+
+**Cloud, team and synchronization**
+
+| Symptom | What to check and do |
+|---|---|
+| A colleague does not see new codes or attributes | They arrive in a few seconds, or in about a minute if somebody is using an earlier version of the app. Connections and canvases require reloading the page (`F5`) |
+| Sign-up code refused, or "email limit" | Type all the digits from the most recent email (valid for one hour), check spam or try **I already confirmed: let me in**; if the server's hourly quota is reached, wait |
+| **"server out of date"** | Whoever administers the Supabase account opens **Update the server ▸ Update through supabase.com** (it does not delete data) |
+| **"seems to be paused"**, or nobody can sign in after days without use | Whoever created the cloud clicks **Bring the cloud back** ([Paused cloud](#servidor-dia)); the data is still kept |
+
+When reporting a bug at [github.com/LuizPF42/QualiLab/issues](https://github.com/LuizPF42/QualiLab/issues), give the **version** from the status bar, the browser, the storage mode and the steps to reproduce it. Never attach sensitive data from the corpus.
+
+#### Complete shortcut map {#atalhos}
+
+| Shortcut | What it does |
+|---|---|
+| `Ctrl+K` (`⌘K`) | Opens the **commands** (go to a screen, to a document, to the passages of a code or to an action, including downloading the `.qualilab`; what you type can also be searched for in the text) |
+| `?` | Shows the shortcut map inside the app |
+| **Right click** on the selection / on the highlight | Applies a code / opens the mark's menu |
+| `1` to `5` | With text selected, applies one of the five recent codes |
+| `/` | Goes to the code tree filter (`Enter` applies or creates) |
+| `↑` `↓` | Go through trees, lists and menus; `Enter` chooses |
+| `←` `→` | Close and open a family, in the tree; go from one screen to another, in the menu on the left |
+| `Enter` / `Shift+Enter` | Next / previous occurrence, in **find** |
+| `1` to `9` | In the [Split into subcodes](#dividir-codigo) screen, send the focused passage to that column |
+| `Ctrl+S` (`⌘S`) | Saves everything that was typed and not saved yet |
+| `Ctrl+Z` (`⌘Z`) | Undoes the last mark applied or removed in the session |
+| `Delete` / `Backspace` | Removes the focused highlight, with an **undo** notice |
+| `Ctrl+P` | Prints the open screen, whole |
+| `Esc` | Closes a menu, search, palette, panel open over the screen (narrow window) or window |
+
+#### Essential glossary {#glossario}
+
+| Term | Meaning in QualiLab |
+|---|---|
+| **ATI** | Interactive Report inspired by *Annotation for Transparent Inquiry*, linking interpretation, notes and sources in an offline page |
+| **BYOK** | *Bring your own key*: each researcher sets up and pays for their own AI key in the browser |
+| **Layer** | In a collective project, separates each person's **individual** work from the **final** layer (the **reference layer**) |
+| **Attribute** | A property of the whole document (metadata or classification of the case); it does not group codes |
+| **Mirror** | A restore point of the project saved with it (it does not include original PDFs or replace an external `.qualilab` backup) |
+| **Family** | A code with subcodes; it organizes the tree and adds up the children's marks, without taking highlights directly |
+| **Reference layer** | The final layer consolidated by the coordination in Reconciliation |
+| **Memo** | Analytic text linked to the project, a document, a code or a passage |
+| **OCR** | Optical character recognition on scanned pages, run locally in the browser |
+| **QDPX / QDC** | Open REFI-QDA formats for exchanging projects (`.qdpx`) and codebooks (`.qdc`) |
+| **Reconciliation** | Review, by folders, of the individual layers to discuss divergences and build the reference layer |
+| **Passage × coding** | A distinct piece of text × an individual application of a code by a person and layer |
+| **Code definition** | The operational definition of a code (definition, includes, excludes and tie-breaker) |
+| **W3C Web Annotation** | An open JSON-LD standard used to export passages and notes interoperably |

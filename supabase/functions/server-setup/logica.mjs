@@ -8,7 +8,7 @@
 //
 // WHAT IT CARRIES, AND WHAT IT DOES NOT: it sees, for the length of each call, a short-lived token
 // that the person granted on supabase.com, with the scopes the OAuth app was registered with. It
-// keeps no state, logs nothing it carries, and answers a FIXED list of operations (no generic proxy:
+// keeps nothing of what it carries, logs nothing, and answers a FIXED list of operations (no generic proxy:
 // the page names an operation, never a path). The research data never passes here: the project is
 // created in the group's own account, and the corpus goes from the browser straight to it. Secret
 // API keys are filtered out HERE, so they never reach the browser at all.
@@ -21,6 +21,14 @@
 // Only someone whose Supabase account reaches the project registers a name for it, and the address
 // and key are read from Supabase, never taken from the caller: otherwise a name could be pointed at
 // a look-alike server that collects the passwords typed into it.
+//
+// THE COUNT (dez/2026, decisao do autor): when "create" succeeds, the function adds 1 to the day's
+// total of created clouds (rpc count_usage, supabase/contagem-de-uso.sql, in the project that hosts
+// it). Only the total: not the name, the address, the organization or anything about the caller. It
+// lives HERE, and not as a request from the browser with a box to untick, because the automatic
+// creation passes through this function anyway: a box would promise a choice that does not exist.
+// The entry screen says so in the open (base/contagem-de-uso.js). A failed count never fails the
+// creation.
 //
 // Plain JavaScript on purpose: index.ts (Deno, the Edge Function) imports it, and the Node 20 of the
 // CI imports it to test it with a fake fetch.
@@ -73,6 +81,8 @@ function registry(env, f){
     // that belongs to ANOTHER project breaks the primary key, and PostgREST answers 409
     put: row => f(base + '/rest/v1/cloud_names?on_conflict=ref', { method: 'POST',
       headers: { ...h, Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(row) }),
+    // the usage count: one more created cloud in today's total (only the service role may count this kind)
+    count: kind => f(base + '/rest/v1/rpc/count_usage', { method: 'POST', headers: h, body: JSON.stringify({ p_kind: kind }) }),
   };
 }
 // the key the app connects with, in the order the app picks it (provisionServer: anon, then publishable)
@@ -91,7 +101,8 @@ async function upstreamError(r){
 }
 
 export async function handle(req, env, fetchImpl){
-  const f = fetchImpl || fetch;
+  // OAuth, Management API e cadastro recebem credenciais apenas na URL original.
+  const f = (url, init) => (fetchImpl || fetch)(url, { ...init, redirect: 'error' });
   const allowed = allowedOrigins(env);
   const origin = req.headers.get('origin') || '';
   const ok = allowed.includes(origin);
@@ -156,14 +167,28 @@ export async function handle(req, env, fetchImpl){
       region_selection: { type: 'specific', code: region } });
     if(!r.ok) return reply(502, await upstreamError(r), cors);
     const p = await r.json();
+    // a cloud now exists: count it (see the header). Awaited, because the platform may end the
+    // function when the answer goes out; any failure is swallowed, the creation already happened
+    const reg = registry(env, f);
+    if(reg){ try { await reg.count('cloud_created'); } catch(e){} }
     // the database password is created here and handed over ONCE; nothing keeps a copy
-    return reply(200, { ref: p.ref, status: p.status, db_pass: dbPass }, cors);
+    return reply(200, { ref: p.ref, status: p.status, region: p.region, db_pass: dbPass }, cors);
   }
   if(op === 'status'){
     if(!needRef()) return reply(400, { error: 'ref' }, cors);
     const r = await call('GET', '/v1/projects/' + ref);
     if(!r.ok) return reply(502, await upstreamError(r), cors);
-    return reply(200, { status: (await r.json()).status }, cors);
+    const p = await r.json();
+    // the region too: the last screen of the creation says where the data will be kept, from this answer
+    return reply(200, { status: p.status, region: p.region }, cors);
+  }
+  // bring back a cloud Supabase paused for lack of use. The same scope as creating one (projects:write); whoever does
+  // not reach the project is refused by Supabase itself
+  if(op === 'restore'){
+    if(!needRef()) return reply(400, { error: 'ref' }, cors);
+    const r = await call('POST', '/v1/projects/' + ref + '/restore');
+    if(!r.ok) return reply(502, await upstreamError(r), cors);
+    return reply(200, { ok: true }, cors);
   }
   // ONE request is ONE transaction on the API side: measured 25/out/2026 on a test project (183 KB, 3,004
   // statements and an error in the last one: all undone). An update the database refused leaves the

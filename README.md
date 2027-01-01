@@ -1,84 +1,116 @@
-<p align="center">
-  <a href="https://qualilab.app"><img src="images/logo.png" alt="QualiLab" width="150"></a>
-</p>
-
-<p align="center"><b>Português</b> · <a href="README.en.md">English</a> · <a href="README.es.md">Español</a></p>
-
-<h1 align="center">QualiLab</h1>
+<p align="center"><b>Português</b> · <a href="docs/README.en.md">English</a> · <a href="docs/README.es.md">Español</a></p>
 
 <p align="center">
+  <a href="https://qualilab.app"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/images/logo-escuro.svg">
+    <img src=".github/images/logo-claro.svg" alt="QualiLab QDA" width="360">
+  </picture></a><br>
   <b>o seu laboratório de pesquisa qualitativa</b><br>
   <sub>your own lab for qualitative research</sub>
 </p>
 
 <p align="center">
-  <a href="https://doi.org/10.5281/zenodo.21935682">
-    <img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21935682-1682D4"
-         alt="DOI: 10.5281/zenodo.21935682">
-  </a>
+  <a href="https://doi.org/10.5281/zenodo.21935682"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21935682-1682D4?labelColor=00427A" alt="DOI 10.5281/zenodo.21935682"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licença-MIT-1682D4?labelColor=00427A" alt="Licença MIT"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Versão-2.0.0-1682D4?labelColor=00427A" alt="Versão 2.0.0"></a>
+  <a href="https://qualilab.app/manual-pt"><img src="https://img.shields.io/badge/Idiomas-PT%20·%20EN%20·%20ES-1682D4?labelColor=00427A" alt="Idiomas PT · EN · ES"></a>
 </p>
 
-QualiLab é uma ferramenta **gratuita e de código aberto** para análise qualitativa de dados. Roda inteira em um único arquivo `index.html`: sem instalação, sem servidor próprio, sem assinatura.
+O QualiLab QDA é um software **gratuito e de código aberto** de análise qualitativa de dados (QDA/CAQDAS), uma alternativa a opções pagas como ATLAS.ti, NVivo e MAXQDA. É amigável para quem está começando, sem abrir mão de recursos avançados. Trabalhe sozinho, no seu computador e até sem internet, ou em equipe, na nuvem do próprio grupo. Os dados ficam sob o seu controle, e a IA é opcional.
 
-**▶ [Abrir o QualiLab no navegador](https://qualilab.app)** — é uma URL, não há nada para instalar.
+Abra no Chrome ou no Edge, sem instalação nem assinatura, [instale grátis pela Microsoft Store](https://apps.microsoft.com/detail/9pd7qqgp75g2) ou [baixe o `index.html`](https://github.com/LuizPF42/QualiLab/releases/download/alpha/index.html) para usar sem internet.
 
-**⬇ [Instalar pela Microsoft Store](https://apps.microsoft.com/detail/9pd7qqgp75g2)** — abre sem internet, ganha janela e ícone próprios, e o duplo clique num `.qualilab` passa a abrir no QualiLab. Em outros sistemas, [instale pelo navegador](docs/MANUAL.md#instalar-como-aplicativo-e-abrir-sem-internet).
+<p align="center">
+  <a href="https://qualilab.app"><b>Abrir o QualiLab</b></a> &nbsp; · &nbsp; <a href="https://apps.microsoft.com/detail/9pd7qqgp75g2"><b>Microsoft Store</b></a> &nbsp; · &nbsp; <a href="https://qualilab.app/manual-pt"><b>Manual de uso</b></a> &nbsp; · &nbsp; <a href="https://github.com/LuizPF42/QualiLab-plugin"><b>Plugin (Claude, ChatGPT, Gemini)</b></a>
+</p>
 
-**📖 [Manual de uso](https://qualilab.app/manual-pt)** — guia completo, passo a passo, de todas as telas. O que mudou em cada versão está no [`CHANGELOG.md`](CHANGELOG.md). A interface e o manual também existem em **inglês e espanhol**: a interface segue o idioma do navegador, e **Minha conta → Idioma** troca.
+<p align="center">
+  <img src="docs/manual-img/00-codificar-e-categorias.png" alt="Codificação de uma entrevista no QualiLab: trechos destacados em cores, o menu de códigos aberto sobre a frase selecionada e, à direita, as categorias do documento respondidas." align="top"><br>
+  <sub>QualiLab no navegador, com menus, códigos e categorias.</sub><br>
+  <sup>Experimente com o corpus acima (fictício) no modo rascunho.</sup>
+</p>
 
-> Inspirado por **[Taguette](https://www.taguette.org/about.html)**, **[Magnolia](https://www.caledavis.eu/magnolia.html)**, **[QualCoder](https://github.com/ccbogel/qualcoder)** e **[OpenQDA](https://openqda.org/)** — projetos que merecem o seu apoio; os créditos estão [no fim](#créditos-referência-e-licença).
+| Na pesquisa | O que você pode fazer |
+| --- | --- |
+| Análise qualitativa | Combine códigos nos trechos, categorias por documento e memos de análise. |
+| Análise visual e relações | Estabeleça conexões entre códigos ou categorias, e visualize frequências, nuvens de palavras, co-ocorrências e mais. |
+| Busca semântica | Encontre palavras de sentido parecido em todos os documentos. O modelo roda no seu navegador, sem enviar nenhum texto pela internet. |
+| Trabalho em equipe | Codifique de forma independente, compare decisões e reconcilie divergências. |
+| Privacidade e propriedade dos dados | Trabalhe localmente ou use uma nuvem própria do seu grupo, configurada com as regras de segurança e privacidade pelo próprio QualiLab. |
+| IA opcional, com conferência de citações | A IA vem desativada por padrão. Se optar por usá-la, escolha o modelo e confira o prompt. O QualiLab verifica se ela reproduziu fielmente os trechos citados e, quando possível, se indicou o documento correto. |
+| Escrita científica | Leve tabelas editáveis, citações com referência, gráficos e um rascunho da seção de métodos para o seu artigo ou dissertação. |
+| Quadros de evidências | Reúna trechos que sustentam ou contrariam um argumento e mostre quantos foram selecionados do conjunto analisado. |
+| Ciência aberta | Publique materiais suplementares interativos, documente o processo de análise e declare o uso de IA. |
+| Portabilidade | Salve o projeto em um arquivo `.qualilab` e troque dados com outras ferramentas via QDPX. |
 
-> **A nuvem pública será desativada em 31/12/2026.** O modo nuvem agora funciona com a **nuvem do seu grupo**: um servidor só de vocês, numa conta Supabase de vocês. Esse novo formato prioriza a **privacidade e a propriedade dos dados de pesquisa** de cada usuário. Quem tem projeto na nuvem pública precisa levá-lo antes dessa data; o caminho está em [Modo nuvem: a nuvem é do seu grupo](#modo-nuvem-a-nuvem-é-do-seu-grupo).
-
-> **Antes de usar com dados reais.** O QualiLab é um projeto pessoal, em desenvolvimento ativo, distribuído sob licença MIT, sem garantia de qualquer tipo, e ainda não passou por auditoria de segurança independente. Ele também **não anonimiza** o seu material: a censura mascara só o que você marcou à mão, e só em algumas saídas. Para onde cada modo de uso leva os seus dados, veja [Onde os seus dados ficam](#onde-os-seus-dados-ficam); o que a ferramenta não faz por você está em [Limites e responsabilidade](#limites-e-responsabilidade).
+> [!NOTE]
+> O QualiLab é desenvolvido por [**Luiz Pimenta Filho**](https://luizpf42.github.io/) no âmbito do [**LabDados / FGV Direito SP**](https://direitosp.fgv.br/nucleos-de-pesquisa/laboratorio-dados-pesquisa-empirica-direito-labdados). O código é escrito com o [**Claude Code**](https://claude.com/claude-code), da Anthropic, sob direção e revisão do autor.
 >
-> **Isenção.** O QualiLab é um projeto de [Luiz Pimenta Filho](https://orcid.org/0000-0002-5165-6232), no âmbito do [LabDados / FGV Direito SP](https://direitosp.fgv.br/nucleos-de-pesquisa/laboratorio-dados-pesquisa-empirica-direito-labdados). Não representa posição nem implica responsabilidade de qualquer instituição (incluindo a FGV). O autor não se responsabiliza por perda de dados, vazamento, uso indevido ou outras consequências do uso do software; cabe a quem usa adotar as cautelas éticas e legais que a sua pesquisa exige.
+> Inspirado por **[Taguette](https://www.taguette.org/about.html)**, **[Magnolia](https://www.caledavis.eu/magnolia.html)**, **[QualCoder](https://github.com/ccbogel/qualcoder) (e [Exegete](https://github.com/nicotem/exegete))** e **[OpenQDA](https://openqda.org/)** — projetos que merecem o seu apoio; os créditos estão [no fim](#créditos-referência-e-licença).
 
-<sub>A **versão em uso** aparece na barra de status, no rodapé do próprio app, e na tela de entrada. Cite esse número ao relatar um problema: sem ele não há como saber qual build o seu navegador carregou.</sub>
+> [!IMPORTANT]
+> Antes de usar dados reais, confira [Onde os dados ficam e sua privacidade](#onde-os-dados-ficam-e-sua-privacidade) e a seção [Responsabilidade e limites](#responsabilidade-e-limites). O QualiLab não representa posição institucional da FGV, que não tem qualquer responsabilidade pelo software.
+
+[Transparência](#transparência-e-visibilidade-para-sua-pesquisa) · [Funcionalidades](#o-que-ele-faz) · [Privacidade](#onde-os-dados-ficam-e-sua-privacidade) · [Instalação](#executando-localmente) · [Colaboração](#equipe-e-projeto) · [IA](#ia-desligada-por-padrão-e-com-a-sua-chave) · [Interoperabilidade](#formatos-e-interoperabilidade) · [Como citar](#como-citar-o-qualilab)
 
 ---
 
 ## Por que existe
 
-Um levantamento sistemático de 28 ferramentas de análise qualitativa, publicado em 2025 por Jan Küster e Karsten D. Wolf (Universidade de Bremen), conclui que **"o estado atual do CAQDAS é inadequado para sustentar plenamente práticas de pesquisa qualitativa de ciência aberta"**. Entre os achados: o campo é dominado por software proprietário (13 das 28 ferramentas examinadas), com licenças de **€95 a €430 por usuário/ano**; colaboração em tempo real existe em **5** das 28; trilha de auditoria do processo de análise, em **7**; política de segurança pública, em **2**; e, das 9 ferramentas com IA integrada, **nenhuma revela ao usuário o *system prompt*** que antecede as chamadas, enquanto apenas **2** permitem usar um modelo local ou próprio. Os autores registram ainda que as ferramentas veteranas "evoluíram para aplicações grandes, complexas e pesadas, com interfaces por vezes confusas".
+Um levantamento sistemático de 28 ferramentas de análise qualitativa, publicado em 2025 por Jan Küster e Karsten D. Wolf (Universidade de Bremen), conclui que **"o estado atual do CAQDAS é inadequado para sustentar plenamente práticas de pesquisa qualitativa de ciência aberta"**.
 
-A esses achados o QualiLab acrescenta uma queixa de prática que o levantamento não mede: o suporte a **categorias fechadas** (atributos estruturados por documento) é pobre nas ferramentas grandes, o que obriga o pesquisador a manter planilhas paralelas para o que deveria estar integrado à análise.
+Entre os principais achados, o campo é dominado por software proprietário, com licenças caras. A maioria das ferramentas não oferece colaboração em tempo real nem trilha de auditoria do processo. Apenas **2** têm uma política de segurança pública. Das que integram IA, **nenhuma revela ao usuário o *prompt*** que antecede as chamadas, e poucas permitem usar um modelo local. Nas palavras dos autores, as ferramentas veteranas **"evoluíram para aplicações grandes, complexas e pesadas, com interfaces por vezes confusas".**
 
-O QualiLab busca ser o mais intuitivo possível: você carrega um documento, seleciona um trecho e já codifica, sem configuração prévia. Ao mesmo tempo, oferece um esquema de categorias nativo (texto fechado, texto aberto, número, data, sim/não, múltipla escolha, caixa de seleção) que convive com a codificação de trechos de forma integrada, no mesmo ambiente. Quem precisa conciliar análise temática com coleta estruturada de atributos não precisa mais alternar entre ferramentas.
+O QualiLab busca ser o mais intuitivo possível: você carrega um documento, seleciona um trecho e já codifica, sem configuração prévia. Ao mesmo tempo, oferece um esquema de categorias nativo que convive com a codificação de trechos de forma integrada, no mesmo ambiente, sem precisar alternar entre software e planilhas e permitindo análises cruzadas.
 
-As ferramentas disponíveis, pagas ou gratuitas, também não têm colaboração e pesquisa coletiva como seus objetivos primários. O QualiLab busca encontrar um bom meio termo, sendo desenvolvido para necessidades individuais e coletivas: camadas de codificação por pesquisador, reconciliação, papéis de administrador, membro e somente-leitura, tudo nativo, sem precisar de planilha paralela ou ferramenta de terceiros para coordenar a equipe.
+O QualiLab também busca um bom meio-termo entre individual e coletivo: um modo 100% local e off-line para pesquisas próprias, com todas as funções essenciais de análise, e nuvem própria para coletivas, com camadas de codificação por pesquisador, reconciliação, papéis de administrador, membro e somente-leitura, tudo nativo, sem precisar de troca de arquivos por e-mail ou nuvens pessoais e fusões complicadas.
 
-> Küster, J.; Wolf, K. D. **The Current State of CAQDAS is Insufficient for Open Science Qualitative Research.** *Electronic Communications of the EASST*, v. 85 (deRSE25), 2025. DOI [10.14279/eceasst.v85.2709](https://doi.org/10.14279/eceasst.v85.2709), licença CC-BY 4.0. Os autores desenvolvem o [OpenQDA](https://openqda.org/), que integra a amostra examinada. Os números acima descrevem as 28 ferramentas que **eles** examinaram (o QualiLab não estava entre elas) e valem para o levantamento de 2025.
+> Küster, J.; Wolf, K. D. **The Current State of CAQDAS is Insufficient for Open Science Qualitative Research.** *Electronic Communications of the EASST*, v. 85 (deRSE25), 2025. DOI [10.14279/eceasst.v85.2709](https://doi.org/10.14279/eceasst.v85.2709), licença CC-BY 4.0.
 
 ### Onde o QualiLab está nessa régua
 
-Comparação direta com os achados de Küster & Wolf (2025) sobre 28 ferramentas de análise qualitativa. O número do meio é quantas das 28 atendem ao critério, segundo o levantamento deles.
+A coluna central mostra quantas das 28 ferramentas atendiam a cada critério em 2025 (antes da criação do QualiLab).
 
 | Critério | Levantamento (n=28) | QualiLab |
 |---|---|---|
 | Licença livre | 12 livres, 13 proprietárias, 3 sem licença | ✅ MIT |
 | Custo por usuário/ano | €95 a €430 nas proprietárias | ✅ €0 |
-| Roda sem competência técnica para instalar | apontado como **o** gargalo do software aberto do campo | ✅ é uma URL, sem instalação e sem build |
+| Roda sem competência técnica para instalar | apontado como **o** gargalo do software aberto do campo | ✅ é uma URL, sem instalação e sem build; instalação opcional (PWA via MS Store), com janela própria, ícone nos arquivos e abertura por duplo clique |
 | Windows · macOS · Linux · Web | 13 · 12 · 7 · 18 | ✅ os quatro |
-| Interoperabilidade REFI-QDA completa | 9 (sendo 7 proprietárias) | ✅ QDPX + QDC, validados contra o `Project.xsd` oficial |
+| Interoperabilidade REFI-QDA completa | 9 (sendo 7 proprietárias) | ✅ QDPX (validado contra o `Project.xsd` oficial) + QDC, com [o que o formato não guarda](#formato-de-intercâmbio) avisado na exportação |
 | Colaboração em tempo real | 5 | ✅ |
 | Sem servidor obrigatório | 20 oferecem alguma forma de *on-premise* | ✅ o modo Arquivo não tem servidor nenhum; a nuvem é a do seu grupo, numa conta de vocês |
 | Exportação sem perda para revisão | "a perda de dados na exportação impossibilita a reprodução" | ✅ o `.qualilab` é *round-trip* completo |
-| **`system prompt` da IA visível ao usuário** | **0** | ✅ o prompt inteiro é exibido antes de enviar |
+| **`system prompt` da IA visível ao usuário** | **0** | ✅ o prompt inteiro pode ser lido antes de enviar, em **⚙ Configurar Prompt**; na Explorar com IA, as instruções fixas aparecem na abertura, e cada consulta, na conversa |
 | **`system prompt` editável** | 0 | ✅ postura, instruções e memos injetados |
 | Modelo de IA local ou próprio | 2 | ✅ Ollama local, endpoint próprio, Azure |
 | Análise de IA sem passar por servidor do fornecedor | 0 entre as proprietárias | ✅ BYOK, o navegador chama o provedor direto |
 | Codificar texto · PDF | 26 · 6 | ✅ os dois (no PDF, texto **e** região) |
-| Codificar áudio · vídeo · imagem · planilha | 11 · 12 · 11 · 2 | ❌ fora de escopo (abaixo) |
-| **Trilha de auditoria do processo** | 7 | ✅ desde a 1.4.51: o histórico de operações do projeto (Memos ▸ Histórico), só-acréscimo na nuvem, exportável em CSV, com resumo no Relatório |
+| Codificar planilha · áudio · vídeo · imagem | 2 · 11 · 12 · 11 | ✅ planilha: importa `.csv` e `.xlsx`, e cada linha vira um documento codificável; só não codifica dentro da grade · ❌ áudio, vídeo e imagem: fora de escopo (abaixo) |
+| **Trilha de auditoria do processo** | 7 | ✅ desde a 2.0.0: cada ação individual, com autor e hora, ao lado das operações do projeto (registradas desde a 1.4.51), e as dez últimas ações de cada pessoa reversíveis (Acompanhar ▸ Trilha de auditoria); só-acréscimo na nuvem, exportável em CSV, com resumo no Relatório |
 | Metadado de citação (`CITATION.cff`) | 3 | ✅ |
-| Política de segurança pública | 2 | ✅ [`SECURITY.md`](SECURITY.md) |
+| Política de segurança pública | 2 | ✅ [`SECURITY.md`](.github/SECURITY.md) |
 | Arquivado com DOI (Zenodo) | 4 | ✅ [`10.5281/zenodo.21935682`](https://doi.org/10.5281/zenodo.21935682) |
-| Arquitetura de plugins · scripts | 1 · 3 | ❌ por decisão (abaixo) |
+| Arquitetura de plugins · scripts | 1 · 3 | ½ ☑️ apenas o [QualiLab Plug-in](https://github.com/LuizPF42/QualiLab-plugin); os demais, excluídos por decisão (abaixo) |
 
-**O que fica de fora por escopo, e não por acaso.** O QualiLab é uma ferramenta de **texto e PDF**. Áudio, vídeo e imagem exigem anotação sobre linha do tempo ou sobre pixels, que é outro produto e não uma funcionalidade a mais. Para isso, veja o [ELAN](https://archive.mpi.nl/tla/elan/), o [Transana](https://www.transana.com/), o [dicto](https://dictoapp.github.io/dicto/) ou o [QualCoder](https://github.com/ccbogel/qualcoder).
+**Fora do escopo.** O QualiLab é uma ferramenta de **texto**. Áudio, vídeo e imagem exigem anotação sobre linha do tempo ou sobre pixels, que é outro produto e não uma funcionalidade a mais. Para isso, veja o [QualCoder](https://github.com/ccbogel/qualcoder) ou o [Magnolia](https://www.caledavis.eu/magnolia.html).
 
-**Extensibilidade por dados, não por plugins.** O QualiLab não tem arquitetura de plugins, e não pretende ter: ela briga de frente com o desenho de arquivo único que faz o app rodar sem instalação e sem build. O que ele oferece no lugar são três superfícies abertas: o formato **`.qualilab`** (sem perda, documentado), a exportação em **REFI-QDA** e **W3C Web Annotation**, e um **servidor MCP de leitura** que deixa qualquer assistente ler o corpus com a censura já aplicada.
+**Extensibilidade por dados, não por plugins.** O QualiLab não tem arquitetura de plugins, por ser um arquivo único `index.html` que faz o app rodar sem instalação. O que ele oferece no lugar são duas superfícies abertas: o formato **`.qualilab`**, legível por um [**Plug-in só leitura para assistentes de IA**](https://github.com/LuizPF42/QualiLab-plugin) com a sua própria assinatura (preservando censuras), e a exportação em formatos padrão aberto ([**REFI-QDA**](https://www.qdasoftware.org/) e [**W3C Web Annotation**](https://www.w3.org/TR/annotation-model/)).
+
+---
+
+<a name="da-análise-à-publicação"></a>
+
+## Transparência e visibilidade para sua pesquisa
+
+A pesquisa qualitativa não termina na codificação. Sua análise fica mais forte apresentando os achados, mostrando como se chegou a eles e apresentando a outros pesquisadores as evidências.
+
+- **Para escrever.** Copie para o Word tabelas de participantes, livros de códigos e frequências como tabelas editáveis ou exporte os dados em CSV. Salve gráficos em SVG ou PNG.
+- **Para sustentar argumentos.** Monte um quadro com trechos favoráveis e contrários, referências das fontes e notas analíticas.
+- **Para documentar o método.** Revise um rascunho que descreve o corpus, a codificação, o uso de IA e, quando aplicável, o desenho do estudo.
+- **Para compartilhar.** Exporte um relatório interativo com evidências clicáveis, imprima o relatório padrão em PDF ou publique anotações em formato aberto.
+
+![À esquerda, a nuvem de palavras dos trechos codificados; à direita, as peças prontas: tabela de participantes, livro de códigos, frequência dos códigos e texto de métodos.](docs/manual-img/00a-nuvem-e-pecas.png)
 
 ---
 
@@ -86,20 +118,26 @@ Comparação direta com os achados de Küster & Wolf (2025) sobre 28 ferramentas
 
 Uma linha por recurso: aqui é o inventário. O **passo a passo** de cada um está no [manual do usuário](docs/MANUAL.md).
 
-### Material
+<a name="material"></a>
+<details>
+<summary><strong>Material e formatos de entrada</strong></summary>
 
 | Recurso | O que é |
 |---|---|
 | **Formatos de entrada** | `.txt`, `.md`, `.docx`, `.pdf` e colar texto. Planilha (`.csv`/`.xlsx`): cada linha vira um documento. Pasta do **Zotero** (RDF): cada referência com PDF vira um documento, os metadados viram categorias e a referência vira memo |
 | **Reflow de PDF** | detecta **colunas** (artigo em duas colunas deixa de sair embaralhado), remove cabeçalho, rodapé e número de página repetidos, remonta parágrafos independentemente da entrelinha, corrige hifenização de fim de linha e de-duplica sobre-impressão |
 | **`.docx` sem sujeira** | títulos, listas e tabelas viram texto limpo por quebra de linha e indentação, **sem marcadores injetados** (que virariam conteúdo codificável) |
-| **PDF original** | a página de verdade, com os seus grifos desenhados sobre ela; dá para selecionar e codificar ali |
-| **OCR no navegador** | a página inteira ou **por área** (arraste um retângulo, revise o texto lido, codifique). Offline, sem servidor |
+| **PDF original** | a página de verdade, com os seus grifos desenhados sobre ela; dá para selecionar e codificar ali. Use as miniaturas, o sumário e o filtro de páginas codificadas para navegar no PDF. |
+| **OCR no navegador** | a página inteira ou **por área** (arraste um retângulo, revise o texto lido, codifique). Roda no navegador, sem servidor (baixa o motor no primeiro uso; depois funciona offline) |
 | **Página do trecho** | a correspondência trecho ↔ página sobrevive à ida e volta e aparece na Leitura, no Relatório e nos exports (CSV/JSON/W3C) |
 | **Editar o texto extraído** | corrige a extração e **reancora automaticamente os grifos** já feitos |
 | **Sinal de qualidade** | avisa quando um documento provavelmente saiu mal extraído (vazio, sem espaços entre palavras, glifos quebrados, OCR de baixa confiança) |
 
-### Codificação e esquema
+</details>
+
+<a name="codificação-e-esquema"></a>
+<details>
+<summary><strong>Codificação e categorias</strong></summary>
 
 | Recurso | O que é |
 |---|---|
@@ -108,62 +146,111 @@ Uma linha por recurso: aqui é o inventário. O **passo a passo** de cada um est
 | **Família × código** | uma regra só: quem tem subcódigos **agrupa** e não recebe trechos; a contagem da família soma os filhos |
 | **Categorias do documento** | sete tipos (texto fechado, texto aberto, número, data, sim/não, múltipla escolha, caixa de seleção). A descrição de cada uma é a **instrução de codificação** — o mesmo texto que a pessoa lê e que entra no prompt da IA |
 | **Esquema em lote** | agrupar, mesclar, promover a Hierarquia 0, **dividir** um código em subcódigos, e um **mapa espacial** dos códigos |
-| **Conexões** | relação nomeada entre dois códigos, duas categorias ou um de cada (*contradiz*, *é parte de*, *é causa de*), com direção, comentário e, opcionalmente, um trecho como evidência |
+| **Conexões** | registre como dois códigos, duas categorias ou um código e uma categoria se relacionam: *Ativismo judicial* **contradiz** *Deferência ao legislador*. Use uma das seis relações prontas ou crie a sua, com direção, comentário e, se quiser, um trecho como evidência. É uma anotação sua, não uma medida ([manual](https://qualilab.app/manual-pt#mapa-conexoes)) |
+| **Quadro de conexões** | uma folha em branco para montar uma hipótese: arraste os códigos e as categorias dela e puxe as setas. Cada projeto pode ter vários quadros, exportados como figura (SVG, PNG) e no `.qdpx`. Rede, Matriz e Tabela mostram todas as conexões ([manual](https://qualilab.app/manual-pt#quadro-conexoes)) |
 | **Busca** | literal (expressão regular, maiúsculas, palavra inteira) e global em todo o corpus |
-| **Censura** | um código marcado ⦸ mascara os trechos dele nas saídas do Relatório e no que vai para a IA; a sua tela e os arquivos de trabalho seguem com o texto inteiro |
+| **Busca semântica (≈)** | clique em **≈**, ao lado da caixa de pesquisa no alto da tela, e digite uma ideia: o app sugere termos do seu corpus com sentido próximo: *medo* traz **receio**, **assustador**, **insegura**. O [modelo](https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2) roda no navegador, sem chave e sem servidor, em todos os modos. Na primeira vez, baixa cerca de 113 MB (224 MB com WebGPU) |
+| **Censura** | um código especial marcado com ⦸ e hachuras no texto, que mascara os trechos nas saídas de Publicar e no que vai para a IA; a sua tela e os arquivos de trabalho seguem com o texto inteiro |
 
-**Conexões entre códigos e categorias.** Além de codificar trechos, você pode registrar o que um código tem a ver com outro: *Ativismo judicial* **contradiz** *Deferência ao legislador*. Há seis relações prontas (as mesmas de outras ferramentas do campo) e você cria as suas, cada conexão com direção, comentário e, se quiser, um trecho como evidência. Elas ficam no `.qualilab` e saem no `.qdpx` como `<Link>`, prontas para a sua análise. Por ora se criam e se leem só no Esquema: as outras telas, o Relatório e a IA ainda não as usam. A conexão é uma anotação sua, não uma medida; quem mede associação no corpus são a Co-ocorrência e o Código × Categoria, nos Gráficos. Passo a passo em [Esquema](docs/MANUAL.md#7-esquema), no manual.
+</details>
 
-**Busca semântica (`≈ termos`).** Para quando você não sabe com que palavras o material fala de um assunto: digite a ideia e o app sugere termos do seu próprio corpus com sentido próximo. *Medo* traz **receio**, **assustador**, **insegura**. Os que você escolher entram na busca junto com o que digitou. O modelo ([`paraphrase-multilingual-MiniLM-L12-v2`](https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2)) roda dentro do navegador, sem chave e sem servidor, por isso vale também nos modos arquivo e rascunho. Custo: um download único (~113 MB, ou ~224 MB com WebGPU) e ~10 s na primeira consulta da sessão.
+<a name="telas"></a>
+<details>
+<summary><strong>Telas de análise e visualização</strong></summary>
 
-### Telas
+O menu lateral organiza as telas por etapa. Use **Ctrl+K** para ir direto à tela desejada.
 
 | Tela | Para quê |
 |---|---|
 | **Codificação** | o leitor com os grifos, mais os painéis de categorias e de códigos |
-| **Reconciliação** | *(coletivo)* agrupa as codificações sobrepostas, mostra quem concorda e quem discorda, com a justificativa de cada um, filtra por codificador e por categoria do documento, e consolida o gabarito |
-| **Leitura** | reler o resultado: o documento inteiro com os grifos no contexto, ou todos os trechos de um código |
-| **Gráficos** | frequência, nuvem de palavras, co-ocorrência, código × categoria, cobertura, tempo e concordância entre codificadores. Clicar numa barra abre a Leitura naquele código. Opção de **texturas nas barras** (hachuras) para distinguir cores parecidas — útil para daltonismo, e sai junto no SVG/PNG exportado |
+| **Reconciliação** | *(coletivo)* agrupa as codificações sobrepostas, mostra quem concorda e quem discorda, com a justificativa de cada um, filtra por codificador e por categoria do documento, e consolida o gabarito. Explore as decisões por tipo de divergência, documento ou código. |
+| **Leitura** | reler o resultado: o documento inteiro com os grifos no contexto, ou todos os trechos de um código. As pastas agrupam os documentos por categoria e valor. |
+| **Gráficos** | frequência, nuvem de palavras, co-ocorrência, código × categoria, cobertura, tempo, concordância entre codificadores e conexões. Clicar numa barra abre a Leitura naquele código. Cada figura é numerada e indica a base e a fonte. |
 | **Memos** | nota analítica por projeto, documento, código **ou trecho**, compartilhada e co-editável |
 | **Esquema** | organizar códigos e categorias em lote |
-| **Relatório** | o hub de publicação (abaixo) |
+| **Trilha de auditoria** | o que mudou no projeto, quando e por quem, numa linha do tempo com filtros e com as suas dez últimas ações reversíveis |
+| **Publicar** | Peças prontas, Quadro de evidências e Relatório |
 
-### Equipe e projeto
+</details>
+
+<a name="equipe-e-projeto"></a>
+<details>
+<summary><strong>Pesquisa em equipe</strong></summary>
 
 | Recurso | O que é |
 |---|---|
 | **Camadas** | cada pesquisador codifica na sua (`individual`); a equipe consolida um gabarito (`final`) na Reconciliação. Vale também para as respostas de categoria |
-| **Papéis** | admin, membro e somente-leitura, **impostos pelo servidor** (RLS), não escondidos na interface: excluir documento ou código, editar texto compartilhado, mesclar códigos e importar exigem admin. O que membro e somente-leitura podem fazer (comentar, codificar, adicionar documentos, criar códigos, editar o verbete, usar IA) é decidido **item a item, na criação do projeto**, numa matriz que o servidor aplica; sem mexer, membro faz tudo e somente-leitura lê e **comenta** |
+| **Papéis** | administração, membro e somente-leitura. O que cada papel pode fazer (comentar, codificar, adicionar documentos, criar códigos, usar IA) se decide item a item, ao criar o projeto. As regras valem no servidor, e não só na tela |
 | **Distribuição de documentos** | matriz documentos × pesquisadores, com rodízio: cada um só **enxerga** o que lhe foi atribuído |
-| **Codificação cega** | cada um só enxerga o **próprio** trabalho (o gabarito também some), inclusive as conversas e memórias de IA, até o administrador consolidá-las no gabarito. Com o mesmo documento para duas pessoas, o estudo fica duplo-cego. Se as categorias são metadado do desenho (plataforma, perfil sorteado), o projeto pode declará-lo e o gabarito **delas** fica visível; o das codificações, nunca |
-| **Verbete travado** | opcional: ligado, só a administração edita a definição dos códigos, para o instrumento não mudar no meio de uma rodada de calibração. Ler continua livre |
+| **Codificação cega** | cada pessoa vê só o próprio trabalho, sem o gabarito nem as conversas de IA dos colegas. As marcas de censura de todos continuam à vista |
+| **Verbete travado** | opcional: só a administração edita a definição dos códigos, para o instrumento não mudar no meio de uma rodada |
 | **Tipos de projeto** | individual (tudo vai direto ao gabarito) ou coletivo |
-| **Tempo real** | codificações e respostas de categoria sincronizam ao vivo; esquema de códigos e categorias exigem recarregar |
-| **Onde os dados ficam** | arquivo no disco, rascunho no navegador ou nuvem do grupo — trocar entre eles é um clique no hub do projeto, sem exportar e importar à mão |
-| **Nuvem do grupo** | um servidor só de vocês, num projeto **Supabase de vocês**: **Criar minha nuvem**, na tela de entrada, cria o servidor depois que você autoriza no supabase.com e dá o link para a equipe |
+| **Tempo real** | codificações, respostas de categoria, memos, documentos, códigos, categorias e mudanças da equipe sincronizam ao vivo (com verificação de reserva a cada ~1 min se o canal oscilar; os memos, quando ele volta ou ao trocar de tela). Conexões e quadros pedem recarregar a página |
+| **Nuvem do grupo** | um servidor próprio da equipe, numa conta própria do **Supabase**: **Criar minha nuvem**, na tela de entrada, cria o servidor (com todas as regras de segurança e privacidade aplicadas) depois que você autoriza no supabase.com, e fornece o link para a equipe |
 
-### IA: desligada por padrão, e com a sua chave
+</details>
 
-**Ela vem desligada, e ligar é um ato.** Todo projeto novo — na nuvem, em arquivo ou no rascunho — pergunta se os recursos de IA ficam disponíveis, e a opção que **já vem marcada é "Sem IA"**: ativar exige trocar a escolha, e fechar sem responder mantém desligado. A escolha tem três alcances (**ninguém** · **só administradores** · **todos**), é **imposta no banco** e não só escondida na interface, e **viaja dentro do `.qualilab`**.
+<a name="ia-desligada-por-padrão-e-com-a-sua-chave"></a>
+<details>
+<summary><strong>Inteligência artificial</strong></summary>
 
-Um selo **IA** no cabeçalho mostra o estado o tempo todo — anel **verde** quando ativada, **barrado em vermelho** quando desligada ou restrita aos administradores — e é por ele que se troca. Com a IA desligada as telas de IA somem (a Auto-codificação fica, só com a Repetir Codificação, que não usa IA); com ela ligada, **nada é enviado a modelo nenhum sem você pedir**: toda chamada é um clique seu.
+**A IA vem desligada.** Ao criar um projeto, você decide se ela fica disponível para ninguém, só para a administração ou para todos. Mesmo ligada, nada é enviado sem um clique seu.
 
-**O padrão é o navegador chamar o provedor direto**: com a sua chave (guardada só no navegador), **nenhum servidor do QualiLab vê o material** da análise. A Edge Function `ai-ask` cobre só dois casos: um endpoint *Personalizado*/*Azure* que não libere chamadas de navegador (CORS) e uma eventual chave de servidor, que só existe se quem administra a nuvem do grupo a configurar.
+Para usá-la, clique em **configurar chave**, no cabeçalho, informe a sua chave e escolha um modelo. O navegador fala direto com o provedor (com Azure ou servidor próprio, pode usar a nuvem do seu grupo como passagem se a conexão direta falhar, sem guardar a chave).
 
 | Recurso | O que é |
 |---|---|
-| **Auto-codificação** | cinco assistentes: **Repetir Codificação** (esta **sem IA**: acha ocorrências exatas; é nela que a tela abre) · **Sugerir Codificação** (segunda codificadora, recall) · **Sugerir Categorização** (preenche categorias existentes) · **Definir Categoria** (escreve a instrução a partir do gabarito que você já deu) · **Organizar Códigos**. Em todos, você aprova ou recusa **item a item** e nada é gravado sem confirmação; nos quatro de IA, quem **propõe** é o modelo. Com a IA desligada, a tela fica só com a Repetir Codificação |
+| **Auto-codificação** | cinco assistentes: **Repetir Codificação** (sem IA), **Sugerir Codificação**, **Sugerir Categorização**, **Definir Categoria** e **Organizar Códigos**. Você aprova ou recusa item a item, e nada é gravado sem confirmação |
 | **Analisar com IA** | conversa sobre o material que você recorta (documentos, trechos por código, ou os dois), citando as fontes, com postura metodológica escolhível e prompts salvos |
-| **Explorar com IA** *(experimental)* | a IA **pede** o material em vez de receber um recorte pronto, por ferramentas de só-leitura; **cada chamada aparece na tela**, lida do dado e não da narração do modelo |
-| **Prompt visível e editável** | o **⚙ Configurar Prompt** mostra o que será enviado, seção por seção, com o modelo ativo, a estimativa de tokens e o **custo em R$** — antes de enviar |
-| **Modo cego** | a IA responde **sem ver** o seu gabarito e o painel devolve um placar de concordância: deixa de ser conferente e vira régua |
-| **Memória do projeto** | diário de insights entre sessões; a IA propõe, você aprova, e cada entrada tem interruptor de uso |
-| **Provedores** | Gemini, OpenAI, Anthropic, Azure OpenAI, qualquer API no formato clássico da OpenAI (DeepSeek, Mistral, Qwen, vLLM), **OpenRouter** (uma chave para centenas de modelos; é um intermediário, e o material passa pelo servidor dele) e **Ollama local** — o único em que nada sai da sua máquina |
-| **Corte de material avisado** | há teto por documento e por envio; sempre que algo é cortado, uma faixa diz **quantos documentos ficaram de fora** e quantos entraram só pelo começo |
+| **Explorar com IA** | 17 ferramentas de só-leitura são fornecidas à IA para que ela **peça** o material em vez de receber um recorte pronto; **cada chamada aparece na tela**, lida do dado e não da narração do modelo, e as instruções que a IA recebe ficam à vista na abertura |
+| **Conferência de citações** | o QualiLab procura no material enviado cada citação entre aspas de cinco palavras ou mais, mostra as que não encontrou e, quando a IA diz de que documento vieram, confere isso também |
+| **Revisão de sugestões** | se a IA alterar as palavras de um trecho, você vê a versão dela ao lado do texto original. O grifo é sempre feito no original |
+| **Prompt visível e editável** | em **⚙ Configurar Prompt**, veja e ajuste o que será enviado, com o modelo, a estimativa de tokens e o custo em reais, antes de enviar |
+| **Modo cego** | a IA responde sem ver o seu gabarito, e o painel mostra quanto vocês concordam |
+| **Memória do projeto** | anotações que passam de uma conversa para outra. A IA propõe, você aprova e pode desligar cada uma |
+| **Provedores** | Gemini, OpenAI, Anthropic, Azure OpenAI ou qualquer API no formato clássico da OpenAI (DeepSeek, Mistral, Qwen, vLLM), direto ou via **OpenRouter** (uma chave para centenas de modelos; é um intermediário, e o material passa pelo servidor dele), e **Ollama local**, em que nada sai da sua máquina |
+| **Corte de material avisado** | se o material passar do limite, uma faixa diz quantos documentos ficaram de fora ou entraram só em parte |
 
-> **Ressalva honesta:** desligar a IA **não é bloqueio técnico** — qualquer pessoa copia um trecho e cola noutra ferramenta. O que a chave tira do aplicativo é o trabalho **em massa**, que é o que de fato desloca uma análise. Por isso o Relatório **relata** o que passou pelo QualiLab, em vez de prometer que nada passou por fora.
+> Desligar a IA não impede ninguém de copiar um trecho para outra ferramenta. Por isso o Relatório **relata** o que passou pelo QualiLab, em vez de prometer que nada passou por fora.
 
-### Publicação e transparência
+</details>
+
+<a name="publicação-e-transparência"></a>
+<details>
+<summary><strong>Peças prontas para artigos e dissertações</strong></summary>
+
+Em **Publicar → Peças prontas**, cada peça sai do seu projeto pronta para o texto:
+
+| Peça | O que traz | Como levar |
+|---|---|---|
+| **Tabela de participantes** | os documentos do estudo, com as categorias que você escolher | Word ou CSV |
+| **Livro de códigos** | os códigos e as suas definições, com um exemplo de cada um, se quiser | Word ou CSV |
+| **Frequência dos códigos** | o número de trechos e de documentos por código | Word ou CSV |
+| **Texto de métodos** | um rascunho que descreve o corpus, a codificação e o uso de IA, para você revisar | Word |
+| **Citações** | qualquer trecho codificado, com a referência da fonte | copiar e colar |
+| **Gráficos** | as figuras da tela Gráficos | SVG ou PNG |
+
+As peças usam o gabarito quando existe e, na falta dele, as marcações individuais. Um trecho marcado por várias pessoas conta uma só vez.
+
+</details>
+
+<a name="quadros-de-evidências-e-citações"></a>
+<details>
+<summary><strong>Quadros de evidências e citações</strong></summary>
+
+Na **Leitura**, clique com o botão direito em um grifo. **Copiar como citação** inclui a referência e mascara as partes censuradas. **Usar num quadro** abre o código com o trecho já selecionado.
+
+Marque um trecho como **contrário** para distinguir no quadro o que sustenta e o que contraria o argumento. A nota informa a proporção de trechos citados. Se houver gabarito, o quadro usa apenas os trechos dele. Copie o quadro para o Word ou exporte em CSV.
+
+![Quadro de evidências com a seleção de trechos à esquerda e a prévia da tabela à direita.](docs/manual-img/00b-quadro-de-evidencias.png)
+
+Na imagem, feita com o estudo fictício *IA generativa na advocacia*, o quadro cita **3 dos 7 trechos** do código “Uso na sombra”, de **3 fontes**. A nota da tabela informa ao leitor quantos trechos foram selecionados.
+
+</details>
+
+<a name="relatórios-e-materiais-suplementares"></a>
+<details>
+<summary><strong>Relatórios e materiais suplementares</strong></summary>
 
 | Saída | O que é |
 |---|---|
@@ -171,164 +258,172 @@ Um selo **IA** no cabeçalho mostra o estado o tempo todo — anel **verde** qua
 | **Relatório Padrão** | montador por seções, com prévia ao vivo, **copiar texto** e **imprimir / PDF** |
 | **Web Annotation (W3C)** | as anotações no [padrão aberto do W3C](https://www.w3.org/TR/annotation-model/) (JSON-LD), a mesma língua de dados sob o ATI, o [hypothes.is](https://web.hypothes.is/), o Anno-REP e o Dataverse |
 
-Em projeto coletivo as três respeitam a camada escolhida; em todas, os trechos de **censura** saem mascarados, e ATI e W3C ainda oferecem **anonimizar a autoria**.
+Em projetos coletivos, **ATI e W3C** usam o gabarito quando existe e as marcações individuais quando não há gabarito. O **Relatório Padrão** segue o seletor **Ver**. As três saídas mascaram os trechos censurados.
 
-### Trilha de auditoria e espelhos
+No ATI e no W3C, **Ocultar autoria** retira os nomes de quem codificou para revisão cega. O conteúdo continua exigindo revisão para anonimização. O quadro de evidências, o ATI e o W3C omitem a nota analítica de trechos que tocam conteúdo censurado.
 
-O QualiLab mantém um **histórico do projeto**: uma lista, em ordem de tempo, do que **alterou** o projeto, com data e autor. Funciona assim:
+</details>
 
-- **O que entra é operação, não cada clique.** Importar um arquivo, mesclar ou dividir um código, excluir um documento, um código ou uma categoria, limpar o conteúdo, editar o texto de um documento, aplicar um lote (Repetir Codificação e as telas de IA), consolidar na Reconciliação, mudar o tipo ou a configuração do projeto, entrar e sair da equipe, exportar, espelhar e restaurar. Cada linha guarda **nomes e contagens** ("Excluiu o documento X: 12 codificações apagadas junto"), nunca o texto do corpus.
-- **O que não entra, de propósito.** Codificar um trecho de cada vez não vira linha: a própria codificação já guarda autor, data e origem (manual ou sugerida por IA). Ler, navegar e o tempo de tela também não: o histórico registra o que mudou o projeto, não o comportamento das pessoas.
-- **Onde se lê.** Em **Memos ▸ Histórico do projeto**, com filtro por tipo de operação e busca por texto (digite o nome de um código para ver o que já aconteceu com ele), e para exportar em CSV. No **Relatório**, uma caixa ligada por padrão acrescenta às três saídas um resumo do processo: quantas importações, mesclagens, exclusões, aplicações em lote, consolidações e exportações, desde quando.
-- **Ele não desfaz nada.** É registro, não máquina do tempo: diz *o que* aconteceu, não *como estava*. Quem devolve o estado é o **espelho** (abaixo).
-- **Na nuvem é só-acréscimo**: nem o administrador edita ou apaga uma linha pela interface do banco. Sob codificação cega, cada pessoa vê os próprios eventos e os de equipe; o administrador vê tudo. Entrar, sair e mudar de papel são gravados pelo próprio servidor, na mesma transação, então nem um cliente desatualizado pula o registro.
-- **Ele viaja no `.qualilab`** e sobrevive ao "Limpar conteúdo"; reimportar o mesmo arquivo não o duplica. O QDPX não tem onde guardá-lo, e o menu de exportação avisa. Não é prova forense: quem opera o servidor, ou o dono do arquivo, sempre pode alterá-lo. O histórico começa na versão 1.4.51; o que veio antes não foi gravado, e a primeira linha diz isso.
+<a name="transparência-metodológica-e-declaração-de-uso-de-ia"></a>
+<details>
+<summary><strong>Transparência metodológica e declaração de uso de IA</strong></summary>
 
-O **espelho** é a outra metade: um retrato do projeto inteiro (documentos, categorias, códigos, codificações, memos, conversas e memórias de IA) que se pode **restaurar**. Você cria um à mão, com rótulo, na pílula do projeto; e o QualiLab cria um sozinho **antes** de limpar, excluir, mesclar, dividir, editar texto e restaurar (no máximo um a cada 10 minutos; ficam os 5 automáticos mais recentes, e o automático tem interruptor, ligado por padrão, porque cada espelho é uma cópia do texto e da análise). Restaurar espelha o estado atual antes, devolve o projeto ao retrato e **grava a restauração no histórico, que nunca é restaurado**. O espelho não guarda os PDFs originais nem é backup externo: mora no mesmo lugar do projeto.
+Em **Antes de publicar**, confira a censura, a autoria e as declarações que acompanham o relatório.
 
-### Apontar o seu assistente para o corpus
+- **Uso de IA.** A declaração distingue a disponibilidade de IA dos registros de uso, inclusive anteriores à desativação. Para conversas salvas com citações, informa quantas citações foram encontradas no material enviado à IA e quantas não foram encontradas ou indicavam o documento errado. Também conta as codificações e as respostas de categoria aprovadas a partir de sugestões de IA.
+- **Histórico.** Inclua a data inicial, o número de operações registradas e os tipos de ação.
+- **Desenho do estudo.** A declaração aparece automaticamente em projetos coletivos na nuvem com categorias usadas como metadados do desenho na codificação cega.
 
-*Experimental, e não faz parte do app: vive num repositório próprio, de onde qualquer pessoa instala.*
+Se o texto guardado de uma citação divergir do documento atual, o **Relatório** avisa e permite abrir o trecho na **Leitura**. Confira a citação antes de exportar. O aviso fica no aplicativo e não altera o arquivo exportado.
 
-Se você já paga uma assinatura de Claude ou de ChatGPT, dá para usá-la: em vez de o QualiLab falar com o modelo pela sua chave, **o cliente que você já usa** alcança o corpus. [**LuizPF42/QualiLab-plugin**](https://github.com/LuizPF42/QualiLab-plugin) empacota um servidor **MCP de só-leitura**. O assistente ganha as **mesmas ferramentas** da tela Explorar com IA (a MCP/RAG de até a v1.4.37) — literalmente o mesmo código, extraído do `index.html` —, com o mesmo vocabulário e as mesmas regras de conduta.
+</details>
 
-Você aponta uma **pasta**, não um arquivo: o assistente lista os projetos que estão lá e abre o que você pedir. **Nenhuma ferramenta escreve.** A censura vale igual, com uma ressalva honesta: no chat do Claude a máscara é fronteira real, porque o servidor é o único caminho até o corpus; num cliente **agêntico** ele tem ferramentas de arquivo próprias e o `.qualilab` carrega o texto cru, então ali ela é convenção respeitada, não tranca.
+<a name="trilha-de-auditoria-e-espelhos"></a>
+<details>
+<summary><strong>Trilha de auditoria e espelhos</strong></summary>
+
+A **trilha de auditoria** registra o que mudou no projeto, quando e por quem. O **espelho** é um retrato do projeto inteiro, que se pode restaurar.
+
+| Trilha de auditoria | |
+|---|---|
+| **O que entra** | as operações (importar, mesclar, excluir, consolidar, exportar) e, desde a 2.0.0, cada ação individual (codificar, responder uma categoria, renomear, anotar), com data, autor, nomes e contagens |
+| **O que não entra** | o texto do corpus, das notas e das respostas livres; leitura, navegação e tempo de tela |
+| **Onde se lê** | em **Acompanhar ▸ Trilha de auditoria**, com filtros, busca e exportação em CSV. O Relatório pode incluir um resumo |
+| **Desfazer** | vale para as suas dez últimas ações individuais, no mesmo navegador e enquanto nada mudou por cima delas |
+| **Garantias** | na nuvem, nem o administrador edita ou apaga uma linha pela interface do banco. Não é prova forense: quem opera o servidor, ou o dono do arquivo, pode alterá-la |
+| **Portabilidade** | viaja no `.qualilab`; o QDPX não tem onde guardá-la |
+
+| Espelho | |
+|---|---|
+| **O que guarda** | documentos, categorias, códigos, codificações, memos, conexões, quadros, discordâncias, conversas e memórias de IA (e, na nuvem, a distribuição de documentos). Não guarda os PDFs originais |
+| **Quando é criado** | quando você quiser, com rótulo, e sozinho antes de importar, limpar, excluir, mesclar, dividir, editar texto, passar um projeto da nuvem de coletivo para individual ou restaurar (no máximo um a cada 10 minutos, salvo ao limpar, ao trocar o modo e ao restaurar; ficam os 5 automáticos mais recentes) |
+| **Limite** | mora no mesmo lugar do projeto, então não substitui um backup externo |
+
+Mais detalhes no manual: [trilha de auditoria](https://qualilab.app/manual-pt#trilha-auditoria) e [espelhos](https://qualilab.app/manual-pt#espelhos).
+
+</details>
+
+<a name="apontar-o-seu-assistente-para-o-corpus"></a>
+<details>
+<summary><strong>Integração com assistentes de IA</strong></summary>
+
+*Não faz parte do app e é opcional: vive num repositório próprio, de onde qualquer pessoa instala.*
+
+Se você já assina o Claude, o ChatGPT ou o Gemini, pode usar essa assinatura no lugar de uma chave de IA: com o [**QualiLab Plug-in**](https://github.com/LuizPF42/QualiLab-plugin), o próprio assistente consulta o seu projeto.
+
+| Plug-in | |
+|---|---|
+| **O que o assistente pode fazer** | consultar o projeto com as ferramentas da tela **Explorar com IA** (exceto a busca semântica `suggest_terms`, cujo índice fica no navegador) e as mesmas regras de conduta. Ele só lê: não altera nada |
+| **Que projetos ele lê** | os `.qualilab` das pastas `QualiLab` (em Documentos e na pasta pessoal), sem subpastas, ou só o arquivo que você indicar |
+| **Censura** | aplicada em tudo o que o Plug-in entrega. Atenção: um assistente com acesso próprio ao disco pode abrir o arquivo original, sem máscara |
+
+</details>
 
 ---
 
-## Onde os seus dados ficam
+<a name="onde-os-seus-dados-ficam"></a>
+
+## Onde os dados ficam e sua privacidade
 
 É a pergunta que decide o quanto da ferramenta você pode usar, e a resposta depende do modo. A regra de ouro: **o material só sai do seu dispositivo se você deixar.**
 
-- **Arquivo / Rascunho**: ficam **no seu dispositivo** e não saem dele.
-- **Nuvem**: ficam no **servidor do seu grupo**, num projeto Supabase de vocês. A empresa Supabase é um terceiro que hospeda esse banco, sob os termos dela, e quem administra o projeto consegue ler o conteúdo. O autor do QualiLab não tem acesso a ele. A exceção é a **nuvem pública**, que fica no Supabase do autor e será desativada em 31/12/2026.
-- **IA**: **vem desligada** — todo projeto nasce sem ela, e ativar é um ato ([abaixo](#ia-desligada-por-padrão-e-com-a-sua-chave)). Depois de ativada, os trechos que você **pedir** para analisar são enviados ao **provedor de IA** que você usar (Gemini/OpenAI/Anthropic/Azure…), sob a política dele; o **Ollama local** é a exceção (roda na sua máquina, nada sai dela). A censura é mascarada antes do envio; só no Analisar com IA você pode incluir, código a código, um trecho censurado como contexto.
-- **Publicação** (Relatório Interativo / Web Annotation): o que você divulgar fica **público**.
-
-O QualiLab opera em três modos, escolhidos na **tela de entrada** (ou reabertos automaticamente):
-
 | Modo | Armazenamento | Indicador | Quando usar |
 |---|---|---|---|
-| **Arquivo** | Arquivo `.qualilab` no disco | `arquivo ·` | Trabalho solo sério, dados sensíveis, uso offline |
-| **Nuvem** | O Supabase do seu grupo (Postgres + Auth) | `nuvem ·` | Equipes colaborativas, múltiplos dispositivos |
-| **Rascunho** | `localStorage` do navegador | `rascunho ·` | Só testar rápido, sem compromisso (efêmero) |
+| **Arquivo** | Arquivo `.qualilab` no disco (só no **Chrome** e no **Edge**) | ícone de arquivo, verde | Trabalho solo contínuo, dados sensíveis, uso offline |
+| **Nuvem** | O Supabase do seu grupo (Postgres + Auth) | ícone de nuvem, azul | Equipes colaborativas, múltiplos dispositivos |
+| **Rascunho** | `localStorage` do navegador | ícone de frasco, sem cor | Só testar rápido, sem compromisso (efêmero) |
 
-Arquivo e nuvem são as opções de trabalho de verdade; o **rascunho** é a entrada sem fricção (um clique, zero configuração), mas **efêmero**: os dados ficam só naquele navegador e somem se você limpar os dados do site. Por isso um aviso discreto abaixo do cabeçalho sugere, a qualquer momento, **salvar como arquivo** ou **conectar à nuvem** (a migração é de um clique no hub do projeto, sem exportar/importar). Um arquivo já aberto **reabre sozinho** na próxima sessão (com a permissão do navegador); "Sair deste arquivo" no hub volta à tela de entrada.
+O **rascunho** some se você limpar os dados do site. Para não perdê-lo, um clique no painel do projeto o passa para arquivo ou para a nuvem. Um arquivo já aberto **reabre sozinho** na próxima sessão, com a permissão do navegador.
 
-### Modo rascunho: backup automático em pasta
+- **Nuvem**: a empresa Supabase hospeda o banco, sob os termos dela, e quem administra o projeto consegue ler o conteúdo. O autor do QualiLab não tem acesso a ele.
+- **Antiga nuvem pública**: saiu do app na versão 2.0.0. Se você deixou um projeto nela, escreva para [contato@qualilab.app](mailto:contato@qualilab.app).
+- **IA**: **vem desligada** — todo projeto nasce sem ela, e ativar é um ato ([acima](#ia-desligada-por-padrão-e-com-a-sua-chave)). Depois de ativada, os trechos que você **pedir** para analisar são enviados ao **provedor de IA** que você usar (Gemini/OpenAI/Anthropic/Azure…), sob a política dele; o **Ollama local** é a exceção (roda na sua máquina, nada sai dela). A censura é mascarada antes do envio; só no Analisar com IA você pode incluir, código a código, um trecho censurado como contexto.
+- **Publicação** (Relatório Interativo / Web Annotation): o que você divulgar fica **público**.
 
-No modo rascunho (`localStorage`, limite de ~5 MB), você pode ativar um **backup automático**: o app passa a manter um arquivo `backup-automatico.qualilab` sempre atualizado numa pasta do seu computador, por exemplo a mesma pasta onde está o `index.html`. É um espelho redundante, **não** o mesmo que o modo arquivo (que grava direto no disco como armazenamento principal): continua salvando no navegador normalmente, e também escreve esse arquivo em segundo plano a cada mudança (com uma pequena pausa antes de gravar, maior em projetos grandes, pra não travar a aba). Para virar modo arquivo de verdade (pílula verde), use **"Salvar como arquivo"** no hub do projeto.
+**O QualiLab não anonimiza sozinho.** A **censura** mascara só os trechos que você marcou, e os arquivos de trabalho (`.qualilab`, QDPX, QDC, CSV e JSON) saem com o texto inteiro. Para achar outras ocorrências de um nome, use **Repetir Codificação**, que funciona com a IA desligada, e revise antes de aplicar.
 
-- Ative em **pílula do projeto → Backup automático em pasta → Escolher pasta…** (disponível em Chrome e Edge).
-- Se o app não conseguir salvar de verdade (`localStorage` cheio, navegador sem suporte), um aviso vermelho aparece na tela com um atalho pra baixar o projeto na hora; isso não depende do backup automático estar ativado.
+<details>
+<summary><strong>Contagem de uso e serviço do QualiLab</strong></summary>
 
-### Modo arquivo: para dados sensíveis
+**Contagem de uso.** No app publicado, criar um arquivo com conexão à internet soma uma criação ao total diário por padrão. O aviso envia só o tipo de evento, sem o nome do arquivo, o conteúdo do projeto ou um identificador pessoal. Desmarque **Contar a criação deste projeto** antes de criar o arquivo para desativar o envio. O navegador guarda essa preferência. Abrir ou reabrir arquivos, usar o rascunho e entrar numa nuvem não contam.
 
-No modo arquivo, o projeto é salvo como um arquivo `.qualilab` (JSON) **visível no sistema de arquivos**: em qualquer pasta, HD externo, volume criptografado ou servidor institucional. Nada do projeto sai pela rede (a não ser o que você mandar à IA, se ela estiver ativada), e nada fica no `localStorage`. Funciona offline; as bibliotecas de PDF, Word, OCR e planilha só precisam de rede no primeiro uso de cada uma, e no aplicativo instalado ficam guardadas depois.
+**Por que contar.** O QualiLab opta pela sua privacidade e não usa telemetria tradicional. Para saber quantos projetos são criados e mostrar que a ferramenta é usada, guarda apenas o total de cada dia, sem nome, IP ou qualquer outra informação.
 
-- Disponível em **Chrome e Edge** (File System Access API). Firefox e Safari usam o rascunho.
-- Na tela inicial, clique em **"Novo arquivo…"** ou **"Abrir arquivo…"** para começar.
-- O app reabre automaticamente o último arquivo na próxima sessão (com permissão do navegador).
-- Ideal para entrevistas clínicas, dados privados, pesquisas com aprovação de Conselho de Ética em Pesquisas com Seres Humanos que exijam ambiente air-gapped.
+**Por que a nuvem passa por um serviço do QualiLab.** O Supabase não aceita que uma página como a do QualiLab crie, atualize ou reative uma nuvem diretamente. Um pequeno serviço faz isso por você e também encontra a nuvem pelo nome curto. Ele não recebe a sua pesquisa nem guarda a autorização. Cada nuvem criada assim é contada, sem opção de desligar; a configuração à mão não passa por ele.
 
-### Modo nuvem: a nuvem é do seu grupo
+**E o endereço IP?** Todo site recebe o IP de quem o acessa. O Supabase, que hospeda esse serviço e a contagem, guarda o registro dos acessos por alguns dias. O QualiLab não usa esse endereço nem o junta à contagem.
 
-A nuvem do QualiLab mudou de formato: em vez de um servidor único para todo mundo, **cada grupo tem o seu**, num projeto Supabase de uma conta de cada grupo. **Esse formato prioriza a privacidade e a propriedade dos dados de pesquisa de cada usuário.** O banco pertence a quem pesquisa, as chaves ficam com quem for autorizado, e o material não passa pelo autor do QualiLab nem fica com ele.
+</details>
 
-- **Criar.** **Criar minha nuvem**, na tela de entrada, monta o servidor numa conta grátis do Supabase: você dá um nome curto, escolhe a região e autoriza no supabase.com, e o app devolve o **link para a equipe**. Quem nunca usou o Supabase recebe um guia, tela por tela. A autorização passa por uma função do QualiLab, que faz as chamadas ao Supabase em seu nome enquanto o servidor é criado e não guarda nada; os dados de pesquisa nunca passam por ela. Quem prefere montar à mão encontra esse caminho no próprio assistente, e os dois estão passo a passo, com capturas de tela, no [manual](docs/MANUAL.md#24-criar-a-nuvem-do-seu-grupo-supabase).
-- **Entrar.** **Entrar** pede a nuvem, o e-mail e a senha numa tela só, e lembra as nuvens já usadas no navegador (só endereço e chave pública, nunca e-mail). Um novo pesquisador também acha a nuvem pelo **nome curto**, que fica num cadastro aberto, com o endereço e a chave pública: use o nome do grupo, não o de uma pessoa. A conta de cada pessoa mora no servidor do grupo.
-- **Convidar.** O link da equipe nunca troca de servidor sozinho: o app mostra para onde ele aponta, pede confirmação e recusa link que traga a chave secreta de um servidor. O link de convite de um projeto já leva o código.
-- **Manter em dia.** Ao entrar, o app confere a versão do banco, e a barra de status avisa se o servidor estiver atrás da versão mais atualizada do QualiLab, e oferece a atualização. Para atualizar manualmente, rode o [`supabase/schema.sql`](supabase/schema.sql) de novo no SQL Editor: ele não apaga projetos nem dados.
+<a name="modo-rascunho-backup-automático-em-pasta"></a>
+<details>
+<summary><strong>Modo rascunho</strong></summary>
 
-**O que esse formato não muda.** A empresa Supabase continua hospedando o banco, e **não há criptografia ponta a ponta**: quem administra o projeto consegue ler o conteúdo. A nuvem criada pelo assistente não confirma e-mail no cadastro: quem tem o endereço cria conta na hora, mas não vê projeto nenhum sem o código de convite. A manutenção também passa a ser do grupo, inclusive as cópias de segurança e os limites do plano ([Manutenção e limites do plano gratuito](docs/MANUAL.md#manutenção-e-limites-do-plano-gratuito)). Para material sensível, a recomendação segue sendo o modo Arquivo.
+Salva no próprio navegador, até ~5 MB, e serve para testar. Para trabalhar de verdade, use **Salvar como arquivo** no painel do projeto.
 
-**A nuvem pública será desativada em 31/12/2026.** Até lá ela continua disponível, como **Conectar à nuvem pública (deprecado)**. Para levar um projeto dela para a nuvem do grupo:
+Se continuar no rascunho, ligue o **backup automático em pasta** (Chrome e Edge): o app mantém uma cópia `.qualilab` atualizada no seu computador. Ele fica em **pílula do projeto → Onde ficam os dados**. Se o navegador não conseguir salvar, um aviso vermelho oferece o download na hora.
 
-1. Na nuvem pública, baixe o projeto como `.qualilab`.
-2. Crie a nuvem do grupo, ou conecte-se a ela por **Com meu grupo → Entrar → Conectar pelo endereço e chave**.
-3. Abra o `.qualilab` e use **Enviar para a nuvem**, no hub do projeto: o projeto novo é criado na nuvem conectada.
-4. Peça a cada pessoa da equipe que crie uma conta na nova nuvem e entre pelo link de convite.
+</details>
 
-A distribuição de documentos e a codificação cega não viajam no `.qualilab`: reconfigure as duas no projeto novo, antes de a equipe voltar a codificar.
+<a name="modo-arquivo-para-dados-sensíveis"></a>
+<details>
+<summary><strong>Modo arquivo</strong></summary>
 
-### Modo nuvem: status de conexão
+O projeto é um arquivo `.qualilab` seu, em qualquer pasta, HD externo, volume criptografado ou servidor institucional. Nada precisa ser enviado para salvá-lo. Funciona no **Chrome** e no **Edge**; no Firefox e no Safari, use o rascunho (para trabalhar localmente) ou a nuvem.
 
-- A barra de status, no rodapé, mostra um indicador `offline` em âmbar quando a conexão cai.
-- **Escrita que falha por motivo passageiro entra numa fila e sobe sozinha** (desde a v1.4.7). Vale para o trabalho do dia a dia: codificações, respostas de categoria, notas, conversas salvas da IA e memórias. A alteração continua aparecendo na tela enquanto espera, a barra de status mostra quantas estão pendentes (clique para tentar na hora) e **fechar a aba não perde a fila** — ela volta ao reabrir o projeto.
-- Mudanças **estruturais** ficam de fora da fila de propósito e avisam na hora se falharem: criar/excluir documento, mexer no esquema de códigos, gestão do projeto e importações. Numa pesquisa coletiva, reaplicar esse tipo de mudança minutos depois produziria um estado que ninguém pediu.
-- Se a nuvem **recusar** de vez uma alteração (seu papel no projeto mudou, ou outra pessoa excluiu o alvo), ela não some calada: aparece um aviso do que foi recusado, com atalho para baixar um `.qualilab` antes de refazer.
+Também funciona sem internet: PDF, Word, OCR e planilha só pedem rede no primeiro uso. Para dados sensíveis, teste esses recursos antes de desconectar e veja se a pasta escolhida não sincroniza com um serviço de nuvem.
 
-**O QualiLab NÃO anonimiza nem identifica dados pessoais** (nomes, CPF, dados de saúde) no conteúdo dos documentos. A **censura** mascara apenas os trechos que **você** marcou à mão, **não** detecta sozinha o que é sensível e **não** cobre as exportações de trabalho (`.qualilab`, QDPX, QDC, CSV e JSON saem com o texto cru). O que existe é uma ajuda para depois de marcar: a aba **Repetir Codificação** acha as outras ocorrências **idênticas** de um trecho já censurado e propõe o mesmo código, para você aprovar uma a uma. Variantes ("a banca" em vez de "Banca Exemplo") ela não acha. Como não usa IA, ela continua disponível com a IA desligada. **Não há rede de segurança automática.**
+</details>
 
----
+<a name="modo-nuvem-a-nuvem-é-do-seu-grupo"></a>
+<details>
+<summary><strong>Modo nuvem</strong></summary>
 
-## Executando localmente
+**Cada grupo usa a própria nuvem**, numa conta do grupo no Supabase. O banco pertence a quem pesquisa, as chaves ficam com quem for autorizado, e o material não passa pelo autor do QualiLab.
 
-Não há etapa de build. Basta abrir o arquivo:
+| Nuvem do grupo | |
+|---|---|
+| **Criar** | **Criar minha nuvem**, na tela de entrada: dê um nome curto, escolha a região e autorize no supabase.com. O app devolve o **link para a equipe**. A autorização não fica guardada ([passo a passo](https://qualilab.app/manual-pt#criar-nuvem)) |
+| **Entrar** | pelo link da equipe ou pelo **nome curto**, que fica num cadastro aberto: use o nome do grupo, não o de uma pessoa |
+| **Convidar** | o link de convite já leva o código do projeto. Antes de trocar de servidor, o app mostra o endereço e pede confirmação |
+| **Atualizar** | o app avisa quando o servidor está desatualizado e oferece a atualização. À mão, rode de novo o [`supabase/schema.sql`](supabase/schema.sql): ele não apaga projetos nem dados |
+| **Sem conexão** | codificações, respostas, notas e conversas de IA esperam numa fila e sobem sozinhas, mesmo se você fechar a aba. Mudanças em documentos, no esquema e na equipe avisam na hora se falharem |
 
-**Opção mais simples:** acesse diretamente em:
-```
-https://qualilab.app
-```
+**O que a nuvem não resolve:**
 
-**Instalável como aplicativo (PWA):** "Instalar QualiLab" na barra de endereço dá janela própria e ícone no menu iniciar/dock. Instalado, o app **abre sem internet desde a primeira visita** (a cópia offline é guardada na instalação; com rede, vem sempre a versão mais nova, e a barra de status avisa quando há atualização) e o **duplo clique num `.qualilab` abre no QualiLab**, como um `.docx` abre no Word. **No Windows, instale pela [Microsoft Store](https://apps.microsoft.com/detail/9pd7qqgp75g2)**, onde o app se chama **QualiLab QDA** (o "QualiLab" sem sobrenome na loja é outro app, sem relação com este); o `.qualilab` ganha nome de tipo e ícone próprios. Quem preferir instalar pelo navegador no Windows, use o Edge: pelo Chrome a instalação funciona, mas os ícones dos `.qualilab` saem **quebrados** — a folha em branco genérica do Explorer (limitação do Chrome no Windows, não do QualiLab). O que é um PWA, por que instalar e o passo a passo estão no manual, em **[Instalar como aplicativo](docs/MANUAL.md#instalar-como-aplicativo-e-abrir-sem-internet)**.
+- **Não há criptografia ponta a ponta**: quem administra o projeto consegue ler o conteúdo. Para material sensível, use o modo Arquivo.
+- Quem tem o endereço da nuvem pode criar uma conta nela, sem confirmar o e-mail, mas não vê projeto nenhum sem o código de convite.
+- Cópias de segurança e limites do plano são por conta do grupo ([manutenção do servidor](https://qualilab.app/manual-pt#servidor-dia)).
 
-**Para usar offline:** baixe o `index.html` e dê duplo clique pra abrir direto no navegador (`file://`), **sem precisar de servidor**: ele só importa bibliotecas externas via URL `https://` (nunca por caminho de arquivo local), então não bate no bloqueio clássico de módulo ES via `file://`. Em Chrome/Edge dá pra usar inclusive o modo **Arquivo local**, que salva o projeto como `.qualilab` visível no disco, ao lado do `index.html`.
-
-**Se ainda assim algo não carregar** (extensão de segurança, política de navegador corporativo, ou outro navegador com bloqueio mais estrito de `file://`), sirva por um servidor local como alternativa:
-```bash
-python -m http.server 8000   # ou: npx serve .
-```
-
-O **núcleo do front-end (Preact + htm) vem embutido** no próprio `index.html`, então o app abre e chega à tela inicial **mesmo sem rede**. As demais bibliotecas (pdf.js, mammoth, JSZip, sql.js, XLSX, tesseract.js, transformers.js e o supabase-js) são carregadas **por CDN e sob demanda**: cada uma só é buscada quando você usa o recurso que depende dela, e a falta de rede derruba **aquele recurso**, com uma mensagem, em vez do app inteiro.
+</details>
 
 ---
 
-## Configuração da nuvem (Supabase)
+## Instalação e configuração
 
-Para ativar o modo coletivo é necessário um projeto **Supabase** do seu grupo, que pode ser gratuito. O caminho normal é **Criar minha nuvem**, na tela de entrada: o app faz estes passos por você, sem editar arquivo nenhum. Há também um [passo a passo com capturas de tela](docs/MANUAL.md#24-criar-a-nuvem-do-seu-grupo-supabase), no manual, da criação da conta até a conexão do app. Esta seção é a referência para quem prefere fazer à mão ou publica a própria cópia do QualiLab.
+<a name="executando-localmente"></a>
+<details>
+<summary><strong>Executar localmente e instalar como aplicativo</strong></summary>
 
-### 1. Credenciais
+**No navegador:** abra [qualilab.app](https://qualilab.app) no Chrome ou no Edge. Não há o que instalar.
 
-Quem usa o app publicado não edita nada: basta informar o endereço e a chave em **Com meu grupo → Entrar → Conectar pelo endereço e chave**, ou abrir o link da equipe. Quem publica a própria cópia pode fixar as credenciais no topo do `index.html`:
+**Como aplicativo:** no Windows, instale pela [Microsoft Store](https://apps.microsoft.com/detail/9pd7qqgp75g2), onde ele se chama **QualiLab QDA** (o "QualiLab" sem sobrenome é outro programa). Nos outros sistemas, use "Instalar QualiLab" na barra de endereço. O aplicativo abre sem internet, tem janela própria e abre os seus `.qualilab` com duplo clique.
 
-```js
-let SUPABASE_URL  = "https://SEU-PROJETO.supabase.co";
-let SUPABASE_ANON_KEY = "SUA_ANON_KEY";
-```
+**Num arquivo só:** [baixe o `index.html`](https://github.com/LuizPF42/QualiLab/releases/download/alpha/index.html) e dê duplo clique. Ele funciona sem servidor. PDF, Word, OCR e planilha pedem internet no primeiro uso. Para garantir que continuem disponíveis sem rede depois, prefira o aplicativo instalado (que mantém o cache offline). Se o seu navegador bloquear arquivos locais, abra a pasta por um servidor simples, como `python -m http.server 8000`.
 
-A `anon key` é pública por design e fica protegida pelas políticas de RLS. Você também pode informá-la em tempo de execução pela pílula do projeto → Conexão.
+</details>
 
-### 2. Banco de dados
+<a name="configuração-da-nuvem-supabase"></a>
+<details>
+<summary><strong>Configuração da nuvem (Supabase)</strong></summary>
 
-Abra o **SQL Editor** do Supabase, cole o conteúdo de [`supabase/schema.sql`](supabase/schema.sql) e clique em **Run**. O script é idempotente (pode rodar mais de uma vez) e cria todas as tabelas, funções (RPC), políticas de RLS e a configuração de realtime. **Atualizando um projeto já existente?** Basta rodar o `schema.sql` de novo. Por ser idempotente, ele adiciona o que faltar (ex.: a tabela `ia_memory` da memória de projeto da IA) sem mexer nos dados existentes.
+O caminho normal é **Criar minha nuvem**, na tela de entrada: o app monta o servidor por você, e o [manual](https://qualilab.app/manual-pt#criar-nuvem) mostra cada tela.
 
-### 3. Autenticação
+**Um cuidado para qualquer nuvem:** o e-mail que vem com o Supabase só chega a quem é da conta dona do projeto. Para que os colegas recuperem a senha por e-mail, configure um serviço de envio (SMTP) próprio, ou [defina uma senha provisória](https://qualilab.app/manual-pt#senha-esquecida).
 
-Em **Authentication → Providers**:
-- Habilite **Email** para login por e-mail e senha. A **recuperação de senha** ("Esqueci minha senha") já funciona com isso: o app manda o link de redefinição de volta para a própria URL do app, que precisa estar em **Auth → URL Configuration → Redirect URLs** (a mesma entrada `.../**` usada pelo login com Google já serve).
+Para montar o servidor à mão ou publicar a sua própria cópia, veja [Para quem programa](docs/DEVELOPERS.md#configurar-a-nuvem-à-mão).
 
-- ⚠️ **Atenção ao SMTP embutido do Supabase: são ~2 e-mails por hora, e a cota é do projeto** (medido em jul/2026), **compartilhada entre a confirmação de cadastro e a recuperação de senha**. Ou seja: duas pessoas usando na mesma hora e a terceira não recebe nada. Para uso real, **configure um SMTP próprio** em `Authentication > Emails > SMTP Settings`: aí o limite começa em 30/hora e fica ajustável em `Authentication > Rate Limits`. Serve qualquer serviço com SMTP (Brevo, Resend, AWS SES, Postmark, SendGrid, ZeptoMail); o **Brevo** dispensa domínio próprio, pois verifica um remetente individual.
-
-- **Não** habilite *Allow anonymous sign-ins*: o QualiLab não usa mais modo visitante. Os três fluxos são **arquivo** (no disco), **nuvem** (com login) e **rascunho** (local, temporário).
-
-- **A confirmação de cadastro é por CÓDIGO DIGITADO, não por link** (v1.4.19). O app abre uma tela pedindo o número que chega por e-mail, então o template **Authentication → Emails → Confirm signup** precisa mandar `{{ .Token }}`, e **não** `{{ .ConfirmationURL }}`. Existe porque antivírus de link de caixa corporativa (Safe Links e afins) **abre o link sozinho** e o queima antes do clique da pessoa, o que dava "link inválido ou expirado" a quem nunca tinha clicado.
-
-- ⚠️ **O Supabase só libera a edição de templates com SMTP próprio configurado**: sem ele vale o template padrão deles, que manda um link — ou seja, **configure o SMTP antes do template**, senão a tela do app pede um número que o e-mail não traz. O tamanho do código é do projeto (**Authentication → Providers → Email**, de 6 a 10 dígitos); o app aceita qualquer um deles e não promete quantidade.
-
-- Alternativa: desative **Confirm email** e o cadastro entra direto, sem código nenhum.
-
-### 4. IA (Edge Function `ai-ask`: opcional, só para chave de servidor e fallback de CORS)
-
-O **padrão é BYOK**: cada pesquisador traz a sua chave e o **navegador chama o provedor direto**, sem passar por servidor nenhum. Nesse caminho a função **não é usada**. Faça o deploy dela se você for (a) oferecer uma **chave de servidor** (mantida fora do HTML público), para dar acesso a multiplos pesquisadores uma mesma chave, ou (b) dar suporte a endpoints *Personalizado*/*Azure* que não liberem chamadas de navegador (CORS) — aí a função faz o proxy. O **Ollama local** nunca a usa (o servidor do Supabase não alcança o `localhost` do pesquisador).
-
-1. **(Opcional, só se for oferecer uma chave de servidor)** Gere uma chave do provedor: [Gemini](https://aistudio.google.com/apikey) (gratuito), [OpenAI](https://platform.openai.com/api-keys) ou [Anthropic](https://console.anthropic.com/settings/keys). Pule este passo se cada pesquisador for usar a própria chave (BYOK).
-2. **Secrets** → em *Edge Functions → Secrets*, adicione `GEMINI_API_KEY` e/ou `OPENAI_API_KEY` e/ou `ANTHROPIC_API_KEY` (configure só o(s) que for usar). Opcional: `GEMINI_MODEL`/`OPENAI_MODEL`/`ANTHROPIC_MODEL` pra trocar o modelo padrão de cada um (`gemini-3.6-flash`/`gpt-6.1-terra`/`claude-sonnet-5-5`) sem reeditar o código.
-3. **Deploy** → em *Edge Functions*, crie/edite a função `ai-ask`, cole o conteúdo de [`supabase/functions/ai-ask/index.ts`](supabase/functions/ai-ask/index.ts) e clique em **Deploy**. (Sem CLI necessária.)
-
-Sem nenhuma chave configurada, as telas de IA retornam um erro claro; o restante do app funciona normalmente.
-
-**Chave pessoal (BYOK)**: em **Minha Conta**, cada pesquisador pode informar a própria chave (de qualquer provedor da lista acima) e escolher o modelo. Ela fica salva só no navegador dele (nunca no servidor), e ao sair da conta o app pergunta se ele quer apagá-la de lá; ela vale pras análises dele — que vão **direto** do navegador ao provedor. Os provedores **Azure** e **Personalizado** são BYOK puro (nunca usam chave de servidor) e são os únicos que podem recair na Edge Function, quando o endpoint não libera o navegador. O **Ollama local** dispensa toda esta configuração de servidor (veja [IA: desligada por padrão, e com a sua chave](#ia-desligada-por-padrão-e-com-a-sua-chave), acima).
+</details>
 
 ---
 
@@ -336,218 +431,160 @@ Sem nenhuma chave configurada, as telas de IA retornam um erro claro; o restante
 
 Nada do que você produz aqui fica preso aqui. Esta seção reúne o que entra, o que sai, e o que cada formato preserva ou perde.
 
-### Importação e exportação
+<a name="importação-e-exportação"></a>
+<details>
+<summary><strong>Importação e exportação</strong></summary>
 
 | Formato | Importa | Exporta | Notas |
 |---|:---:|:---:|---|
 | **`.qualilab`** (nativo) | ✅ | ✅ | O projeto inteiro, sem perda de análise, em qualquer modo. Ao importar num projeto coletivo, **preserva a resposta de cada pesquisador** de origem. Formato aberto e documentado ([abaixo](#o-qualilab-não-é-um-formato-mágico)) |
-| **QDPX** (REFI-QDA) | ✅ | ✅ | Intercâmbio com ATLAS.ti, MAXQDA, NVivo, Quirkos, QualCoder. O pacote gerado é **validado contra o `Project.xsd` oficial (v1.0)** por um harness de round-trip mantido no repositório de desenvolvimento — o que é **tentativa de intercompatibilidade, não garantia**. Importa `.qdpx` do ATLAS.ti com os PDFs |
-| **QDC** (codebook REFI-QDA) | ✅ | ✅ | Só o livro de códigos (é o que o formato tem). Compatível com o codebook do Taguette |
+| **QDPX** ([REFI-QDA](https://www.qdasoftware.org/)) | ✅ | ✅ | Intercâmbio com ATLAS.ti, MAXQDA, NVivo, Quirkos, QualCoder. O pacote gerado é **validado contra o `Project.xsd` oficial (v1.0)** por um harness de round-trip mantido no repositório de desenvolvimento — o que é **tentativa de intercompatibilidade, não garantia**. Importa `.qdpx` do ATLAS.ti com os PDFs |
+| **QDC** (codebook [REFI-QDA](https://www.qdasoftware.org/)) | ✅ | ✅ | Só o livro de códigos (é o que o formato tem). Compatível com o codebook do Taguette |
 | **`.sqlite3`** (Taguette) | ✅ | ✕ | O projeto nativo do Taguette lido direto no navegador, via [sql.js](https://github.com/sql-js/sql.js): documentos, tags com hierarquia e trechos |
 | **Zotero RDF** (pasta) | ✅ | ✕ | Coleção exportada com arquivos. Você escolhe quais metadados viram categorias e o que é listado, pelo nome, antes de entrar |
-| **Planilha** (`.csv`/`.xlsx`) | ✅ | ✅ | Uma linha por documento na ida; e o **CSV de atributos tem caminho de volta** — preencha na planilha e reimporte, com prévia do que muda antes de gravar |
-| **Web Annotation (W3C)** · **Leitor ATI** | ✕ | ✅ | Na aba Relatório. Censura mascarada |
-| **CSV de trechos** · **JSON** | ✕ | ✅ | Um trecho por linha (documento, código, camada, autor); ou, no JSON, documentos, categorias, códigos e codificações com camada, autor e página, sem memos, IA, histórico nem conexões (para isso, o `.qualilab`) |
+| **Planilha** (`.csv`/`.xlsx`) | ✅ | ✅ | Importa `.csv` e `.xlsx`, exporta `.csv`. Importa documentos (uma linha por documento), reimporta o **CSV de atributos** e também importa trechos codificados de planilhas, sempre com prévia do que muda antes de gravar |
+| [**Web Annotation (W3C)**](https://www.w3.org/TR/annotation-model/) · **Leitor ATI** | ✕ | ✅ | Na aba Relatório. Censura mascarada |
+| **CSV de trechos** | ✅ | ✅ | Um trecho por linha (documento, código, página, autor, camada); também pode ser reimportado pela importação de trechos por planilha, mas o autor e a camada de cada linha não voltam: tudo entra em nome de quem importa, na camada que a pessoa escolher (para guardar um e outro, use o `.qualilab`) |
+| **JSON** | ✕ | ✅ | Documentos, categorias (e respostas), códigos e codificações com camada, autor e página, sem memos, IA, histórico nem conexões (para isso, o `.qualilab`) |
 
 > Os formatos de **trabalho e migração** saem **crus, censura inclusive**: é por eles que você leva o seu material para outra ferramenta e o traz de volta, e mascarar ali seria perda irreversível. Quem mascara são as saídas de **transparência**. O menu de exportação avisa isso na hora.
 
-### O `.qualilab` não é um formato mágico
+</details>
 
-O formato nativo é **deliberadamente legível por máquina**, e isso é resposta direta à queixa do levantamento contra formatos de projeto fechados que viram silos de dados. Não há binário proprietário, não há esquema secreto, e **não é preciso ter o QualiLab para ler um `.qualilab`**.
-
-São duas formas, escolhidas pelo conteúdo:
-
-- **Sem PDF: JSON puro.** Um projeto só-texto abre em qualquer editor de texto.
-- **Com PDF: um zip** com `project.json`, `pdfs/<docId>.pdf` (guardados sem recompressão) e `pdfindex/<docId>.json` (a correspondência trecho ↔ página ↔ retângulo, que é o que faz "ver original", o número de página e o OCR sobreviverem à ida e volta).
-
-A leitura decide pelo **primeiro byte** (`PK` = zip), então arquivos antigos, anteriores ao contêiner, continuam abrindo. O `project.json` tem estas chaves de topo: `_meta`, `documents`, `categories`, `doc_values`, `codes`, `codings`, `memos`, `ia_results`, `ia_memory`, `activity` (o histórico), `link_relations` e `links` (as conexões) e `disagreements` (as discordâncias); as quatro últimas podem faltar em arquivos anteriores a elas.
-
-O núcleo da estrutura, simplificado (memos, IA, histórico, conexões e discordâncias ficam fora do desenho; um memo se prende ao projeto, a um documento, a um código ou a um trecho pelo par `scope` + `target_id`):
-
-```mermaid
-erDiagram
-    codes ||--o{ codings : "rotula"
-    documents ||--o{ codings : "tem trechos"
-    documents ||--o{ doc_values : "recebe respostas"
-    categories ||--o{ doc_values : "define"
-
-    codes {
-        uuid id
-        text name
-        uuid parent_id "família"
-    }
-    codings {
-        uuid document_id
-        uuid code_id
-        int span_start
-        int span_end
-        text layer "individual ou final"
-        text author_name
-        text quote "fatia exata de content"
-    }
-    documents {
-        uuid id
-        text name
-        text content "texto puro"
-    }
-    doc_values {
-        uuid document_id
-        uuid category_id
-        text value
-        text layer
-    }
-    categories {
-        uuid id
-        text name
-        text kind "select, date, number..."
-    }
-```
-
-**Tudo se ancora em posição de caractere.** Cada trecho é `(document_id, span_start, span_end)` sobre o `content` do documento, que é texto puro, e o `quote` gravado é exatamente essa fatia. Nos exemplos do repositório isso vale para todos os trechos. É a mesma invariante que o servidor MCP e os testes de censura verificam, e é ela que permite reprocessar o corpus fora do app sem depender de nada proprietário.
-
+<a name="o-qualilab-não-é-um-formato-mágico"></a>
 <details>
-<summary>Ler e conferir um <code>.qualilab</code> em Python, só com a biblioteca padrão</summary>
+<summary><strong>Estrutura do arquivo <code>.qualilab</code></strong></summary>
 
-```python
-import json, zipfile
+O `.qualilab` é um formato aberto: **não é preciso ter o QualiLab para lê-lo**. Sem PDF, é um arquivo JSON, que abre em qualquer editor de texto. Com PDF, é um zip com o projeto e os originais.
 
-def abrir(caminho):
-    with open(caminho, "rb") as f:
-        zipado = f.read(2) == b"PK"
-    if zipado:
-        with zipfile.ZipFile(caminho) as z:
-            return json.loads(z.read("project.json"))
-    with open(caminho, encoding="utf-8") as f:
-        return json.load(f)
+Ele guarda o texto inteiro, inclusive o censurado. Na exportação, ficam de fora a distribuição de documentos, os espelhos e o que o app refaz sozinho, como o índice da busca semântica.
 
-db = abrir("meu_projeto.qualilab")
-nome = {c["id"]: c["name"] for c in db["codes"]}
-texto = {d["id"]: d["content"] for d in db["documents"]}
-
-for t in db["codings"]:
-    print(nome[t["code_id"]], "|", t["layer"], "|", t["author_name"], "|", t["quote"])
-
-# a promessa: todo quote é a fatia do texto do documento
-assert all(t["quote"] == texto[t["document_id"]][t["span_start"]:t["span_end"]]
-           for t in db["codings"])
-```
+O esquema completo e um exemplo em Python estão em [Para quem programa](docs/DEVELOPERS.md#estrutura-do-arquivo-qualilab).
 
 </details>
 
-Duas coisas que **não** estão no arquivo, e é bom saber: a **distribuição de documentos** (ela depende de identificadores de usuário que só existem na nuvem) e os **caches derivados**, como o índice da busca semântica, que é refeito quando o corpus muda. E uma que **está**: o `.qualilab` é formato de **trabalho**, então carrega o texto **cru, censura inclusive** — mascarar aqui destruiria dado de forma irreversível. Quem mascara são as saídas do Relatório (Padrão, ATI e W3C) e o que vai para a IA.
+<a name="formato-de-intercâmbio"></a>
+<details>
+<summary><strong>Formato de intercâmbio</strong></summary>
 
-### Formato de intercâmbio
+**QDPX** (projeto completo) e **QDC** (livro de códigos) seguem o padrão aberto [REFI-QDA](https://www.qdasoftware.org/), da *Rotterdam Exchange Format Initiative*, a quem cabe o crédito pelo formato. O QualiLab importa e exporta os dois, e os arquivos gerados são validados contra o esquema oficial.
 
-Os formatos **QDPX** (projeto completo) e **QDC** (livro de códigos) são definidos pela **[REFI-QDA Standard](https://www.qdasoftware.org/)**, o padrão aberto criado pela *Rotterdam Exchange Format Initiative (REFI)* para permitir a troca de projetos entre ferramentas de análise qualitativa. A importação e exportação desses formatos no QualiLab seguem essa especificação; todo o crédito pelo formato é da iniciativa REFI-QDA. Conheça e apoie o padrão em [qdasoftware.org](https://www.qdasoftware.org/).
+O QDPX não tem onde guardar quem respondeu cada categoria nem a separação entre gabarito e codificações individuais. Na exportação, o app diz o que se perde e pergunta quais codificações levar. Confira o resultado na ferramenta de destino. A [declaração de conformidade](docs/DEVELOPERS.md#conformidade-com-o-refi-qda) está em Para quem programa.
 
-**Declaração de conformidade** (a versão 1.0 do padrão, §6, pede que o software diga a que partes ele reivindica conformidade): o QualiLab **importa e exporta as duas** — *Project exchange* (`.qdpx`) e *Codebook exchange* (`.qdc`). Os pacotes gerados são validados contra o `Project.xsd` oficial (v1.0) por um harness de round-trip mantido no repositório de desenvolvimento. Duas ressalvas honestas, porque conformidade de schema não é compatibilidade: o padrão não tem onde guardar autoria de atributo por pesquisador nem camada de codificação, então o `.qdpx` sempre perde algo em relação ao `.qualilab` (o app diz o quê no momento em que você exporta, e pergunta quais codificações levar); e schema válido não substitui testar na ferramenta de destino real.
+</details>
 
-### Transparência ativa (DA-RT / QDR / ATI)
+<a name="transparência-ativa-da-rt--qdr--ati"></a>
+<details>
+<summary><strong>Transparência ativa</strong></summary>
 
-Além do intercâmbio entre ferramentas de QDA, o QualiLab mira o ecossistema de **transparência da pesquisa qualitativa** ligado ao movimento **DA-RT** (*Data Access and Research Transparency*) e ao **[Qualitative Data Repository (QDR)](https://qdr.syr.edu/)**. O método atual do QDR é a **Annotation for Transparent Inquiry (ATI)**: anotar passagens de um texto com notas analíticas, excertos e links para as fontes que sustentam cada afirmação.
+O QualiLab adota as práticas de **transparência da pesquisa qualitativa** do movimento **DA-RT** e do [Qualitative Data Repository (QDR)](https://qdr.syr.edu/). O método do QDR, a **Annotation for Transparent Inquiry (ATI)**, liga cada afirmação do texto às fontes que a sustentam.
 
-A camada técnica sob o ATI (e sob o [hypothes.is](https://web.hypothes.is/), o Anno-REP e o repositório Dataverse) é o **[W3C Web Annotation Data Model](https://www.w3.org/TR/annotation-model/)**, uma recomendação aberta do W3C. O QualiLab **mira nesse padrão**, não numa ferramenta específica: a aba **Relatório** gera tanto o **Relatório Interativo (ATI)** (uma página HTML auto-contida equivalente ao *overlay* do ATI, hospedável por você) quanto a exportação **Web Annotation (W3C)** em JSON-LD, interoperável com qualquer ferramenta que fale o padrão. Assim, a "nota analítica" de cada trecho (e dos códigos, documentos e do projeto) vira um apêndice de transparência publicável, sem depender de nenhum fornecedor.
+Na aba **Relatório**, você gera o **Relatório Interativo (ATI)**, uma página que pode publicar onde quiser, e a exportação em [**W3C Web Annotation**](https://www.w3.org/TR/annotation-model/), um padrão aberto lido por outras ferramentas.
+
+</details>
 
 ---
 
-## Como é feito, e como se verifica
+## Para quem programa
 
-Sem build, sem bundler, sem framework pesado.
+[Convidamos contribuidores ao código](https://github.com/LuizPF42/QualiLab/issues) (para melhorias ou novas implementações)!
 
-- **UI**: [Preact](https://preactjs.com/) + [htm](https://github.com/developit/htm), **embutidos no `index.html`** (UMD, ~17 KB) — é o que faz o app renderizar sem depender de rede
-- **PDF**: [pdf.js](https://github.com/mozilla/pdf.js)
-- **DOCX**: [mammoth](https://github.com/mwilliamson/mammoth.js)
-- **QDPX**: [JSZip](https://stuk.github.io/jszip/)
-- **Import Taguette (`.sqlite3`)**: [sql.js](https://github.com/sql-js/sql.js) (SQLite compilado para WASM)
-- **Busca semântica**: [transformers.js](https://github.com/huggingface/transformers.js) + o modelo de *embeddings* [`paraphrase-multilingual-MiniLM-L12-v2`](https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2) (ONNX, baixado sob demanda e executado **no navegador**; nenhuma chave, nenhuma chamada a servidor de IA)
-- **Armazenamento local**: File System Access API + IndexedDB (nativos do navegador)
-- **Nuvem** (opcional): [Supabase](https://supabase.com/)
-- **Entrega das dependências**: import map com **SRI** (`integrity` por URL), servindo do **jsdelivr** com o `esm.sh` de reserva (a biblioteca de planilhas vem do site do fabricante, sem reserva). O hash cobre o módulo de topo; o *worker* do pdf.js e o `.wasm` do sql.js não são *module script* e ficam declaradamente fora. É defesa em profundidade, não garantia.
+O código do app já é aberto (licença MIT) e está inteiro neste repositório. O repositório de desenvolvimento, com os testes e o histórico, é privado no momento por segurança, porque registra falhas ainda em correção. Com a evolução do projeto e o uso real, o objetivo é abri-lo também.
 
-```
-QualiLab/
-├── docs/index.html   # o app, publicado pelo GitHub Pages
-├── docs/MANUAL.md    # manual do usuário (e manual.html, que o renderiza)
-├── scripts/          # as verificações que rodam aqui (invariantes, SRI)
-├── supabase/
-│   ├── schema.sql              # backend: tabelas, RPCs, políticas de RLS, realtime
-│   ├── functions/ai-ask/       # Edge Function: proxy de reserva (chave de servidor / CORS)
-│   └── functions/server-setup/ # Edge Function: cria a nuvem do grupo e registra o nome curto dela
-├── examples/         # projetos de exemplo (.qualilab, .qdpx)
-├── CHANGELOG.md      # o que mudou em cada versão
-├── CITATION.cff      # como citar
-├── SECURITY.md       # política de segurança
-└── LICENSE           # MIT
-```
+**[Para quem programa](docs/DEVELOPERS.md)** traz a configuração da nuvem à mão, a estrutura do arquivo `.qualilab`, a arquitetura e os testes.
 
-O `docs/index.html` deste repositório é o **artefato publicado**: um arquivo único, sem bundler, sem npm e sem etapa de compilação do seu lado. Ele é **gerado** a partir de uma fonte modular (dezenas de fragmentos concatenados em bytes, sem transformação nenhuma) mantida no repositório de desenvolvimento.
+Ao relatar um problema, diga a **versão em uso**, que aparece no rodapé do app e na tela de entrada.
 
-A seção [Sustentabilidade](#limites-e-responsabilidade) diz que há verificação a cada mudança. **Neste repositório** ela roda a cada push, e você pode inspecionar o `ci.yml`:
+<a name="backlog"></a>
+<details>
+<summary><strong>Backlog</strong></summary>
 
-| Verificação | O que ela prova |
+O que está em estudo hoje, sem data prometida. A lista completa, com o que foi descartado e por quê, fica no repositório de desenvolvimento.
+
+- **Criptografia ponta a ponta com passkey**: trabalhar em equipe na nuvem sem que quem opera o servidor possa ler o corpus. Há uma versão em revisão, ainda fora do app.
+- **Conexões entre trechos**, feitas na leitura ("esta afirmação contradiz aquela"). Hoje elas ligam dois códigos, duas categorias ou um código e uma categoria.
+- **Conexões em mais telas**: na Leitura, no Relatório e na exportação W3C.
+- **Desfazer em lote**: reverter uma importação ou uma aplicação de sugestões inteira. Hoje dá para desfazer as dez últimas ações individuais ou restaurar o projeto todo por um [espelho](#trilha-de-auditoria-e-espelhos).
+- **Melhorias na troca de dados com outros softwares abertos**, como o [Magnolia](https://www.caledavis.eu/magnolia.html), o [labiia_quali_magnolia](https://github.com/cardososampaio/labiia_quali_magnolia) e o [IRaMuTeQ](http://www.iramuteq.org/).
+- **Adoção de novos formatos abertos de troca de dados qualitativos**, como o [`qda.md`](https://github.com/MiiL-UCLouvain/qdamd-format), do [adoqQDA](https://github.com/MiiL-UCLouvain/adoqQDA).
+
+</details>
+
+---
+
+<a name="limites-e-responsabilidade"></a>
+
+## Responsabilidade e limites
+
+O QualiLab é gratuito, de código aberto e está em desenvolvimento ativo. Antes de usá-lo com dados reais, vale conhecer alguns cuidados.
+
+- **Os dados são seus, e as escolhas também.** Anonimizar, obter consentimento e seguir as regras da sua pesquisa (LGPD, comitê de ética, sigilo) cabe a quem pesquisa. Para material sensível, prefira o modo **Arquivo**, sem internet, e não a nuvem.
+- **O que já foi revisado.** Modelos de IA (Claude Opus 5.6, Kimi K3.1 Pro, ChatGPT 6.3 Astra e Gemini Carbon) revisaram a segurança e o desempenho do QualiLab, inclusive da versão 2.0.0. Ainda não houve revisão por pares nem auditoria independente.
+- **Sem garantia.** Como todo software sob licença MIT, o QualiLab é oferecido como está, e o autor não responde por perda de dados, vazamento ou uso indevido. Ele não representa a FGV nem qualquer outra instituição, que não têm responsabilidade por ele.
+
+<details>
+<summary><strong>Limites técnicos</strong></summary>
+
+| Assunto | O que esperar |
 |---|---|
-| `scripts/check_index.py` + `node --check` | as invariantes do arquivo único (um só `<script type="module">`, nenhuma aspa tipográfica em atributo, nenhum `</script>` literal dentro do módulo) e a sintaxe do módulo |
-| `scripts/sri.py` + `sri_selftest.py` | as dependências de CDN conferem com o hash declarado no import map |
-| checagem de credenciais | o app publicado aponta o projeto Supabase **público**, e nenhum outro |
+| **Navegador** | o modo Arquivo funciona no Chrome e no Edge. No Firefox e no Safari, estão disponíveis o modo Nuvem e o rascunho |
+| **Trabalho ao vivo** | codificações, respostas, memos, documentos, códigos, categorias e mudanças da equipe (papel, modo cego e distribuição) chegam ao vivo (com verificação de reserva a cada ~1 min se o canal oscilar; os memos, quando ele volta ou ao trocar de tela). Conexões e quadros pedem recarregar a página |
+| **Sem internet** | na nuvem, o que você escreve espera a conexão voltar, mas abrir outro documento ou projeto pode exigir rede. Para trabalhar offline, use o modo Arquivo |
+| **Tamanho da nuvem** | o plano gratuito do Supabase oferece cerca de 500 MB ([confira](https://supabase.com/pricing)) e pausa a nuvem após cerca de uma semana quase sem uso. Os dados ficam, e quem a criou a reativa pelo QualiLab |
+| **Censura** | mascara os trechos que você marcou, nas saídas de Publicar e no que vai para a IA. Ela não encontra sozinha o que é sensível nem cobre títulos, valores de categoria, memos e arquivos de trabalho (`.qualilab`, QDPX, QDC, CSV, JSON). Veja no manual [como preparar uma cópia para publicar](https://qualilab.app/manual-pt#laboratorio-copia) |
+| **Voltar atrás** | o botão desfazer vale para as suas dez últimas ações. Para operações maiores, restaure um espelho, que não inclui os PDFs |
+| **Troca com outras ferramentas** | o QDPX não guarda a diferença entre gabarito e codificações individuais, nem quem respondeu cada categoria. Confira o resultado na ferramenta de destino |
+| **PDFs na nuvem** | o original só sobe se você autorizar. A partir daí, quem administra o banco pode abri-lo |
+| **Livro de códigos** | os membros podem criar e renomear códigos, a menos que a administração restrinja. Excluir, mesclar e censurar são só da administração |
+| **Distribuição e codificação cega** | existem só na nuvem, em projetos coletivos, e não vão no `.qualilab` |
 
-O restante da bateria roda no repositório de desenvolvimento, a cada push, sobre a fonte modular: testes de funções puras (censura, âncoras de trecho, offsets, parsing dos formatos), **40 suítes de navegador** que verificam que cada tela renderiza e que as regras que falham **mudas** continuam valendo (o modo cego não vazar o gabarito, a indução não ver os documentos guardados, o código de confirmação não perder dígito, **zero requisição externa no boot**), e **pgTAP** sobre as políticas de RLS (papéis, codificação cega, distribuição, acesso à IA). O harness de round-trip, que valida o `.qdpx` gerado contra o `Project.xsd` oficial, também mora lá, mas roda à mão, fora do CI.
+</details>
 
-Além disso, o código passa periodicamente por **revisão adversarial de modelos de linguagem que não participam do desenvolvimento**, à procura de falhas de segurança e de bugs; o que se confirma é corrigido, ou fica registrado como pendência no changelog. A revisão mais recente foi feita em 01/11/2026 por Kimi K3.1 Pro, ChatGPT 6 Astra e Gemini Argon. Isso não substitui uma auditoria de segurança independente, que o projeto ainda não teve (veja [Sustentabilidade, com franqueza](#limites-e-responsabilidade)).
-
----
-
-## Limites e responsabilidade
-
-Projeto em desenvolvimento ativo. Vale conhecer os limites antes de adotar num trabalho importante.
-
-- **Modo Arquivo local só em Chromium.** A File System Access API que o sustenta só existe em Chrome e Edge; Firefox e Safari caem no rascunho (`localStorage`, ~5 MB).
-- **Nem tudo sincroniza ao vivo.** Só codificações e respostas de categoria. Mudar o esquema de códigos, as categorias ou a distribuição de documentos exige recarregar a página.
-- **A fila de escrita não é modo offline.** Ela guarda e reenvia o que você *escreve* quando a nuvem falha, mas **ler** continua exigindo rede: sem conexão, abrir um documento ainda não carregado ou trocar de projeto não funciona. Para trabalhar sem rede, use o modo Arquivo.
-- **Capacidade da nuvem.** Cada nuvem tem os limites do plano do Supabase em que foi criada. No plano gratuito, o teto é da ordem de 500 MB de banco (sujeito a mudança — confira em [supabase.com/pricing](https://supabase.com/pricing)), e o projeto é pausado depois de um período sem uso. Projetos muito grandes podem exigir um plano maior ou o modo Arquivo, que não tem esse teto.
-- **O QualiLab NÃO anonimiza.** A censura mascara **só os trechos que você marcou à mão**, e só no que sai de perto de você: as saídas do Relatório e o que vai para a IA, inclusive o assistente externo (salvo quando você mesmo inclui um código de censura numa análise, e com a ressalva dos clientes agênticos, acima). Ela não detecta o que é sensível (a Repetir Codificação acha só as repetições **idênticas** do que você já marcou, veja acima), não esconde nada na sua própria tela, não cobre as exportações de trabalho (`.qualilab`, QDPX, QDC, CSV e JSON saem crus) e não alcança **título do documento, valor de categoria nem memo**. O manual traz o [fluxo de publicação](docs/MANUAL.md) que cuida desses três.
-- **A trilha de auditoria registra operações, não linhas, e não desfaz.** O histórico do projeto (Memos ▸ Histórico) lista importações, mesclagens e divisões de código, exclusões, edições de texto, aplicações em lote, consolidações e exportações, com autor e data, mas não guarda o conteúdo do que foi apagado: o **Ctrl+Z** segue desfazendo só a última codificação da sessão. O que devolve o conteúdo é o **espelho** (desde a 1.4.52): um retrato do projeto inteiro, criado à mão ou sozinho antes de limpar, excluir, mesclar, dividir, editar texto ou restaurar, que se restaura a partir da pílula do projeto — sem os PDFs originais e sem o histórico, que registra a restauração em vez de voltar atrás. Ele começa no primeiro evento depois da 1.4.51 (nada é reconstruído para trás), e na nuvem é só-acréscimo pela API, não prova forense: quem opera o servidor, ou o dono do arquivo, sempre pode alterá-lo.
-- **QDPX perde o que o formato não modela**: a separação entre o gabarito e as camadas individuais (ao exportar você escolhe quais codificações levar: só o gabarito, as de cada pessoa ou tudo junto) e a autoria de atributo por pesquisador (limite do REFI-QDA, não nosso). E o tipo das categorias vindas de outra ferramenta é **inferido** quando ela não o declara — o resumo do import diz quantas foram, e vale revisar no esquema.
-- **A fidelidade do round-trip é medida, não presumida** (harness mantido no repositório de desenvolvimento, com corpus adversarial e matriz de sobrevive/degrada/se perde). Ainda assim, **validade de schema não substitui testar na ferramenta de destino real**, que pode ler o padrão de outro jeito.
-- **PDF original na nuvem é opt-in**, com consentimento explícito no envio: quem administra o banco passa a poder abrir o arquivo inteiro, e não só o texto codificado. Para dado sensível, mantenha o PDF no modo Arquivo.
-- **Distribuição e codificação cega só existem na nuvem coletiva** (dependem de contas de vários pesquisadores) e **não** viajam no `.qualilab`.
-- **Livro de códigos sem etapa de aprovação**: por padrão, qualquer membro cria e renomeia códigos (necessário para codificar em equipe), e o administrador pode tirar isso dos membros nas regras do projeto; excluir, mesclar e mexer na censura são de admin. Não há um estado intermediário antes de um código novo ficar visível a todos.
-- **E-mail da conta não pode ser trocado** no app; nome de exibição e senha, sim.
-- **Áudio, vídeo, imagem e planilha não são material codificável** — é escopo declarado, não pendência (veja acima).
-
-**A responsabilidade pelo tratamento dos dados é inteiramente do pesquisador.** Trabalhando com dados pessoais, sigilosos ou protegidos (LGPD, aprovação de comitê de ética, segredo de justiça, dados de saúde), cabe a você anonimizar, obter consentimento e escolher o modo adequado. **Para material sensível, use o modo Arquivo local, offline, e não o coloque na nuvem.**
-
-**Sustentabilidade, com franqueza.** O QualiLab é mantido por uma pessoa, sem financiamento, e **o código foi escrito por um modelo de linguagem** ([Claude Code](https://claude.com/claude-code)), sob direção e revisão do autor. Pese isso antes de adotar a ferramenta num projeto importante. A favor: um projeto deste tamanho não existiria de outra forma; cada decisão de desenho fica registrada por escrito, porque documentá-la é parte do método de trabalho e não um extra; e há testes automatizados e verificações rodando no CI a cada mudança. Contra: o código **não** passou por revisão por pares nem por auditoria de segurança independente. Vale notar que o levantamento citado acima excluiu qualidade de código do seu escopo por exigir inspeção profunda, ou seja, esse aspecto não foi medido em nenhuma das 28 ferramentas comparadas, nem nesta.
-
-O risco de abandono é mitigado pelo desenho, não por uma promessa: licença MIT, um arquivo HTML que roda offline, e todos os dados exportáveis a qualquer momento em formatos abertos (`.qualilab`, REFI-QDA, W3C, CSV, JSON). Se o projeto parar amanhã, o seu material não fica preso nele.
+**E se o projeto parar?** O QualiLab é mantido por uma pessoa, sem financiamento, com testes automáticos a cada mudança. O seu material não fica preso nele: o app é um único arquivo, que funciona offline, e tudo pode ser exportado a qualquer momento em formatos abertos (`.qualilab`, REFI-QDA, W3C, CSV, JSON).
 
 ---
 
-## Backlog
+## Como citar o QualiLab
 
-O backlog completo é mantido no repositório de desenvolvimento, com o raciocínio de cada item e também o que foi **avaliado e descartado**, com o porquê. As prioridades declaradas hoje:
+Se o QualiLab ajudou na sua pesquisa, cite-o assim, com a versão que você usou (ela aparece no rodapé do app):
 
-- **Conexões entre trechos**, criadas no leitor: ligar um trecho a outro ("esta afirmação contradiz aquela"). As conexões de hoje ligam códigos e categorias, e são criadas no Esquema.
-- **Conexões nas outras telas**: hoje elas só aparecem no Esquema. Falta mostrá-las na Leitura e no Relatório, levá-las às saídas de transparência (W3C) e deixar a IA e o assistente externo lê-las.
-- **Desfazer em lote**: reverter uma única operação (uma importação, uma aplicação de sugestões) sem restaurar o projeto inteiro. O histórico de operações e os espelhos já existem ([Trilha de auditoria e espelhos](#trilha-de-auditoria-e-espelhos)), mas o espelho volta o projeto todo a um instante.
-- **Escrita com aprovação pelo assistente externo**: ele propõe codificações numa caixa que você revisa dentro do app; nada é aplicado sozinho.
-- **Criptografia ponta a ponta** com passkey, para colaboração ao vivo sem que o operador do servidor possa ler o corpus: desenho pronto, nada decidido.
+<a name="citar-abnt"></a>
+<details>
+<summary><strong>ABNT</strong></summary>
 
----
+> PIMENTA FILHO, Luiz Cláudio. **QualiLab QDA**. Versão 2.0.0. [*S. l.*]: Zenodo, 2026. Programa de computador. DOI: 10.5281/zenodo.21935682. Disponível em: [https://doi.org/10.5281/zenodo.21935682](https://doi.org/10.5281/zenodo.21935682). Acesso em: dia mês ano.
 
-## Créditos, referência e licença
+</details>
 
-O QualiLab foi desenvolvido por **[Luiz Pimenta Filho](https://orcid.org/0000-0002-5165-6232)** no âmbito do **[LabDados / FGV Direito SP](https://direitosp.fgv.br/nucleos-de-pesquisa/laboratorio-dados-pesquisa-empirica-direito-labdados)** como projeto pessoal. Não representa posição institucional da FGV, que não tem qualquer responsabilidade pelo software.
+<a name="citar-apa"></a>
+<details>
+<summary><strong>APA</strong></summary>
 
-O código deste projeto foi escrito por um modelo de linguagem ([Claude Code](https://claude.com/claude-code), da Anthropic), sob direção e revisão do autor.
+> Pimenta Filho, L. C. (2026). *QualiLab QDA* (Versão 2.0.0) [Software de computador]. Zenodo. [https://doi.org/10.5281/zenodo.21935682](https://doi.org/10.5281/zenodo.21935682)
 
-As principais inspirações foram:
+</details>
 
-- **[Taguette](https://www.taguette.org/about.html)**: ferramenta de QDA aberto, pioneira em simplicidade e funcionamento on-line, com suporte a múltiplos formatos de importação de documentos e exportação do codebook em REFI-QDA (`.qdc`).
-- **[Magnolia](https://www.caledavis.eu/magnolia.html)**: QDA com foco em poder e intuitividade, transcrição de áudio/vídeo e análise de surveys. Um projeto impressionante e totalmente gratuito que merece sua atenção.
-- **[QualCoder](https://github.com/ccbogel/qualcoder)**: QDA maduro e completo (codificação de texto, imagem, áudio e vídeo; relatórios e medidas de concordância), livre e de código aberto. Uma referência robusta para quem precisa de uma ferramenta de desktop full-featured.
-- **[OpenQDA](https://openqda.org/)** ([código](https://github.com/openqda/openqda), AGPL-3.0): QDA aberto e colaborativo, feito na Universidade de Bremen, com arquitetura pensada desde o começo para receber extensões da comunidade. É o projeto de Jan Küster e Karsten D. Wolf, os autores do levantamento que enquadra a [motivação](#por-que-existe) deste README: a crítica que abre o texto vem de quem também está construindo uma resposta para ela.
+<a name="citar-mla"></a>
+<details>
+<summary><strong>MLA</strong></summary>
 
-Todos demonstram que é possível fazer ferramentas de qualidade sem cobrar das pessoas que mais precisam delas, e que vale a pena apoiá-las.
+> Pimenta Filho, Luiz Cláudio. *QualiLab QDA*. Versão 2.0.0, Zenodo, 2026, [https://doi.org/10.5281/zenodo.21935682](https://doi.org/10.5281/zenodo.21935682).
+
+</details>
+
+**BibTeX** (o arquivo [`CITATION.cff`](CITATION.cff) serve a gerenciadores como o Zotero):
+
+```bibtex
+@software{qualilab_qda,
+  author    = {Pimenta Filho, Luiz Cláudio},
+  title     = {QualiLab QDA},
+  version   = {2.0.0},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.21935682},
+  url       = {https://qualilab.app}
+}
+```
 
 ### Referência
 
@@ -557,7 +594,29 @@ O enquadramento da [motivação](#por-que-existe) e a tabela [Onde o QualiLab es
 
 Os dados do levantamento estão publicados em domínio público (CC-0) no Zenodo e no Harvard Dataverse, e a metodologia é mantida no repositório [zemki/state-of-caqdas](https://github.com/zemki/state-of-caqdas), que aceita contribuições da comunidade.
 
-### Licença
+---
+
+<a name="créditos-referência-e-licença"></a>
+
+## Créditos e agradecimentos
+
+As principais inspirações foram:
+
+- **[Taguette](https://www.taguette.org/about.html)**: ferramenta de QDA aberto, pioneira em simplicidade e funcionamento on-line, com suporte a múltiplos formatos de importação de documentos e exportação do codebook em REFI-QDA (`.qdc`).
+- **[Magnolia](https://www.caledavis.eu/magnolia.html)**: QDA com foco em poder e intuitividade, codificação de áudio, vídeo e imagem, transcrição de áudio e vídeo e análise de surveys. Um projeto impressionante e totalmente gratuito que merece sua atenção.
+- **[QualCoder](https://github.com/ccbogel/qualcoder)**: QDA maduro e completo (codificação de texto, imagem, áudio e vídeo; relatórios e medidas de concordância), livre e de código aberto. Uma referência robusta para quem precisa de uma ferramenta de desktop full-featured.
+- O **[Exegete](https://github.com/nicotem/exegete)** permite analisar projetos no formato do QualCoder em conversa com um assistente de IA. Seu uso do Model Context Protocol (MCP) inspirou a criação do **[QualiLab-plugin](https://github.com/LuizPF42/QualiLab-plugin)**, que dá ao assistente acesso somente para leitura aos documentos, códigos, trechos codificados e memos do projeto.
+- **[OpenQDA](https://openqda.org/)** ([código](https://github.com/openqda/openqda), AGPL-3.0): QDA aberto e colaborativo, feito na Universidade de Bremen, com arquitetura pensada desde o começo para receber extensões da comunidade. É o projeto de Jan Küster e Karsten D. Wolf, os autores do levantamento que enquadra a [motivação](#por-que-existe) deste README: a crítica que abre o texto vem de quem também está construindo uma resposta para ela.
+
+Todos demonstram que é possível fazer ferramentas de qualidade sem cobrar das pessoas que mais precisam delas, e que vale a pena apoiá-las.
+
+Agradecemos também à [**Rotterdam Exchange Format Initiative (REFI)**](https://www.qdasoftware.org/about) por desenvolver o padrão aberto [REFI-QDA](https://www.qdasoftware.org/), que permite trocar projetos (`.qdpx`) e livros de códigos (`.qdc`) entre o QualiLab e outras ferramentas de análise qualitativa.
+
+ATLAS.ti, NVivo e MAXQDA são marcas dos seus respectivos donos. O QualiLab não tem vínculo com eles nem é endossado por eles.
+
+<a name="licença"></a>
+<details>
+<summary><strong>Licença MIT e licenças de terceiros</strong></summary>
 
 MIT License: livre para usar, modificar e distribuir, com ou sem fins comerciais, desde que o aviso de copyright seja mantido.
 
@@ -569,13 +628,16 @@ Copyright (c) 2026 Luiz Pimenta Filho
 
 O QualiLab ser MIT não muda o que as licenças das bibliotecas que ele usa pedem — e as duas
 coisas convivem sem conflito. A lista completa, com quem é quem, está em
-**[`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)**.
+**[`THIRD-PARTY-NOTICES.md`](docs/THIRD-PARTY-NOTICES.md)**.
 
 O que decide obrigação é uma distinção só: **o que está embutido no `docs/index.html` é
 redistribuído pelo QualiLab; o que vem de CDN não é** (ali o QualiLab só aponta uma URL, e quem busca
-o arquivo é o navegador do pesquisador). Por isso os avisos dos componentes embutidos — o htm,
-sob Apache-2.0, e as três fontes, sob SIL Open Font License 1.1 — **viajam dentro do próprio
-arquivo**, e não apenas num arquivo do repositório: a cópia que a pessoa baixa é o `index.html`
-sozinho, e a OFL pede o aviso em *cada cópia*. Os dois avisos são **invariante do arquivo**, e a
-checagem roda **neste repositório**, a cada push: o [`scripts/check_index.py`](scripts/check_index.py)
-recusa um `docs/index.html` de que qualquer um deles tenha sumido.
+o arquivo é o navegador do pesquisador). Por isso os avisos dos componentes embutidos — Preact e
+preact/hooks (MIT), htm (Apache-2.0) e as três fontes (SIL Open Font License 1.1) — **viajam dentro
+do próprio arquivo**, e não apenas num arquivo do repositório: a cópia que a pessoa baixa é o
+`index.html` sozinho, e a OFL pede o aviso em *cada cópia*. Os avisos do htm e das fontes são
+**invariante do arquivo**, e a checagem roda **neste repositório**, a cada push: o
+[`check_index.py`](.github/scripts/check_index.py) recusa um `docs/index.html` de que qualquer um
+deles tenha sumido.
+
+</details>

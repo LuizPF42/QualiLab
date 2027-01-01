@@ -13,6 +13,8 @@
 
   As paginas Sobre (/sobre, /about, /acerca) vem do README do repositorio publico
   (scripts/gen-sobre.mjs, gerado na publicacao).
+  As imagens declaradas nelas sao as que cada README de public/ mostra; o seo_estatico.test.mjs
+  compara as duas listas.
   O manual sao as paginas PRONTAS (/manual-pt, /manual-en, /manual-es), sem ".html": o Cloudflare
   responde manual-pt.html com 307 para /manual-pt, e URL que redireciona no sitemap vira aviso no
   Search Console. O manual.html que monta no navegador declara essas paginas como oficiais.
@@ -21,7 +23,8 @@
   mentir para o rastreador.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://qualilab.app/</loc></url>
   <url><loc>https://qualilab.app/?lang=pt</loc></url>
   <url><loc>https://qualilab.app/?lang=en</loc></url>
@@ -31,18 +34,27 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qualilab.app/sobre"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://qualilab.app/about"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://qualilab.app/acerca"/>
+    <image:image><image:loc>https://qualilab.app/manual-img/00-codificar-e-categorias.png</image:loc></image:image>
+    <image:image><image:loc>https://qualilab.app/manual-img/00a-nuvem-e-pecas.png</image:loc></image:image>
+    <image:image><image:loc>https://qualilab.app/manual-img/00b-quadro-de-evidencias.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://qualilab.app/about</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qualilab.app/sobre"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://qualilab.app/about"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://qualilab.app/acerca"/>
+    <image:image><image:loc>https://qualilab.app/manual-img/00-codificar-e-categorias.png</image:loc></image:image>
+    <image:image><image:loc>https://qualilab.app/manual-img/00a-nuvem-e-pecas.png</image:loc></image:image>
+    <image:image><image:loc>https://qualilab.app/manual-img/00b-quadro-de-evidencias.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://qualilab.app/acerca</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qualilab.app/sobre"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://qualilab.app/about"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://qualilab.app/acerca"/>
+    <image:image><image:loc>https://qualilab.app/manual-img/00-codificar-e-categorias.png</image:loc></image:image>
+    <image:image><image:loc>https://qualilab.app/manual-img/00a-nuvem-e-pecas.png</image:loc></image:image>
+    <image:image><image:loc>https://qualilab.app/manual-img/00b-quadro-de-evidencias.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://qualilab.app/manual-pt</loc>

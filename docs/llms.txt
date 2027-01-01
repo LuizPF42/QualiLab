@@ -1,0 +1,33 @@
+# QualiLab QDA
+
+> Free, open-source (MIT) qualitative data analysis software (QDA/CAQDAS), an alternative to paid options such as ATLAS.ti, NVivo and MAXQDA. Friendly to beginners without giving up advanced features. Work alone, on your own computer and even offline, or as a team, in the group's own cloud. Your data stays under your control, and AI is optional. Runs in the browser, with nothing to install, in Portuguese, English, and Spanish. Also known as QualiLab.
+
+## Key facts
+
+- **What it does**: hierarchical coding of text and PDF passages, attributes (categories) per document, teamwork in layers with reconciliation between coders, blind coding and corpus distribution, connections between codes, charts, transparency reports (DA-RT/ATI), redaction of sensitive passages, and optional AI-assisted analysis with the researcher's own key and the full prompt visible.
+- **Where the data lives**: in a local `.qualilab` file on the researcher's computer, or in the research group's own Supabase cloud. There is no shared cloud run by the project.
+- **Usage counting**: daily totals of project files and group clouds created, with no content, names, or identifiers. The file count can be turned off before creating a file. No ads and no tracking.
+- **Formats**: REFI-QDA (`QDPX` / `QDC`), W3C Web Annotation (JSON-LD), CSV, XLSX, and JSON.
+- **License**: MIT (https://opensource.org/license/mit).
+- **Author**: Luiz Cláudio Pimenta Filho (https://orcid.org/0000-0002-5165-6232).
+- **How to cite**: https://doi.org/10.5281/zenodo.21935682 (concept DOI, all versions).
+
+## Application and overview
+
+- [QualiLab web app](https://qualilab.app/): opens in the browser's language, or use `?lang=pt`, `?lang=en`, `?lang=es`.
+- [QualiLab QDA in the Microsoft Store](https://apps.microsoft.com/detail/9pd7qqgp75g2): the same app, installable on Windows.
+- [About QualiLab (English)](https://qualilab.app/about): features, where data lives, formats, and limits.
+- [Sobre o QualiLab (português)](https://qualilab.app/sobre): recursos, onde ficam os dados, formatos e limites.
+- [Acerca de QualiLab (español)](https://qualilab.app/acerca): funciones, dónde quedan los datos, formatos y límites.
+
+## Documentation
+
+- [Manual (English)](https://qualilab.app/manual-en): complete user guide, from first access to publishing results.
+- [Manual (português)](https://qualilab.app/manual-pt): guia completo de uso, do primeiro acesso à publicação dos resultados.
+- [Manual (español)](https://qualilab.app/manual-es): guía completa de uso, del primer acceso a la publicación de los resultados.
+- [Manual in Markdown (English)](https://qualilab.app/MANUAL.en.md), [português](https://qualilab.app/MANUAL.md), [español](https://qualilab.app/MANUAL.es.md).
+
+## Privacy, source, and citation
+
+- [Privacy policy (Portuguese, Markdown)](https://qualilab.app/PRIVACIDADE.md): what happens to research data in each storage mode, with AI on, and in the usage counting.
+- [Source repository](https://github.com/LuizPF42/QualiLab): source code, changelog, security policy, and `CITATION.cff`.

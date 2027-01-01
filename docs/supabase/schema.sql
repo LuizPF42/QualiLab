@@ -93,9 +93,13 @@ create table if not exists public.members (
   unique (project_id, user_id)
 );
 alter table public.members add column if not exists role text not null default 'member';
+-- The creator becomes the admin ONLY where nobody is one (the projects from before the column). Without that
+-- condition every "update the server" gave the role back to a creator the team had demoted, or who had left
+-- and come back as a member.
 update public.members m set role = 'admin'
   from public.projects p
-  where m.project_id = p.id and m.user_id = p.created_by and m.role <> 'admin';
+  where m.project_id = p.id and m.user_id = p.created_by and m.role <> 'admin'
+    and not exists (select 1 from public.members a where a.project_id = p.id and a.role = 'admin');
 
 create table if not exists public.documents (
   id          uuid primary key default gen_random_uuid(),
@@ -470,6 +474,7 @@ create table if not exists public.activity (
   at          timestamptz not null default now(),
   created_at  timestamptz not null default now()
 );
+alter table public.activity add column if not exists server_verified boolean not null default false;
 create index if not exists activity_project_idx on public.activity (project_id, created_at);
 alter table public.activity enable row level security;
 revoke all on public.activity from anon, authenticated;
@@ -487,7 +492,7 @@ drop policy if exists activity_select on public.activity;
 create policy activity_select on public.activity for select using (
   public.is_member(project_id)
   and (
-    target_kind = 'member'
+    (target_kind = 'member' and server_verified)
     or (
       (target_kind is distinct from 'document' or target_id is null or public.can_see_doc(project_id, target_id))
       and public.can_see_authored(project_id, actor)
@@ -500,7 +505,8 @@ create policy activity_select on public.activity for select using (
 -- evento que um comite de etica pergunta.
 drop policy if exists activity_insert on public.activity;
 create policy activity_insert on public.activity for insert with check (
-  public.is_member(project_id) and (actor = auth.uid() or public.is_admin(project_id))
+  public.is_member(project_id) and not server_verified
+  and (actor = auth.uid() or (actor is null and public.is_admin(project_id)))
 );
 -- O que os RPCs de gestao gravam, dentro da PROPRIA transacao (cliente velho em cache, ou chamada
 -- direta ao RPC, nao tem como pular). `trail_started` PREGUICOSO, o mesmo que o cliente faz: nasce
@@ -516,8 +522,8 @@ begin
   if p_op <> 'trail_started' and not exists (select 1 from public.activity a where a.project_id = p_project) then
     insert into public.activity (project_id, op, actor, actor_name) values (p_project, 'trail_started', auth.uid(), v_actor_name);
   end if;
-  insert into public.activity (project_id, op, target_kind, target_id, target_name, layer, detail, actor, actor_name)
-    values (p_project, p_op, p_kind, p_target, p_name, p_layer, coalesce(p_detail, '{}'::jsonb), auth.uid(), v_actor_name);
+  insert into public.activity (project_id, op, target_kind, target_id, target_name, layer, detail, actor, actor_name, server_verified)
+    values (p_project, p_op, p_kind, p_target, p_name, p_layer, coalesce(p_detail, '{}'::jsonb), auth.uid(), v_actor_name, true);
 end; $$;
 revoke execute on function public.log_activity(uuid,text,text,uuid,text,text,jsonb) from public, anon, authenticated;
 
@@ -551,6 +557,21 @@ drop policy if exists snapshots_insert on public.snapshots;
 create policy snapshots_insert on public.snapshots for insert with check ( public.is_admin(project_id) and created_by = auth.uid() );
 drop policy if exists snapshots_delete on public.snapshots;
 create policy snapshots_delete on public.snapshots for delete using ( public.is_admin(project_id) );
+-- Retrato montado no servidor (dez/2026): tabela irma para preservar S01 (membro lista metadados em
+-- `snapshots`, mas so ADMIN le o retrato inteiro) e evitar o vai-e-volta de rede e Storage.
+-- Escrita apenas pela RPC create_project_snapshot; exclusao cascateia com `snapshots` e `projects`.
+create table if not exists public.snapshot_payloads (
+  snapshot_id uuid primary key references public.snapshots(id) on delete cascade,
+  project_id  uuid not null references public.projects(id) on delete cascade,
+  payload     jsonb not null
+);
+create index if not exists snapshot_payloads_project_idx on public.snapshot_payloads (project_id);
+alter table public.snapshot_payloads enable row level security;
+revoke all on public.snapshot_payloads from anon, authenticated;
+grant select on public.snapshot_payloads to authenticated;
+drop policy if exists snapshot_payloads_select on public.snapshot_payloads;
+create policy snapshot_payloads_select on public.snapshot_payloads
+  for select using ( public.is_admin(project_id) );
 -- o bucket: privado; o primeiro segmento do nome e o project_id. Qualifique storage.objects.name
 -- (gotcha #8 — 'name' cru dentro de um subselect com outra tabela liga na coluna errada).
 insert into storage.buckets (id, name, public) values ('snapshots','snapshots',false) on conflict (id) do nothing;
@@ -641,12 +662,112 @@ alter table public.project_invites enable row level security;
 -- explicitamente — so as RPCs security definer abaixo tocam esta tabela.
 revoke all on public.project_invites from anon, authenticated;
 
+-- ---------- WHO LEFT, AND HOW THEY COME BACK (Dec 2026) ----------
+-- An invite kept from before, or the code of the project, let back in whoever had been removed, with the role
+-- they used to have. The database now remembers the last way out of each account, and `admission_role` decides:
+--   * REMOVED by someone else: neither the code of the project nor an invite made before the removal works for
+--     that account, and the answer is the one of a wrong code. A NEW invite brings them back.
+--   * LEFT by themselves: the code works, and never gives more than member nor more than what they had.
+--   * an invite made before the way out never gives more than what they had when they left.
+-- Another ACCOUNT of the same person is nobody the database knows: for that there is rotate_project_code.
+-- Written by a trigger on `members`, so that no door escapes it. RLS on and no policy: only definer functions.
+create table if not exists public.member_exits (
+  project_id  uuid not null references public.projects(id) on delete cascade,
+  user_id     uuid not null,
+  last_role   text not null default 'viewer',
+  removed     boolean not null default false,   -- the LAST way out: removed by someone else, or left
+  left_at     timestamptz not null default now(),
+  removed_at  timestamptz,                      -- the last REMOVAL, which outlives a later, voluntary way out
+  primary key (project_id, user_id)
+);
+alter table public.member_exits enable row level security;
+revoke all on public.member_exits from anon, authenticated;
+
+create or replace function public.member_exits_note()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare v_removed boolean := old.user_id is distinct from auth.uid();
+begin
+  if tg_op = 'UPDATE' and (old.role <> 'admin' or new.role = 'admin') then return new; end if;
+  -- the invites an admin made are worth as long as they are one
+  if old.role = 'admin' then
+    update public.project_invites set revoked_at = now()
+      where project_id = old.project_id and created_by = old.user_id and revoked_at is null;
+  end if;
+  if tg_op = 'UPDATE' then return new; end if;
+  -- deleting the project takes its members in cascade, and there is nothing left to remember
+  if exists (select 1 from public.projects p where p.id = old.project_id) then
+    insert into public.member_exits as e (project_id, user_id, last_role, removed, left_at, removed_at)
+      values (old.project_id, old.user_id, old.role, v_removed, clock_timestamp(), case when v_removed then clock_timestamp() end)
+      on conflict (project_id, user_id) do update set last_role = excluded.last_role, removed = excluded.removed,
+        left_at = excluded.left_at, removed_at = coalesce(excluded.removed_at, e.removed_at);
+  end if;
+  return old;
+end; $$;
+revoke execute on function public.member_exits_note() from public, anon, authenticated;
+drop trigger if exists trg_member_exits_note on public.members;
+create trigger trg_member_exits_note after delete or update of role on public.members
+  for each row execute function public.member_exits_note();
+
+-- Whoever was removed BEFORE this existed: the trail knows (`actor` null is an event that came in a file, from
+-- another project). Only who is out today. A removal counts even when the person came back through the old door and
+-- then left by themselves: removed_at outlives the voluntary way out, here as in the trigger.
+insert into public.member_exits (project_id, user_id, last_role, removed, left_at, removed_at)
+  select x.project_id, x.target_id, case when x.left_at = x.removed_at then 'viewer' else 'member' end,
+         x.left_at = x.removed_at, x.left_at, x.removed_at from (
+    select a.project_id, a.target_id, max(a.created_at) as left_at,
+           max(a.created_at) filter (where a.detail->>'self' is distinct from 'true') as removed_at
+      from public.activity a
+      where a.op = 'member_removed' and a.target_id is not null and a.actor is not null
+      group by a.project_id, a.target_id) x
+  where x.removed_at is not null
+    and not exists (select 1 from public.members m where m.project_id = x.project_id and m.user_id = x.target_id)
+  on conflict (project_id, user_id) do nothing;
+
+-- The invites of whoever is no longer an admin: the trigger revokes them from now on, and this does it for the past.
+update public.project_invites i set revoked_at = now()
+  where i.revoked_at is null
+    and not exists (select 1 from public.members m
+                     where m.project_id = i.project_id and m.user_id = i.created_by and m.role = 'admin');
+
+-- The invites that never expired: the ones that make an ADMIN get 7 days. The others stay as they are, because
+-- the teams have already sent those links around.
+update public.project_invites set expires_at = now() + interval '7 days'
+  where role = 'admin' and expires_at is null and revoked_at is null;
+
+-- The role the calling account may come in with, or NULL when it may not. p_made: when the invite was made; null
+-- for the code of the project.
+create or replace function public.admission_role(p_project uuid, p_role text, p_made timestamptz)
+returns text language plpgsql stable security definer set search_path = public as $$
+declare v public.member_exits;
+begin
+  select * into v from public.member_exits where project_id = p_project and user_id = auth.uid();
+  if not found then return p_role; end if;
+  if p_made is null and v.removed then return null; end if;
+  if p_made <= v.removed_at then return null; end if;
+  if p_made > v.left_at then return p_role; end if;
+  return case when 'viewer' in (p_role, v.last_role) then 'viewer'
+              when 'member' in (p_role, v.last_role) then 'member' else p_role end;
+end; $$;
+revoke execute on function public.admission_role(uuid, text, timestamptz) from public, anon, authenticated;
+
+-- THE CODE OF THE PROJECT LETS PEOPLE IN, and only the admin receives it: anyone else on the team, a viewer included,
+-- could take it to a second account and come in as a member. What the others receive in its place is the ID of the
+-- project, which join_project takes from whoever is already on the team and from nobody else: that is how the app, an
+-- older one included, opens again a project it was already in. The column itself is closed in the GRANTS, at the end.
+create or replace function public.without_join_code(p public.projects)
+returns public.projects language plpgsql stable security definer set search_path = public as $$
+begin
+  if not public.is_admin(p.id) then p.code := p.id::text; end if;
+  return p;
+end; $$;
+revoke execute on function public.without_join_code(public.projects) from public, anon, authenticated;
+
 -- IMPORTANTE (contrato com o front): codigo inexistente agora retorna NULL em vez de
 -- raise — um raise desfaria a transacao inteira e apagaria o registro da tentativa,
 -- inutilizando o throttle. O SupabaseStore.joinProject checa o null e monta a mensagem.
 create or replace function public.join_project(p_code text, p_display text)
 returns public.projects language plpgsql security definer set search_path = public as $$
-declare v_proj public.projects; v_recent int; v_inv public.project_invites; v_existed boolean; v_who text; v_res uuid;
+declare v_proj public.projects; v_recent int; v_inv public.project_invites; v_who text; v_role text; v_res uuid;
 begin
   -- Without a session auth.uid() is NULL, and the two outcomes broke a not-null column on DIFFERENT
   -- tables (join_attempts for an unknown code, members for a valid one): the table named in the error
@@ -659,6 +780,14 @@ begin
     where user_id = auth.uid() and attempted_at > now() - interval '1 hour';
   if v_recent >= 20 then
     raise exception 'Muitas tentativas com código inválido — aguarde e tente novamente mais tarde';
+  end if;
+
+  -- whoever is IN comes back by the id (see without_join_code)
+  select p.* into v_proj from public.projects p join public.members m on m.project_id = p.id and m.user_id = auth.uid()
+    where p.id::text = lower(trim(p_code));
+  if v_proj.id is not null then
+    update public.members set display_name = v_who where project_id = v_proj.id and user_id = auth.uid();
+    if found then return public.without_join_code(v_proj); end if;
   end if;
 
   -- CONVITE tem PRECEDENCIA sobre o codigo generico do projeto: os codigos vivem em
@@ -678,7 +807,15 @@ begin
       return null;
     end if;
     select * into v_proj from public.projects where id = v_inv.project_id;
-    v_existed := exists (select 1 from public.members where project_id = v_proj.id and user_id = auth.uid());
+    -- WHO IS ALREADY IN only has the name updated. An UPDATE, and not the old upsert: if a removal commits in
+    -- between, no row answers and the account goes through the door like anyone else.
+    update public.members set display_name = v_who where project_id = v_proj.id and user_id = auth.uid();
+    if found then return public.without_join_code(v_proj); end if;
+    v_role := public.admission_role(v_proj.id, v_inv.role, v_inv.created_at);
+    if v_role is null then
+      insert into public.join_attempts (user_id) values (auth.uid());
+      return null;
+    end if;
     /* S10: A RESERVA VEM ANTES DA ADMISSAO. A ordem era selecionar o convite com
        `use_count < max_uses`, INSERIR o membro e so entao incrementar: duas sessoes liam 0 ao
        mesmo tempo, o incremento serializava depois, e as DUAS ja tinham entrado -- convite de uso
@@ -689,26 +826,22 @@ begin
        existe.
        SO RESERVA QUANDO A PESSOA AINDA NAO E MEMBRO: este RPC roda a cada abertura do projeto,
        entao contar toda chamada queimaria o convite de quem apenas reabre o estudo. */
-    if not v_existed then
-      update public.project_invites set use_count = use_count + 1
-        where id = v_inv.id
-          and revoked_at is null
-          and (expires_at is null or expires_at > now())
-          and use_count < max_uses
-        returning id into v_res;
-      if v_res is null then
-        insert into public.join_attempts (user_id) values (auth.uid());
-        return null;
-      end if;
+    update public.project_invites set use_count = use_count + 1
+      where id = v_inv.id
+        and revoked_at is null
+        and (expires_at is null or expires_at > now())
+        and use_count < max_uses
+      returning id into v_res;
+    if v_res is null then
+      insert into public.join_attempts (user_id) values (auth.uid());
+      return null;
     end if;
     insert into public.members (project_id, user_id, display_name, role)
-      values (v_proj.id, auth.uid(), v_who, v_inv.role)
+      values (v_proj.id, auth.uid(), v_who, v_role)
       on conflict (project_id, user_id) do update set display_name = excluded.display_name;
     -- TRILHA (S4): so quando a linha de members NASCE — este RPC roda a cada abertura do projeto
-    if not v_existed then
-      perform public.log_activity(v_proj.id, 'member_joined', 'member', auth.uid(), v_who, null, jsonb_build_object('who', v_who, 'role', v_inv.role));
-    end if;
-    return v_proj;
+    perform public.log_activity(v_proj.id, 'member_joined', 'member', auth.uid(), v_who, null, jsonb_build_object('who', v_who, 'role', v_role));
+    return public.without_join_code(v_proj);
   end if;
 
   select * into v_proj from public.projects where code = upper(trim(p_code));
@@ -716,27 +849,36 @@ begin
     insert into public.join_attempts (user_id) values (auth.uid());
     return null;
   end if;
-  v_existed := exists (select 1 from public.members where project_id = v_proj.id and user_id = auth.uid());
-  insert into public.members (project_id, user_id, display_name)
-    values (v_proj.id, auth.uid(), v_who)
-    on conflict (project_id, user_id) do update set display_name = excluded.display_name;
-  if not v_existed then
-    perform public.log_activity(v_proj.id, 'member_joined', 'member', auth.uid(), v_who, null, jsonb_build_object('who', v_who, 'role', 'member'));
+  update public.members set display_name = v_who where project_id = v_proj.id and user_id = auth.uid();
+  if found then return public.without_join_code(v_proj); end if;
+  v_role := public.admission_role(v_proj.id, 'member', null);
+  if v_role is null then
+    insert into public.join_attempts (user_id) values (auth.uid());
+    return null;
   end if;
-  return v_proj;
+  insert into public.members (project_id, user_id, display_name, role)
+    values (v_proj.id, auth.uid(), v_who, v_role)
+    on conflict (project_id, user_id) do update set display_name = excluded.display_name;
+  perform public.log_activity(v_proj.id, 'member_joined', 'member', auth.uid(), v_who, null, jsonb_build_object('who', v_who, 'role', v_role));
+  return public.without_join_code(v_proj);
 end; $$;
 
 create or replace function public.create_invite(p_project uuid, p_role text, p_email text default null, p_max_uses int default 1, p_expires_hours int default null)
 returns public.project_invites language plpgsql security definer set search_path = public as $$
 declare v_code text; v_inv public.project_invites;
 begin
-  if not public.is_admin(p_project) then raise exception 'Apenas administradores podem criar convites'; end if;
+  -- the row is LOCKED: a removal happening at the same time either waits, and then revokes this invite too, or has
+  -- already happened, and there is no row
+  perform 1 from public.members where project_id = p_project and user_id = auth.uid() and role = 'admin' for share;
+  if not found then raise exception 'Apenas administradores podem criar convites'; end if;
   if p_role not in ('admin','member','viewer') then raise exception 'Papel inválido'; end if;
   v_code := upper(substr(replace(gen_random_uuid()::text,'-',''),1,10));
-  insert into public.project_invites (project_id, code, role, email, created_by, max_uses, expires_at)
-    values (p_project, v_code, p_role, nullif(trim(coalesce(p_email,'')),''), auth.uid(),
+  -- EVERY INVITE EXPIRES: 7 days when it makes an admin, 30 for the others, unless the caller says otherwise.
+  -- created_at from the clock: admission_role compares it with the moment of a removal.
+  insert into public.project_invites (project_id, code, role, email, created_by, created_at, max_uses, expires_at)
+    values (p_project, v_code, p_role, nullif(trim(coalesce(p_email,'')),''), auth.uid(), clock_timestamp(),
             greatest(coalesce(p_max_uses,1),1),
-            case when p_expires_hours is not null then now() + (p_expires_hours || ' hours')::interval else null end)
+            now() + make_interval(hours => coalesce(p_expires_hours, case when p_role = 'admin' then 168 else 720 end)))
     returning * into v_inv;
   return v_inv;
 end; $$;
@@ -761,6 +903,24 @@ begin
   update public.project_invites set revoked_at = now() where id = p_invite;
 end; $$;
 
+-- A NEW CODE for the project: the old one stops opening the door. Whoever is in stays in (the app finds the
+-- project by its id). It is what keeps out someone who was removed and comes back with another account.
+create or replace function public.rotate_project_code(p_project uuid)
+returns text language plpgsql security definer set search_path = public as $$
+declare v_code text;
+begin
+  if not public.is_admin(p_project) then raise exception 'Apenas administradores podem trocar o código do projeto'; end if;
+  v_code := upper(substr(replace(gen_random_uuid()::text,'-',''),1,10));
+  update public.projects set code = v_code where id = p_project;
+  -- the code itself never goes to the trail, which every member reads and which travels in the file
+  perform public.log_activity(p_project, 'join_code_changed', 'project', p_project, null, null, '{}'::jsonb);
+  return v_code;
+end; $$;
+revoke execute on function public.rotate_project_code(uuid) from public, anon;
+grant execute on function public.rotate_project_code(uuid) to authenticated;
+
+-- Under blind coding or restrictive assignment the totals go only to the admin: the count of everybody's work is
+-- the work of the others too. Null, and the list shows no number.
 drop function if exists public.my_projects();
 create or replace function public.my_projects()
 returns table (id uuid, name text, code text, mode text, role text,
@@ -768,14 +928,13 @@ returns table (id uuid, name text, code text, mode text, role text,
                blind boolean, restrict_docs boolean,
                restrict_ai text, ai_ever_enabled boolean)
 language sql security definer stable set search_path = public as $$
-  select p.id, p.name, p.code, p.mode,
-    (select m.role from public.members m where m.project_id = p.id and m.user_id = auth.uid()) as role,
-    p.created_at,
-    (select count(*) from public.documents d where d.project_id = p.id),
-    (select count(*) from public.codings  c where c.project_id = p.id),
+  select p.id, p.name, case when m.role = 'admin' then p.code else p.id::text end, p.mode, m.role, p.created_at,
+    case when m.role = 'admin' or not (p.blind or p.restrict_docs)
+      then (select count(*) from public.documents d where d.project_id = p.id) end,
+    case when m.role = 'admin' or not (p.blind or p.restrict_docs)
+      then (select count(*) from public.codings  c where c.project_id = p.id) end,
     p.blind, p.restrict_docs, p.restrict_ai, p.ai_ever_enabled
-  from public.projects p
-  where exists (select 1 from public.members m where m.project_id = p.id and m.user_id = auth.uid())
+  from public.projects p join public.members m on m.project_id = p.id and m.user_id = auth.uid()
   order by p.created_at desc;
 $$;
 
@@ -783,6 +942,11 @@ create or replace function public.set_member_role(p_project uuid, p_user uuid, p
 returns void language plpgsql security definer set search_path = public as $$
 declare v_old text; v_who text;
 begin
+  if not public.is_admin(p_project) then raise exception 'Apenas administradores podem alterar papéis'; end if;
+  -- Bloqueia os administradores em ordem estável. Depois de esperar, revalida o papel e
+  -- conta de novo, já com as alterações da outra transação visíveis.
+  perform m.id from public.members m where m.project_id = p_project and m.role = 'admin'
+    order by m.user_id for update;
   if not public.is_admin(p_project) then raise exception 'Apenas administradores podem alterar papéis'; end if;
   if p_role not in ('admin','member','viewer') then raise exception 'Papel inválido'; end if;
   -- a guarda do ULTIMO ADMIN olha "deixa de ser admin", nao "vira member": presa ao literal
@@ -815,6 +979,14 @@ begin
   if auth.uid() is null then
     raise exception 'E preciso estar autenticado para remover um membro';
   end if;
+  if p_user is distinct from auth.uid() and not public.is_admin(p_project) then
+    raise exception 'Apenas administradores podem remover outros membros';
+  end if;
+  if not public.is_member(p_project) then return; end if;
+  -- Bloqueia os administradores em ordem estável. Depois de esperar, revalida o papel e
+  -- conta de novo, já com as alterações da outra transação visíveis.
+  perform m.id from public.members m where m.project_id = p_project and m.role = 'admin'
+    order by m.user_id for update;
   if p_user is distinct from auth.uid() and not public.is_admin(p_project) then
     raise exception 'Apenas administradores podem remover outros membros';
   end if;
@@ -1137,6 +1309,22 @@ drop policy if exists codings_delete on public.codings;
    second source of rows in every output; this way the mask works by construction, in every output
    that exists and in the next one.
    can_read_coding is the same rule with no exception (p_code null), for the disagreements policy. */
+-- A subcode of a redaction family IS redaction even without the mark (a file from outside, an older app): the outputs
+-- mask it by the family (redactionSubtreeIds), so its rows have to arrive. The 64 stops a cycle. A loop, and not a
+-- recursive query: over 15 thousand codings it costs 0.45 s instead of 0.77 s (0.36 s looking only at the code itself).
+create or replace function public.is_redaction_code(p_project uuid, p_code uuid)
+returns boolean language plpgsql security definer stable set search_path = public as $$
+declare v_code uuid := p_code; v_red boolean;
+begin
+  for i in 1..64 loop
+    exit when v_code is null;
+    select k.is_redaction, k.parent_id into v_red, v_code from public.codes k where k.id = v_code and k.project_id = p_project;
+    if v_red then return true; end if;
+  end loop;
+  return false;
+end; $$;
+-- read only from inside can_read_coding_span: called by hand it would tell anyone which code is redaction
+revoke execute on function public.is_redaction_code(uuid,uuid) from public, anon, authenticated;
 create or replace function public.can_read_coding_span(p_project uuid, p_doc uuid, p_owner uuid, p_code uuid)
 returns boolean language sql security definer stable set search_path = public as $$
   select exists (
@@ -1148,8 +1336,7 @@ returns boolean language sql security definer stable set search_path = public as
                             where a.project_id = p_project and a.document_id = p_doc
                               and a.user_id = auth.uid()))
                and (not coalesce(pr.blind,false) or p_owner = auth.uid()
-                    or exists (select 1 from public.codes k
-                                where k.id = p_code and k.project_id = p_project and k.is_redaction))))
+                    or public.is_redaction_code(p_project, p_code))))
   );
 $$;
 create or replace function public.can_read_coding(p_project uuid, p_doc uuid, p_owner uuid)
@@ -1417,6 +1604,15 @@ create policy memos_select on public.memos for select
 -- SELECT — quem le e a memos_select, ao lado, e policies permissivas se somam em OR.
 -- (dec/2026) the write policy is now per command, never `for all`: see the note above
 -- categories_select. The same predicate in the three; the select policy above is unchanged.
+-- The configuration of the AI (instructions, stance, saved prompts) goes into everybody's prompts: whoever may not use
+-- the AI does not write it (dec/2026). The admin always may, or an import and a restore would lose it. It reads
+-- restrict_ai by itself because can_use_ai is created further down.
+create or replace function public.can_set_ai(p_project uuid)
+returns boolean language sql security definer stable set search_path = public as $$
+  select public.is_admin(p_project)
+      or (public.can_edit(p_project) and public.role_can(p_project, 'use_ai')
+          and coalesce((select pr.restrict_ai from public.projects pr where pr.id = p_project), 'none') = 'none');
+$$;
 drop policy if exists memos_insert on public.memos;
 drop policy if exists memos_update on public.memos;
 drop policy if exists memos_delete on public.memos;
@@ -1426,6 +1622,7 @@ create policy memos_insert on public.memos for insert
                    then public.is_admin(project_id)
                    when scope = 'code' then public.role_can(project_id, 'edit_code_memos')
                    when public.memo_is_note(scope) then public.role_can(project_id, 'comment')
+                   when scope like 'ai\_%' then public.can_set_ai(project_id)
                    else public.can_edit(project_id) end));
 create policy memos_update on public.memos for update
   using (public.is_member(project_id) and public.memo_visible(project_id, scope, target_id)
@@ -1433,12 +1630,14 @@ create policy memos_update on public.memos for update
                    then public.is_admin(project_id)
                    when scope = 'code' then public.role_can(project_id, 'edit_code_memos')
                    when public.memo_is_note(scope) then public.role_can(project_id, 'comment')
+                   when scope like 'ai\_%' then public.can_set_ai(project_id)
                    else public.can_edit(project_id) end))
   with check (public.is_member(project_id) and public.memo_visible(project_id, scope, target_id)
          and (case when scope = 'code' and public.code_memos_locked(project_id)
                    then public.is_admin(project_id)
                    when scope = 'code' then public.role_can(project_id, 'edit_code_memos')
                    when public.memo_is_note(scope) then public.role_can(project_id, 'comment')
+                   when scope like 'ai\_%' then public.can_set_ai(project_id)
                    else public.can_edit(project_id) end));
 create policy memos_delete on public.memos for delete
   using (public.is_member(project_id) and public.memo_visible(project_id, scope, target_id)
@@ -1446,6 +1645,7 @@ create policy memos_delete on public.memos for delete
                    then public.is_admin(project_id)
                    when scope = 'code' then public.role_can(project_id, 'edit_code_memos')
                    when public.memo_is_note(scope) then public.role_can(project_id, 'comment')
+                   when scope like 'ai\_%' then public.can_set_ai(project_id)
                    else public.can_edit(project_id) end));
 alter table public.memos add column if not exists updated_by uuid;
 create or replace function public.memos_provenance()
@@ -1612,6 +1812,109 @@ create trigger trg_links_gc_categories after delete on public.categories
 -- de ia_memory, a ultima tabela que ele cobre). Aqui ele vinha ~120 linhas ANTES de a funcao existir, e com isso o
 -- schema.sql deixou de ser aplicavel de cima a baixo num banco NOVO (achado pelo pgTAP em
 -- 07/set/2026; nos dois Supabase no ar nao apareceu porque la a funcao ja existia de antes).
+
+-- ---------- CONNECTION CANVASES (Dec 2026; to-do/spec-quadro-conexoes.md) ----------
+-- A CANVAS starts blank: the person puts on it the codes and the categories they want to relate and lays
+-- them out by hand. Several per project, each with a name (a hypothesis, a chapter, a figure).
+-- It is the <Graph> of REFI-QDA, as `links` is the <Link>: ONLY the drawing lives here (which node is on
+-- which canvas, and where).
+-- THE ARROWS ARE NOT STORED. They are DERIVED from `links`: every connection between two nodes on the
+-- canvas shows up, creating one on the canvas creates the project's connection, deleting one deletes it.
+-- An edge stored per canvas would open the case "the connection exists and does not show here", with no
+-- error at all.
+-- THE POSITION BELONGS TO THE CANVAS, not to the code (codes.pos_x/pos_y are still the Schema Map's): the
+-- same code lives in different places on different canvases, and that is also why categories get in.
+create table if not exists public.link_graphs (
+  id          uuid primary key default gen_random_uuid(),
+  project_id  uuid not null references public.projects(id) on delete cascade,
+  name        text not null,
+  position    integer not null default 0,
+  created_by  uuid default auth.uid(),
+  author_name text not null default 'anonimo',
+  created_at  timestamptz not null default now(),
+  constraint link_graphs_id_project_key unique (id, project_id)
+);
+create index if not exists link_graphs_project_idx on public.link_graphs (project_id, id);
+-- a node is the polymorphic END of `links` (kind + id, no FK possible): the trigger below does the cleaning.
+-- x/y are integers because the firstX/firstY of <Vertex> is xsd:integer. The composite FK is the lesson of
+-- 1.4.78: "the canvas belongs to this project" is a constraint, not a policy (the policy only judges the
+-- project_id the row DECLARES). The unique key is what identifies the node for the app, which never needs
+-- the `id` of the row.
+create table if not exists public.link_graph_nodes (
+  id          uuid primary key default gen_random_uuid(),
+  project_id  uuid not null references public.projects(id) on delete cascade,
+  graph_id    uuid not null,
+  node_kind   text not null check (node_kind in ('code','category')),
+  node_id     uuid not null,
+  x           integer not null default 0,
+  y           integer not null default 0,
+  created_at  timestamptz not null default now(),
+  constraint link_graph_nodes_graph_project_fkey foreign key (graph_id, project_id)
+    references public.link_graphs (id, project_id) on delete cascade,
+  constraint link_graph_nodes_node_key unique (graph_id, node_kind, node_id)
+);
+create index if not exists link_graph_nodes_project_idx on public.link_graph_nodes (project_id, id);
+create index if not exists link_graph_nodes_node_idx on public.link_graph_nodes (node_kind, node_id);
+
+alter table public.link_graphs enable row level security;
+alter table public.link_graph_nodes enable row level security;
+revoke all on public.link_graphs from anon, authenticated;
+revoke all on public.link_graph_nodes from anon, authenticated;
+grant select, insert, update, delete on public.link_graphs to authenticated;
+grant select, insert, update, delete on public.link_graph_nodes to authenticated;
+
+-- READING is for any member, like the connections the canvas draws: it shows nothing that link_relations,
+-- links and the schema do not show already.
+drop policy if exists link_graphs_select on public.link_graphs;
+create policy link_graphs_select on public.link_graphs for select using ( public.is_member(project_id) );
+drop policy if exists link_graph_nodes_select on public.link_graph_nodes;
+create policy link_graph_nodes_select on public.link_graph_nodes for select using ( public.is_member(project_id) );
+
+-- CREATING and LAYING OUT go through edit_codes, the same key as connecting (no 7th capability). RENAMING
+-- and DELETING the whole canvas belong to whoever created it or to an admin: a node taken out is put back
+-- with one gesture, an afternoon of laying out is not. created_by null or someone else's = admin (import),
+-- as in `links`.
+drop policy if exists link_graphs_insert on public.link_graphs;
+create policy link_graphs_insert on public.link_graphs for insert with check (
+  public.role_can(project_id, 'edit_codes')
+  and ( created_by = auth.uid() or public.is_admin(project_id) )
+);
+drop policy if exists link_graphs_update on public.link_graphs;
+create policy link_graphs_update on public.link_graphs for update
+  using ( public.role_can(project_id, 'edit_codes') and ( created_by = auth.uid() or public.is_admin(project_id) ) )
+  with check ( public.role_can(project_id, 'edit_codes') and ( created_by = auth.uid() or public.is_admin(project_id) ) );
+drop policy if exists link_graphs_delete on public.link_graphs;
+create policy link_graphs_delete on public.link_graphs for delete
+  using ( public.role_can(project_id, 'edit_codes') and ( created_by = auth.uid() or public.is_admin(project_id) ) );
+
+drop policy if exists link_graph_nodes_insert on public.link_graph_nodes;
+create policy link_graph_nodes_insert on public.link_graph_nodes for insert
+  with check ( public.role_can(project_id, 'edit_codes') );
+drop policy if exists link_graph_nodes_update on public.link_graph_nodes;
+create policy link_graph_nodes_update on public.link_graph_nodes for update
+  using ( public.role_can(project_id, 'edit_codes') ) with check ( public.role_can(project_id, 'edit_codes') );
+drop policy if exists link_graph_nodes_delete on public.link_graph_nodes;
+create policy link_graph_nodes_delete on public.link_graph_nodes for delete
+  using ( public.role_can(project_id, 'edit_codes') );
+
+-- deleting the code or the category takes the node out of EVERY canvas. A trigger of its own, and not one
+-- more line in links_gc: what the canvas keeps is created and undone as a whole, without touching what
+-- belongs to the connections. NOT a guarantee: node_id has no foreign key (it points at two tables), so a save
+-- already on its way when the code was deleted puts the node back, as it does in `links`. The app draws no box
+-- without its code and takes such a row to no file, so what is left is one row that nobody sees.
+create or replace function public.link_graph_nodes_gc()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  delete from public.link_graph_nodes where node_kind = TG_ARGV[0] and node_id = old.id;
+  return old;
+end; $$;
+revoke execute on function public.link_graph_nodes_gc() from public, anon, authenticated;
+drop trigger if exists trg_link_graph_nodes_gc_codes on public.codes;
+create trigger trg_link_graph_nodes_gc_codes after delete on public.codes
+  for each row execute function public.link_graph_nodes_gc('code');
+drop trigger if exists trg_link_graph_nodes_gc_categories on public.categories;
+create trigger trg_link_graph_nodes_gc_categories after delete on public.categories
+  for each row execute function public.link_graph_nodes_gc('category');
 
 -- ---------- DISCORDAR DE UM CODIGO (set/2026, v1.4.62) ----------
 -- O par do "Concordo com este codigo". Concordar coube em `codings` (source 'agreement') porque
@@ -1966,7 +2269,8 @@ create policy ia_results_select on public.ia_results for select
 -- linha recusada — numero sem motivo passa por bug.
 -- layer 'final' is born only from the admin (import of a file that carries it, or consolidation)
 create policy ia_results_insert on public.ia_results for insert
-  with check (public.role_can(project_id, 'use_ai') and (created_by = auth.uid() or created_by is null)
+  with check (public.role_can(project_id, 'use_ai')
+              and (created_by = auth.uid() or (created_by is null and public.is_admin(project_id)))
               and public.can_use_ai(project_id)
               and (layer = 'individual' or public.is_admin(project_id)));
 -- can_use_ai in the WITH CHECK too, as in the INSERT: without it, a project declared without AI
@@ -2017,7 +2321,8 @@ drop policy if exists ia_memory_delete on public.ia_memory;
 create policy ia_memory_select on public.ia_memory for select
   using (public.can_see_ia(project_id, created_by, layer));
 create policy ia_memory_insert on public.ia_memory for insert
-  with check (public.role_can(project_id, 'use_ai') and (created_by = auth.uid() or created_by is null)
+  with check (public.role_can(project_id, 'use_ai')
+              and (created_by = auth.uid() or (created_by is null and public.is_admin(project_id)))
               and public.can_use_ai(project_id)
               and (layer = 'individual' or public.is_admin(project_id)));
 create policy ia_memory_update on public.ia_memory for update
@@ -2057,6 +2362,9 @@ begin
   if v_layer = 'final' and public.is_admin(v_pid) is not true then
     raise exception 'Só o administrador liga ou desliga uma memória do gabarito';
   end if;
+  if public.can_use_ai(v_pid) is not true then
+    raise exception 'A IA está desativada para este papel no projeto' using errcode = '42501';
+  end if;
   update public.ia_memory set active = p_active where id = p_id;
 end; $$;
 grant execute on function public.set_memory_active(uuid, boolean) to anon, authenticated;
@@ -2070,10 +2378,63 @@ do $$
 declare tb text;
 begin
   foreach tb in array array['documents','codes','codings','doc_values','memos','links','link_relations','coding_disagreements',
-                            'ia_results','ia_memory','assignments','categories'] loop
+                            'ia_results','ia_memory','assignments','categories','link_graphs','link_graph_nodes'] loop
     execute format('drop trigger if exists trg_project_id_guard on public.%I;', tb);
     execute format('create trigger trg_project_id_guard before update on public.%I '
                    'for each row execute function public.project_id_guard();', tb);
+  end loop;
+end $$;
+
+-- ---------- WHERE AN ANSWER CAME FROM: accepted from the AI, put back by a restored mirror (dec/2026) ----------
+-- THE ACCOUNT OF A ROW SAYS WHO ANSWERED, AND ONLY THAT PERSON WRITES IN IT. The admin does not, not even to restore a mirror
+-- (the author's decision, 24/dec/2026): what comes back of the others comes with their name and WITHOUT an account, and these
+-- columns say the rest. Spec: to-do/spec-autoria-no-espelho.md.
+-- `ai_value`: the suggestion of the AI that the person accepted. The answer came from the AI WHILE value = ai_value, and who
+-- accepted it is who the row belongs to. It is the value, and not a yes or no, because this row is REWRITTEN in place by an
+-- upsert: with a flag, an answer changed by hand (by an app that does not know the column, too) would go on saying it was the AI's.
+-- `restored_by`, `restored_by_name`: whose session put the row back. The screens show it only while the row has no account:
+-- answered again by somebody, it is theirs. No foreign key, on purpose: `on delete set null` would fire the guard below.
+alter table public.doc_values add column if not exists ai_value text;
+alter table public.doc_values add column if not exists restored_by uuid;
+alter table public.doc_values add column if not exists restored_by_name text;
+alter table public.ia_results add column if not exists restored_by uuid;
+alter table public.ia_results add column if not exists restored_by_name text;
+alter table public.ia_memory  add column if not exists restored_by uuid;
+alter table public.ia_memory  add column if not exists restored_by_name text;
+
+-- The marks are worth something because the browser cannot make them up: who put a row back is the SESSION, with the name the
+-- project knows it by, and it is settled when the row is born; an answer that did not change can neither gain nor lose the mark
+-- of the AI. With no session (SQL Editor, service_role: a backup being put back) the row is what it says.
+create or replace function public.origin_marks_guard()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null then return new; end if;
+  if tg_op = 'UPDATE' then
+    new.restored_by := old.restored_by;
+    new.restored_by_name := old.restored_by_name;
+  elsif new.restored_by is not null or new.restored_by_name is not null then
+    new.restored_by := auth.uid();
+    new.restored_by_name := (select m.display_name from public.members m
+                              where m.project_id = new.project_id and m.user_id = auth.uid());
+  end if;
+  -- nested, and never in one condition with the name of the table: the two ai tables have no ai_value, and only naming the
+  -- column of a row that does not have it is an error
+  if tg_table_name = 'doc_values' then
+    if new.ai_value is distinct from new.value then new.ai_value := null; end if;
+    if tg_op = 'UPDATE' then
+      if new.value is not distinct from old.value then new.ai_value := old.ai_value; end if;
+    end if;
+  end if;
+  return new;
+end; $$;
+revoke execute on function public.origin_marks_guard() from public, anon, authenticated;
+do $$
+declare tb text;
+begin
+  foreach tb in array array['doc_values','ia_results','ia_memory'] loop
+    execute format('drop trigger if exists trg_origin_marks_guard on public.%I;', tb);
+    execute format('create trigger trg_origin_marks_guard before insert or update on public.%I '
+                   'for each row execute function public.origin_marks_guard();', tb);
   end loop;
 end $$;
 
@@ -2107,13 +2468,17 @@ insert into public.ai_prices (provider, model, input_usd_1m, output_usd_1m) valu
   ('anthropic', 'claude-opus-5-5',         4.00, 20.00),
   ('openai',    'gpt-6-luna',              0.10,  0.50),
   ('openai',    'gpt-6.1-terra',           1.00,  5.00),   -- padrão
-  ('openai',    'gpt-6.1-sol',             2.00, 10.00),
-  ('gemini',    'gemini-3.1-flash-lite',   0.25,  1.50),   -- o mais barato da linha Gemini
-  ('gemini',    'gemini-3.6-flash',        0.75,  3.75),   -- padrão (sobe p/ 1.50/7.50 em 01/01/2027)
-  ('gemini',    'gemini-4-argon',          2.00, 10.00),   -- (sobe p/ 4.00/20.00 em 01/12/2026)
+  ('openai',    'gpt-6.2-sol',             2.00, 10.00),
+  ('gemini',    'gemini-4-hydrogen',       1.50,  7.50),
+  ('gemini',    'gemini-4-neon',           3.00, 15.00),   -- padrão
+  ('gemini',    'gemini-4-carbon',         4.00, 20.00),
   -- legado (fora do catálogo do front, mantidos p/ configs antigas salvas no navegador)
   ('gemini',    'gemini-3.5-flash',        0.75,  3.75),   -- depreciado 08/10/2026: roteia p/ 3.6-flash
   ('gemini',    'gemini-3.8-flash',        0.75,  3.75),   -- próximo Flash, já precificado
+  ('gemini',    'gemini-3.1-flash-lite',   0.25,  1.50),
+  ('gemini',    'gemini-3.6-flash',        0.75,  3.75),   -- (sobe p/ 1.50/7.50 em 01/01/2027)
+  ('gemini',    'gemini-4-argon',          4.00, 20.00),   -- depreciado 15/12/2026: roteia p/ 4-carbon
+  ('openai',    'gpt-6.1-sol',             2.00, 10.00),   -- mesma tarifa do 6.2-sol
   ('gemini',    'gemini-3.1-pro-preview',  2.00, 12.00),
   ('anthropic', 'claude-haiku-4-5',        1.00,  5.00),
   ('anthropic', 'claude-sonnet-5',         2.00, 10.00),
@@ -2171,6 +2536,400 @@ create trigger trg_assignments_gc after delete on public.members
 -- O assistente chama esta funcao com a chave PUBLICA, antes de qualquer login, para dizer a quem
 -- montou o proprio Supabase se o banco esta completo. Devolve so FORMA, nunca dado: a versao do
 -- schema, se os dois buckets existem e se as duas tabelas estao na publicacao do realtime.
+-- ---------- Segurança e integridade de sessão e gabarito ----------
+-- Entradas do navegador são declarações do participante. Eventos de gestão vêm dos RPCs.
+create or replace function public.activity_client_guard()
+returns trigger language plpgsql set search_path = public as $$
+declare v_role text; v_name text; v_act text; v_may boolean;
+begin
+  if current_user <> 'authenticated' then return new; end if;
+  select m.role, m.display_name into v_role, v_name from public.members m
+    where m.project_id = new.project_id and m.user_id = auth.uid();
+  if v_role is null or new.server_verified then
+    raise exception 'Evento de atividade não autorizado' using errcode = '42501';
+  end if;
+  if jsonb_typeof(new.detail) is distinct from 'object' or octet_length(new.detail::text) > 65536 then
+    raise exception 'Detalhe de atividade inválido' using errcode = '23514';
+  end if;
+  -- Importação por admin preserva carimbo e autoria de origem, marcados como declarados.
+  if new.actor is null and v_role = 'admin' then
+    new.created_at := statement_timestamp();
+    return new;
+  end if;
+  -- THE INDIVIDUAL ACTIONS (Dec 2026, src/dados/acoes-individuais.js) follow the capability of the gesture they
+  -- tell, not the role: whoever may do it may record it. Undoing one is recorded under the same rule as doing it.
+  -- `coding_added` and `value_set` are read back from their own rows, so they only exist here as something undone.
+  v_act := case when new.op = 'action_undone' then new.detail->>'undoes' else new.op end;
+  v_may := case
+    when v_act in ('document_added','document_renamed') then public.role_can(new.project_id, 'add_docs')
+    when v_act in ('code_created','code_renamed','code_moved') then public.role_can(new.project_id, 'edit_codes')
+    when v_act in ('coding_changed','coding_removed','value_changed','value_cleared')
+      or (new.op = 'action_undone' and v_act in ('coding_added','value_set'))
+      then public.role_can(new.project_id, 'code') and (new.layer is distinct from 'final' or v_role = 'admin')
+    when v_act in ('note_written','note_removed')
+      then public.role_can(new.project_id, 'comment') or public.role_can(new.project_id, 'edit_code_memos')
+    when v_act in ('code_redaction','category_created','category_edited') then v_role = 'admin'
+  end;   -- null: not one of them, and the list of operations below decides
+  if new.actor is distinct from auth.uid() or new.target_kind = 'member' or v_may is false
+     or (v_may is null and (new.op not in ('trail_started','export','import','merge_file','codes_merged','code_split',
+       'code_deleted','document_deleted','category_deleted','project_cleared','text_edited',
+       'bulk_coding','reconcile','snapshot_created','snapshot_restored',
+       'graph_created','graph_renamed','graph_deleted')
+     -- the connection canvases follow the capability, not the role: a viewer to whom the project gave
+     -- edit_codes creates a canvas, and their event must not come back as a refused write
+     or (v_role = 'viewer' and new.op not in ('trail_started','export','graph_created','graph_renamed','graph_deleted'))
+     or (new.op in ('graph_created','graph_renamed','graph_deleted')
+         and public.role_can(new.project_id, 'edit_codes') is not true)
+     or (v_role <> 'admin' and new.op in ('code_deleted','document_deleted','category_deleted',
+       'project_cleared','text_edited','reconcile','snapshot_created','snapshot_restored'))
+     or (new.op = 'bulk_coding' and (
+       coalesce(new.detail->>'screen','') not in ('repeat','ai_codes','ai_values','ai_organize')
+       or (new.detail->>'screen' <> 'repeat' and (
+         public.can_use_ai(new.project_id) is not true
+         or public.role_can(new.project_id, 'use_ai') is not true)))))) then
+    raise exception 'Evento de atividade não autorizado' using errcode = '42501';
+  end if;
+  new.actor_name := v_name;
+  new.at := statement_timestamp();
+  new.created_at := new.at;
+  return new;
+end; $$;
+revoke execute on function public.activity_client_guard() from public, anon, authenticated;
+drop trigger if exists trg_activity_client_guard on public.activity;
+create trigger trg_activity_client_guard before insert on public.activity
+  for each row execute function public.activity_client_guard();
+
+-- Evidência opcional de uma conexão pertence ao mesmo projeto.
+do $$ begin
+  if not exists (select 1 from pg_constraint where conrelid = 'public.links'::regclass
+                 and conname = 'links_evidence_project_fkey') then
+    create unique index if not exists codings_id_project_uniq on public.codings (id, project_id);
+    alter table public.links add constraint links_evidence_project_fkey
+      foreign key (evidence_coding_id, project_id) references public.codings (id, project_id)
+      on delete set null (evidence_coding_id) not valid;
+    update public.links l set evidence_coding_id = null
+      from public.codings c where c.id = l.evidence_coding_id and c.project_id <> l.project_id;
+    alter table public.links validate constraint links_evidence_project_fkey;
+  end if;
+end $$;
+
+-- Um gabarito de categoria por documento. NULL mantém a unicidade individual existente.
+do $$ begin
+  if to_regclass('public.doc_values_final_uniq') is null then
+    lock table public.doc_values in access exclusive mode;
+    alter table public.doc_values add column if not exists final_slot boolean
+      generated always as (case when layer = 'final' then true end) stored;
+    delete from public.doc_values v using (
+      select id, row_number() over (
+        partition by document_id, category_id order by updated_at desc, id desc
+      ) as rn from public.doc_values where layer = 'final'
+    ) duplicates where v.id = duplicates.id and duplicates.rn > 1;
+    create unique index if not exists doc_values_final_uniq
+      on public.doc_values (document_id, category_id, final_slot);
+  end if;
+end $$;
+
+-- No uniqueness for gabarito SPANS (decided 14/dec/2026). In an INDIVIDUAL project the final layer
+-- holds each person's work, and importing a .qualilab writes one final row per surviving coding:
+-- different coders on the same span AND the same coder twice (collapseCodingsForIndividual merges
+-- layers, not repetitions; 132 such pairs in a real file). Two unique indexes were tried and dropped
+-- before reaching the public Supabase: 1.4.113's, without the author (it merged coders), and one per
+-- author (it merged the same coder twice: qdpx_atlas.spec, scenario G). A server that got either one
+-- has it dropped here, and no row is touched.
+drop index if exists public.codings_final_span_uniq;
+drop index if exists public.codings_final_author_span_uniq;
+
+-- Espelho montado e guardado direto no servidor (dez/2026): evita baixar todas as tabelas para o
+-- navegador e subir o JSON de volta ao Storage (~5 s -> centenas de ms). Mesmo formato do retrato
+-- montado pelo cliente (`snapshotPayload({ ...buildQualilabDb(), assignments })`). Somente admin.
+create or replace function public.create_project_snapshot(
+  p_project    uuid,
+  p_reason     text default 'manual',
+  p_before     text default null,
+  p_label      text default null,
+  p_actor_name text default null
+) returns public.snapshots
+language plpgsql security definer set search_path = public as $$
+declare
+  v_uid    uuid := auth.uid();
+  v_proj   public.projects%rowtype;
+  v_reason text := coalesce(p_reason, 'manual');
+  v_label  text := left(nullif(btrim(coalesce(p_label, '')), ''), 120);
+  v_before text := case when coalesce(p_reason, 'manual') = 'auto' then nullif(btrim(coalesce(p_before, '')), '') else null end;
+  v_actor  text;
+  v_docs   jsonb;
+  v_cats   jsonb;
+  v_codes  jsonb;
+  v_vals   jsonb;
+  v_cods   jsonb;
+  v_memos  jsonb;
+  v_ia_res jsonb;
+  v_ia_mem jsonb;
+  v_rels   jsonb;
+  v_links  jsonb;
+  v_dis    jsonb;
+  v_graphs jsonb;
+  v_gnodes jsonb;
+  v_assign jsonb;
+  v_payload jsonb;
+  v_counts  jsonb;
+  v_row    public.snapshots%rowtype;
+begin
+  if v_uid is null or not public.is_admin(p_project) then
+    raise exception 'only admins can snapshot' using errcode = '42501';
+  end if;
+  if v_reason not in ('manual', 'auto') then
+    raise exception 'invalid snapshot reason' using errcode = '23514';
+  end if;
+  select * into v_proj from public.projects where id = p_project;
+  if not found then
+    raise exception 'project not found' using errcode = '42501';
+  end if;
+  select nullif(btrim(display_name), '') into v_actor
+    from public.members where project_id = p_project and user_id = v_uid;
+  v_actor := coalesce(v_actor, nullif(btrim(coalesce(p_actor_name, '')), ''), 'anonimo');
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'id', d.id, 'name', d.name, 'content', d.content, 'created_at', d.created_at, 'has_pdf', d.has_pdf
+  ) order by d.created_at, d.name, d.id), '[]'::jsonb)
+    into v_docs from public.documents d where d.project_id = p_project;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'id', c.id, 'position', c.position, 'name', c.name, 'kind', c.kind,
+    'options', coalesce(c.options, '[]'::jsonb), 'description', coalesce(c.description, ''), 'color', coalesce(c.color, 0)
+  ) order by c.position, c.id), '[]'::jsonb)
+    into v_cats from public.categories c where c.project_id = p_project;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'id', c.id, 'position', c.position, 'parent_id', c.parent_id, 'name', c.name,
+    'hue', c.hue, 'depth', c.depth, 'hue_deg', c.hue_deg, 'sat', c.sat,
+    'is_redaction', c.is_redaction, 'pos_x', c.pos_x, 'pos_y', c.pos_y
+  ) order by c.depth, c.position, c.id), '[]'::jsonb)
+    into v_codes from public.codes c where c.project_id = p_project;
+
+  select coalesce(jsonb_agg(
+    jsonb_build_object(
+      'id', v.id, 'document_id', v.document_id, 'category_id', v.category_id, 'value', v.value,
+      'set_by', v.set_by, 'author_name', coalesce(v.author_name, 'anonimo'),
+      'layer', coalesce(v.layer, 'individual'), 'updated_at', v.updated_at
+    )
+    || case when v.ai_value is not null then jsonb_build_object('ai_value', v.ai_value) else '{}'::jsonb end
+    || case when v.restored_by is not null then jsonb_build_object('restored_by', v.restored_by) else '{}'::jsonb end
+    || case when v.restored_by_name is not null then jsonb_build_object('restored_by_name', v.restored_by_name) else '{}'::jsonb end
+    order by v.document_id, v.category_id, v.id), '[]'::jsonb)
+    into v_vals from public.doc_values v where v.project_id = p_project;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'id', k.id, 'document_id', k.document_id, 'code_id', k.code_id,
+    'span_start', k.span_start, 'span_end', k.span_end, 'quote', k.quote,
+    'layer', coalesce(k.layer, 'individual'), 'created_by', k.created_by,
+    'author_name', coalesce(k.author_name, 'anonimo'), 'created_at', k.created_at,
+    'pdf_region', k.pdf_region, 'source', coalesce(k.source, 'manual')
+  ) order by k.document_id, k.span_start, k.span_end, k.created_at, k.id), '[]'::jsonb)
+    into v_cods from public.codings k where k.project_id = p_project;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'id', m.id, 'scope', m.scope,
+    'target_id', case when m.scope in ('project','ai_context','ai_instructions','ai_stance','ai_stance_text','ai_include_cats','ai_inject','cloud_stopwords')
+                      then 'file-project' else m.target_id::text end,
+    'content', m.content, 'label', coalesce(m.label, ''),
+    'author_name', coalesce(m.author_name, 'anonimo'), 'updated_at', m.updated_at
+  ) order by m.updated_at, m.id), '[]'::jsonb)
+    into v_memos from public.memos m where m.project_id = p_project;
+
+  select coalesce(jsonb_agg(
+    jsonb_build_object(
+      'id', r.id, 'scope', r.scope, 'mode_label', r.mode_label, 'result', r.result,
+      'created_by', r.created_by, 'author_name', coalesce(r.author_name, 'anonimo'),
+      'created_at', r.created_at, 'layer', coalesce(r.layer, 'individual')
+    )
+    || case when r.restored_by is not null then jsonb_build_object('restored_by', r.restored_by) else '{}'::jsonb end
+    || case when r.restored_by_name is not null then jsonb_build_object('restored_by_name', r.restored_by_name) else '{}'::jsonb end
+    order by r.created_at, r.id), '[]'::jsonb)
+    into v_ia_res from public.ia_results r where r.project_id = p_project;
+
+  select coalesce(jsonb_agg(
+    jsonb_build_object(
+      'id', m.id, 'content', m.content, 'reason', coalesce(m.reason, ''),
+      'source', coalesce(m.source, 'ai'), 'active', m.active, 'ai_model', coalesce(m.ai_model, ''),
+      'mode_label', coalesce(m.mode_label, ''), 'created_by', m.created_by,
+      'author_name', coalesce(m.author_name, 'anonimo'), 'created_at', m.created_at,
+      'layer', coalesce(m.layer, 'individual')
+    )
+    || case when m.restored_by is not null then jsonb_build_object('restored_by', m.restored_by) else '{}'::jsonb end
+    || case when m.restored_by_name is not null then jsonb_build_object('restored_by_name', m.restored_by_name) else '{}'::jsonb end
+    order by m.created_at, m.id), '[]'::jsonb)
+    into v_ia_mem from public.ia_memory m where m.project_id = p_project;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'id', r.id, 'name', r.name, 'direction', r.direction
+  ) order by r.created_at, r.id), '[]'::jsonb)
+    into v_rels from public.link_relations r where r.project_id = p_project;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'id', l.id, 'relation_id', l.relation_id, 'origin_kind', l.origin_kind, 'origin_id', l.origin_id,
+    'target_kind', l.target_kind, 'target_id', l.target_id, 'comment', coalesce(l.comment, ''),
+    'color', l.color, 'evidence_coding_id', l.evidence_coding_id, 'created_by', l.created_by,
+    'author_name', coalesce(l.author_name, 'anonimo'), 'created_at', l.created_at
+  ) order by l.created_at, l.id), '[]'::jsonb)
+    into v_links from public.links l where l.project_id = p_project;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'id', d.id, 'document_id', d.document_id, 'code_id', d.code_id,
+    'span_start', d.span_start, 'span_end', d.span_end, 'quote', coalesce(d.quote, ''),
+    'created_by', d.created_by, 'author_name', coalesce(d.author_name, 'anonimo'),
+    'created_at', d.created_at, 'reason', d.reason
+  ) order by d.created_at, d.id), '[]'::jsonb)
+    into v_dis from public.coding_disagreements d where d.project_id = p_project;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'id', g.id, 'name', g.name, 'position', g.position, 'created_by', g.created_by,
+    'author_name', coalesce(g.author_name, 'anonimo'), 'created_at', g.created_at
+  ) order by g.position, g.id), '[]'::jsonb)
+    into v_graphs from public.link_graphs g where g.project_id = p_project;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'graph_id', n.graph_id, 'node_kind', n.node_kind, 'node_id', n.node_id, 'x', n.x, 'y', n.y
+  ) order by n.graph_id, n.id), '[]'::jsonb)
+    into v_gnodes from public.link_graph_nodes n where n.project_id = p_project;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'document_id', a.document_id, 'user_id', a.user_id
+  ) order by a.document_id, a.user_id), '[]'::jsonb)
+    into v_assign from public.assignments a where a.project_id = p_project;
+
+  v_payload := jsonb_build_object(
+    '_meta', jsonb_build_object(
+      'id', 'file-project',
+      'name', coalesce(v_proj.name, 'Projeto'),
+      'code', 'FILE',
+      'mode', coalesce(v_proj.mode, 'individual'),
+      'displayName', v_actor,
+      'restrict_ai', coalesce(v_proj.restrict_ai, 'none'),
+      'ai_ever_enabled', coalesce(v_proj.ai_ever_enabled, false)
+    ),
+    'documents', v_docs,
+    'categories', v_cats,
+    'doc_values', v_vals,
+    'codes', v_codes,
+    'codings', v_cods,
+    'memos', v_memos,
+    'ia_results', v_ia_res,
+    'ia_memory', v_ia_mem,
+    'link_relations', v_rels,
+    'links', v_links,
+    'disagreements', v_dis,
+    'link_graphs', v_graphs,
+    'link_graph_nodes', v_gnodes,
+    'assignments', v_assign
+  );
+
+  v_counts := jsonb_build_object(
+    'documents', jsonb_array_length(v_docs),
+    'categories', jsonb_array_length(v_cats),
+    'codes', jsonb_array_length(v_codes),
+    'codings', jsonb_array_length(v_cods),
+    'memos', jsonb_array_length(v_memos)
+  ) || case when jsonb_array_length(v_assign) > 0
+       then jsonb_build_object('assignments', jsonb_array_length(v_assign))
+       else '{}'::jsonb end;
+
+  insert into public.snapshots (id, project_id, at, reason, before, label, size, counts, created_by, actor_name)
+  values (gen_random_uuid(), p_project, now(), v_reason, v_before, v_label, octet_length(v_payload::text), v_counts, v_uid, v_actor)
+  returning * into v_row;
+
+  insert into public.snapshot_payloads (snapshot_id, project_id, payload)
+  values (v_row.id, p_project, v_payload);
+
+  return v_row;
+end;
+$$;
+revoke execute on function public.create_project_snapshot(uuid, text, text, text, text) from public, anon;
+grant execute on function public.create_project_snapshot(uuid, text, text, text, text) to authenticated;
+
+-- Renomear uma opcao de categoria levando todas as respostas junto (dez/2026).
+-- Somente admin: em projeto coletivo, um pesquisador nao pode alterar linhas de doc_values de
+-- colegas via RLS, entao renomear no app deixaria a grafia antiga nas respostas dos outros e
+-- criaria divergencia falsa na Reconciliacao. Atualiza options preservando a ordem, atualiza
+-- value e ai_value (preservando proveniencia de IA) em todas as camadas, sem mexer em updated_at.
+create or replace function public.rename_category_option(
+  p_category uuid,
+  p_old      text,
+  p_new      text
+) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+  v_uid     uuid := auth.uid();
+  v_cat     public.categories%rowtype;
+  v_old     text := coalesce(p_old, '');
+  v_new     text := btrim(coalesce(p_new, ''));
+  v_opts    jsonb;
+  v_updated integer := 0;
+begin
+  select * into v_cat from public.categories where id = p_category;
+  if not found or v_uid is null or not public.is_admin(v_cat.project_id) then
+    raise exception 'only admins can rename category options' using errcode = '42501';
+  end if;
+  if v_old = '' or v_new = '' or v_old = v_new
+     or v_old in ('Não informado', 'Outros') or v_new in ('Não informado', 'Outros') then
+    raise exception 'invalid category option rename' using errcode = '22023';
+  end if;
+  if not exists (select 1 from jsonb_array_elements_text(coalesce(v_cat.options, '[]'::jsonb)) x(val) where x.val = v_old) then
+    raise exception 'option not found' using errcode = '22023';
+  end if;
+  if exists (select 1 from jsonb_array_elements_text(coalesce(v_cat.options, '[]'::jsonb)) x(val) where x.val = v_new) then
+    raise exception 'option already exists' using errcode = '23505';
+  end if;
+
+  select coalesce(jsonb_agg(to_jsonb(case when val = v_old then v_new else val end) order by ord), '[]'::jsonb)
+    into v_opts
+    from jsonb_array_elements_text(coalesce(v_cat.options, '[]'::jsonb)) with ordinality as e(val, ord);
+
+  update public.categories set options = v_opts where id = p_category;
+
+  if v_cat.kind = 'checkbox' then
+    update public.doc_values dv
+       set value = case when v_old = any(string_to_array(dv.value, ' | ')) then (
+             select string_agg(part, ' | ' order by first_ord)
+               from (
+                 select case when part = v_old then v_new else part end as part, min(ord) as first_ord
+                   from unnest(string_to_array(dv.value, ' | ')) with ordinality as u(part, ord)
+                  group by case when part = v_old then v_new else part end
+               ) s
+           ) else dv.value end,
+           ai_value = case when dv.ai_value is not null and v_old = any(string_to_array(dv.ai_value, ' | ')) then (
+             select string_agg(part, ' | ' order by first_ord)
+               from (
+                 select case when part = v_old then v_new else part end as part, min(ord) as first_ord
+                   from unnest(string_to_array(dv.ai_value, ' | ')) with ordinality as u(part, ord)
+                  group by case when part = v_old then v_new else part end
+               ) s
+           ) else dv.ai_value end
+     where dv.project_id = v_cat.project_id
+       and dv.category_id = p_category
+       and (v_old = any(string_to_array(dv.value, ' | '))
+            or (dv.ai_value is not null and v_old = any(string_to_array(dv.ai_value, ' | '))));
+  else
+    update public.doc_values dv
+       set value = case when dv.value = v_old then v_new else dv.value end,
+           ai_value = case when dv.ai_value = v_old then v_new else dv.ai_value end
+     where dv.project_id = v_cat.project_id
+       and dv.category_id = p_category
+       and (dv.value = v_old or dv.ai_value = v_old);
+  end if;
+  get diagnostics v_updated = row_count;
+
+  perform public.log_activity(
+    v_cat.project_id, 'category_edited', 'category', p_category, v_cat.name, null,
+    jsonb_build_object('fields', jsonb_build_array('options'), 'renamed_option', jsonb_build_object('from', v_old, 'to', v_new), 'updated', v_updated)
+  );
+
+  return jsonb_build_object('options', v_opts, 'updated', v_updated);
+end;
+$$;
+revoke execute on function public.rename_category_option(uuid, text, text) from public, anon;
+grant execute on function public.rename_category_option(uuid, text, text) to authenticated;
+
 -- A VERSAO e o numero que o app compara com QUALILAB_SCHEMA_VERSION (src/base/config.js). Mudou o
 -- banco de um jeito que o app novo PRECISA (tabela, coluna, funcao que ele chama)? Suba os dois no
 -- mesmo commit; tests/diagnostico_servidor.test.mjs confere que o numero daqui, o da migracao e o
@@ -2181,7 +2940,7 @@ create trigger trg_assignments_gc after delete on public.members
 create or replace function public.qualilab_server_check()
 returns jsonb language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
-    'schema_version', 5,
+    'schema_version', 11,
     'buckets', jsonb_build_object(
       'pdfs',      exists (select 1 from storage.buckets where id = 'pdfs'),
       'snapshots', exists (select 1 from storage.buckets where id = 'snapshots')),
@@ -2195,6 +2954,7 @@ $$;
 revoke execute on function public.qualilab_server_check() from public;
 grant execute on function public.qualilab_server_check() to anon, authenticated;
 
+
 -- ---------- GRANTS de tabela (issue #7 — portabilidade/autocontencao) ----------
 -- FICAM NO FIM DE PROPOSITO: referenciam TODAS as tabelas (memos/ia_results/ia_memory/
 -- ai_prices sao criadas acima), entao rodar o schema.sql inteiro num banco NOVO nao falha
@@ -2204,10 +2964,17 @@ grant execute on function public.qualilab_server_check() to anon, authenticated;
 -- para stacks novas / self-hosted onde esse mecanismo nao existe.
 grant usage on schema public to anon, authenticated;
 grant select, insert, update, delete on
-  public.projects, public.members, public.documents, public.categories,
+  public.members, public.documents, public.categories,
   public.doc_values, public.codes, public.codings, public.assignments,
   public.memos, public.ia_results, public.ia_memory
   to authenticated;
+-- projects: read only, and without the code, which my_projects and join_project hand to the admin alone. Nobody writes
+-- here directly either (there never was a policy for it). By column, so a column added later has to pass through here.
+revoke all on public.projects from anon, authenticated;
+do $$ begin
+  execute (select format('grant select (%s) on public.projects to anon, authenticated', string_agg(quote_ident(column_name), ', ' order by ordinal_position))
+    from information_schema.columns where table_schema = 'public' and table_name = 'projects' and column_name <> 'code');
+end $$;
 -- activity (trilha de auditoria) fica FORA desta lista de proposito: e append-only, e o grant dela
 -- (so select+insert) e dado logo depois do create, na secao da trilha. `snapshots` idem: sem
 -- update (select+insert+delete), grant dado na secao do espelhar base.
@@ -2217,6 +2984,7 @@ grant select, insert, update, delete on
 grant select on public.ai_prices to anon, authenticated;
 -- join_attempts NAO recebe grant direto: so a RPC security-definer join_project a toca.
 -- project_invites idem: so create_invite/list_invites/revoke_invite/join_project a tocam.
+-- member_exits the same: a trigger writes it and admission_role reads it.
 -- Alinha tabelas FUTURAS (proximas migracoes) ao mesmo contrato (idempotente).
 alter default privileges in schema public
   grant select, insert, update, delete on tables to authenticated;

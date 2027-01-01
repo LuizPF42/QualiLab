@@ -2,7 +2,7 @@
 // the Node of the CI); read its header for what this function carries and what it does not.
 // Secrets: QL_OAUTH_CLIENT_ID, QL_OAUTH_CLIENT_SECRET (from the OAuth app registered in the
 // organization settings of Supabase; not SUPABASE_*, a prefix the dashboard refuses), ALLOWED_ORIGINS
-// (comma list of the app origins, e.g. https://luizpf42.github.io,http://localhost:8002).
+// (comma list of the app origins, e.g. https://qualilab.app,https://luizpf42.github.io,http://localhost:8002).
 // verify_jwt stays ON (the platform default): the app sends the PUBLIC anon key of the project that
 // hosts this function (SERVER_SETUP.key in the app), which that check accepts. The key proves
 // nothing about the person; every operation past the exchange needs the token Supabase granted them,
